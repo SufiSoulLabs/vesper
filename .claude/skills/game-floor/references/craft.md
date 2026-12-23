@@ -1,0 +1,79 @@
+# Craft, with numbers
+
+The numbers are where Vesper ended up, tuned by tests and reading, not yet by many players. Treat them as starting points. Live values: `T` in `skyline/game.js`, `F` in `skyline/job.js`. When tuning, double or halve a value first; ten per cent teaches nothing.
+
+## Look
+
+Write the rules down and let them decide arguments. Vesper's:
+
+1. Tones meet in printed dots or pen hatching. They never blend.
+2. Far things misprint (their colours slip apart). They never blur.
+3. Speed leaves crisp coloured copies, never motion blur.
+4. Poses are held: 14 drawings a second, while the camera and the player's position stay smooth.
+5. Sounds are lettered into the city.
+
+- **Few colours, with jobs.** Violet night, coral and gold sun, cyan for things you can use, hot pink for danger and for the hero's edge.
+- **Separate the hero.** A rim colour found nowhere else, and a value contrast with the background.
+- **Big shapes before detail.** Stepped towers first, then fire escapes, then lit rooms behind the windows.
+- **Glow is a signal.** Only things that matter shine. In Vesper the output's alpha channel holds the glow.
+- **Avoid the generated look.** No tagline, no centred landing page, no lines of facts split by dots. An ending can be an object from the world, such as the evening paper.
+
+## Hero
+
+- Start from real anatomy (MakeHuman, CC0). Balls and tubes always look like balls and tubes.
+- Brows, eyes and mouth decide who someone is. Mismatched eyes, low brows and a smirk made Vesper a villain; matching amber eyes, level brows and a real smile fixed it.
+- One asymmetric thing people remember: one arm of light, one gold streak.
+- Blink, strain, smile and awe as shape keys, driven by what is happening.
+- Recorded human motion (Quaternius, CC0) beats hand-made poses. Add your own only for what nobody recorded.
+- Something must drag behind: cloth, hair or a tail.
+- Use a light copy of the model for outlines, trails and phones. Vesper's went from 101,000 to 28,000 triangles.
+
+## Movement
+
+- Fast to start, quick to stop, heavy to fall. Run 16 m/s, jump 17.5, gravity 44, dive 78.
+- Forgive the player: a jump counts 0.12 s after leaving an edge, and a press is remembered for 0.3 s.
+- Never lose speed at a wall. Turn it into a climb or a wall run.
+- Turn falling into speed: opening the glide after a dive converts the drop.
+- Chain moves: gold sparks refill the dash, and a roll on landing springs the next jump.
+- Dash 52 m/s for 0.2 s. Freeze a hit very briefly. Shake the camera from one "trauma" value that fades, and switch it off for people who prefer less motion.
+
+## Fights
+
+- Each enemy asks one question. Lantern: can you aim? Shutter: can you get behind it? Moth: can you keep moving?
+- At most 2 attackers at once, a visible warning of about 0.9 s, the aim locked for the last 0.28 s, and never a shot from outside the picture.
+- Enemies lead their aim, so standing still or running straight is punished, and turning is rewarded.
+- Attacking is movement: dashing *through* a drone is both the strike and the escape.
+- The boss changes after every hit, using questions already taught.
+
+## Temptation and choice
+
+- Put the cost inside the verb. Vesper's power is light from people's homes.
+- Offer an easy way that spends the thing you are protecting. BURN breaks every drone in 44 m and costs a light for good.
+- Reward both endings: gratitude on one side, a third dash on the other.
+- Let people watch. Sixteen neighbours made the last choice matter more than any text.
+- Remember numbers and say them back in the world's voice, with no zeros and no table.
+
+## Pacing
+
+Vesper's curve: a hook, a leap, a small fight, travel, a bigger fight, a quiet climb, the boss, a slow walk home, the choice, the ending. Write the beats as a list with an intensity from 1 to 10 and look for three faults: no hook in the first tenth, a long stretch with nothing new, a peak with no rest after it. `ai-game-designer` has a script that does this. It scored Vesper 69 out of 100 before the blackout opening was added, and the scores for each beat were our own guesses.
+
+## Story
+
+- Panels are live shots of the real game, 12 drawings a second, frozen when the next one opens.
+- Two to four panels a page: one wide for place, one close for feeling. Under ten words each. Any key skips.
+- Place the camera by trying many spots and scoring them for a clear view. Fixed offsets end up inside walls.
+- The words do one job and the picture does another. "Mrs. Okafor from 4B says he is too thin" beats "The people were grateful".
+
+## Sound
+
+- One short theme used everywhere: it climbs in the city, sours for the boss, resolves in major for giving and slips a half step for keeping.
+- Write calm and fight as layers over the same bars. Change on the next bar; use two thresholds (on above 0.62, off below 0.34) and a 4 s rest so it never flutters.
+- Drop the music for a moment under big hits.
+- Render to MP3 with a little lead-in and loop past it, because MP3 adds silence at the start.
+- Keep a simple code-made tune as a fallback while files load.
+
+## Size and speed
+
+- The Vesper page is about 6 MB in all, of which the hero is 2.8 and the music 2.0.
+- Merge static things, share materials, draw crowds and drones as instances, lower the resolution when frames run late.
+- Phones get a pixel ratio of at most 1.5, smaller shadows and the light hero.

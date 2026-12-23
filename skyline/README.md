@@ -12,6 +12,7 @@ Meridian Power took the light out of Ninth Street. Run, climb, glide and ride ca
 - `hero.js` Vesper as a skinned 3D model with eighteen moves, from `../hero/export3d.py`. Rebuild with `pack.sh`. The person is built in `../hero`: `human.py` shapes the body, `vesper3.py` cuts the costume, hair and eyes, `face3.py` draws the face. `studio.html` shows Vesper on a turntable, up close (`#close`), or any moves as a strip (`#moves=sprint,roll`).
 - `props.js` street and roof things, from `props.py`. `face.webp` is the face, `thief.webp` the wanted poster.
 - `playtest.js` plays it with real keys and touches: `node playtest.js SCENE FOLDER`, with the folder served on port 8124. Scenes: glide, climb, drain, wall, rail, dash, roll, along, smash, hurt, give, keep, story, shutter, moth, burn, folk, phone, phoneside, phonejob.
+- `bot.js` finishes the whole mission by itself: `node bot.js [SECONDS_BETWEEN_DASHES] [give|keep] [burn]`. `soundcheck.js` measures the music in every state.
 
 The look has rules: tones meet in printed dots and never blend, far things misprint and never blur, speed leaves crisp copies, poses are held between drawings (`T.twos`), and sounds are lettered into the city.
 

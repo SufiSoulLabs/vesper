@@ -4,6 +4,7 @@ Copied from public projects. Each folder keeps its own licence. The character pi
 
 | Skill | Used for | Source | Licence |
 |---|---|---|---|
+| **game-floor** | **Start here.** Everything learned so far, as the starting standard for the next game | made in this repository | |
 | character-animation-pipeline | Character sheet, drawn faces, 3D character shown as 2D art | github.com/miketropi/character-animation-skill at cfbc8db | MIT |
 | character-animation | Timing, weight and acting | github.com/SaifMHAlrefay/character-animation at e39b703 | MIT |
 | blender-core, -character-rigging, -animation, -stylized-npr, -sculpting, -facial-shapekeys | Making and posing the character | github.com/EL4CTEO/blender-skills at 04fbfe6 | MIT |

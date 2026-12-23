@@ -1,0 +1,90 @@
+---
+name: game-floor
+description: The starting standard for any new game in this repository - process, quality bar, proven numbers, free tools and mistakes already paid for, learned while making Vesper. Use it before planning, starting, restyling or judging any game here, and when asked to make a game better.
+---
+
+# The game floor
+
+Vesper (`skyline/`) is the floor: the next game starts at least this good. Read this page first, then the reference you need.
+
+- `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
+- `references/toolbox.md` every skill, repo, tool and free asset: what it was good for, what was skipped, what was refused
+- `references/lessons.md` mistakes and bugs, so nobody pays for them twice
+
+## Seven beliefs
+
+1. **Ambition beats polish.** When a game is dull, change what it *is*. The jump from the flat 2D level to a 3D city did more than every round of polishing before it.
+2. **One great verb.** Vesper drains a skyscraper dark floor by floor, then launches across the city with it. Say the new game's verb in one sentence before writing code.
+3. **The character comes first.** Get the owner to approve the hero, at the size they appear in play, before building a world around them.
+4. **One strong style over everything.** Free models and recorded motion look borrowed until one set of written rules covers them all.
+5. **The choice must cost something.** If being good is free, there is no choice. Measure it: a run that refuses temptation should be harder.
+6. **The world answers.** Windows go dark, neighbours turn their backs, the newspaper reports it. Show consequences; do not state them.
+7. **A person judges the fun.** Tests prove that it works. They never prove that it is good.
+
+## The order of work
+
+Each step ends with something the owner can play or see. Do not start the next while this one is weak.
+
+1. **Aim.** Verb, feeling, hero, and the one moment people will describe to a friend. Ask for three to five games, films or clips they love.
+2. **Search.** Look for current skills, repos and articles before building, even if the toolbox looks complete. Check each licence. Copy what you will use into the project and record it.
+3. **Grey boxes.** Only movement and camera. If it is not a thrill in 30 seconds, change the idea.
+4. **Hero.** Silhouette, face, costume, then motion. Judge the face in close-up *and* tiny.
+5. **Look.** Write four or five rules (see craft), then apply them to everything.
+6. **One mission, whole.** Start, rise, rest, peak, choice, ending, play again. Three good minutes beat thirty thin ones.
+7. **Sound.** Music that follows play, and a sound for every action.
+8. **Test, look, fix.** See below. Repeat until the pictures and the numbers are both right.
+9. **Hand over.** Say what was not checked, and ask one precise question about how it felt.
+
+When the owner says "better", name the weakest part of the game out loud and rebuild that. Do not add a little to everything.
+
+## Starting from Vesper
+
+Copy `skyline/` to a new folder. Keep the machinery, replace the soul: a new game should not look like Vesper with other colours.
+
+| File | Reuse | Replace |
+|---|---|---|
+| `game.js` | input for keys, mouse and touch, camera, timing, movement, effects | the verb, the numbers in `T` |
+| `look.js` | shadows, drawing passes, glow | the style rules |
+| `comic.js` | live panels rendered from the game | shots, words, page design |
+| `sound.js` | layers that change on the bar, ducking, fallback tune | score, sounds |
+| `job.js` | stages, warnings before attacks, choice, restart | the mission, the numbers in `F` |
+| `cape.js`, `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
+| `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
+| `playtest.js`, `bot.js`, `soundcheck.js` | how every scene is driven and photographed | scenes and names |
+
+Keep the test hook: one global object (`window.vesper`) with a read-only `now` and helpers to place and aim the player. Build it on day one.
+
+## Testing
+
+```bash
+cd skyline && python3 -m http.server 8124 &       # stop it when finished
+node playtest.js drain OUT                        # one scene: real keys, screenshots, errors
+node bot.js 0 give                                # finishes the mission; try 1.3, keep and burn as well
+node soundcheck.js                                # measures the music in every state
+python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
+```
+
+- **Look at the pictures.** Most faults found in Vesper were in screenshots of tests that had passed.
+- Play it with a clumsy bot too, and with every ending. After an ending, play again: reset bugs hide there.
+- Three or four browsers at once is the limit on a machine with no graphics card, where it runs at 4 to 18 frames a second. So wait for game states, never for seconds.
+- Check a phone upright and sideways.
+
+## The bar
+
+- [ ] The first ten seconds show something changing, not a title and a paragraph.
+- [ ] A stranger can start, understand, finish and replay it without help.
+- [ ] The hero reads from their shadow, and their face says who they are.
+- [ ] Every action answers in movement, light and sound at once.
+- [ ] Every attack that can hurt gives a warning you can see.
+- [ ] Peaks have rests between them.
+- [ ] Both sides of the choice tempt, and the world shows which one was taken.
+- [ ] Titles and endings belong to the game's world. Nothing looks like a landing page.
+- [ ] Every scene and every ending runs with no errors; the bots finish.
+- [ ] Only free tools, every licence recorded in a credits file.
+- [ ] The owner has played it on their own phone. **Vesper has not passed this line yet.**
+
+## House rules
+
+Free tools only, unless the owner agrees to a cost. Learn techniques from work you admire; never copy its characters, art or names. If a repo is refused by a permission check, do not fetch it another way: do without it and say so. This repository is public, so nothing private goes in it.
+
+Add what you learn to the references before you finish. The floor should rise with each game.
