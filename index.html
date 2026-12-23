@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The valley before morning</title>
+<meta name="claude:search" content="A small illustrated browser game about finding work that suits you. You walk a lantern-lit valley, compose a tune on singing stones, route water to a broken mill and listen to two feuding ferry sisters, then share out lamp oil. It ends with a map of what came easily and what lit you up, with professions to try. A playable career quiz or strengths test.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#0d3138;--teal:#17505a;--moon:#fff0d4;--rose:#f5b79f;--red:#e5492f;--ink:#0b272d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--moon);font:17px/1.5 "Alegreya Sans","Trebuchet MS",sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}
+button{font-family:inherit;font-size:17px;font-weight:500;line-height:1.25;color:var(--ink);background:var(--moon);border:0;border-radius:8px;min-height:44px;padding:10px 18px;cursor:pointer}
+button:hover{background:#fff}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h2:focus{outline:none}
+[hidden]{display:none!important}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+#mute{position:fixed;top:14px;right:16px;z-index:9;background:var(--deep);color:var(--moon);font-size:15px;padding:8px 14px}
+#intro{position:fixed;left:max(5vw,18px);top:clamp(64px,11vh,120px);max-width:min(520px,calc(100vw - 36px));display:grid;gap:16px;justify-items:start}
+#intro p{font-size:19px}
+#hud{position:fixed;left:0;right:0;bottom:0;background:var(--deep);padding:14px max(5vw,16px) 18px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.quiet{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.quiet:hover{background:#ffffff26}
+.red{background:var(--red);color:#fff}.red:hover{background:#cf3b22}
+section{position:fixed;inset:0;overflow:auto;padding:64px max(5vw,16px) 40px}
+section>div{max-width:1040px;margin:0 auto;display:grid;gap:22px}
+#make{background:#124049}#mend{background:#8f2f22}#hear{background:#f7c9b3;color:var(--ink)}#hill{background:#0d3138}
+#hear button{background:var(--ink);color:var(--moon)}#hear button:hover{background:#1a4650}
+#hear button.quiet{background:transparent;color:var(--ink)}
+.after{font-size:18px;font-weight:500;min-height:1.5em}
+#grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:linear-gradient(#0a2a31,#1d6068);border-radius:14px;padding:14px 4px;max-width:min(760px,max(300px,calc((100vh - 330px)*1.5)))}
+#grid button{background:none;padding:0;min-height:0;aspect-ratio:1;border-radius:0;display:grid;place-items:center;position:relative;max-height:92px;width:100%}
+#grid button::before{content:"";position:absolute;inset:0 auto;left:50%;width:1px;background:#ffffff38}
+#grid i{width:20%;aspect-ratio:1;border-radius:50%;background:#7fb3ad;position:relative}
+#grid [aria-pressed=true] i{width:72%;background:radial-gradient(circle at 36% 32%,#fffaf0 0 30%,#ffe3b5 62%,#f1b48d)}
+#grid .now{background:#ffffff14}#grid .now[aria-pressed=true] i{width:92%}
+#pipes{display:grid;width:min(100%,430px);gap:4px;background:#4d150e;padding:10px;border-radius:12px}
+#pipes button{padding:0;min-height:0;aspect-ratio:1;background:#c9573f;border-radius:5px}
+#pipes button:hover{background:#d86a50}
+#pipes svg,.who svg{display:block;width:100%;height:100%}
+.mill{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:32px;align-items:center}
+.mill>svg{width:100%;max-height:430px}
+.flow{display:flex;justify-content:space-between;font-size:15px;max-width:430px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.who{display:grid;gap:12px;align-content:start}
+.who svg{height:190px;background:#e98d74;border-radius:12px}
+.who blockquote{margin:0;font:400 20px/1.35 "Young Serif",Georgia,serif}
+.opts{display:grid;gap:8px}.opts button{text-align:left}
+.said{border-top:1.5px solid #0b272d55;padding-top:8px}
+.lamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.lamps>div{display:grid;gap:8px;align-content:end;justify-items:center;text-align:center}
+.lamps svg{height:210px;width:100%}
+.lamps .row{justify-content:center;flex-wrap:nowrap}.lamps button{padding:0;width:44px;font-size:22px}
+#ask{position:fixed;inset:0;background:#06191eee;display:grid;place-items:center;padding:18px}
+#ask>div{max-width:560px;display:grid;gap:20px}
+.flames{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flames button{display:grid;gap:6px;justify-items:center;padding:16px 6px}.flames svg{height:84px}
+#end{background:#f7c9b3;color:var(--ink);padding:0}
+#end>div{max-width:none;gap:0}#out>.band:first-child{padding-top:76px}
+.band{padding:clamp(30px,5vw,60px) max(5vw,16px)}.band>*{max-width:1040px;margin-inline:auto}
+.band>*+*{margin-top:20px}.band p{max-width:1040px}.band p>span{display:block;max-width:66ch}
+.b2{background:var(--deep);color:var(--moon)}.b3{background:var(--red);color:#fff}
+#map{display:block;width:100%;max-width:760px;height:auto}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.paths>div{display:grid;gap:10px;align-content:start}
+ul{margin:0;padding-left:20px}li+li{margin-top:6px}
+#end .quiet:hover{background:#ffffff55}
+@media(max-width:700px){.mill,.paths{grid-template-columns:1fr}.mill>svg{display:none}.pair{gap:16px}.who svg{height:130px}.lamps{grid-template-columns:1fr 1fr}.lamps svg{height:120px}#hud button{padding:9px 12px;font-size:16px}#intro{top:62px}}
+.wheel{transform-box:fill-box;transform-origin:center}.spin{animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<svg id="world" role="img" aria-label="A lantern-lit valley beside a lake, before dawn"></svg>
+
+<div id="intro">
+  <h1>The valley before morning</h1>
+  <p>Morning is late, and nobody here can say why. Walk where you like. Stay as long as you like. Leave anything that bores you.</p>
+  <button id="begin" class="red">Pick up the lantern</button>
+</div>
+<div id="hud" hidden><p id="say" aria-live="polite"></p><div class="row" id="go"></div></div>
+
+<section id="make" hidden><div>
+  <h2 tabindex="-1">The singing stones</h2>
+  <p>Hang moons on the strings and let the stones sing them. Higher moons sing higher. There is no right tune.</p>
+  <div id="grid"></div>
+  <div class="row"><button id="play">Let it sing</button><button id="clear" class="quiet">Take them all down</button><button class="quiet leave">Leave the stones</button></div>
+  <p class="after" aria-live="polite"></p>
+</div></section>
+
+<section id="mend" hidden><div>
+  <h2 tabindex="-1">The stopped mill</h2>
+  <div class="mill"><div>
+    <p style="margin-bottom:14px">Turn the channels until water runs from the spring to the wheel.</p>
+    <div class="flow"><span>Spring enters top left</span><span>Wheel is bottom right</span></div>
+    <div id="pipes"></div></div>
+    <svg id="millpic" viewBox="0 0 400 420" aria-hidden="true"></svg></div>
+  <div class="row"><button id="deeper" hidden>Open a deeper channel</button><button class="quiet leave">Leave the mill</button></div>
+  <p class="after" aria-live="polite"></p>
+</div></section>
+
+<section id="hear" hidden><div>
+  <h2 tabindex="-1">The two ferry sisters</h2>
+  <p id="hearlead"></p>
+  <div id="talk"></div>
+  <p class="after" aria-live="polite"></p>
+  <div class="row"><button id="next" hidden>Sit with the next passenger</button><button class="quiet leave">Leave the ferry</button></div>
+</div></section>
+
+<section id="hill" hidden><div>
+  <h2 tabindex="-1">Seven drops of oil</h2>
+  <p>Four lamps can call the morning, and you can’t fill them all. A lamp needs three drops to burn until dawn. With fewer, it glows for a while and goes out.</p>
+  <div class="lamps" id="lamps"></div>
+  <p class="after" id="oil" aria-live="polite"></p>
+  <div class="row"><button id="light" class="red">Light the lamps</button><button id="down" class="quiet">Walk back down</button></div>
+</div></section>
+
+<section id="end" hidden><div id="out"></div></section>
+<div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askh"><div>
+  <h2 id="askh" tabindex="-1">How is your flame, leaving here?</h2>
+  <div class="flames" id="flames"></div>
+</div></div>
+<button id="mute" hidden>Sound on</button>
+
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KEY='valley-v1', AREAS=['make','mend','hear'];
+const PLACE={make:'the singing stones',mend:'the stopped mill',hear:'the ferry sisters'};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s[0].toUpperCase()+s.slice(1), clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const blank=()=>({v:1,begun:false,x:330,order:shuffle(AREAS),first:null,at:null,drops:[0,0,0,0],ended:false,
+  a:Object.fromEntries(AREAS.map(k=>[k,{t:0,post:0,extra:0,visits:0,done:false,flame:null}])),
+  make:{g:[],refine:0,heard:0},mend:{level:0,solved:0,eff:[],b:null},
+  hear:{q:[[],[]],guess:[null,null],step:0,way:null,trav:-1,tg:[],opts:{}}});
+let S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot(()=>S)};
+
+/* ---------- sound ---------- */
+let ac,out,muted=false;
+const NOTES=[587.33,523.25,440,349.23,293.66];
+function wake(){
+  if(ac){ac.resume();return}
+  try{
+    ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=muted?0:.5;out.connect(ac.destination);
+    const pad=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;pad.gain.value=.05;f.connect(pad).connect(out);
+    for(const h of [73.42,110,146.83,147.4]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=h;o.connect(f);o.start()}
+  }catch(e){ac=null}
+}
+function ping(h,v=.22,len=1.6,when=0){
+  if(!ac)return;const t=ac.currentTime+when;
+  for(const [m,g] of [[1,v],[2.01,v*.25]]){const o=ac.createOscillator(),e=ac.createGain();o.type='sine';o.frequency.value=h*m;
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(e).connect(out);o.start(t);o.stop(t+len)}
+}
+const chime=()=>[293.66,440,587.33].forEach((h,i)=>ping(h,.16,2,i*.13));
+$('mute').onclick=()=>{muted=!muted;wake();if(out)out.gain.value=muted?0:.5;$('mute').textContent=muted?'Sound off':'Sound on'};
+
+/* ---------- art ---------- */
+// A cloaked valley person. Feet at 0,0, about 100 tall.
+const being=(x,y,s,cloak,dark,hat,flip=1,extra='')=>`<g transform="translate(${x} ${y}) scale(${s*flip} ${s})"><ellipse cx="0" cy="1" rx="34" ry="6" fill="#06191e" opacity=".35"/>
+<path d="M-30 0C-34-40-22-78 0-82C24-78 34-40 31 0C18 5-16 5-30 0Z" fill="${cloak}"/><path d="M-30 0C-34-40-22-78 0-82C-14-60-16-24-8 3C-18 3-26 2-30 0Z" fill="${dark}"/>
+<ellipse cx="7" cy="-62" rx="16" ry="15" fill="#fff0d4"/><circle cx="4" cy="-63" r="2.3" fill="#0b272d"/><circle cx="15" cy="-63" r="2.3" fill="#0b272d"/><path d="M7-56q3 3 6 0" fill="none" stroke="#0b272d" stroke-width="1.6" stroke-linecap="round"/>
+${hat==='cone'?`<path d="M-20-72C-8-80 18-82 28-72L2-116Z" fill="${dark}"/>`:hat==='brim'?`<path d="M-26-73C-10-82 24-83 36-72C16-70-8-69-26-73Z" fill="${dark}"/><path d="M-12-75Q4-104 20-76Z" fill="${dark}"/>`:`<path d="M-17-62C-18-88 24-92 25-66C14-80-4-80-17-62Z" fill="${dark}"/>`}${extra}</g>`;
+const lantern='<path d="M26-34h16" stroke="#0b272d" stroke-width="2.5"/><circle cx="43" cy="-20" r="24" fill="#ffd9a0" opacity=".28"/><rect x="36" y="-33" width="14" height="20" rx="4" fill="#fff0d4"/><path d="M43-29q6 8 0 13q-6-5 0-13" fill="#e5492f"/>';
+const flame=(n)=>`<svg viewBox="0 0 60 90" aria-hidden="true"><path d="M30 ${70-n*60}C${30+n*30} ${72-n*22} ${30+n*22} 84 30 84C${30-n*22} 84 ${30-n*30} ${72-n*22} 30 ${70-n*60}Z" fill="#e5492f"/><path d="M30 ${76-n*30}C${30+n*13} 74 ${30+n*10} 84 30 84C${30-n*10} 84 ${30-n*13} 74 30 ${76-n*30}Z" fill="#f5b79f"/></svg>`;
+const wheel=(x,y,r,on)=>`<g class="wheel ${on?'spin':''}"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#3b1a14" stroke-width="${r*.16}"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,c=Math.cos(a),s=Math.sin(a);return`<path d="M${x} ${y}L${x+c*r} ${y+s*r}" stroke="#5a2a1f" stroke-width="${r*.09}"/><circle cx="${x+c*r}" cy="${y+s*r}" r="${r*.13}" fill="#c9573f"/>`}).join('')}<circle cx="${x}" cy="${y}" r="${r*.18}" fill="#f5b79f"/></g>`;
+const hills=(y,amp,step,seed,fill)=>{let d=`M-200 620L-200 ${y}`,x=-200,k=seed;while(x<3800){k=(k*9301+49297)%233280;const h=y-amp*(k/233280),n=x+step*(.7+k/466560);d+=`C${x+(n-x)*.35} ${h} ${x+(n-x)*.6} ${h} ${n} ${y-amp*.25*(k%7)/7}`;x=n}return`<path d="${d}L3800 620Z" fill="${fill}"/>`};
+const SLOT=[720,1300,1880],HILL=2430,W=2750;
+const draw={
+ make:x=>`<g transform="translate(${x} 478)">${[[-110,110,34],[-55,165,38],[62,175,40],[118,120,34]].map(([a,h,w])=>`<path d="M${a-w/2} 6C${a-w/2-4} ${-h*.6} ${a-w*.3} ${-h} ${a} ${-h}C${a+w*.45} ${-h} ${a+w/2+4} ${-h*.5} ${a+w/2} 6Z" fill="#5f9691"/><path d="M${a-w/2} 6C${a-w/2-4} ${-h*.6} ${a-w*.3} ${-h} ${a} ${-h}C${a-w*.2} ${-h*.6} ${a-w*.1} ${-h*.3} ${a-w*.12} 6Z" fill="#2c666a"/>`).join('')}
+  <path d="M-55-158Q4-118 62-168" fill="none" stroke="#fff0d4" stroke-width="1.5"/>${[[-28,-141,11],[4,-134,15],[36,-146,10]].map(([a,b,r])=>`<path d="M${a} ${b}v${22}" stroke="#fff0d4"/><circle cx="${a}" cy="${b+22+r}" r="${r}" fill="#ffe3b5"/>`).join('')}${being(6,8,.62,'#f5b79f','#c96e58','hood',-1)}</g>`,
+ mend:x=>`<g transform="translate(${x} 480)"><path d="M-110 4V-104L-30-172L58-104V4Z" fill="#b9452f"/><path d="M-110 4V-104L-30-172L-46 4Z" fill="#862c1f"/><path d="M-128-94L-30-186L76-96L66-86L-30-164L-118-84Z" fill="#3b1a14"/><rect x="-28" y="-54" width="36" height="58" rx="17" fill="#3b1a14"/><rect x="-24" y="-118" width="28" height="28" rx="3" fill="#ffd9a0"/><path d="M-10-118v28M-24-104h28" stroke="#3b1a14" stroke-width="3"/>${wheel(98,-46,54,S.a.mend.done)}${being(-76,10,.62,'#2c7f80','#17505a','brim')}</g>`,
+ hear:x=>`<g transform="translate(${x} 470)"><path d="M-150 14h70v8h-70zM-140 14v44M-96 14v44" fill="#3b1a14" stroke="#3b1a14" stroke-width="7"/>${being(-34,-6,.66,'#2c7f80','#17505a','hood',-1)}${being(46,-6,.66,'#e5492f','#a92f1c','hood')}<path d="M-92-20C-40-4 60-4 124-24C112 14 84 26 16 26C-50 26-80 14-92-20Z" fill="#d8432b"/><path d="M-92-20C-40-4 60-4 124-24L118-8C60 8-40 8-86-6Z" fill="#f5b79f"/><path d="M6-10V-128" stroke="#3b1a14" stroke-width="5"/><circle cx="6" cy="-120" r="30" fill="#ffd9a0" opacity=".25"/><rect x="-2" y="-132" width="16" height="22" rx="5" fill="#fff0d4"/><path d="M-90 34q30 8 60 0t60 0t60 0" stroke="#fff0d4" opacity=".5" fill="none" stroke-width="2"/></g>`};
+function paint(){
+  const n=AREAS.filter(k=>S.a[k].done).length, d=S.ended?1:n*.22;
+  $('world').innerHTML=`<defs><linearGradient id="sk" x2="0" y2="1"><stop offset="0" stop-color="#0f3f49"/><stop offset=".45" stop-color="#3b8685"/><stop offset=".7" stop-color="#f0ab93"/></linearGradient><linearGradient id="dw" x2="0" y2="1"><stop offset="0" stop-color="#5fb0ab"/><stop offset=".4" stop-color="#f8c9a8"/><stop offset=".7" stop-color="#ffefd0"/></linearGradient><linearGradient id="wa" x2="0" y2="1"><stop offset="0" stop-color="#f0ab93"/><stop offset="1" stop-color="#1c5f68"/></linearGradient></defs>
+  <rect id="s1" height="600" width="4000" fill="url(#sk)"/><rect height="600" width="4000" fill="url(#dw)" opacity="${d}"/>
+  <g data-p=".04"><g opacity="${1-d}">${Array.from({length:90},(_,i)=>`<circle cx="${(i*197)%1900}" cy="${(i*83)%230}" r="${.7+i%3*.5}" fill="#fff0d4"/>`).join('')}</g><circle cx="640" cy="150" r="112" fill="#fff0d4" opacity=".1"/><circle cx="640" cy="150" r="78" fill="#fff0d4"/><circle cx="616" cy="134" r="13" fill="#f3d8b4"/><circle cx="662" cy="172" r="19" fill="#f3d8b4"/><circle cx="668" cy="122" r="8" fill="#f3d8b4"/></g>
+  <g data-p=".15">${hills(370,150,330,41,'#7fb0a8')}</g><g data-p=".3">${hills(385,95,240,977,'#43827f')}</g>
+  <g data-p=".55"><rect x="-200" y="378" width="4200" height="230" fill="url(#wa)"/>${Array.from({length:60},(_,i)=>`<path d="M${i*71%3400} ${392+i*37%70}h${30+i%5*16}" stroke="#fff0d4" stroke-width="2" opacity=".32" stroke-linecap="round"/>`).join('')}</g>
+  <g data-p="1"><path d="M-200 486C200 462 420 480 620 474C900 466 1050 484 1300 474C1600 464 1800 486 2050 474C2200 466 2300 410 2430 404C2580 398 2700 440 3400 430V640H-200Z" fill="#17505a"/><path d="M-200 512C300 494 700 510 1200 502C1700 494 1960 512 2160 494C2300 476 2360 430 2430 426C2540 424 2700 470 3400 460V640H-200Z" fill="#0f3a42"/>
+  ${S.order.map((k,i)=>draw[k](SLOT[i])).join('')}
+  ${[-96,-32,32,96].map((a,i)=>`<path d="M${HILL+a} 412V312" stroke="#3b1a14" stroke-width="6"/><circle cx="${HILL+a}" cy="296" r="${S.ended?16+S.drops[i]*12:22}" fill="#ffd9a0" opacity="${S.ended&&S.drops[i]?.4:.08}"/><rect x="${HILL+a-11}" y="282" width="22" height="30" rx="6" fill="${S.ended&&S.drops[i]?'#fff0d4':'#2c666a'}" stroke="#3b1a14" stroke-width="3"/>`).join('')}
+  <g id="me">${being(0,0,.72,'#e5492f','#a92f1c','cone',1,lantern)}</g>
+  ${Array.from({length:120},(_,i)=>{const x=i*61%2900,y=606,h=26+i*17%50;return`<path d="M${x} ${y}q${i%2?9:-9} ${-h*.6} ${i%2?4:-4} ${-h}" stroke="#0b272d" stroke-width="4" fill="none" stroke-linecap="round"/>`}).join('')}</g>`;
+  place();
+}
+let vw=900,target=null,want=null,face=1,step=0;
+function ground(x){return x<2080?506:506-88*Math.sin(clamp((x-2080)/340)*Math.PI/2)}
+function place(){
+  const h=innerHeight-($("hud").offsetHeight||0),r=innerWidth/h;$("world").style.height=h+"px";vw=600*r;$('world').setAttribute('viewBox',`0 0 ${vw} 600`);
+  const cam=clamp(S.x-vw/2,0,Math.max(0,W-vw));
+  document.querySelectorAll('#world [data-p]').forEach(g=>g.setAttribute('transform',`translate(${-cam*g.dataset.p+(g.dataset.p<.1?Math.min(0,vw*.7-640):0)} ${g.dataset.p<.1&&vw<520?165:0})`));
+  $('me')?.setAttribute('transform',`translate(${S.x} ${ground(S.x)-(target!=null&&!calm?Math.abs(Math.sin(step*11))*5:0)}) scale(${face} 1)`);
+  return cam;
+}
+addEventListener('resize',place);
+const keys={};let last=0;
+function tick(t){
+  const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  if(S.begun&&!S.at){
+    const k=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);
+    if(k){target=clamp(S.x+k*40,60,2560);want=null}
+    if(target!=null){const d=target-S.x,m=(want?620:330)*dt;face=d<0?-1:1;step+=dt;
+      if(Math.abs(d)<=m||(calm&&!k)){S.x=target;target=null;if(want){const w=want;want=null;enter(w)}else hud()}else S.x+=Math.sign(d)*m;
+      place()}
+  }
+  requestAnimationFrame(tick);
+}
+addEventListener('keydown',e=>{if(S?.begun&&!S.at&&e.key.startsWith('Arrow')){keys[e.key]=1;e.preventDefault()}});
+addEventListener('keyup',e=>{delete keys[e.key]});addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
+const spot=k=>k==='hill'?HILL-140:SLOT[S.order.indexOf(k)]-(k==='hear'?115:165);
+function walk(k){want=k;target=spot(k)}
+$('world').onclick=e=>{
+  if(!S.begun||S.at)return;
+  const x=place()+e.clientX/innerWidth*vw;const i=SLOT.findIndex(s=>Math.abs(s-x)<150);
+  if(i>=0&&e.clientY<$("world").clientHeight*.86)walk(S.order[i]);else if(Math.abs(HILL-x)<130&&open())walk('hill');else{want=null;target=clamp(x,60,2560)}
+};
+const open=()=>AREAS.every(k=>S.a[k].visits);
+const CALL={make:'Follow the humming',mend:'See why the mill stopped',hear:'Go to the raised voices'};
+function hud(){
+  $('intro').hidden=S.begun;$('hud').hidden=!S.begun||!!S.at;$('mute').hidden=!S.begun;
+  const n=AREAS.filter(k=>S.a[k].visits).length;
+  $('say').textContent=S.ended?'Morning came. The valley is still here if you want to wander.':n===0?'Something hums among stones. A mill stands silent. Two voices argue on the water.':n<3?'The sky is a little paler than it was.':'A path has opened to the four lamps on the hill. You can still go back anywhere.';
+  $('go').innerHTML=S.order.map(k=>`<button data-k="${k}" class="${S.a[k].visits?'quiet':''}">${S.a[k].visits?'Back to '+PLACE[k]:CALL[k]}</button>`).join('')+(S.ended?'<button data-k="end" class="red">See your map</button>':open()?'<button data-k="hill" class="red">Climb to the lamps</button>':'');place();
+}
+$('go').onclick=e=>{const k=e.target.dataset.k;if(k)k==='end'?finish():walk(k)};
+$('begin').onclick=()=>{wake();chime();S.begun=true;hud();save();$('go').firstChild.focus()};
+
+/* ---------- entering and leaving ---------- */
+let idle=0;
+for(const x of ['pointerdown','keydown','pointermove'])addEventListener(x,()=>idle=0,true);
+setInterval(()=>{const a=S?.a[S.at];if(!a||document.hidden||!$('ask').hidden||(++idle>25&&!timer))return;a.t++;if(a.done)a.post++;if(a.t%5===0)save()},1000);
+function enter(k){
+  S.at=k;target=want=null;
+  if(S.a[k]){S.a[k].visits++;S.first??=k}
+  show();save();
+}
+function show(){
+  hud();for(const k of [...AREAS,'hill','end'])$(k).hidden=S.at!==k;
+  if(!S.at)return;
+  ({make:makeView,mend:mendView,hear:hearView,hill:hillView,end:endView})[S.at]();
+  $(S.at).scrollTop=0;$(S.at).querySelector('h2')?.focus();
+}
+const note=(k,t)=>$(k).querySelector('.after').textContent=t;
+function did(k,t){const f=!S.a[k].done;S.a[k].done=true;if(f)paint();chime();note(k,t);save()}
+document.querySelectorAll('.leave').forEach(b=>b.onclick=()=>{stop();$('ask').hidden=false;$('askh').focus()});
+$('flames').innerHTML=[['Low',.3],['Steady',.6],['Bright',1]].map(([n,s],i)=>`<button data-f="${i/2}">${flame(s)}${n}</button>`).join('');
+$('flames').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.a[S.at].flame=+b.dataset.f;$('ask').hidden=true;S.at=null;show();save();$('go').querySelector('button:not(.quiet)')?.focus()};
+addEventListener('keydown',e=>{if(e.key==='Tab'&&!$('ask').hidden){const b=[...$('flames').children],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1)+(i<0&&e.shiftKey?1:0))%b.length].focus()}});
+
+/* ---------- the stones ---------- */
+let timer=null,col=0;
+function makeView(){
+  $('grid').innerHTML=Array.from({length:40},(_,i)=>`<button data-i="${i}" aria-pressed="${S.make.g.includes(i)}" aria-label="String ${i%8+1}, height ${5-(i/8|0)}"><i></i></button>`).join('');
+  note('make',S.a.make.done?'The stones remember your tune.':'');$('play').textContent='Let it sing';
+}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;wake();const i=+b.dataset.i,g=S.make.g,on=!g.includes(i);
+  on?g.push(i):g.splice(g.indexOf(i),1);b.setAttribute('aria-pressed',on);if(on)ping(NOTES[i/8|0]);if(S.make.heard)S.make.refine++;if(S.a.make.done)S.a.make.extra++;save()};
+function beat(){
+  const bs=$('grid').children;for(let i=0;i<40;i++)bs[i].classList.toggle('now',i%8===col);
+  S.make.g.filter(i=>i%8===col).forEach(i=>ping(NOTES[i/8|0],.2,1.9));
+  col=(col+1)%8;
+  if(col===0&&S.make.g.length>=4){S.make.heard++;if(!S.a.make.done)did('make','The stones have learned it. Nothing more is needed, but the strings are yours for as long as you want them.')}
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Let it sing';document.querySelectorAll('.now').forEach(b=>b.classList.remove('now'))}
+$('play').onclick=()=>{wake();if(timer)return stop();if(S.make.g.length<4)note('make','The stones are listening. They need at least four moons to call it a tune.');col=0;$('play').textContent='Hush';beat();timer=setInterval(beat,290)};
+$('clear').onclick=()=>{S.make.g=[];stop();makeView();save()};
+
+/* ---------- the mill ---------- */
+const D=[[1,0,-1],[2,1,0],[4,0,1],[8,-1,0]],opp={1:4,2:8,4:1,8:2},turn=m=>((m<<1)|(m>>3))&15;
+function wet(b){ // cells reached by water, from the top-left inlet (west side)
+  const s=new Set();if(!(b.m[0]&8))return s;const q=[0];s.add(0);
+  while(q.length){const c=q.pop(),x=c%b.n,y=c/b.n|0;for(const [d,dx,dy] of D){const X=x+dx,Y=y+dy,k=Y*b.n+X;if(b.m[c]&d&&X>=0&&Y>=0&&X<b.n&&Y<b.n&&!s.has(k)&&b.m[k]&opp[d]){s.add(k);q.push(k)}}}
+  return s;
+}
+const solved=b=>b.m[b.n*b.n-1]&2&&wet(b).has(b.n*b.n-1);
+function board(n){
+  for(;;){
+    const seen=new Set([0]),path=[];
+    const go=c=>{path.push(c);if(c===n*n-1)return true;for(const [,dx,dy] of shuffle(D)){const X=c%n+dx,Y=(c/n|0)+dy,k=Y*n+X;if(X<0||Y<0||X>=n||Y>=n||seen.has(k))continue;seen.add(k);if(go(k))return true}path.pop();return false};
+    go(0);if(path.length<n*2||path.length>n*n*.75)continue;
+    const goal=Array(n*n).fill(0);goal[0]|=8;goal[n*n-1]|=2;
+    path.forEach((c,i)=>{const nx=path[i+1];if(nx==null)return;const d=D.find(([,dx,dy])=>c+dx+dy*n===nx)[0];goal[c]|=d;goal[nx]|=opp[d]});
+    let par=0;const m=goal.map((g,i)=>{let v=g||[5,3,3,7][Math.random()*4|0];for(let r=Math.random()*4|0;r--;)v=turn(v);if(g)for(let w=v;w!==g;w=turn(w))par++;return v});
+    const b={n,m,par,moves:0,won:false};if(par>=n&&!solved(b))return b;
+  }
+}
+function pipes(){
+  const b=S.mend.b,s=wet(b);$('pipes').style.gridTemplateColumns=`repeat(${b.n},minmax(0,1fr))`;
+  if($('pipes').children.length!==b.m.length)$('pipes').innerHTML=b.m.map((_,i)=>`<button data-i="${i}"></button>`).join('');
+  b.m.forEach((m,i)=>{const e=$('pipes').children[i],w=s.has(i),d=D.filter(q=>m&q[0]).map(([,x,y])=>`M30 30L${30+x*32} ${30+y*32}`).join('');
+    e.innerHTML=`<svg viewBox="0 0 60 60" aria-hidden="true"><path d="${d}" stroke="#4d150e" stroke-width="25" stroke-linecap="round"/><path d="${d}" stroke="${w?'#a5e6e0':'#8f2f22'}" stroke-width="15" stroke-linecap="round"/></svg>`;
+    e.setAttribute('aria-label',`Row ${(i/b.n|0)+1}, column ${i%b.n+1}, opens ${['up','right','down','left'].filter((_,j)=>m&(1<<j)).join(' and ')}${w?', water flowing':''}`)});
+  $('deeper').hidden=!b.won;
+  $('millpic').innerHTML=`<path d="M0 300Q100 280 200 300T400 300V420H0Z" fill="#5c1a11"/>${wheel(230,190,130,b.won)}${b.won?'<path d="M0 300Q100 280 200 300T400 300V330H0Z" fill="#a5e6e0"/>':''}<path d="M0 290Q90 276 150 292L170 420H0Z" fill="#c9573f"/>${being(80,292,1.25,'#2c7f80','#17505a','brim')}`;
+}
+function mendView(){S.mend.b??=board(4);pipes();note('mend',S.mend.b.won?'The wheel is turning.':'')}
+$('pipes').onclick=e=>{const c=e.target.closest('button'),b=S.mend.b;if(!c||b.won)return;const i=+c.dataset.i;wake();ping(150+i*6,.12,.25);b.m[i]=turn(b.m[i]);b.moves++;if(S.a.mend.done)S.a.mend.extra++;
+  if(solved(b)){b.won=true;S.mend.solved++;S.mend.eff.push(clamp(b.par/b.moves));pipes();did('mend',S.mend.solved===1?'The wheel groans and turns. The village has its flour. There are older channels further down that nobody needs mended.':'Water runs where it hasn’t run in years. Nobody asked for this, and it works.')}
+  else{pipes();save()}};
+$('deeper').onclick=()=>{S.mend.level++;S.mend.b=board(Math.min(6,4+S.mend.level));$('pipes').innerHTML='';pipes();note('mend','An older channel, with more turns in it.');save()};
+
+/* ---------- the ferry ---------- */
+const SIS=[{n:'Ansa',c:['#2c7f80','#17505a'],s:'She painted our boat red while I slept. Thirty years it was blue. Ask anyone.',
+  q:[['Who painted it blue?','Our mother. The last summer she could hold a brush.'],['What did you say when you saw it?','Nothing. I went below and counted coins until dark.'],['Would you paint it back?','With what? I kept the tin. It’s dry.']],
+  o:['She lost a piece of their mother, and nobody noticed','She can’t stand decisions being made without her','She thinks her sister is careless with money','She has never liked change of any kind']},
+ {n:'Brill',c:['#e5492f','#a92f1c'],s:'She counts the coins after my crossings. Every time. Twice.',
+  q:[['Has she ever found any missing?','Never. Once there was one too many. She handed it to me like evidence.'],['Why red?','Blue disappears in fog. In March I lost sight of her out there. Four hours.'],['What did you tell her about the paint?','That it needed doing. I should have said the other part.']],
+  o:['She was terrified of losing her sister, and never said so','She wants to be trusted with the money','She wants the boat to be hers at last','She is tired of doing all the work alone']}];
+const WAYS=[['truth','Tell each one what you heard under the other’s words','Neither speaks. Then Ansa asks what the fog was like, and Brill asks if she may see the tin.'],['beauty','Mix the last blue flakes into a small bird on the red bow','Ansa paints one wing and Brill the other. It’s a terrible bird. They both keep looking at it.'],['how','Work out a lamp and bell so the boat is never lost in fog','Brill tests the bell nine times. On the tenth, Ansa rings back from the far shore.'],['reach','Ask them to tell the whole village how the boat got its colours','By evening there’s a queue at the jetty. People have brought stories of their own mothers.']];
+const TRAV=[{s:'I’m only going across to look at the town. The suitcase? It’s empty. It’s so the neighbours get used to seeing me with it.',o:['He is practising how to leave','He has been robbed and is ashamed','He wants to look important','He is going to buy something large'],c:['#d98a3d','#8f4f1c'],h:'brim'},
+ {s:'It’s a cake for my son. He says not to go to any trouble. He said so last year too, so I brought nothing, and he said that was fine.',o:['She heard that “fine” was not fine','She finds her son ungrateful','She bakes to show off','She never listens to what he asks for'],c:['#8a4a5c','#5c2b3b'],h:'hood'},
+ {s:'I taught those two to steer. I just come down to check the ropes. The ropes are good. I tied them.',o:['He would like to be needed again','He doubts the sisters can manage','He is proud of his knots','He has lost something on the jetty'],c:['#43827f','#17505a'],h:'cone'}];
+const opts=(id,o)=>{S.hear.opts[id]??=shuffle(o.map((_,i)=>i));return S.hear.opts[id].map(i=>`<button data-act="${id}" data-i="${i}">${o[i]}</button>`).join('')};
+const face2=(c,h,f)=>`<svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 118q60-14 120 0t120 0t120 0t120 0V150H0Z" fill="#17505a"/>${being(240,150,1.2,c[0],c[1],h,f)}</svg>`;
+function hearView(){
+  const H=S.hear,left=4-H.q[0].length-H.q[1].length;let t='';$('next').hidden=true;
+  if(H.trav>=0){
+    const T=TRAV[H.trav],g=H.tg[H.trav];$('hearlead').textContent='You sit down beside a passenger. What is under the words?';
+    t=`<div class="who">${face2(T.c,T.h,1)}<blockquote>“${T.s}”</blockquote>${g==null?`<div class="opts">${opts('t'+H.trav,T.o)}</div>`:`<p class="said">You heard: ${T.o[g].toLowerCase().replace(/^(s?he)/,'$1')}.</p>`}</div>`;
+    if(g!=null){note('hear',g===0?'They look at you for a long moment, and nod.':'They smile politely and look back at the water.');$('next').hidden=H.trav>=TRAV.length-1;if(H.trav===TRAV.length-1)note('hear',(g===0?'They nod, slowly. ':'They look back at the water. ')+'The jetty is empty now.')}else note('hear','');
+  }else if(H.step===0){
+    $('hearlead').textContent=`They haven’t spoken since spring. The tide gives you four questions between them. ${left} left.`;
+    t='<div class="pair">'+SIS.map((s,j)=>`<div class="who">${face2(s.c,'hood',j?1:-1)}<h3>${s.n}</h3><blockquote>“${s.s}”</blockquote>${H.q[j].map(i=>`<div class="said"><p>${s.q[i][0]}</p><p><b>“${s.q[i][1]}”</b></p></div>`).join('')}<div class="opts">${left?s.q.map((q,i)=>H.q[j].includes(i)?'':`<button data-act="q${j}" data-i="${i}">${q[0]}</button>`).join(''):''}</div></div>`).join('')+'</div>'+(left<4?`<p style="margin-top:20px"><button data-act="step">${left?'I’ve heard enough':'The tide has turned. Go on'}</button></p>`:'');
+  }else if(H.step<3){
+    const j=H.step-1,s=SIS[j];$('hearlead').textContent=`What is really the matter with ${s.n}?`;
+    t=`<div class="who">${face2(s.c,'hood',1)}<blockquote>“${s.s}”</blockquote>${H.q[j].map(i=>`<p class="said">“${s.q[i][1]}”</p>`).join('')}<div class="opts">${opts('g'+j,s.o)}</div></div>`;
+  }else if(H.way==null){
+    $('hearlead').textContent='You have their attention for one moment. What do you do with it?';t=`<div class="opts">${opts('way',WAYS.map(w=>w[1]))}</div>`;
+  }else{
+    $('hearlead').textContent=WAYS[H.way][1]+'.';t='<div class="pair">'+SIS.map((s,j)=>`<div class="who">${face2(s.c,'hood',j?-1:1)}<h3>${s.n}</h3></div>`).join('')+`</div><p style="margin-top:18px;font-size:20px">${WAYS[H.way][2]}</p>`;
+    $('next').hidden=false;note('hear','The ferry will run again. A few passengers are waiting on the jetty. They need nothing from you.');
+  }
+  $('talk').innerHTML=t;
+}
+$('talk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act,i=+b.dataset.i,H=S.hear;wake();ping(293.66,.1,.7);
+  if(a[0]==='q')H.q[+a[1]].push(i);else if(a==='step')H.step=1;else if(a[0]==='g'){H.guess[+a[1]]=i;H.step++}else if(a==='way'){H.way=i;S.a.hear.done=true;paint();chime()}else if(a[0]==='t'){H.tg[H.trav]=i;S.a.hear.extra++}
+  hearView();save();if(a[0]!=='q')$('hear').scrollTop=0;($('talk').querySelector('button')||$('next')).focus({preventScroll:true})};
+$('next').onclick=()=>{S.hear.trav++;hearView();save();$('hear').scrollTop=0};
+
+/* ---------- the lamps ---------- */
+const LAMP=[['beauty','Wonder','Someone stops and stares'],['truth','Truth','Someone sees themselves clearly'],['how','Workings','Someone learns how it all fits'],['reach','Reach','Every valley can see it']];
+function hillView(){
+  const left=7-S.drops.reduce((a,b)=>a+b);
+  $('lamps').innerHTML=LAMP.map(([,n,d],i)=>{const k=S.drops[i];return`<div><svg viewBox="0 0 100 180" aria-hidden="true"><circle cx="50" cy="66" r="${20+k*9}" fill="#ffd9a0" opacity="${k?.28:0}"/><path d="M50 100V180M34 180h32" stroke="#5f9691" stroke-width="7"/><path d="M26 40L50 20L74 40V100H26Z" fill="${k?'#fff0d4':'#17505a'}" stroke="#5f9691" stroke-width="5"/>${k?`<g transform="translate(20 ${36})"><path d="M30 ${50-k*11}C${32+k*5} 42 ${32+k*4} 58 30 58C${28-k*4} 58 ${28-k*5} 42 30 ${50-k*11}Z" fill="#e5492f"/></g>`:''}</svg><h3>${n}</h3><p>${d}</p><div class="row"><button id="m${i}" data-i="${i}" data-d="-1" aria-label="Take a drop from ${n}" ${k?'':'disabled'}>−</button><b>${k}</b><button id="p${i}" data-i="${i}" data-d="1" aria-label="Add a drop to ${n}" ${left&&k<4?'':'disabled'}>+</button></div></div>`}).join('');
+  $('oil').textContent=left?`${left} ${left===1?'drop':'drops'} left.`:`${S.drops.filter(d=>d>2).length||'No'} ${S.drops.filter(d=>d>2).length===1?'lamp':'lamps'} will last until dawn.`;$('light').disabled=left>0;
+}
+$('lamps').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.drops[+b.dataset.i]+=+b.dataset.d;wake();ping(b.dataset.d>0?440:349,.12,.8);hillView();$(b.id).focus();save()};
+$('down').onclick=()=>{S.at=null;show();save()};
+$('light').onclick=()=>{S.ended=true;chime();paint();finish()};
+function finish(){S.at='end';show();save()}
+
+/* ---------- reading the walk ---------- */
+// weights: [make, mend, hear], [beauty, truth, how, reach], broad role?
+const JOBS=[
+['Film or game director',[.9,.4,.7],[1,.8,.4,.8],1,'You hold one vision while many crafts serve it.','Make a 60-second film on your phone with one friend acting. Notice whether you preferred the idea, the directing or the edit.'],
+['Experience designer',[.8,.7,.6],[.9,.6,.8,.6],1,'You build places, exhibitions and rituals that people walk through and feel.','Turn one room into a five-minute experience for one guest. Watch them without explaining anything.'],
+['Founder of a small studio',[.6,.6,.7],[.6,.4,.5,1],1,'You set the direction, gather the people and get the work into the world.','Offer one tiny creative service to three people you know. See whether the asking energises or drains you.'],
+['Composer or sound designer',[1,.4,.2],[1,.5,.4,.3],0,'You shape what people feel before they know why.','Take a one-minute silent clip and score it twice, once tender and once uneasy.'],
+['Illustrator or visual artist',[1,.2,.3],[1,.7,.1,.3],0,'You make images that hold more than a sentence could.','Make seven small images in seven days on one theme. Count how many you would have made unasked.'],
+['Therapist or counsellor',[.1,.2,1],[.1,1,.4,.1],0,'You help people hear what they are already saying.','Have one hour-long conversation where you only ask questions. Afterwards, note whether you feel fuller or emptier.'],
+['Coach or retreat guide',[.3,.1,1],[.4,.9,.2,.6],0,'You make a space where people change.','Host a two-hour evening for four people around one real question.'],
+['Documentary maker or journalist',[.5,.4,.9],[.4,1,.6,.8],0,'You find the true story and carry it to people who need it.','Record a 20-minute interview with someone older than you, then cut it to two minutes.'],
+['Teacher or explainer',[.4,.7,.7],[.4,.6,.9,.9],0,'You take something hard and make it click for many.','Explain one thing you love in a three-minute video, and ask a ten-year-old to explain it back.'],
+['Product engineer',[.4,1,.2],[.3,.2,1,.6],0,'You make things that work and that people use.','Build one tiny tool that fixes an annoyance for one friend. See if they still use it on day five.'],
+['Inventor or hardware designer',[.6,1,.1],[.5,.2,1,.3],0,'You think with your hands until the thing moves.','Take apart something broken, draw how it works, and try to mend it.'],
+['User researcher',[.2,.7,1],[.1,.7,.9,.3],0,'You find out what people really need, then show the pattern.','Watch three people use the same app and write down only what they do, not what they say.'],
+['Mediator',[0,.6,1],[0,.7,.7,.3],0,'You find the need under each side’s position.','Take a public argument and write each side’s case so well that they would thank you for it.'],
+['Investigator or analyst',[.1,1,.3],[0,.9,1,.1],0,'You follow a thread until the thing makes sense.','Pick one question with public data behind it and answer it in a single page.']];
+function read(){
+  const E={},K={},A=S.a,H=S.hear;
+  for(const k of AREAS){const a=A[k];E[k]=clamp(.42*(a.flame??.4)+.22*clamp(a.post/75)+.13*clamp(a.extra/(k==='hear'?3:12))+.1*clamp(a.t/180)+.05*(S.first===k)+.08*(a.done&&a.visits>1))}
+  K.make=A.make.done?.4+.6*clamp(S.make.refine/14):.2;
+  const f=S.mend.eff;K.mend=f.length?clamp(.25+.65*f.reduce((a,b)=>a+b)/f.length+.05*(f.length-1)):.2;
+  const g=[...H.guess,...H.tg].filter(x=>x!=null);K.hear=g.length?.2+.8*g.filter(x=>x===0).length/g.length:.2;
+  const mid=v=>{const m=v.reduce((a,b)=>a+b)/v.length;return v.map(x=>x-m)},dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+  const spread=Math.max(...S.drops)-Math.min(...S.drops),u=mid(AREAS.map(k=>.7*E[k]+.3*K[k])),l=mid(S.drops.map(d=>d/4));
+  const jobs=JOBS.map(j=>[dot(u,mid(j[1]))*1.5+dot(l,mid(j[2]))+(j[3]?(spread<=1?.3:spread===2?.12:0):0),j]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+  const top=[...AREAS].sort((a,b)=>E[b]-E[a]),easy=[...AREAS].sort((a,b)=>K[b]-K[a]);
+  return{E,K,jobs,spread,top,easy};
+}
+const mins=s=>s<60?`${s} seconds`:`about ${Math.round(s/60)} ${Math.round(s/60)===1?'minute':'minutes'}`;
+function clues(k){
+  const a=S.a[k],r=[];
+  if(S.first===k)r.push('You went there first.');
+  if(a.flame!=null)r.push(`You left with a ${['low','steady','bright'][a.flame*2]} flame.`);
+  if(!a.done)r.push('You left before it was finished.');
+  else if(a.post>25)r.push(`You stayed ${mins(a.post)} after nothing more was needed.`);
+  else if(a.extra)r.push('You kept going after nothing more was needed.');
+  else r.push('You left soon after it was finished.');
+  if(k==='make'&&S.make.refine)r.push(`You changed ${S.make.refine} ${S.make.refine===1?'moon':'moons'} after hearing the tune.`);
+  if(k==='mend'&&S.mend.solved>1)r.push(`You mended ${S.mend.solved} channels. One was needed.`);
+  if(k==='hear'){const g=[...S.hear.guess,...S.hear.tg].filter(x=>x!=null);if(g.length)r.push(`You read ${g.filter(x=>x===0).length} of ${g.length} people closely.`)}
+  return r;
+}
+function lampRead(R){
+  const b=LAMP.filter((_,i)=>S.drops[i]>=3).map(l=>l[1].toLowerCase());
+  if(R.spread<=1)return['You kept every lamp glowing','You knew none would last until dawn, and still wouldn’t let one go dark. That often belongs to people who join crafts together. The risk is doing four things at once and finishing none, so look for work where the joining is the job.'];
+  if(b.length===2)return[`You chose ${b.join(' and ')}`,'You had to let something go, and these are what you kept. Work that feeds only one of them may feel half right.'];
+  if(b.length===1)return[`You put ${b[0]} first`,'One lamp got enough to last. When a job offers you everything else but not this, be careful.'];
+  return['You held back from choosing','No lamp had enough to last. You may want more information before you commit, or more than one of these truly matters to you.'];
+}
+let summary='';
+function endView(){
+  const R=read(),t=R.top[0],e=R.easy[0],tie=R.E[R.top[0]]-R.E[R.top[1]]<.06,L=lampRead(R);
+  const head=tie?`Two places lit you up: ${PLACE[t]} and ${PLACE[R.top[1]]}`:`You came alive with ${PLACE[t]}`;
+  const sub=t===e?'It also came easily, which is the pairing to pay attention to.':`${cap(PLACE[e])} came more easily, though. Being good at something and being fed by it are different, and careers often go wrong by mixing them up.`;
+  const X=k=>95+R.K[k]*430,Y=k=>350-R.E[k]*300,lab={};let prev=-99;[...AREAS].sort((a,b)=>Y(a)-Y(b)).forEach(k=>{lab[k]=Math.max(Y(k)+6,prev+26);prev=lab[k]});
+  const map=`<svg id="map" viewBox="0 0 640 410" role="img" aria-label="Map of the three places by how easily they came and how much they lit you up"><rect width="640" height="410" rx="14" fill="#124049"/><path d="M0 330Q160 250 320 300T640 230V396Q640 410 626 410H14Q0 410 0 396Z" fill="#17505a"/><path d="M70 366V30M70 366H620" stroke="#fff0d4" stroke-width="2"/><text x="345" y="394" text-anchor="middle" fill="#fff0d4" font-size="17">Came more easily →</text><text transform="translate(46 198) rotate(-90)" text-anchor="middle" fill="#fff0d4" font-size="17">Lit you up more →</text>
+  ${AREAS.map(k=>{const x=X(k),y=Y(k),right=x<400;return`<circle cx="${x}" cy="${y}" r="${14+R.E[k]*30}" fill="#ffd9a0" opacity=".25"/><circle cx="${x}" cy="${y}" r="10" fill="#e5492f" stroke="#fff0d4" stroke-width="3"/><text x="${x+(right?1:-1)*(20+R.E[k]*30)}" y="${lab[k]}" text-anchor="${right?'start':'end'}" fill="#fff0d4" font-size="18" font-weight="700">${cap(PLACE[k])}</text>`}).join('')}</svg>`;
+  $('out').innerHTML=`<div class="band"><h2 tabindex="-1">${head}</h2><p><span>${sub}</span></p>${map}<div class="paths">${R.top.map(k=>`<div><h3>${cap(PLACE[k])}</h3><ul>${clues(k).map(c=>`<li>${c}</li>`).join('')}</ul></div>`).join('')}</div></div>
+  <div class="band b2"><h2>${L[0]}</h2><p><span>${L[1]}</span></p></div>
+  <div class="band"><h2>Three paths worth testing</h2><div class="paths">${R.jobs.map(j=>{const a=AREAS[j[1].indexOf(Math.max(...j[1]))],l=j[2].map((w,i)=>[w*S.drops[i],i]).sort((x,y)=>y[0]-x[0])[0][1];return`<div><h3>${j[0]}</h3><p>${j[4]}</p><p>It leans on what ${PLACE[a]} asked of you, and on ${LAMP[l][1].toLowerCase()}, which you gave ${S.drops[l]} of 7 drops.</p></div>`}).join('')}</div></div>
+  <div class="band b3"><h2>Try this within a week</h2><p style="font-size:20px"><span>${R.jobs[0][5]}</span></p></div>
+  <div class="band"><h3>How far to trust this</h3><p><span>These are clues from one short walk, with rules of thumb behind them, not a tested assessment. The stones can’t judge musical talent, so their score only reflects how much you refined. Trust the week’s experiment over this map.</span></p><div class="row"><button id="copy">Copy my clues</button><button id="back" class="quiet">Wander again</button><button id="reset" class="quiet">Start a new walk</button></div><p id="copied" aria-live="polite"></p></div>`;
+  summary=[`${document.title}: my clues`,head+'. '+sub,...R.top.map(k=>`${cap(PLACE[k])} (lit me up ${Math.round(R.E[k]*100)}/100, came easily ${Math.round(R.K[k]*100)}/100): ${clues(k).join(' ')}`),`Lamps: ${LAMP.map((l,i)=>`${l[1]} ${S.drops[i]}`).join(', ')}`,S.hear.way!=null?`With the sisters I chose to: ${WAYS[S.hear.way][1]}`:'',`Paths: ${R.jobs.map(j=>j[0]).join(', ')}`].filter(Boolean).join('\n');
+  $('copy').onclick=()=>navigator.clipboard.writeText(summary).then(()=>$('copied').textContent='Copied.').catch(()=>{$('copied').style.whiteSpace='pre-wrap';$('copied').textContent=summary});
+  $('back').onclick=()=>{S.at=null;show();save()};
+  $('reset').onclick=()=>{S=blank();save();paint();show()};
+}
+function start(d){
+  let old=d&&d.v===1?d:null;if(!old)try{const j=JSON.parse(localStorage.getItem(KEY));if(j?.v===1)old=j}catch(e){}
+  S=old||blank();paint();show();save();requestAnimationFrame(tick);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
