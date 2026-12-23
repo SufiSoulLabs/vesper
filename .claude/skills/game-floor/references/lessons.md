@@ -12,6 +12,26 @@
 | Made kindness free | No temptation. The run that took no light was the *fastest*, 37 s against 44 to 51 | Time both paths. In Vesper now, a bot that burns light finishes in about 29 s and one that saves it in about 48 s (one run each) |
 | Trusted passing tests | Wrong framing, wrong wording, dark windows | Look at every picture |
 
+## About faces
+
+Vesper's face was redrawn several times. The owner's words were "villain", then "too cute", then a beard and earrings.
+
+- **What reads as a villain:** heavy straight brows close to the eyes, lids that cut across the iris, small irises with white all round, bags and creases, a dark hollow lower face, a smirk with sharp corners, spiky hair swept back.
+- **What reads as a child:** very large eyes, round full cheeks, thin high brows, a tiny upturned nose, a soft chin, blush.
+- **What worked:** adult bones (wide chin, clear cheekbones, a full nose) with friendly signals on top: open warm-brown eyes, thick but level brows, a small even smile, hair that falls forward. A trimmed beard and gold hoops add age and style without anger.
+- **Change bones and signals separately.** Bones say how old and strong; eyes, brows and mouth say how kind.
+- **Light a drawn face as one smooth shape.** Real anatomy creates creases that look like age and menace under comic shading, so borrow the normals from an egg shape.
+- **Check the angry pose too.** A lovely resting face can still scowl when it makes an effort.
+- Show the owner old and new side by side before rebuilding anything around the hero.
+
+## About worlds that never end
+
+- **More of the same is not more.** Each kind of district needs its own landmark, its own way to move and its own rule. Differences that change no decision are not noticed.
+- **Make a place from its coordinates, not from chance.** The same address always gives the same place, so only what the player *did* has to be saved.
+- **Check the generator in bulk.** 1,681 districts were compared by script; at first 387 shared a name or street with a neighbour, which nobody would have found by playing.
+- **Remember choices.** Lit or dark, a district stays as the player left it, and the map shows it.
+- **Go to the edge in tests.** The endless city broke assumptions everywhere: a comic page expected nine cages, and a flight test flew into the next district.
+
 ## About searching
 
 - The first search finds the obvious. Search by the *problem* ("comic shading", "enemy turn taking"), not only "game skill".
@@ -36,4 +56,4 @@
 
 - The bots are hit once at most, so Vesper is probably too easy for a skilled player.
 - Not measured on a real phone or graphics card, and never heard by the one who wrote the music.
-- Next ideas: a tuning panel so the owner can shape the feel, people in the streets, small optional choices during the mission.
+- Next ideas: a tuning panel so the owner can shape the feel, people in the streets, small optional choices during the mission, things the player can build or change in a district, music for each kind of district, addresses that friends can share.

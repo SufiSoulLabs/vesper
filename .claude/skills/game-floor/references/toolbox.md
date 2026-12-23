@@ -90,6 +90,14 @@ Tripo (models), Suno (music), ElevenLabs (voices), Higgsfield (all of these), Sp
 - [Rive prices](https://rive.app/pricing) and [Rive against Spine](https://rive.app/rive-vs-spine): why we use neither.
 - [Tools behind the contest winner](https://gamedevaihub.com/claude-code-game-development/) and [their cost](https://gamesbuiltwithai.com/blog/how-to-make-a-game-with-ai).
 
+For the endless city:
+
+- [Hidden design decisions behind believable open-world cities](https://80.lv/articles/hidden-design-decisions-behind-believable-open-world-cities) and [the history and theory of sandbox play](https://gamedeveloper.com/design/the-history-and-theory-of-sandbox-gameplay): distinct places, and a world that answers whatever you try.
+- [On the oatmeal problem](https://ar5iv.labs.arxiv.org/html/2305.02131): a generator can make endless differences that nobody notices.
+- [city-tour](https://github.com/jstrait/city-tour) (MIT): a generated city in Three.js. Read, not used.
+- [Storylets](https://emshort.blog/2019/11/29/storylets-you-want-them/): small pieces of story unlocked by what has happened. Seen only as a search summary. The arrival lines in `skyline/places.js` follow the idea.
+- [open-world-car-game](https://github.com/blessedwanderrer-pixel/open-world-car-game) (MIT): only its description was read.
+
 Looked up, but either blocked or with no clear record that we read them. Leads, not sources:
 
 - Fights and movement: [enemies with distinct functions](https://gamasutra.com/design/designing-enemies-with-distinct-functions), [making combat suck less](https://gamedeveloper.com/design/making-combat-suck-less), [the art of the platformer](https://www.gamedeveloper.com/design/the-art-of-the-platformer), [why Spider-Man's swing works](https://www.theringer.com/2018/09/24/video-games/marvels-spider-man-swing-success)

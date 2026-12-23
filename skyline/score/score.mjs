@@ -61,6 +61,18 @@ const done = [], Dm = [62, 65, 69], Bb = [62, 65, 70], F = [60, 65, 69], C = [60
   }); done.push(s.stem('boss', s.id && Object.keys(s.id), 0));
 }
 
+{ // ---- the Lamplighter: his own four notes at last at full height, over a climb that keeps finding another floor
+  const s = song('ship', 132, [['kick', 'kick.punch', 32], ['snare', 'snare.gated', 32], ['hat', 'hat.closed', 44], ['drum', 'perc.timpani', 28], ['sub', 'bass.pluck', 32, { drive: 2 }], ['gtr', 'guitar.power', 14], ['gtr2', 'guitar.power', 50], ['horn', 'brass.horns', 26], ['horn2', 'brass.horns', 40], ['choir', 'pad.vowel', 20], ['choir2', 'pad.vowel', 46], ['str', 'strings.ensemble', 48], ['str2', 'strings.ensemble', 18], ['lead', 'lead.pwm', 32], ['bell', 'bell.clear', 40], ['crash', 'cymbal.crash', 36], ['rise', 'fx.riser', 32], ['tom', 'tom.round', 28]], 16, o => {
+    const chords = [Dm, Dm, Bb, C, Dm, F, Gm, A, Bb, C, Dm, F, Gm, A, Bb, C], roots = [38, 38, 34, 36, 38, 41, 43, 45, 34, 36, 38, 41, 43, 45, 46, 48];
+    chords.forEach((c, b) => { const r = b * 16, n = roots[b], low = n > 41 ? n - 12 : n, quiet = b === 8 || b === 9;
+      for (const q of quiet ? [0, 8] : [0, 3, 6, 10, 12]) o.hit('kick', r + q, 60, q ? 46 : 60); if (!quiet) { o.hit('snare', r + 4, 60, 52); o.hit('snare', r + 12, 60, 56); if (b % 4 === 3) for (let i = 13; i < 16; i++) o.hit('snare', r + i, 60, 22 + i); } for (let i = 0; i < 16; i += 2) o.hit('hat', r + i, 60, i % 4 ? 22 : 12);
+      for (const i of quiet ? [0, 6, 12] : [0, 3, 6, 8, 11, 14]) o.hit('sub', r + i, n, i ? 36 : 48); if (!quiet) for (const i of [0, 6, 12]) { o.pluck('gtr', r + i, low + 12, 3, 30); o.pluck('gtr2', r + i, low + 12, 3, 26); } o.hit('drum', r, low + 12, quiet ? 34 : 48);
+      for (let i = 0; i < 16; i++) { o.pluck('str', r + i, c[i % 3] + 12, 1, i % 4 ? 15 : 25); if (b > 7) o.pluck('str2', r + i, c[(i + 1) % 3] + 24, 1, i % 4 ? 9 : 16); } o.hold('choir', r, c[2], 16, b > 7 ? 28 : 18); o.hold('choir2', r, c[1], 16, b > 7 ? 24 : 15); if (b % 4 === 0) o.hit('crash', r, 60, 42); });
+    for (const [r, n, l] of [[0, 62, 3], [4, 64, 3], [8, 65, 3], [12, 69, 18], [32, 70, 6], [40, 69, 6], [48, 67, 6], [56, 72, 7], [64, 69, 3], [68, 72, 3], [72, 74, 3], [76, 77, 18], [96, 74, 7], [104, 70, 7], [112, 73, 14], [160, 74, 3], [164, 76, 3], [168, 77, 3], [172, 81, 18], [192, 79, 7], [200, 77, 7], [208, 76, 6], [216, 73, 6], [224, 74, 14], [240, 76, 14]]) { o.sing('horn', r, n, l, 50); o.sing('horn2', r, n - 12, l, 40); }
+    for (const [r, n, l] of [[128, 74, 3], [132, 76, 3], [136, 77, 3], [140, 81, 8], [150, 84, 8], [172, 89, 14], [192, 86, 12], [208, 85, 14], [224, 86, 14], [240, 88, 14]]) { o.sing('lead', r, n, l, 26, true); o.hit('bell', r, n + 12, 14); } o.hit('rise', 144, 60, 34); for (let i = 0; i < 8; i++) o.hit('tom', 152 + i, 52 + i, 22 + i * 4);
+  }); done.push(s.stem('ship', Object.keys(s.id), 0));
+}
+
 { // ---- giving it back: the tune comes home to D major
   const G = [62, 67, 71], D = [62, 66, 69], Bm = [62, 66, 71], A2 = [61, 64, 69], bars = [D, G, Bm, A2, D, G, A2, D], roots = [38, 43, 47, 45, 38, 43, 45, 38];
   const s = song('give', 84, [['piano', 'keys.piano', 28], ['piano2', 'keys.piano', 36], ['bass', 'bass.upright', 32], ['h1', 'pluck.harp', 18], ['h2', 'pluck.harp', 46], ['s1', 'strings.ensemble', 18], ['s2', 'strings.ensemble', 46], ['s3', 'strings.ensemble', 32], ['fl', 'lead.flute', 40], ['bell', 'bell.clear', 50], ['shake', 'shaker', 44], ['kick', 'kick.soft', 32]], 8, o => {

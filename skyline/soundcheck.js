@@ -15,6 +15,6 @@ const { chromium } = require('playwright'), url = process.argv[2] || 'http://127
   };
   await check('city', '0', 1500, 'city', false); await check('fight', 'window.t = setInterval(() => Sound.heat(1), 16)', 5200, 'city', true);
   await check('calm again', 'clearInterval(t); window.t = setInterval(() => Sound.heat(0), 16)', 8500, 'city', false);
-  await check('boss', 'Sound.boss(true)', 3500, 'boss', false); await check('give', "Sound.boss(false); Sound.mood('give')", 3000, 'give', false); await check('keep', "Sound.mood('keep')", 3000, 'keep', false); await check('home', "Sound.mood('')", 4500, 'city', false);
+  await check('boss', 'Sound.boss(true)', 3500, 'boss', false); await check('airship', "Sound.boss('ship')", 3500, 'ship', false); await check('give', "Sound.boss(false); Sound.mood('give')", 3000, 'give', false); await check('keep', "Sound.mood('keep')", 3000, 'keep', false); await check('home', "Sound.mood('')", 4500, 'city', false);
   await b.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('FAILED', e.message.slice(0, 300)); process.exit(1); });

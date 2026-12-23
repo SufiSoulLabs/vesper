@@ -12,7 +12,7 @@ The page's fonts are Big Shoulders Display and Barlow (npm: @fontsource/big-shou
 
 ## The live 3D Vesper
 
-- `human.py` shaped `body.npz` (kept here, so it need not be run again). `vesper3.py` cuts the costume, hair and eyes. `face3.py` draws the face. `splat.py` helps with quick pictures.
+- `human.py` shaped `body.npz` (kept here, so it need not be run again). `vesper3.py` cuts the costume, hair and eyes. `face3.py` draws the face. The beard is a thin layer cut from the face, and the hoops hang from the ears: `beard()` and `rings()` in `vesper3.py`. `splat.py` helps with quick pictures.
 - `export3d.py` puts the body, the recorded moves and our own poses into one file:
 
 ```bash

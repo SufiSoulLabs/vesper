@@ -190,7 +190,7 @@ def skin(name, p, uv=None, shapes=False):
 
 skin("body", parts["body"])
 u = np.stack(face3.uv(parts["face"].v), 1)
-skin("face", V.join(parts["face"], parts["lash"]), np.concatenate([u, np.tile([.015, .985], (len(parts["lash"].v), 1))]), True)
+skin("face", V.join(parts["face"], parts["lash"], parts["beard"]), np.concatenate([u, np.tile([.015, .985], (len(parts["lash"].v), 1)), np.tile([.068, .985], (len(parts["beard"].v), 1))]), True)
 svg2png(bytestring=face3.svg().encode(), write_to=str(out.parent / "face.png"), output_width=1024, output_height=1024)
 bpy.ops.object.select_all(action="DESELECT")
 for o in bpy.data.objects:

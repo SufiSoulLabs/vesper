@@ -144,9 +144,12 @@ def box(o, axes, half, W, color, edge=.35):
 
 
 # ---------------------------------------------------------------- the body, warped towards a drawing
+EYE = 1.50                                                            # how much larger than life the eyes are
+
+
 def warp(p, J):
     p = np.array(p, float)
-    for c, r, k in ((J["l-eye"], .036, 1.54), (J["r-eye"], .036, 1.54), (J["mouth"] + [.012, 0, -.004], .030, .94), (J["mouth"] + [.030, 0, .021], .022, .80)):
+    for c, r, k in ((J["l-eye"], .036, EYE), (J["r-eye"], .036, EYE), (J["mouth"] + [.012, 0, -.004], .030, .94), (J["mouth"] + [.030, 0, .021], .022, .80)):
         d = p - c; t = ease(1 - np.linalg.norm(d * [.55, 1, 1.05], axis=1) / r)[:, None]; q = np.where(p[:, :1] > -.02, t, 0); p += d * q * (k - 1) * [.55, 1, 1]
     return p
 
@@ -183,13 +186,13 @@ def human(path):
 
 
 def eye(c, r, side):
-    """A drawn eye, the same on both sides: warm amber, a shadow under the lid, and two sparks. Shine .4 tells the shader to leave these colours alone."""
+    """A drawn eye, the same on both sides: warm brown and large, a shadow under the lid, and two sparks. Shine .4 tells the shader to leave these colours alone."""
     look = unit(np.array([1, .02 * side, 0.])); s = unit(np.cross([0, 0, 1], look)); u = np.cross(look, s); q = np.linspace(0, 2 * math.pi, 41); out = []
 
     def ring(a0, a1, color, n=5):
         V = [c + r * (look * math.cos(a) + (s * math.cos(t) + u * math.sin(t)) * math.sin(a)) for a in np.radians(np.linspace(a0, a1, n)) for t in q]; m = len(q); F = [t for j in range(n - 1) for i in range(m - 1) for t in ((j * m + i, (j + 1) * m + i, j * m + i + 1), (j * m + i + 1, (j + 1) * m + i, (j + 1) * m + i + 1))]; V = np.array(V); return Piece.make(V, np.array(F), "Head", color, unit(unit(V - c) + look * 2.2))
-    iris = ring(12, 27, ("#c9771f", .4)).paint(lambda p: p.v[:, 2] - c[2] + r * .12, ("#ffb84a", .4)).paint(lambda p: r * .22 - p.v[:, 2] + c[2], ("#7a4318", .4)); white = ring(31, 100, ("#fffaf0", .4), n=12).paint(lambda p: -(p.v[:, 2] - c[2] - r * .36), ("#c8b4c6", .4)); out += [ring(0, 12, INK), iris, ring(27, 31, INK), white]
-    for y, z, k in ((.20, .20, .13), (-.17, -.17, .06)): d = unit(look + s * y + u * z); out.append(disc(c + d * r * 1.012, d, r * k, ("#ffffff", .4), "Head", k=14))
+    iris = ring(15, 34, ("#8a4526", .4)).paint(lambda p: p.v[:, 2] - c[2] + r * .16, ("#c9793c", .4)).paint(lambda p: r * .26 - p.v[:, 2] + c[2], ("#4b2018", .4)); white = ring(37, 100, ("#fffaf2", .4), n=12).paint(lambda p: -(p.v[:, 2] - c[2] - r * .42), ("#d9c6cf", .4)); out += [ring(0, 15, INK), iris, ring(34, 37, "#2a1020"), white]
+    for y, z, k in ((.22, .24, .17), (-.20, -.24, .08)): d = unit(look + s * y + u * z); out.append(disc(c + d * r * 1.012, d, r * k, ("#ffffff", .4), "Head", k=14))
     return join(*out)
 
 
@@ -301,27 +304,55 @@ def pieces(path):
         for j, (_, _, co) in enumerate(lv): so.a[j * n:(j + 1) * n, 6:10] = rgb(*co) if isinstance(co, tuple) else rgb(co)
         out.append(so)
     # ---- hair, eyes, lashes
-    out.append(hair(J, head)); r = P["ball"] * 1.54 * .97
+    out.append(hair(J, head)); out.append(rings(J, back)); r = P["ball"] * EYE * .97
     for s, sg in (("l", 1), ("r", -1)): c = P["eye0"] * [1, sg, 1]; out.append(eye(c - [r - P["ball"] * 1.12, 0, 0], r, sg))
-    lash = P["lash"].cut(lambda p: J['l-eye'][2] - .0015 - p.v[:, 2])[0]; lash.push(.0006); lash.f = np.concatenate([lash.f, lash.f[:, ::-1]])
+    lash = P["lash"].cut(lambda p: J['l-eye'][2] - .0015 - p.v[:, 2])[0]; lash.push(.0007); lash.f = np.concatenate([lash.f, lash.f[:, ::-1]])
     print("triangles", [len(p.f) for p in out])
-    return {"body": join(*out).weld().tidy(), "face": front.weld().tidy(), "lash": lash.weld().tidy()}, J
+    # a drawn face is lit like one smooth shape: creases that the anatomy adds never reach the shading
+    front = front.weld(); v = front.v; e = J["l-eye"]; under = np.minimum(1, np.maximum(0, 1 - np.hypot((np.abs(v[:, 1]) - abs(e[1])) / .026, (v[:, 2] - e[2] + .024) / .013)) * 2.2); front.a[:, :3] = relax(v, front.f, 40, .5 * under)
+    c = np.array([J["head"][0] - .004, 0, e[2] - .012]); ball = unit((front.v - c) * [1 / .080 ** 2, 1 / .066 ** 2, 1 / .100 ** 2]); own = normals(front.v, front.f); nose = np.clip(1 - np.hypot(front.v[:, 1] / .016, (front.v[:, 2] - e[2] + .028) / .024), 0, 1)[:, None]; keep = ease((front.v[:, 2] - e[2] + .088) / .022)[:, None]; k = (.84 - .30 * nose) * keep; front.a[:, 3:6] = unit(ball * k + own * (1 - k))
+    front.a[:, 10 + len(BONES):] *= ease((front.v[:, 2] - front.v[:, 2].min() - .002) / .022)[:, None]                                  # moods fade out before the neck, so no seam opens
+    print("eye", (J["l-eye"] * 1000).round(1), "mouth", (J["mouth"] * 1000).round(1), "chin", (front.v[:, 2].min() * 1000).round(1))
+    return {"body": join(*out).weld().tidy(), "face": front.tidy(), "lash": lash.weld().tidy(), "beard": beard(front, J).tidy()}, J
+
+
+def beard(front, J):
+    """Short and trimmed: a thin raised layer cut from the face itself, so it moves with every mood. It thins to nothing at its edge."""
+    z0 = J["l-eye"][2]                                                # everything hangs from the eyes: lips .050 below, chin .085 below
+
+    def field(p):                                                     # under 0 = bearded
+        x, y, z = p.v[:, 0], np.abs(p.v[:, 1]), p.v[:, 2] - z0
+        cheek = np.interp(x, [.036, .047, .053, .066, .082, .100], [.030, .016, -.030, -.044, -.050, -.053]); lip = -.0378 - .0060 * (y / .026) ** 2
+        top = np.maximum(cheek, np.where(y < .030, lip - np.clip(y - .025, 0, 1) * 2.4, -1)); low = -.087 + np.clip(.090 - x, 0, 1) * .62
+        mouth = .0102 * (1 - np.hypot(y / .0215, (z + .0502) / .0088)); patch = np.where(z < -.0575, .0050 - y, -1) * .6     # clear lips, with a small patch under them
+        return np.maximum(np.maximum(z - top, low - z), np.minimum(mouth, -patch))
+    b = front.cut(field)[0]; b.a[:, 3:6] = unit(normals(b.v, b.f) * .5 + b.n * .5); b.push(lambda p: .0011 + .0028 * ease(-field(p) / .006)); return b
+
+
+def rings(J, back):
+    """A gold hoop in each ear and a stud above the left one."""
+    out = []
+    for sg in (1, -1):
+        v = back.v[(back.v[:, 2] < J["l-eye"][2] + .02) & (back.v[:, 2] > J["l-eye"][2] - .06)]; v = v[v[:, 1] * sg > (v[:, 1] * sg).max() - .012]; lobe = v[np.argsort(v[:, 2])[:12]].mean(0); print("lobe", (lobe * 1000).round(1)); o = lobe + [.001, sg * .0035, -.0072]; side = unit(np.array([.80, sg * .60, 0]))
+        q = np.linspace(0, 2 * math.pi, 15); out.append(tube([o + side * math.cos(t) * .0096 + np.array([0, 0, 1]) * math.sin(t) * .0104 for t in q], [(.0022, .0022)] * 15, "Head", (SUN, .75), n=7, sub=2, flat=np.cross(side, [0, 0, 1])))
+        if sg > 0: out.append(disc(lobe + [.002, .0035, .012], [.35, 1, 0], .0028, (SUN, .75), "Head", lift=.001, dome=.0022, k=14))
+    return join(*out)
 
 
 def hair(J, head):
-    """Thick locks thrown up and back, shaved close at the sides, with one streak that shines."""
+    """Soft rounded locks, close at the sides, with a fringe over the forehead and one streak that shines."""
     top = J["head-2"][2]; x0 = J["head"][0]; H = head.v; rng = np.random.default_rng(3); W, out = "Head", []
 
     def scalp(x, y):                                                 # height of the skull there
         d = np.hypot(H[:, 0] - x, H[:, 1] - y) + (H[:, 2] < J["l-eye"][2] + .015) * 9; i = np.argsort(d)[:4]; k = 1 / (d[i] + 1e-4); return (H[i, 2] * k).sum() / k.sum()
-    rows = [(.045, 6, .036, .86, .95), (.034, 7, .043, 1.15, .7), (.018, 7, .048, 1.25, .4), (-.004, 7, .050, 1.15, .15), (-.028, 7, .048, 1.0, -.1), (-.050, 6, .042, .85, -.3), (-.070, 5, .034, .7, -.5)]
-    for r, (dx, n, half, big, stand) in enumerate(rows):
+    mid = np.array([x0 - .004, 0, J["l-eye"][2] + .012]); rows = [(.034, 7, .034, 1.25), (.018, 8, .042, 1.35), (.000, 8, .046, 1.32), (-.020, 8, .046, 1.2), (-.040, 7, .042, 1.0), (-.058, 6, .034, .8), (-.072, 4, .024, .62)]
+    round_ = lambda P, wd, c, sub=3: tube(P, [(wd * .92, wd * .74), (wd * 1.0, wd * .80), (wd * .86, wd * .70), (wd * .58, wd * .48), (wd * .24, wd * .20)], W, c, n=8, sub=sub, flat=(.3, 0, 1))  # noqa: E731
+    shine = lambda t, y: t.paint(lambda p: np.where((p.n[:, 2] > .55), .75 - p.n[:, 2] - .15 * np.sin(p.v[:, 0] * 160 + y * 300), 1), HAIR2)  # noqa: E731
+    for r, (dx, n, half, big) in enumerate(rows):                    # soft rounded locks standing off the skull, each leaning over its own way
         for i in range(n):
-            y = (i / (n - 1) * 2 - 1) * half + (rng.random() - .5) * .006; x = x0 + dx * (1 - .25 * (y / .05) ** 2) + (rng.random() - .5) * .006; z = scalp(x, y) - .008; L = .080 * big * (.86 + .3 * rng.random()) * (1 - .35 * abs(y / .05) ** 2); side = y * 5.2 + .10 * (rng.random() - .35); up = .62 + stand * .55
-            p0 = np.array([x, y, z]); d0 = unit(np.array([.25 * max(0, stand), y * 6, 1.])); p1 = p0 + d0 * L * .36; p2 = p1 + np.array([-.42, side * 4, up * .55]) * L * .55; p3 = p2 + np.array([-.62, side * 3, .18 * up]) * L * .55; p4 = p3 + np.array([-.42, side * 2, .10 + .25 * rng.random()]) * L * .40
-            wd = .0165 * (1.0 + .25 * rng.random()) * (1.1 if r < 5 else .95); gold = r < 5 and i == 1; c = (SUN, .75) if gold else HAIR; t = tube([p0, p1, p2, p3, p4], [(wd * .75, wd * .60), (wd * 1.0, wd * .72), (wd * .88, wd * .62), (wd * .50, wd * .36), (wd * .03, wd * .03)], W, c, n=7, sub=3, flat=(.3, 0, 1))
-            if not gold: t = t.paint(lambda p: np.where((p.n[:, 2] > .55), .75 - p.n[:, 2] - .15 * np.sin(p.v[:, 0] * 160 + y * 300), 1), HAIR2)
-            out.append(t)
-    for pts, w_, gold in (([(.070, -.018, .062), (.096, -.030, .056), (.104, -.041, .036), (.099, -.047, .016)], .0050, 1), ([(.069, -.024, .062), (.090, -.039, .052), (.097, -.052, .030), (.090, -.058, .004)], .0056, 1), ([(.066, -.030, .060), (.084, -.050, .044), (.086, -.062, .020)], .0052, 0)):    # what never stays up
-        P = [np.array([x0 + a - .012, b, J["l-eye"][2] + c]) for a, b, c in pts]; out.append(tube(P, [(w_ * (1 - .85 * (i / (len(P) - 1)) ** 2), w_ * .5 * (1 - .8 * i / (len(P) - 1))) for i in range(len(P))], W, (SUN, .75) if gold else HAIR, n=7, sub=4, flat=(1, 0, 0)))
+            y = (i / (n - 1) * 2 - 1) * half + (rng.random() - .5) * .006; x = x0 + dx * (1 - .25 * (y / .05) ** 2) + (rng.random() - .5) * .006; p0 = np.array([x, y, scalp(x, y) - .008]); L = .050 * big * (.84 + .32 * rng.random()) * (1 - .42 * (y / .046) ** 2); d0 = unit(unit(p0 - mid) * [.75, .95, 1] + [.06, 0, .28]); lean = .75 if y > -.012 else -.75; fall = unit(np.array([.30 - .9 * (dx < 0) * min(1, -dx / .05) + .25 * rng.random(), lean + (rng.random() - .5) * .5, -.35]))   # up first, then over: longer on top, short at the sides
+            P = [p0, p0 + d0 * L * .34, p0 + d0 * L * .68 + fall * L * .10, p0 + d0 * L * .92 + fall * L * .34, p0 + d0 * L * .96 + fall * L * .72]; wd = .0150 * (1 + .20 * rng.random()); gold = r in (1, 2) and i == 2; t = round_(P, wd, (SUN, .75) if gold else HAIR); out.append(t if gold else shine(t, y))
+    e = J["l-eye"][2]; F0 = scalp(x0 + .046, 0)
+    for y0, y1, y2, drop, wd, gold in ((.040, .050, .061, .026, .0105, 0), (.026, .034, .045, .034, .0115, 0), (.011, .015, .024, .040, .0120, 0), (-.004, -.006, .003, .037, .0125, 0), (-.018, -.026, -.022, .031, .0120, 1), (-.031, -.043, -.046, .028, .0110, 1), (-.043, -.056, -.066, .020, .0100, 0)):   # and a fringe that falls over the forehead, so the face is framed and never bare
+        bend = 1 - .30 * (y1 / .05) ** 2; P = [np.array([x0 + .022, y0 * .9, scalp(x0 + .022, y0 * .9) - .004]), np.array([x0 + .046, y0, F0 + .016 - abs(y0) * .20]), np.array([x0 + .030 + .052 * bend, (y0 + y1) / 2, F0 + .010 - abs(y0) * .25]), np.array([x0 + .034 + .056 * bend, y1, e + .060 - .1 * abs(y1)]), np.array([x0 + .028 + .056 * bend, y2, e + .066 - drop])]; t = round_(P, wd, (SUN, .75) if gold else HAIR, 4); out.append(t if gold else shine(t, y0))
     return join(*out)

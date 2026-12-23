@@ -6,7 +6,7 @@ Small browser games, each better than the last, and what was learned making them
 
 | Folder | What it is |
 |---|---|
-| [`skyline/`](skyline/README.md) | **Vesper**, the current game. A 3D comic-book city: climb, glide, drink the light, choose who gets it back |
+| [`skyline/`](skyline/README.md) | **Vesper**, the current game. A 3D comic-book city: climb, glide, drink the light, choose who gets it back, in a city without an end |
 | [`city/`](city/README.md) | Vesper's first level, in 2D |
 | [`lakeside/`](lakeside/README.md) | A quiet 3D scene with a lantern-carrier |
 | `index.html` | The valley before morning, the first game |

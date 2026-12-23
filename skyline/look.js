@@ -2,15 +2,16 @@
 // Alpha means "this glows": the finish pass turns it into bloom. Dots and hatching are locked to the world so they never swim.
 import * as THREE from 'three';
 export const SUN = new THREE.Vector3(-.42, .17, -.89).normalize(), KEY = new THREE.Vector3(-.50, .60, -.62).normalize();   // the sun you see; the higher one that casts shadows
-export const U = { uSun: { value: SUN }, uKey: { value: KEY }, uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uPulse: { value: 0 }, uNight: { value: 0 }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShN: { value: 2048 }, uDot: { value: 1 } };
+export const U = { uSun: { value: SUN }, uKey: { value: KEY }, uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uPulse: { value: 0 }, uNight: { value: 0 }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShN: { value: 2048 }, uDot: { value: 1 }, uSky: { value: Array.from({ length: 5 }, () => new THREE.Vector3()) }, uHue: { value: Array.from({ length: 5 }, () => new THREE.Vector3()) }, uTint: { value: new THREE.Vector3(1, 1, 1) } };
+export const paintPlace = p => { p.sky.forEach((c, i) => U.uSky.value[i].set(...c)); p.hues.forEach((c, i) => U.uHue.value[i].set(...c)); U.uTint.value.set(...p.tint); };   // each district has its own evening
 export const unpack = async text => { const b = atob(text), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
 export const SKY = `
-uniform vec3 uSun, uKey; uniform float uTime, uNight, uShN; uniform vec3 uCam; uniform highp sampler2D uSh; uniform mat4 uShM;
+uniform vec3 uSun, uKey; uniform float uTime, uNight, uShN; uniform vec3 uCam, uSky[5], uTint; uniform highp sampler2D uSh; uniform mat4 uShM;
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + 1.), f.x), f.y); }
 vec3 sky(vec3 d){
   float s = max(0., dot(normalize(vec3(d.x, 0., d.z)), normalize(vec3(uSun.x, 0., uSun.z)))), h = clamp(d.y, 0., 1.);
-  vec3 low = mix(vec3(.50, .25, .56), vec3(1., .56, .38), s * s), mid = mix(vec3(.21, .17, .45), vec3(.62, .25, .52), s * s), top = vec3(.07, .07, .23);
+  vec3 low = mix(uSky[0], uSky[1], s * s), mid = mix(uSky[2], uSky[3], s * s), top = uSky[4];
   vec3 c = mix(low, mid, smoothstep(0., .22, h)); c = mix(c, top, smoothstep(.12, .62, h)); return mix(c, c * vec3(.42, .46, .80) + vec3(0., .01, .05), uNight); }
 vec3 haze(vec3 c, vec3 w){ vec3 d = w - uCam; float r = length(d); vec3 k = sky(normalize(vec3(d.x, max(d.y, 0.) * .35, d.z))); float low = exp(-max(w.y, 0.) * .016); return mix(c, k * .96, clamp((1. - exp(-pow(r * .0029, 1.4))) * mix(.72, 1.05, low), 0., .94)); }
 float sunlit(vec3 w, vec3 n){ vec3 p = (uShM * vec4(w + n * .45, 1.)).xyz * .5 + .5; if (min(p.x, p.y) < .01 || max(p.x, p.y) > .99) return 1.;
@@ -28,18 +29,18 @@ void main(){ vec3 n = normalize(d); float az = atan(n.z, n.x), st0 = pow(clamp(n
   float a = atan(n.z, n.x), e = n.y;                                  // long torn clouds, lit from below, in two flat tones
   for (int i = 0; i < 2; i++) { float k = float(i), y = e * (9. + k * 5.) + k * 4.; vec2 u = vec2(a * (2.2 + k) + uTime * .004 * (1. + k), y); float v = noise(u * vec2(1., 1.3)) * .6 + noise(u * vec2(2.7, 2.3) + 7.) * .28 + noise(u * vec2(7., 4.) + 3.) * .12; float band = smoothstep(.03, .10, e) * smoothstep(.62, .22, e);
     float on = step(.64 - band * .13, v) * band; float under = step(.64 - band * .13, noise((u - vec2(0., .22)) * vec2(1., 1.3)) * .6 + noise((u - vec2(0., .22)) * vec2(2.7, 2.3) + 7.) * .28 + .06); float s = max(0., f);
-    vec3 dark = mix(vec3(.27, .16, .42), vec3(.66, .26, .46), s * s), lit = mix(vec3(.62, .34, .60), vec3(1., .70, .45), s * s); vec3 cl = mix(lit, dark, under); cl = mix(cl, cl * vec3(.4, .42, .75), uNight); c = mix(c, cl, on * .85); }
-  if (f > 0.) { float disc = 1. - smoothstep(.245, .249, r); c = mix(c, mix(vec3(1., .60, .30), vec3(1., .93, .68), smoothstep(-.2, .16, q.y)), disc); float bars = step(.5, fract(q.y * 34. + .2)) * smoothstep(.02, -.2, q.y); c = mix(c, vec3(1., .47, .34), disc * bars * .55); glow = disc * .55 + exp(-r * 5.) * .22; }
+    vec3 dark = mix(mix(uSky[2], uSky[0], .22), mix(uSky[3], uSky[1], .10), s * s), lit = mix(mix(uSky[0], vec3(1.), .16), mix(uSky[1], vec3(1., .9, .6), .3), s * s); vec3 cl = mix(lit, dark, under); cl = mix(cl, cl * vec3(.4, .42, .75), uNight); c = mix(c, cl, on * .85); }
+  if (f > 0.) { float disc = 1. - smoothstep(.245, .249, r); c = mix(c, mix(vec3(1., .60, .30), vec3(1., .93, .68), smoothstep(-.2, .16, q.y)) * uTint * uTint, disc); float bars = step(.5, fract(q.y * 34. + .2)) * smoothstep(.02, -.2, q.y); c = mix(c, vec3(1., .47, .34), disc * bars * .55); glow = disc * .55 + exp(-r * 5.) * .22; }
   float b = a * 30.;                                                  // the rest of the city, far away
   for (int i = 0; i < 2; i++) { float k = float(i), u = b * (1.5 - k * .5) + k * 7.3, id = floor(u), t = .03 + .10 * hash(vec2(id, k)) * (1.25 - k * .4) + (hash(vec2(id, 9.)) > .75 ? .03 * (1. - abs(fract(u) - .5) * 2.) : 0.);
-    if (n.y < t) { c = mix(sky(vec3(n.x, 0., n.z)), vec3(.23, .14, .43), .42 + k * .3); glow = 0.; vec2 w = vec2(fract(u) * 5., n.y * 130.); if (hash(floor(w) + id) > .74 && fract(w.x) > .35 && fract(w.y) > .4 && n.y < t - .012) { c = mix(c, vec3(1., .82, .5), .62); glow = .25; } } }
+    if (n.y < t) { c = mix(sky(vec3(n.x, 0., n.z)), uSky[2] * .55 + uSky[0] * .22, .42 + k * .3); glow = 0.; vec2 w = vec2(fract(u) * 5., n.y * 130.); if (hash(floor(w) + id) > .74 && fract(w.x) > .35 && fract(w.y) > .4 && n.y < t - .012) { c = mix(c, vec3(1., .82, .5), .62); glow = .25; } } }
   float st = step(.9985, hash(floor(n.xz / (n.y + .4) * 160.))) * smoothstep(.3, .6, n.y); c += st * (.7 + uNight * .3); gl_FragColor = vec4(c, glow * (1. - uNight * .4) + st); }` });
   const s = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), m); s.frustumCulled = false; s.renderOrder = 10; return s;
 }
 // aSize: the box. aInfo: seed, lit height, colour, and 0 calm / 1 being drained. Trim uses colour 2 and up and has no windows.
 const TOWN_V = `attribute vec3 aSize; attribute vec4 aInfo; varying vec3 vP, vN, vS, vW; flat varying vec4 vI; void main(){ vP = position * aSize; vN = normal; vS = aSize; vI = aInfo; vec4 w = instanceMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const TOWN_F = SKY + `varying vec3 vP, vN, vS, vW; flat varying vec4 vI;
-vec3 hue(float h){ return h < .2 ? vec3(.24, .29, .60) : h < .4 ? vec3(.42, .23, .55) : h < .6 ? vec3(.16, .40, .55) : h < .8 ? vec3(.58, .25, .45) : vec3(.62, .36, .36); }
+uniform vec3 uHue[5]; vec3 hue(float h){ return h < .2 ? uHue[0] : h < .4 ? uHue[1] : h < .6 ? uHue[2] : h < .8 ? uHue[3] : uHue[4]; }
 vec3 room(vec2 f, vec2 cell, vec3 e, float s, float lit, vec3 warm){   // a room behind the glass: walls, a lamp, a table, sometimes a person
   vec3 o = vec3(f * cell, 0.), box = vec3(cell, 3.4); e = sign(e + 1e-5) * max(abs(e), 1e-4); vec3 far_ = (step(0., e) * box - o) / e; float t = min(far_.x, min(far_.y, far_.z)); vec3 h = o + e * t;
   vec3 wall = mix(warm, warm * mix(vec3(.75, .95, 1.1), vec3(1.05, .8, .75), hash(vec2(s, 4.))), .7), c = t == far_.z ? wall * .92 : t == far_.y ? (e.y > 0. ? wall * 1.08 : wall * vec3(.50, .38, .40)) : wall * .72;
@@ -68,7 +69,7 @@ void main(){ vec3 N = normalize(vN), base = hue(vI.z), c; float lit = vI.y, on =
     float dx = hw - abs(u), dy = H - y, pw = fwidth(dx) * 1.5, ph = fwidth(y) * 1.5; float rim = 1. - smoothstep(.34, .34 + pw, dx); c = mix(c, vec3(1., .62, .46), rim * mix(.10, .85, sun)); c = mix(c, mix(base * 1.5, vec3(1., .66, .48), sun * .8 + .2), (1. - smoothstep(.55, .55 + ph, dy)) * .85);
     c = mix(INK, c, smoothstep(max(.07, pw * .6), max(.07, pw * .6) + pw, dx)); c = mix(INK, c, smoothstep(0., ph + .1, abs(dy - .75)));
     if (on > .5) { float k = y - lit; float g = exp(-abs(k) * .8) + step(k, 0.) * .06; c += vec3(1., .66, .24) * g * .75; glow = max(glow, min(.42, g * .5)); } }
-  c = mix(c, c * vec3(.62, .62, .92), uNight * (1. - min(1., glow * 2.))); gl_FragColor = vec4(haze(c, vW), glow * exp(-length(vW - uCam) * .0035)); }`;
+  c = mix(c, c * vec3(.62, .62, .92), uNight * (1. - min(1., glow * 2.))); c *= uTint; gl_FragColor = vec4(haze(c, vW), glow * exp(-length(vW - uCam) * .0035)); }`;
 export const townMaterial = () => new THREE.ShaderMaterial({ uniforms: U, vertexShader: TOWN_V, fragmentShader: TOWN_F });
 export const depthMaterial = () => new THREE.ShaderMaterial({ colorWrite: false, side: THREE.DoubleSide, vertexShader: 'void main(){ gl_Position = projectionMatrix * viewMatrix * instanceMatrix * vec4(position, 1.); }', fragmentShader: 'void main(){ gl_FragColor = vec4(1.); }' });
 export const streetMaterial = pitch => new THREE.ShaderMaterial({ uniforms: { ...U, uPitch: { value: pitch } }, vertexShader: 'varying vec3 w; void main(){ w = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.); }',

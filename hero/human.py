@@ -11,12 +11,12 @@ MACRO = {"universal-male-young-averagemuscle-averageweight": .45, "universal-mal
          "african-male-young": .55, "asian-male-young": .22, "caucasian-male-young": .23,
          "proportions/male-young-maxmuscle-averageweight-idealproportions": .85}
 BOTH = lambda name, v: {f"eyes/l-{name}": v, f"eyes/r-{name}": v}  # noqa: E731
-FACE = {**BOTH("eye-scale-incr", 1.15), **BOTH("eye-height2-incr", .75), **BOTH("eye-corner2-up", .15), **BOTH("eye-bag-decr", .9), **BOTH("eye-eyefold-up", .4),
-        "head/head-oval": .35, "head/head-square": .20, "head/head-age-decr": .35, "head/head-scale-vert-decr": .15,
-        "chin/chin-width-incr": .10, "chin/chin-prominent-incr": .25, "chin/chin-bones-incr": .30, "chin/chin-jaw-drop-decr": .2,
-        "cheek/l-cheek-bones-incr": .30, "cheek/r-cheek-bones-incr": .30, "cheek/l-cheek-volume-incr": .15, "cheek/r-cheek-volume-incr": .15,
-        "nose/nose-scale-horiz-decr": .45, "nose/nose-scale-vert-decr": .30, "nose/nose-point-up": .20, "nose/nose-width2-decr": .3, "eyebrows/eyebrows-trans-up": .35, "eyebrows/eyebrows-angle-down": .15,
-        "mouth/mouth-scale-horiz-incr": .25, "mouth/mouth-angles-up": .35, "mouth/mouth-upperlip-volume-decr": .15}
+FACE = {**BOTH("eye-scale-incr", .95), **BOTH("eye-height1-incr", .30), **BOTH("eye-height2-incr", .75), **BOTH("eye-height3-incr", .45), **BOTH("eye-corner2-up", .15), **BOTH("eye-bag-decr", 1.0), **BOTH("eye-bag-in", .5), **BOTH("eye-eyefold-up", .8), **BOTH("eye-trans-out", .10),
+        "head/head-oval": .15, "head/head-square": .40, "head/head-rectangular": .15, "head/head-age-decr": .10, "forehead/forehead-scale-vert-decr": .45,
+        "chin/chin-prominent-incr": .45, "chin/chin-bones-incr": .55, "chin/chin-width-incr": .45, "chin/chin-height-incr": .15,
+        "cheek/l-cheek-bones-incr": .55, "cheek/r-cheek-bones-incr": .55, "cheek/l-cheek-inner-incr": .2, "cheek/r-cheek-inner-incr": .2,
+        "nose/nose-scale-horiz-decr": .10, "nose/nose-scale-vert-decr": .10, "nose/nose-point-up": .15, "nose/nose-volume-decr": .1, "eyebrows/eyebrows-trans-up": .35, "eyebrows/eyebrows-angle-down": .15,
+        "mouth/mouth-angles-up": .45, "mouth/mouth-lowerlip-volume-incr": .20, "mouth/mouth-laugh-lines-out": .4}   # a grown man's jaw and brow around open, friendly eyes
 UNITS = {"blink": ["eyeBlinkLeft", "eyeBlinkRight"], "effort": ["browDownLeft", "browDownRight", "eyeSquintLeft", "eyeSquintRight", "noseSneerLeft", "noseSneerRight", "mouthStretchLeft", "mouthStretchRight", "mouthPressLeft", "mouthPressRight"],
          "smile": ["mouthSmileLeft", "mouthSmileRight", "cheekSquintLeft", "cheekSquintRight", "browInnerUp"], "awe": ["eyeWideLeft", "eyeWideRight", "browInnerUp", "jawOpen"]}
 
@@ -44,7 +44,7 @@ def load(data, units):
     for k, names in UNITS.items():
         D = np.zeros_like(V)
         for n in names:
-            f = units / f"{n}.target"; i, d = target(f); D[i] += d * (.35 if n == "jawOpen" else 1)
+            f = units / f"{n}.target"; i, d = target(f); D[i] += d * (.35 if n == "jawOpen" else .35 if n.startswith("browDown") else .5 if n.startswith("noseSneer") else 1)   # effort is a set jaw, never a scowl
         shapes[k] = D
     turn = lambda a: a[:, [2, 0, 1]] * .1                             # metres; +X forward, +Y left, +Z up  # noqa: E731
     g = json.load(open(data / "mesh_metadata/basemesh_vertex_groups.json"))

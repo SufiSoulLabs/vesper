@@ -29,6 +29,7 @@ The owner has already paid for the search. The useful skills, tools and movement
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
 | A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
+| A world made by rules, or one without an end | `library/procwright/`, with `skyline/places.js` as the example |
 | Story pages | `skyline/comic.js`, `library/storyboarding/` |
 | Impact and polish | the `game-feel` skill |
 | Testing | `playtest.js`, `bot.js`, `soundcheck.js`, and the `web-game-playtest` skill |
