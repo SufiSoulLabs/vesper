@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:D;src:url(f/big-shoulders-display/package/files/big-shoulders-display-latin-900-normal.woff2)}
+@font-face{font-family:T;font-weight:500;src:url(f/barlow/package/files/barlow-latin-500-normal.woff2)}
+@font-face{font-family:T;font-weight:600;src:url(f/barlow/package/files/barlow-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;background:#141736;color:#fff4e0;font:500 33px/1.32 T}
+.p{position:absolute}.p img{position:absolute;inset:0;width:100%;height:100%}.p .g{mix-blend-mode:screen}.g1{filter:blur(6px)}.g2{filter:blur(26px)}.g3{filter:blur(70px);opacity:.8}
+section{position:relative;overflow:hidden}h2{font:900 58px/1 D;letter-spacing:.01em}
+#a{height:1180px}#a canvas{position:absolute;inset:0}#a h1{position:absolute;left:52px;top:34px;font:900 236px/.86 D;letter-spacing:-.015em;color:#fff4e0}
+#a p{position:absolute;left:60px;top:262px;width:560px;font-weight:600;font-size:36px}
+#t{height:640px;background:#2a3068}#f{background:#ff5b3a;color:#0d0b1e;padding:44px 0 0;height:930px}#f h2,#w h2,#m h2{padding-left:56px}
+#f .c{position:absolute;width:340px;height:330px;overflow:hidden;background:#2a3068;border:7px solid #0d0b1e}#f .c span{position:absolute;left:14px;bottom:6px;color:#fff4e0;font-weight:600;font-size:32px;text-shadow:0 0 8px #0d0b1e,0 0 8px #0d0b1e}
+#w{height:1130px}.h{position:absolute;top:0;bottom:0;width:540px}.h b{position:absolute;top:40px;left:52px;font:900 72px/.95 D}.h p{position:absolute;left:52px;right:36px;bottom:40px}
+#m{height:560px;background:#141736;padding-top:44px}#m p{padding:10px 56px}
+</style>
+<section id="a"><canvas id="sky" width="1080" height="1180"></canvas><div class="p" data-n="blast" style="left:-150px;top:110px;width:1200px;height:1200px"></div><canvas id="beam" width="1080" height="1180"></canvas><h1>VESPER</h1><p>Drinks the city’s light. Every blast leaves another street in the dark.</p></section>
+<section id="t"><div class="p" data-n="give_stand" style="left:-60px;top:20px;width:600px;height:600px"></div><div class="p" data-n="front" style="left:150px;top:20px;width:600px;height:600px"></div><div class="p" data-n="side" style="left:370px;top:20px;width:600px;height:600px"></div><div class="p" data-n="back" style="left:580px;top:20px;width:600px;height:600px"></div></section>
+<section id="f"><h2>SIX FEELINGS</h2></section>
+<section id="w"><div class="h" style="left:0;background:linear-gradient(#ffb04a,#ff7a4a 60%,#7a2f5c)"><b style="color:#0d0b1e">GIVE THE<br>LIGHT BACK</b><div class="p" data-n="give_stand" style="left:-105px;top:180px;width:750px;height:750px"></div><p style="font-weight:600">The streets glow again. People come out to help you.</p></div>
+<div class="h" style="left:540px;background:linear-gradient(#0d0b1e,#241046 60%,#3c1670)"><b style="color:#d9b0ff">KEEP IT<br>ALL</b><div class="p" data-n="keep_stand" style="left:-105px;top:180px;width:750px;height:750px"></div><p style="font-weight:600">You hit much harder. People lock their doors.</p></div></section>
+<section id="m"><h2>AT GAME SIZE</h2><p>About as tall as Vesper would be on your phone.</p><div class="p" data-n="give_stand" style="left:-20px;top:170px;width:370px;height:370px"></div><div class="p" data-n="leap" style="left:230px;top:150px;width:410px;height:410px"></div><div class="p" data-n="land" style="left:470px;top:145px;width:400px;height:400px"></div><div class="p" data-n="blast" style="left:680px;top:140px;width:420px;height:420px"></div></section>
+<script>
+const F=[['idle','Calm'],['angry','Furious'],['skeptical','Cocky'],['surprised','Shocked'],['sad','Guilty'],['happy','Delighted']];
+F.forEach(([n,l],i)=>{const d=document.createElement('div');d.className='c';d.style.left=22+(i%3)*348+'px';d.style.top=128+(i/3|0)*390+'px';d.style.height='376px';
+d.innerHTML=`<div class="p" data-n="face_${n}" style="left:-22px;top:-2px;width:380px;height:380px"></div><span>${l}</span>`;f.append(d)});
+document.querySelectorAll('.p').forEach(e=>{const n=e.dataset.n,s=e.offsetWidth/1000;e.innerHTML=`<img src="${n}.png"><img class="g" style="filter:blur(${5*s}px)" src="${n}_glow.png"><img class="g" style="filter:blur(${22*s}px)" src="${n}_glow.png"><img class="g" style="filter:blur(${60*s}px);opacity:.8" src="${n}_glow.png">`});
+let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647,x=sky.getContext('2d');
+let g=x.createLinearGradient(0,0,0,1180);g.addColorStop(0,'#171a45');g.addColorStop(.55,'#3b3a86');g.addColorStop(.85,'#a24f7e');x.fillStyle=g;x.fillRect(0,0,1080,1180);
+g=x.createRadialGradient(840,560,20,840,560,420);g.addColorStop(0,'#ffd9a0');g.addColorStop(.32,'#ffb27a');g.addColorStop(.33,'#ff8a6a66');g.addColorStop(1,'#ff8a6a00');x.fillStyle=g;x.fillRect(0,0,1080,1180);
+[['#4a3f86',620,190],['#2c2c68',760,150],['#191a42',900,120]].forEach(([c,y,v],k)=>{let X=-40;while(X<1100){const w=60+R()*90,h=y-v+R()*v*2*.9;x.fillStyle=c;x.fillRect(X,h,w,1180);if(R()>.6)x.fillRect(X+w*.45,h-50,6,60);
+ for(let a=X+12;a<X+w-14;a+=22)for(let b=h+18;b<1100;b+=32){const lit=a>560+R()*120;if(R()>(lit?.45:.965)){x.fillStyle=lit?['#ffd98a','#ffc05a','#fff0c0'][k]:'#5a4a8a';x.fillRect(a,b,10,15)}}X+=w+R()*8}});
+x.fillStyle='#0d0b1e';x.fillRect(0,1098,1080,90);x.fillStyle='#2a2f63';x.fillRect(0,1098,1080,7);
+const b=beam.getContext('2d'),hx=+(new URLSearchParams(location.search).get('x')||694),hy=+(new URLSearchParams(location.search).get('y')||630);
+const Z=(w,c,j)=>{b.strokeStyle=c;b.lineWidth=w;b.lineJoin='round';b.lineCap='round';b.beginPath();b.moveTo(hx,hy);for(let X=hx;X<1120;X+=26)b.lineTo(X+R()*10,hy-(X-hx)*.10+(R()-.5)*j);b.stroke()};
+b.shadowBlur=60;b.shadowColor='#ff9d3f';Z(46,'#ff9d3f',8);Z(26,'#ffd75e',14);b.shadowBlur=14;Z(12,'#fff',8);for(let i=0;i<4;i++)Z(4,'#ffe9a8',110);
+for(let i=0;i<46;i++){const a=R()*6.3,d=20+R()*120;b.fillStyle='#ffe08a';b.beginPath();b.arc(hx+Math.cos(a)*d,hy+Math.sin(a)*d,1+R()*4,0,7);b.fill()}
+</script>
