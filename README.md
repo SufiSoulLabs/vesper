@@ -1,4 +1,4 @@
-# Experiment
+# Vesper
 
 Small browser games, each better than the last, and what was learned making them.
 
