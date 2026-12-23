@@ -1,6 +1,6 @@
 // All sound is made here as it plays: a driving bass line that opens up in a fight, and the noises of light.
 window.Sound = (() => {
-  let ac, master, music, sfx, filt, noise, on = true, next = 0, step = 0, heat = 0, mood = '', soft, s0, wf, wg;
+  let ac, master, music, sfx, filt, noise, on = true, next = 0, step = 0, heat = 0, mood = '', big = false, soft, s0, wf, wg;
   const hz = n => 440 * 2 ** ((n - 69) / 12), beat = 60 / 118 / 4;
   function start() {
     if (ac) return ac.resume();
@@ -47,7 +47,8 @@ window.Sound = (() => {
       if (s === 0) pad(t, c.slice(1), beat * 16, .026);
       if ([0, 3, 6, 8, 11, 14].includes(s)) tone(t, hz(c[1 + step % 3] + (s === 14 ? 12 : 0)), .24, 'triangle', .075, music);
       if (hot) tone(t, hz(c[1 + step % 3] + (s > 7 ? 12 : 0)), .09, 'square', .03, music);
-      const n = TUNE[q]; if (n) lead(t, n[0], n[1] * beat, .13);
+      if (big) { const m = [0, 0, 1, 0, 0, 3, 1, 0][(q >> 1) % 8]; if (s % 2 === 0) tone(t, hz(26 + m), .16, 'sawtooth', .20, soft); if (s % 4 === 0) tone(t, 120, .16, 'sine', .5, music, 38); if (q % 32 === 0) { tone(t, hz(50), 1.5, 'sawtooth', .10, soft, hz(49)); tone(t, hz(56), 1.5, 'sawtooth', .08, soft, hz(55)); } }   // the Collector: a half step that will not sit still
+      const n = big ? 0 : TUNE[q]; if (n) lead(t, n[0], n[1] * beat, .13);
       next += beat; step++;
     }
   }
@@ -57,6 +58,8 @@ window.Sound = (() => {
     land: t => { tone(t, 95 * p(), .13, 'sine', .4, sfx, 45); hiss(t, .09, .16, 500, 'lowpass', sfx); },
     step: t => hiss(t, .035, .06, 700 * p(), 'bandpass', sfx),
     blast: t => { hiss(t, .3, .42, 4200, 'bandpass', sfx, 300); tone(t, 880 * p(), .22, 'sawtooth', .2, sfx, 90); tone(t, 1700 * p(), .06, 'square', .09, sfx, 500); },
+    tink: t => { for (const [f, v] of [[1870, .16], [2790, .10], [4310, .06]]) tone(t, f * p(), .5, 'sine', v, sfx); hiss(t, .05, .3, 5200, 'highpass', sfx); tone(t, 190, .12, 'square', .1, sfx, 90); },
+    page: t => { hiss(t, .16, .22, 1400, 'bandpass', sfx, 5200); tone(t + .10, 130, .12, 'sine', .4, sfx, 60); },
     empty: t => tone(t, 150, .1, 'square', .08, sfx, 110),
     drain: t => { tone(t, 160, .75, 'sine', .3, sfx, 960); tone(t, 242, .75, 'triangle', .15, sfx, 1450); hiss(t, .7, .1, 400, 'bandpass', sfx, 4000); },
     dark: t => { tone(t, 120, .5, 'sawtooth', .16, sfx, 40); hiss(t, .06, .3, 2500, 'highpass', sfx); },
@@ -72,5 +75,5 @@ window.Sound = (() => {
   };
   const note = n => { if (!ac || ac.state !== 'running') return; const k = [0, 3, 5, 7, 10], m = 74 + k[(n - 1) % 5] + 12 * Math.min(2, (n - 1) / 5 | 0), t = ac.currentTime + .005; tone(t, hz(m), .7, 'triangle', .22, sfx); tone(t, hz(m + 12), .4, 'sine', .1, sfx); tone(t + .07, hz(m + 7), .6, 'triangle', .12, sfx); };   // sparks caught in a row climb a scale
   return { note, start, play: n => { if (ac && ac.state === 'running') cues[n](ac.currentTime + .005); }, heat: v => { heat += (v - heat) * .02; }, wind: v => { if (!ac) return; if (!s0) { s0 = ac.createBufferSource(); s0.buffer = noise; s0.loop = true; wf = ac.createBiquadFilter(); wf.type = 'bandpass'; wf.Q.value = .8; wg = ac.createGain(); wg.gain.value = 0; s0.connect(wf).connect(wg).connect(sfx); s0.start(); } wg.gain.setTargetAtTime(v * .5, ac.currentTime, .12); wf.frequency.setTargetAtTime(260 + v * 1500, ac.currentTime, .12); }, mood: v => { mood = v; step = 0; heat = 0; if (ac) next = Math.max(next, ac.currentTime + (v ? .9 : .1)); },
-    toggle() { on = !on; if (master) master.gain.setTargetAtTime(on ? .55 : 0, ac.currentTime, .03); return on; }, state: () => ac ? ac.state : 'none' };
+    boss: v => { big = v; }, toggle() { on = !on; if (master) master.gain.setTargetAtTime(on ? .55 : 0, ac.currentTime, .03); return on; }, state: () => ac ? ac.state : 'none' };
 })();
