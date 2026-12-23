@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The lakeside before morning</title>
+<meta name="claude:search" content="A small 3D scene from a story game. A hooded wanderer with a lantern walks a moonlit lakeside to a red ferry, where two sisters sit back to back, and you can listen to them or sit quietly beside the water. Misty teal night, huge moon, reflections and warm lamplight. An atmospheric walking game or interactive diorama.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#0a262d;color:#fff0d4;font:18px/1.5 "Alegreya Sans","Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+h1{font:400 clamp(38px,6.4vw,68px)/1.04 "Young Serif",Georgia,serif;margin:0;text-wrap:balance}
+p{margin:0;max-width:34em}
+button{font:500 18px/1.2 "Alegreya Sans","Trebuchet MS",sans-serif;color:#0a262d;background:#fff0d4;border:0;border-radius:8px;min-height:46px;padding:11px 20px;cursor:pointer}
+button:hover{background:#fff}button:disabled{opacity:.6;cursor:default}
+button:focus-visible{outline:3px solid #ff8a5c;outline-offset:3px}
+.q{background:#0a262db8;color:#fff0d4;box-shadow:inset 0 0 0 1.5px #fff0d4a0}.q:hover{background:#17505a}
+#intro{position:fixed;left:max(6vw,20px);top:clamp(48px,9vh,110px);max-width:min(560px,calc(100vw - 40px));display:grid;gap:18px;justify-items:start;text-shadow:0 1px 14px #06191ecc;transition:opacity .9s}
+#hud{position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));padding:0 20px;display:grid;gap:14px;justify-items:center;text-align:center;pointer-events:none}
+#say{font:400 clamp(20px,2.5vw,27px)/1.35 "Young Serif",Georgia,serif;text-shadow:0 1px 4px #06191e,0 0 22px #06191e;min-height:1.35em;text-wrap:balance;transition:opacity .5s}
+#act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#act button,#intro button{pointer-events:auto}
+#mute{position:fixed;top:14px;right:16px;font-size:16px;min-height:44px;padding:8px 14px}
+[hidden]{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="intro"><h1>The lakeside before morning</h1><p>Someone is awake down by the water.</p><button id="begin" disabled>Lighting the lantern</button></div>
+<div id="hud"><p id="say" aria-live="polite"></p><div id="act"></div></div>
+<button id="mute" class="q" hidden>Sound on</button>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
