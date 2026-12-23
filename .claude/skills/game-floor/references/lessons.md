@@ -4,7 +4,7 @@
 
 | What we did | What it cost | Do this instead |
 |---|---|---|
-| Built before searching for skills | The first version was thrown away | Search first, then again at each new problem |
+| Built before searching for skills | The first version was thrown away | That search is done: start from `library/`. Search only for a named gap |
 | Built a world around an unapproved character | Rebuilt the world | Approve the hero first, small and close up |
 | Polished a flat game | Several rounds of "it's not good enough" | Raise the ambition: new dimension, new verb, new motion |
 | Drew all the art in code | Shapes that look like shapes | Free models and recorded motion under one style. Code is for the game and the finish |

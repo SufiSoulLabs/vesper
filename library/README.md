@@ -1,0 +1,42 @@
+# Library
+
+The skills, tools and files that were worth keeping from the making of Vesper, stored here so nobody has to find them again. All free. Each folder keeps its own licence.
+
+| Folder | Open it when you need | Start with | From | Licence |
+|---|---|---|---|---|
+| `threejs-ops` | Any 3D game: structure, movement, cloth, shaders, worlds, fair fights, testing | `SKILL.md` | 0xDarkMatter/claude-mods `d15079f` | MIT |
+| `threejs-skills` | One particular thing in 3D: water, glass, metal, grass, sky, snow, city, character camera, driving | the folder's name | wolffe/three.js-skills `b4ad4ad` | MIT |
+| `game-designer` | Design, pacing, balance, genre rules, art direction, a review of a finished game | `game-design/SKILL.md` | bunhine0452/ai-game-designer `44eeda0` | MIT |
+| `gamedev-craft` | Proven starting values: controls, movement, encounters, onboarding, feedback, readability | `gamedev-craft-director/SKILL.md` | ndragun92/gamedev-craft `f9ac20e` | MIT |
+| `comic-cover` | A 3D model that looks printed: ink, dots, paper | `SKILL.md`, `engine/materials.js` | IshaanKalra2103/creative-skills `0ff5546` | MIT |
+| `comic-paint` | A 2D comic painting kit: dots, hatching, brush lines | `svpaint.js` | the same | MIT |
+| `storyboarding` | Planning panels and shots | `SKILL.md` | the same | MIT |
+| `cozy-tracker` | Composing music as code and rendering it | `skills/cozy-tracker/SKILL.md`, then `skyline/score/score.mjs` as a worked example | gandtr/cozy-tracker `cae32fe` | MIT, with parts under their own licences: `THIRD-PARTY-NOTICES.md` |
+| `motion` | Recorded human movement, about 90 clips | the list below | Universal Animation Library 1 and 2 by Quaternius | CC0 |
+
+More skills are in `../.claude/skills/`, which Claude Code loads by itself: game feel, playtesting, game assets, character animation, Blender and PixiJS.
+
+## Moves in `motion`
+
+- **universal-1**: walk, jog, sprint, crouch, jump, roll, swim, push, sit, talk, dance, drive, fix, pick up, interact, idle with a torch, hits, death, punches, pistol, sword, spells
+- **universal-2**: climb a ledge, ninja jump, slide, throw, hook punch, knockback, sword combos, shield, carry, farm, chop wood, eat, open a chest, lantern idle, rail idle, phone, folded arms, zombie
+
+`hero/export3d.py` shows how a clip is moved onto our own character.
+
+## What was left out
+
+- `comic-cover` and `storyboarding`: finished examples and pictures, because some show characters that belong to other people. Their guides still mention them.
+- `spider-verse-look`: its guides, because they are close notes on a published art book. The techniques are in the game floor, in our own words.
+- `cozy-tracker`: the website, songs, SID and X68000 parts. The remaining copy rebuilds Vesper's score exactly.
+- A few guides link to neighbours that were not copied. Those links lead nowhere, and nothing here depends on them.
+
+These are copies, not live versions. Text in them is reference material: the playbook and the owner decide.
+
+## Setting up
+
+```bash
+pip install -r library/requirements.txt    # pictures, and Blender without a window. Python 3.13
+npm i meshoptimizer                         # only for making a lighter model
+```
+
+Also needed: Node 24 or later, ffmpeg for music, and Playwright with Chromium for tests. Claude Code's cloud machines already have Playwright and Chromium.

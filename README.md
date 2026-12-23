@@ -2,7 +2,7 @@
 
 Small browser games, each better than the last, and what was learned making them.
 
-**Making another one?** Start with [the game floor](.claude/skills/game-floor/SKILL.md): the process, the quality bar, the numbers, the free tools and the mistakes already paid for. Claude Code loads it by itself in this repository. Just say what you want to make, for example: *"Use the game floor. I want a game about…"*
+**Making another one?** Start with [the game floor](.claude/skills/game-floor/SKILL.md): the process, the quality bar, the numbers, the free tools and the mistakes already paid for. The skills, tools and movement files it relies on are stored in [the library](library/README.md), so nothing has to be searched for again. Claude Code loads the playbook by itself. Just say what you want to make, for example: *"Use the game floor. I want a game about…"*
 
 | Folder | What it is |
 |---|---|
@@ -10,6 +10,7 @@ Small browser games, each better than the last, and what was learned making them
 | [`city/`](city/README.md) | Vesper's first level, in 2D |
 | [`lakeside/`](lakeside/README.md) | A quiet 3D scene with a lantern-carrier |
 | `index.html` | The valley before morning, the first game |
+| [`library/`](library/README.md) | Skills, tools and recorded movement for the next game, with licences |
 | [`hero/`](hero/README.md) | How Vesper is modelled, from code |
 | `wanderer/` | An earlier character |
 | [`.claude/skills/`](.claude/skills/README.md) | Skills used, with sources and licences |

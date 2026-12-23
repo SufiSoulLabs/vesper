@@ -8,8 +8,34 @@ description: The starting standard for any new game in this repository - process
 Vesper (`skyline/`) is the floor: the next game starts from here, so the effort of getting this far is never repeated. Reuse what is solved without rediscovering it, and spend the time on what makes the new game different. Read this page first, then the reference you need.
 
 - `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
-- `references/toolbox.md` every skill, repo, tool and free asset: what it was good for, what was skipped, what was refused
+- `references/comic-look.md` how the printed look works
+- `references/toolbox.md` where everything came from: what it was good for, what was skipped, what was refused, and the reading
 - `references/lessons.md` mistakes and bugs, so nobody pays for them twice
+
+## Do not search again
+
+The owner has already paid for the search. The useful skills, tools and movement files are stored in `library/` at the top of this repository.
+
+| You need | Open |
+|---|---|
+| Somewhere to start | `skyline/`, see *Starting from Vesper* below |
+| A 3D game's structure, movement, shaders, worlds | `library/threejs-ops/SKILL.md` |
+| Water, glass, grass, weather, vehicles, a character camera | `library/threejs-skills/` |
+| A 2D game | the `pixijs` skill, and `city/` as an example |
+| Design, genre rules, pacing, balance | `library/game-designer/` |
+| Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
+| A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
+| A printed look | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
+| Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
+| Story pages | `skyline/comic.js`, `library/storyboarding/` |
+| Impact and polish | the `game-feel` skill |
+| Testing | `playtest.js`, `bot.js`, `soundcheck.js`, and the `web-game-playtest` skill |
+
+Search only when the new game needs something none of these cover. Name the gap first, look for that one thing, and store what you use in `library/` with its licence.
+
+## The first conversation
+
+Ask for only three things, together, then begin: **what should it feel like, who is the player, and which few games or films do you love?** Suggest answers if the owner is unsure. Everything else has a default in this playbook.
 
 ## Seven beliefs
 
@@ -26,7 +52,7 @@ Vesper (`skyline/`) is the floor: the next game starts from here, so the effort 
 Each step ends with something the owner can play or see. Do not start the next while this one is weak.
 
 1. **Aim.** Verb, feeling, hero, and the one moment people will describe to a friend. Ask for three to five games, films or clips they love.
-2. **Search.** Look for current skills, repos and articles before building, even if the toolbox looks complete. Check each licence. Copy what you will use into the project and record it.
+2. **Gather.** Take what the game needs from the table above. Most of it is one read away.
 3. **Grey boxes.** Only movement and camera. If it is not a thrill in 30 seconds, change the idea.
 4. **Hero.** Silhouette, face, costume, then motion. Judge the face in close-up *and* tiny.
 5. **Look.** Write four or five rules (see craft), then apply them to everything.

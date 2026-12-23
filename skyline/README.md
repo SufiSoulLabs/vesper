@@ -6,7 +6,7 @@ Meridian Power took the light out of Ninth Street. Run, climb, glide and ride ca
 - `job.js` the mission: three drones (Lantern shoots, Shutter is armoured in front, Moth dives), the Collector, being hit, the choice and both endings. Every number that decides whether a fight is fair is in `F`, at the top.
 - `comic.js` the story pages: opening, the Collector, both endings. Each panel is a live shot of the game, and its shots and words are in `pages`.
 - `bolt.js` Vesper's lightning, redrawn fourteen times a second. `people.js` the neighbours on the lamp roof.
-- `score/` the music: `score.mjs` holds every note, the MP3 files are what the game plays. Rebuild with `node score.mjs COZY_TRACKER_FOLDER OUT_FOLDER`, then copy the MP3 files here. The loop lengths it prints go in `LEN` in `sound.js`.
+- `score/` the music: `score.mjs` holds every note, the MP3 files are what the game plays. Rebuild with `node score.mjs ../../library/cozy-tracker OUT_FOLDER`, then copy the MP3 files here. The loop lengths it prints go in `LEN` in `sound.js`.
 - `hero-lite.js` a lighter index list for Vesper's outline, dash copies and phones, made by `lite.mjs`.
 - `world.js` the city and the sparks. `look.js` the light, shadows, rooms behind windows and the printed-comic finish. `cape.js` the cloth. `sound.js` plays the score in layers and makes every other sound as it happens.
 - `hero.js` Vesper as a skinned 3D model with eighteen moves, from `../hero/export3d.py`. Rebuild with `pack.sh`. The person is built in `../hero`: `human.py` shapes the body, `vesper3.py` cuts the costume, hair and eyes, `face3.py` draws the face. `studio.html` shows Vesper on a turntable, up close (`#close`), or any moves as a strip (`#moves=sprint,roll`).
