@@ -5,7 +5,9 @@ description: The starting standard for any new game in this repository - process
 
 # The game floor
 
-Vesper (`skyline/`) is the floor: the next game starts from here, so the effort of getting this far is never repeated. Reuse what is solved without rediscovering it, and spend the time on what makes the new game different. Read this page first, then the reference you need.
+**The next game is a new game, not another Vesper.** The owner wants to keep the learning, not the hero, the city, the story, the comic look or the genre. What carries over is knowledge: which skills and tools help, what works, and which mistakes to skip. Vesper (`skyline/`) is only the worked example it came from.
+
+So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where a page here describes Vesper's choice, take the reason and not the choice. Read this page first, then the reference you need.
 
 - `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
 - `references/comic-look.md` how the printed look works
@@ -18,14 +20,14 @@ The owner has already paid for the search. The useful skills, tools and movement
 
 | You need | Open |
 |---|---|
-| Somewhere to start | `skyline/`, see *Starting from Vesper* below |
+| One solved part, such as touch controls | `skyline/`, see *Borrowing code from Vesper* below |
 | A 3D game's structure, movement, shaders, worlds | `library/threejs-ops/SKILL.md` |
 | Water, glass, grass, weather, vehicles, a character camera | `library/threejs-skills/` |
 | A 2D game | the `pixijs` skill, and `city/` as an example |
 | Design, genre rules, pacing, balance | `library/game-designer/` |
 | Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
-| A printed look | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
+| A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
 | Story pages | `skyline/comic.js`, `library/storyboarding/` |
 | Impact and polish | the `game-feel` skill |
@@ -63,9 +65,9 @@ Each step ends with something the owner can play or see. Do not start the next w
 
 When the owner says "better", name the weakest part of the game out loud and rebuild that. Do not add a little to everything.
 
-## Starting from Vesper
+## Borrowing code from Vesper
 
-Copy `skyline/` to a new folder. Keep the machinery, replace the soul: a new game should not look like Vesper with other colours.
+Optional. Start the new game in its own empty folder. If it happens to need something Vesper already solved, such as touch controls or music in layers, lift that one part and restyle it. Do not copy the whole folder, and do not offer a sequel or a reskin.
 
 | File | Reuse | Replace |
 |---|---|---|

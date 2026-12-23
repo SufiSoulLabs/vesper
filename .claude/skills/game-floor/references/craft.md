@@ -1,5 +1,7 @@
 # Craft, with numbers
 
+These are examples from one game, a fast 3D superhero game in a comic style. Use the reasons everywhere and the numbers only where the new game is similar.
+
 The numbers are where Vesper ended up, tuned by tests and reading, not yet by many players. Treat them as starting points. Live values: `T` in `skyline/game.js`, `F` in `skyline/job.js`. When tuning, double or halve a value first; ten per cent teaches nothing.
 
 ## Look
