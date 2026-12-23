@@ -81,6 +81,7 @@ Optional. Start the new game in its own empty folder. If it happens to need some
 | `comic.js` | live panels rendered from the game | shots, words, page design |
 | `sound.js` | layers that change on the bar, ducking, fallback tune | score, sounds |
 | `job.js` | stages, warnings before attacks, choice, restart | the mission, the numbers in `F` |
+| `street.js` | vehicles, lamps, light on the ground, traffic that keeps the rules | the designs and colours |
 | `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
 | `cape.js`, `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
 | `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
@@ -112,6 +113,7 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 - [ ] Every attack that can hurt gives a warning you can see.
 - [ ] Peaks have rests between them.
 - [ ] Both sides of the choice tempt, and the world shows which one was taken.
+- [ ] Every place the player can reach has been photographed up close, and nothing in it looks borrowed.
 - [ ] The weakest view has a near, a middle and a far, and one subject (`library/aesthetic/`).
 - [ ] No text covers text, nothing is said twice, and no screen would suit another game (`library/anti-slop/`).
 - [ ] Titles and endings belong to the game's world. Nothing looks like a landing page.

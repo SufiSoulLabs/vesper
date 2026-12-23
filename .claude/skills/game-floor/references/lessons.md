@@ -49,6 +49,16 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **One balloon at a time.** The nearest person speaks, and the caption steps out of the way.
 - **Additive light on a bright floor turns white.** Mix towards the colour instead, and leave the alpha channel alone if it carries the glow.
 
+## About borrowed things, and the street
+
+- **The owner said "the car etc aren't rendering well", and it was three faults, not one.** Stock models that never got the style, lamps that were never lit, and a road painted half a block off, under the houses. When one thing looks wrong, stand next to it and look at everything around it.
+- **A recoloured stock model still looks borrowed.** Everything that stays on screen is drawn by the same hand: flat faces, one light, ink in the gaps, a hard streak on the glass.
+- **At night a vehicle is its lights.** Headlamps, tail lamps, lit bus windows and the light they lay on the road do more than any detail on the body. A dark patch under it keeps it on the ground.
+- **Photograph every place the player can stand**, not only the places the tests go. All the pictures were taken on roofs, so the street stayed wrong through many versions.
+- **Simulate anything that moves by itself.** Minutes of traffic can be checked in seconds without a picture. It found cars that ran red lights, because they decided again on every frame. Decide once and keep to it.
+- **Let a moving world run for ten hidden seconds** before the player arrives.
+- When a generator loses a feature, keep using up its random numbers, or every place after it moves.
+
 ## About speed
 
 - **Count triangles as well as draw calls.** 65 calls looked healthy while 562,000 triangles went by in every frame, whatever the view. Record each draw's size and sort the list; the waste is in the first five lines.

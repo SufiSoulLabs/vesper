@@ -45,7 +45,7 @@ Listed with sources and licences in `../../README.md`. How much each helped:
 |---|---|---|
 | Recorded human moves | [Quaternius](https://quaternius.com), Universal Animation Library 1 and 2 | CC0 |
 | Human anatomy, face shapes, skin weights | [MakeHuman](https://www.makehumancommunity.org), packaged in "anny" by Naver | CC0 |
-| City props; adventurers | [City Builder Bits](https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0) `6397691` and [Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) `672074b`, by [Kay Lousberg](https://kaylousberg.com) | CC0 |
+| City props; adventurers | [City Builder Bits](https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0) `6397691` and [Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) `672074b`, by [Kay Lousberg](https://kaylousberg.com). Good for a first draft; Vesper outgrew the city set and draws its own street now | CC0 |
 | Fonts | Big Shoulders Display and Barlow, `@fontsource` on npm | see `skyline/fonts-LICENSE.txt` |
 
 ## Opened, not used in the current game
