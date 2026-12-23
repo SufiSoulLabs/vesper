@@ -1,0 +1,72 @@
+// All sound is made here as it plays: a driving bass line that opens up in a fight, and the noises of light.
+const Sound = (() => {
+  let ac, master, music, sfx, filt, noise, on = true, next = 0, step = 0, heat = 0, mood = '', soft;
+  const hz = n => 440 * 2 ** ((n - 69) / 12), beat = 60 / 118 / 4;
+  function start() {
+    if (ac) return ac.resume();
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    ac = new A(); master = ac.createGain(); master.gain.value = on ? .55 : 0;
+    const comp = ac.createDynamicsCompressor(); master.connect(comp).connect(ac.destination);
+    music = ac.createGain(); music.gain.value = .5; music.connect(master); sfx = ac.createGain(); sfx.gain.value = .8; sfx.connect(master);
+    filt = ac.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 300; filt.Q.value = 7; filt.connect(music);
+    soft = ac.createBiquadFilter(); soft.frequency.value = 2600; soft.connect(music);
+    noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    next = ac.currentTime + .1; setInterval(tick, 60);
+    document.addEventListener('visibilitychange', () => document.hidden ? ac.suspend() : ac.resume());
+  }
+  function tone(t, f, len, type, vol, out, to) {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0008, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + .02);
+  }
+  function hiss(t, len, vol, f, type, out, to) {
+    const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; b.type = type; b.frequency.setValueAtTime(f, t); if (to) b.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0008, t + len); s.connect(b).connect(g).connect(out); s.start(t, Math.random()); s.stop(t + len);
+  }
+  // One tune: a climb of four notes (1 - 2 - 3 - 5, somebody taking off) over D minor chords that never quite land (i - VI - III - VII).
+  // A fight adds a second layer to the same bars. The end turns it to D major, or drops its second note a half step.
+  const CH = [[38, 62, 65, 69], [34, 62, 65, 70], [41, 60, 65, 69], [36, 60, 64, 67]], E = { give: [[38, 62, 66, 69], [43, 62, 67, 71], [47, 62, 66, 71], [45, 61, 64, 69]], keep: [[38, 62, 65, 69], [39, 63, 67, 70], [38, 62, 65, 69], [39, 63, 67, 70]] };
+  const TUNE = { 64: [74, 2], 66: [76, 2], 68: [77, 2], 70: [81, 8], 80: [79, 4], 84: [77, 4], 88: [74, 7], 96: [86, 2], 98: [88, 2], 100: [89, 2], 102: [93, 8], 112: [91, 6], 118: [88, 4], 122: [84, 5] };
+  const END = { give: { 0: 74, 3: 76, 6: 78, 10: 81, 16: 83, 22: 81, 26: 78, 32: 74, 35: 76, 38: 78, 42: 81, 48: 88, 56: 86 }, keep: { 0: 74, 3: 75, 6: 77, 10: 81, 32: 74, 35: 75, 38: 77, 42: 81, 48: 75, 56: 74 } };
+  const pad = (t, notes, len, vol) => { for (const n of notes) for (const c of [-9, 9]) { const o = ac.createOscillator(), g = ac.createGain(), b = ac.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = hz(n - 12); o.detune.value = c; b.frequency.value = 900 + heat * 700; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + len * .3); g.gain.linearRampToValueAtTime(0, t + len * 1.15); o.connect(b).connect(g).connect(music); o.start(t); o.stop(t + len * 1.2); } };
+  const lead = (t, n, len, vol) => { for (const [k, v] of [[0, 1], [.38, .35], [.76, .14]]) { tone(t + k, hz(n), len + .12, 'square', vol * v * .5, soft); tone(t + k, hz(n) * 1.004, len + .12, 'sawtooth', vol * v * .5, soft); } };   // two echoes
+  function tick() {
+    if (ac.state !== 'running') return;
+    if (next < ac.currentTime - .3) next = ac.currentTime + .05;
+    while (next < ac.currentTime + .18) {
+      const t = next, s = step % 16;
+      if (mood) {
+        const len = 60 / (mood === 'give' ? 84 : 62) / 4, q = step % 64, c = E[mood][q >> 4]; if (s === 0) { pad(t, c.slice(1), len * 16, .035); tone(t, hz(c[0]), len * 15, 'triangle', .22, music); }
+        const n = END[mood][q]; if (n) { tone(t, hz(n), 1.9, 'sine', .17, music); tone(t, hz(n) * 3.5, .3, 'sine', .03, music); } next += len; step++; continue;
+      }
+      const q = step % 128, c = CH[(q >> 4) % 4], hot = heat > .4;
+      filt.frequency.setTargetAtTime(330 + heat * 1300 + 140 * Math.sin(step / 21), t, .12);
+      const b = { 0: 0, 2: 0, 3: 0, 6: 12, 8: 0, 10: 0, 11: 0, 14: 12 }[s]; if (b !== undefined) tone(t, hz(c[0] + b), .17, 'sawtooth', s ? .26 : .36, filt);
+      if ([0, 7, 10].includes(s) || (hot && s % 4 === 0)) tone(t, 150, .19, 'sine', s === 7 ? .4 : .7, music, 42);
+      if (s % 8 === 4 || (hot && q % 64 > 60)) { hiss(t, .15, .26, 1900, 'bandpass', music); tone(t, 210, .08, 'triangle', .14, music, 140); }
+      if (s % 4 === 2) hiss(t, .045, .1, 8000, 'highpass', music); else if (hot) hiss(t, .025, .05, 9000, 'highpass', music);
+      if (s === 0) pad(t, c.slice(1), beat * 16, .026);
+      if ([0, 3, 6, 8, 11, 14].includes(s)) tone(t, hz(c[1 + step % 3] + (s === 14 ? 12 : 0)), .24, 'triangle', .075, music);
+      if (hot) tone(t, hz(c[1 + step % 3] + (s > 7 ? 12 : 0)), .09, 'square', .03, music);
+      const n = TUNE[q]; if (n) lead(t, n[0], n[1] * beat, .13);
+      next += beat; step++;
+    }
+  }
+  const p = () => .94 + Math.random() * .12;
+  const cues = {
+    jump: t => { tone(t, 210 * p(), .14, 'triangle', .22, sfx, 430); hiss(t, .1, .08, 900, 'bandpass', sfx); },
+    land: t => { tone(t, 95 * p(), .13, 'sine', .4, sfx, 45); hiss(t, .09, .16, 500, 'lowpass', sfx); },
+    step: t => hiss(t, .035, .06, 700 * p(), 'bandpass', sfx),
+    blast: t => { hiss(t, .3, .42, 4200, 'bandpass', sfx, 300); tone(t, 880 * p(), .22, 'sawtooth', .2, sfx, 90); tone(t, 1700 * p(), .06, 'square', .09, sfx, 500); },
+    empty: t => tone(t, 150, .1, 'square', .08, sfx, 110),
+    drain: t => { tone(t, 160, .75, 'sine', .3, sfx, 960); tone(t, 242, .75, 'triangle', .15, sfx, 1450); hiss(t, .7, .1, 400, 'bandpass', sfx, 4000); },
+    dark: t => { tone(t, 120, .5, 'sawtooth', .16, sfx, 40); hiss(t, .06, .3, 2500, 'highpass', sfx); },
+    hit: t => { hiss(t, .1, .3, 1800, 'bandpass', sfx); tone(t, 320 * p(), .1, 'square', .1, sfx, 120); },
+    boom: t => { hiss(t, .6, .55, 900, 'lowpass', sfx, 80); tone(t, 110, .5, 'sine', .55, sfx, 30); },
+    hurt: t => { tone(t, 300, .25, 'sawtooth', .22, sfx, 80); hiss(t, .15, .25, 900, 'bandpass', sfx); },
+    aim: t => tone(t, 620, .16, 'square', .045, sfx, 900),
+    give: t => [50, 57, 62, 66, 69, 74].forEach((n, i) => tone(t + i * .11, hz(n + 12), 1.5, 'triangle', .16, sfx)),
+    keep: t => [50, 49, 45, 38].forEach((n, i) => tone(t + i * .16, hz(n), 1.4, 'sawtooth', .13, sfx)),
+  };
+  return { start, play: n => { if (ac && ac.state === 'running') cues[n](ac.currentTime + .005); }, heat: v => { heat += (v - heat) * .02; }, mood: v => { mood = v; step = 0; heat = 0; if (ac) next = Math.max(next, ac.currentTime + (v ? .9 : .1)); },
+    toggle() { on = !on; if (master) master.gain.setTargetAtTime(on ? .55 : 0, ac.currentTime, .03); return on; }, state: () => ac ? ac.state : 'none' };
+})();

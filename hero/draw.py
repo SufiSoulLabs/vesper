@@ -39,7 +39,7 @@ def ids(c):
     return old
 
 
-def draw(c, frame, size, face="idle", turns=None, line=1.0, **view):
+def draw(c, frame, size, face="idle", turns=None, line=1.0, rim=None, **view):
     """RGBA picture and a mask of everything that shines."""
     k = 2
     c.view(size=size * k, **view)
@@ -69,10 +69,18 @@ def draw(c, frame, size, face="idle", turns=None, line=1.0, **view):
     outer = solid.filter(ImageFilter.MaxFilter(2 * max(1, round(3.6 * unit)) + 1))
     im = Image.new("RGBA", solid.size, INK + (0,))
     im.paste(Image.new("RGBA", solid.size, INK + (255,)), (0, 0), outer)
+    if rim:                                                            # low sun from the front: an edge of light, just inside the ink
+        w = max(2, round(8.5 * unit))
+        on = part[..., 3] > 128
+        far = np.zeros_like(on)
+        far[int(w * .55):, :-w] = on[:-int(w * .55), w:]
+        edge = on & ~far & ~e
+        col = col.copy()
+        col[edge, :3] = (col[edge, :3] * .18 + np.array(rim) * .82).astype(np.uint8)
     pic = Image.fromarray(col)
     im.alpha_composite(pic)
     im.paste(Image.new("RGBA", solid.size, INK + (255,)), (0, 0), inner)
-    names = ("light", "hot", "line")
+    names = [n for n in ("light", "hot", "line", "glass", "flame") if n in c.mats]
     glow = np.zeros(solid.size[::-1], bool)
     for n in names:
         for key in ("color", "shade", "rim"):

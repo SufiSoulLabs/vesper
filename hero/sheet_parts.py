@@ -24,13 +24,13 @@ for side, tint in (("give", (255, 170, 70)), ("keep", (170, 90, 255))):
         c.animate(n, {0: k, 24: k}, 24, True)
     c.use("stand")
     calm = POSES["stand"][2]
-    put(c, f"{side}_stand", tint, 0, 1000, "idle" if side == "give" else "skeptical", calm, azimuth=-30, elevation=2, scale=1.32, at=(0, 0, .57))
+    put(c, f"{side}_stand", tint, 0, 1000, "idle" if side == "give" else "skeptical", calm, azimuth=-30, elevation=2, rim=(255, 150, 120) if side == "give" else (190, 130, 255), scale=1.38, at=(0, 0, .60))
     if side == "keep":
         break
     for n, az in (("front", 0), ("side", -90), ("back", 180)):
-        put(c, n, tint, 0, 800, "idle", calm, azimuth=az, elevation=2, scale=1.32, at=(0, 0, .57))
+        put(c, n, tint, 0, 800, "idle", calm, azimuth=az, elevation=2, rim=(255, 150, 120) if side == "give" else (190, 130, 255), scale=1.38, at=(0, 0, .60))
     for f in V.FACES:
-        put(c, f"face_{f}", tint, 0, 520, f, calm, line=.75, azimuth=-14, elevation=0, scale=.36, at=(.005, 0, .985))
+        put(c, f"face_{f}", tint, 0, 520, f, calm, line=.75, azimuth=-14, elevation=0, scale=.33, at=(.005, 0, 1.012))
     for n, az, s, z in (("blast", -62, 1.55, .52), ("land", -52, 1.45, .42), ("leap", -62, 1.55, .70)):
         c.use(n)
-        put(c, n, tint, 0, 1500 if n == "blast" else 800, POSES[n][1], POSES[n][2], azimuth=az, elevation=2, scale=s, at=(0, 0, z))
+        put(c, n, tint, 0, 1500 if n == "blast" else 800, POSES[n][1], POSES[n][2], azimuth=az, elevation=2, rim=(255, 150, 120), scale=s, at=(0, 0, z))

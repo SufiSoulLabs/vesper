@@ -292,7 +292,7 @@ def build(faces, pixel=False, side="give"):
         c.ball(f"boot{s}:toe", (.060, sign * .055, .026), (.040, .027, .020), "boot", f"{s}_Foot", n=26)
         c.ball(f"sole{s}:sole", (.034, sign * .054, .008), (.070, .031, .010), "line", f"{s}_Foot", n=30)
 
-    c.proportions(legs=1.34, wide=.034)
-    c.scale_head(.86, pivot=(0, 0, .845))
+    c.proportions(legs=1.46, wide=.042)
+    c.scale_head(.755, pivot=(0, 0, .845))
     c.wear()
     return c

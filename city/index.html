@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Vesper</title>
+<meta name="claude:search" content="Vesper is a side-scrolling superhero game across city rooftops at sunset. You run, jump, glide, ride glowing cables and blast flying Wardens, taking light from street lamps as fuel, then choose who gets the last of it. Comic ink art, neon signs, keyboard or touch. Browser platformer, action game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:Display;src:url(display.woff2)}@font-face{font-family:Body;src:url(text.woff2)}
+:root{--ink:#0d0b1e;--paper:#fff4e0;--sun:#ffd75e;--coral:#ff5b3a;--violet:#c89bff}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:600 17px/1.35 Body,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+#hud{position:fixed;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));display:flex;gap:10px;align-items:center;pointer-events:none}
+#hud svg{width:38px;height:38px;filter:drop-shadow(0 0 8px var(--sun))}
+#bar{width:min(44vw,240px);height:18px;border:3px solid var(--ink);background:#0d0b1eb0;transform:skewX(-18deg);overflow:hidden}
+#fill{height:100%;width:100%;background:linear-gradient(90deg,#ff9d3f,#ffe08a);transform-origin:left}
+.keep #fill{background:linear-gradient(90deg,#7a35d6,#e9c8ff)}.low #bar{animation:low .5s infinite alternate}@keyframes low{to{border-color:var(--coral)}}
+#mute{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));min-width:44px;height:44px;padding:0 10px;font-size:15px;text-shadow:0 1px 4px var(--ink)}
+#say{position:fixed;left:50%;top:92px;transform:translateX(-50%);max-width:min(88vw,520px);text-align:center;font:900 clamp(24px,6.4vw,38px)/1.05 Display;text-shadow:0 0 14px var(--ink),0 3px 0 var(--ink);opacity:0;transition:opacity .25s;pointer-events:none}
+#say.on{opacity:1}
+#pad{position:fixed;inset:auto 0 0 0;height:196px;pointer-events:none;padding-bottom:env(safe-area-inset-bottom)}
+#pad button{position:absolute;pointer-events:auto;touch-action:none;width:74px;height:74px;border-radius:50%;background:#0d0b1ea8;border:3px solid #fff4e055;display:grid;place-items:center;font:900 17px/1 Display}
+#pad button.on{background:#fff4e0;color:var(--ink)}#pad svg{width:34px;height:34px;fill:currentColor}
+#L{left:16px;bottom:30px}#R{left:104px;bottom:30px}#J{right:16px;bottom:22px;width:88px!important;height:88px!important}#B{right:112px;bottom:22px;color:var(--sun)}#D{right:58px;bottom:118px;color:var(--ink);background:var(--sun)!important;border-color:var(--ink)!important}
+@media(hover:hover) and (pointer:fine){#pad{display:none}}
+.card{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px max(24px,6vw) max(34px,env(safe-area-inset-bottom));background:linear-gradient(#0d0b1e00 35%,#0d0b1ee6 78%)}
+.card h1{font:900 min(clamp(92px,27vw,230px),38vh)/.8 Display;letter-spacing:-.02em}.card h2{font:900 clamp(38px,9.4vw,68px)/.95 Display;max-width:13em}
+.card p{max-width:34em;margin-top:14px;font-size:18px}
+.go{align-self:flex-start;margin-top:20px;background:var(--coral);color:var(--ink);font:900 27px/1 Display;padding:17px 28px 16px;transform:skewX(-8deg)}
+.keys{opacity:.85;font-size:15px!important}
+#pick div{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:18px;max-width:900px}
+#pick button{text-align:left;padding:14px 18px;background:var(--paper);color:var(--ink);min-height:64px}#pick button b{display:block;font:900 27px/1 Display}#pick button:last-child{background:#2a1152;color:var(--violet)}
+#end ul{list-style:none;padding:0;margin-top:12px;max-width:34em}#end li{padding:7px 0;border-top:1px solid #fff4e040}
+#fade{position:fixed;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .18s}
+@media(max-height:480px){.card{padding-top:12px;padding-bottom:16px}.card h2{font-size:36px}.card p{margin-top:8px;font-size:16px}#pick div{margin-top:10px}#pick button{padding:9px 14px}#end ul{margin-top:6px}#end li{padding:3px 0}.go{margin-top:12px;padding:13px 24px}#say{top:62px}}
+</style></head><body>
+<div id="hud" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd75e"/><circle cx="25" cy="16" r="14" fill="#0d0b1e"/></svg><div id="bar" role="meter" aria-label="Light" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div></div>
+<button id="mute" hidden>Sound on</button><div id="say" role="status"></div>
+<div id="pad" hidden><button id="L" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M16 3v18L4 12z"/></svg></button><button id="R" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M8 3v18l12-9z"/></svg></button><button id="D" aria-label="Drain the lamp" hidden>TAKE<br>LIGHT</button><button id="B">BLAST</button><button id="J">JUMP</button></div>
+<div id="fade"></div>
+<section class="card" id="intro"><h1>VESPER</h1><p>You drink the city’s light and turn it into power. Somebody was using that light.</p><button class="go" id="go" disabled>LOADING</button><p class="keys" id="keys"></p></section>
+<section class="card" id="pick" hidden><h2>Enough light for one.</h2><p>The hospital is dark. So is the street where forty families live. The city is watching your hands.</p><div><button data-c="hospital"><b>THE HOSPITAL</b>The street waits for morning.</button><button data-c="homes"><b>THE FAMILIES</b>The hospital has to cope.</button><button data-c="keep"><b>KEEP IT</b>There are more Wardens coming.</button></div></section>
+<section class="card" id="end" hidden><h2 id="et"></h2><p id="ep"></p><ul id="el"></ul><button class="go" id="again">RUN IT AGAIN</button></section>
+<script src="pixi.min.js"></script><script src="unsafe-eval.min.js"></script><script src="sound.js"></script><script src="moves.js"></script><script src="town.js"></script><script src="game.js"></script>
+</body></html>

@@ -1,6 +1,6 @@
 # Skills for the game
 
-Copied from public projects. Each folder keeps its own licence. None of the scripts have been run yet.
+Copied from public projects. Each folder keeps its own licence. The character pipeline's scripts have been run to make Vesper; most of the others have not.
 
 | Skill | Used for | Source | Licence |
 |---|---|---|---|
