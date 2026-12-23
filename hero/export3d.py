@@ -1,4 +1,4 @@
-"""Vesper as a live 3D character: python export3d.py give|keep OUT.glb
+"""Vesper as a live 3D character: python export3d.py give|keep OUT.glb LIBRARY1.glb LIBRARY2.glb
 
 Everything becomes two skinned meshes: "body", with its colours in the vertices (alpha 0 = this part shines), and "face", with a drawing.
 """
@@ -39,6 +39,100 @@ k = POSES["stand"][0]
 c.animate("idle", {0: k, 24: {**k, "hip": (0, .010, -.012), "curl": 3, "head": (6, 2, -3)}, 48: k}, 48, True)
 for n, key in P.items():
     c.animate(n, {0: key, 12: {**key, "curl": key.get("curl", 0) + 2}, 24: key}, 24, True)
+
+# ---- recorded moves: Universal Animation Library 1 and 2 by Quaternius (CC0), turned onto Vesper's own skeleton
+import math  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
+LIBS = [Path(p) for p in sys.argv[3:5]]
+WANT = {"sprint": "Sprint_Loop", "jog": "Jog_Fwd_Loop", "rest": "Idle_Loop", "leap": "NinjaJump_Start", "air": "NinjaJump_Idle_Loop", "touch": "NinjaJump_Land", "roll": "Roll", "slide": "Slide_Loop"}
+OURS = ["Hip", "Spine1", "Spine2", "Neck", "Head"] + [f"{s}_{b}" for s in "LR" for b in ("Clavicle", "Upperarm", "Forearm", "Hand", "Thigh", "Calf", "Foot")]
+MAPS = [dict(zip(OURS, ["DEF-hips", "DEF-spine.001", "DEF-spine.003", "DEF-neck", "DEF-head"] + [f"DEF-{b}.{s}" for s in "LR" for b in ("shoulder", "upper_arm", "forearm", "hand", "thigh", "shin", "foot")])),
+        dict(zip(OURS, ["pelvis", "spine_01", "spine_03", "neck_01", "Head"] + [f"{b}_{s}" for s in "lr" for b in ("clavicle", "upperarm", "lowerarm", "hand", "thigh", "calf", "foot")]))]
+NEXT = {f"{s}_{a}": f"{s}_{b}" for s in "LR" for a, b in (("Upperarm", "Forearm"), ("Forearm", "Hand"), ("Thigh", "Calf"), ("Calf", "Foot"))}
+FACE = Matrix.Rotation(math.radians(90), 4, "Z")                      # the library faces -Y, Vesper faces +X
+
+
+def record(lib, names):
+    kept = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(LIBS[lib]))
+    rig = next(o for o in bpy.data.objects if o not in kept and o.type == "ARMATURE")
+    names_of = MAPS[lib]
+    acts = {a.name.split(".")[0]: a for a in bpy.data.actions}
+
+    def look():
+        bpy.context.view_layer.update()
+        return {k: FACE @ rig.matrix_world @ rig.pose.bones[v].matrix for k, v in names_of.items()}
+
+    def use(act, f):
+        rig.animation_data_create()
+        rig.animation_data.action = act
+        if getattr(act, "slots", None):
+            rig.animation_data.action_slot = act.slots[0]
+        bpy.context.scene.frame_set(int(f), subframe=f % 1)
+        return look()
+
+    ref = use(acts["A_TPose"], 0)
+    legs = c.joint("L_Thigh").z / ref["L_Thigh"].translation.z
+    fit = {}
+    for b in OURS:                                                   # first turn our resting bone to lie along theirs
+        mine = c.rest[b].to_3x3()
+        if b in NEXT:
+            ours, theirs = c.joint(NEXT[b]) - c.joint(b), ref[NEXT[b]].translation - ref[b].translation
+            mine = ours.rotation_difference(theirs).to_matrix() @ mine
+        elif b.endswith("Hand"):
+            p = b.replace("Hand", "Forearm")
+            ours, theirs = c.joint(b) - c.joint(p), ref[b].translation - ref[p].translation
+            mine = ours.rotation_difference(theirs).to_matrix() @ mine
+        fit[b] = mine
+    fps = bpy.context.scene.render.fps
+    for ours_name, theirs_name in names.items():
+        act = acts[theirs_name]
+        a, z = act.frame_range
+        count = max(2, round((z - a) / fps * 24))
+        frames = []
+        for i in range(count + 1):
+            now, m = use(act, a + (z - a) * i / count), {}
+            for b in c.order:
+                p = c.parent[b]
+                local = c.rest[p].inverted() @ c.rest[b] if p else c.rest[b]
+                at = (m[p] @ local) if p else c.rest[b].copy()
+                if b in fit:
+                    turn = (now[b].to_3x3() @ ref[b].to_3x3().inverted()).to_4x4() @ fit[b].to_4x4()
+                    where = at.translation
+                    if b == "Hip":
+                        move = (now[b].translation - ref[b].translation) * legs
+                        where = c.rest[b].translation + Vector((0, 0, move.z))
+                    m[b] = Matrix.Translation(where) @ turn
+                else:
+                    m[b] = at
+            frames.append(m)
+        made = bpy.data.actions.new(ours_name)
+        made.use_fake_user = True
+        c.arm.animation_data_create()
+        c.arm.animation_data.action = made
+        prev = {}
+        for f, m in enumerate(frames):
+            for b in c.order:
+                p, pb = c.parent[b], c.arm.pose.bones[b]
+                local = c.rest[p].inverted() @ c.rest[b] if p else c.rest[b]
+                loc, q, _ = (local.inverted() @ (m[p].inverted() @ m[b] if p else m[b])).decompose()
+                if b in prev and prev[b].dot(q) < 0:
+                    q.negate()
+                prev[b] = q
+                pb.rotation_mode, pb.rotation_quaternion, pb.location = "QUATERNION", q, loc
+                pb.keyframe_insert("rotation_quaternion", frame=f)
+                pb.keyframe_insert("location", frame=f)
+    for o in set(bpy.data.objects) - kept:
+        bpy.data.objects.remove(o, do_unlink=True)
+    for a in acts.values():
+        if a.name not in WANT and a.name not in P and a.name not in ("run", "idle"):
+            bpy.data.actions.remove(a)
+
+
+OWN = set(a.name for a in bpy.data.actions)
+if LIBS:
+    record(0, {k: v for k, v in WANT.items() if v in ("Sprint_Loop", "Jog_Fwd_Loop", "Idle_Loop", "Roll")})
+    record(1, {k: v for k, v in WANT.items() if v.startswith(("Ninja", "Slide"))})
 
 SHINE = ("light", "hot", "line")
 meshes = [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_render]
@@ -87,7 +181,7 @@ for objs, name, mat in ((body, "body", plain("body")), (face, "face", plain("fac
         o.data.color_attributes.active_color_index = 0
 bpy.ops.object.select_all(action="DESELECT")
 for o in bpy.data.objects:
-    if o.type in ("MESH", "ARMATURE"):
+    if o.type == "ARMATURE" or o.name in ("body", "face"):
         o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out), export_format="GLB", use_selection=True, export_animations=True, export_animation_mode="ACTIONS", export_vertex_color="ACTIVE",
                           export_image_format="NONE", export_optimize_animation_size=True, export_force_sampling=True, export_yup=True)

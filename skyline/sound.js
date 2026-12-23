@@ -63,10 +63,14 @@ window.Sound = (() => {
     hit: t => { hiss(t, .1, .3, 1800, 'bandpass', sfx); tone(t, 320 * p(), .1, 'square', .1, sfx, 120); },
     boom: t => { hiss(t, .6, .55, 900, 'lowpass', sfx, 80); tone(t, 110, .5, 'sine', .55, sfx, 30); },
     hurt: t => { tone(t, 300, .25, 'sawtooth', .22, sfx, 80); hiss(t, .15, .25, 900, 'bandpass', sfx); },
+    dash: t => { hiss(t, .26, .34, 900, 'bandpass', sfx, 5200); tone(t, 520 * p(), .2, 'sawtooth', .1, sfx, 1400); tone(t, 95, .16, 'sine', .4, sfx, 50); },
+    roll: t => { hiss(t, .32, .26, 420, 'lowpass', sfx, 1500); tone(t, 120, .2, 'sine', .4, sfx, 48); },
+    spring: t => { tone(t, 180, .3, 'triangle', .3, sfx, 760); tone(t + .03, 360, .3, 'sine', .16, sfx, 1520); hiss(t, .2, .16, 1400, 'bandpass', sfx, 5000); },
     aim: t => tone(t, 620, .16, 'square', .045, sfx, 900),
     give: t => [50, 57, 62, 66, 69, 74].forEach((n, i) => tone(t + i * .11, hz(n + 12), 1.5, 'triangle', .16, sfx)),
     keep: t => [50, 49, 45, 38].forEach((n, i) => tone(t + i * .16, hz(n), 1.4, 'sawtooth', .13, sfx)),
   };
-  return { start, play: n => { if (ac && ac.state === 'running') cues[n](ac.currentTime + .005); }, heat: v => { heat += (v - heat) * .02; }, wind: v => { if (!ac) return; if (!s0) { s0 = ac.createBufferSource(); s0.buffer = noise; s0.loop = true; wf = ac.createBiquadFilter(); wf.type = 'bandpass'; wf.Q.value = .8; wg = ac.createGain(); wg.gain.value = 0; s0.connect(wf).connect(wg).connect(sfx); s0.start(); } wg.gain.setTargetAtTime(v * .5, ac.currentTime, .12); wf.frequency.setTargetAtTime(260 + v * 1500, ac.currentTime, .12); }, mood: v => { mood = v; step = 0; heat = 0; if (ac) next = Math.max(next, ac.currentTime + (v ? .9 : .1)); },
+  const note = n => { if (!ac || ac.state !== 'running') return; const k = [0, 3, 5, 7, 10], m = 74 + k[(n - 1) % 5] + 12 * Math.min(2, (n - 1) / 5 | 0), t = ac.currentTime + .005; tone(t, hz(m), .7, 'triangle', .22, sfx); tone(t, hz(m + 12), .4, 'sine', .1, sfx); tone(t + .07, hz(m + 7), .6, 'triangle', .12, sfx); };   // sparks caught in a row climb a scale
+  return { note, start, play: n => { if (ac && ac.state === 'running') cues[n](ac.currentTime + .005); }, heat: v => { heat += (v - heat) * .02; }, wind: v => { if (!ac) return; if (!s0) { s0 = ac.createBufferSource(); s0.buffer = noise; s0.loop = true; wf = ac.createBiquadFilter(); wf.type = 'bandpass'; wf.Q.value = .8; wg = ac.createGain(); wg.gain.value = 0; s0.connect(wf).connect(wg).connect(sfx); s0.start(); } wg.gain.setTargetAtTime(v * .5, ac.currentTime, .12); wf.frequency.setTargetAtTime(260 + v * 1500, ac.currentTime, .12); }, mood: v => { mood = v; step = 0; heat = 0; if (ac) next = Math.max(next, ac.currentTime + (v ? .9 : .1)); },
     toggle() { on = !on; if (master) master.gain.setTargetAtTime(on ? .55 : 0, ac.currentTime, .03); return on; }, state: () => ac ? ac.state : 'none' };
 })();
