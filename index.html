@@ -73,7 +73,14 @@ ul{margin:0;padding-left:20px}li+li{margin-top:6px}
 #end .quiet:hover{background:#ffffff55}
 @media(max-width:700px){.mill,.paths{grid-template-columns:1fr}.mill>svg{display:none}.pair{gap:16px}.who svg{height:130px}.lamps{grid-template-columns:1fr 1fr}.lamps svg{height:120px}#hud button{padding:9px 12px;font-size:16px}#intro{top:62px}}
 .wheel{transform-box:fill-box;transform-origin:center}.spin{animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.br{transform-box:fill-box;transform-origin:50% 100%;animation:br 3.8s ease-in-out infinite}@keyframes br{50%{transform:scale(1.025,.965)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:bl 5.3s infinite}@keyframes bl{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+.sway{transform-origin:0 606px;animation:sw 4.6s ease-in-out infinite alternate}@keyframes sw{from{transform:skewX(-5deg)}to{transform:skewX(6deg)}}
+.bob{transform-box:fill-box;transform-origin:50% 100%;animation:bo 4.4s ease-in-out infinite alternate}@keyframes bo{from{transform:translateY(-3px) rotate(-1.4deg)}to{transform:translateY(3px) rotate(1.4deg)}}
+.glint{animation:gl 5s ease-in-out infinite alternate}@keyframes gl{from{opacity:.15;transform:translateX(-14px)}to{opacity:.5;transform:translateX(14px)}}
+.fly{animation:fl 9s ease-in-out infinite alternate}@keyframes fl{0%{transform:none;opacity:.1}40%{opacity:.95}70%{opacity:.25}100%{transform:translate(70px,-46px);opacity:.9}}
+.puff{transform-box:fill-box;transform-origin:center;animation:pu 6s linear infinite}@keyframes pu{from{transform:none;opacity:.5}to{transform:translate(34px,-80px) scale(2.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -143,30 +150,47 @@ let S;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot(()=>S)};
 
 /* ---------- sound ---------- */
-let ac,out,muted=false;
+let ac,out,rev,noise,water,bed,bar=0,muted=false;
 const NOTES=[587.33,523.25,440,349.23,293.66];
 function wake(){
   if(ac){ac.resume();return}
   try{
     ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=muted?0:.5;out.connect(ac.destination);
-    const pad=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;pad.gain.value=.05;f.connect(pad).connect(out);
-    for(const h of [73.42,110,146.83,147.4]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=h;o.connect(f);o.start()}
+    const lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;out.disconnect();out.connect(lim).connect(ac.destination);
+    const n=ac.sampleRate*2.6|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}
+    rev=ac.createConvolver();rev.buffer=ir;const wet=ac.createGain();wet.gain.value=.3;rev.connect(wet).connect(out);
+    noise=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);const d=noise.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=(b+.03*(Math.random()*2-1))/1.03;d[i]=b*3*Math.min(1,i/4000,(d.length-i)/4000)}
+    const w=ac.createBufferSource(),wf=ac.createBiquadFilter();w.buffer=noise;w.loop=true;wf.frequency.value=900;water=ac.createGain();water.gain.value=.03;w.connect(wf).connect(water).connect(out);w.start();
+    bed=ac.createGain();bed.connect(out);bed.connect(rev);music();setInterval(music,4800);
   }catch(e){ac=null}
 }
 function ping(h,v=.22,len=1.6,when=0){
   if(!ac)return;const t=ac.currentTime+when;
   for(const [m,g] of [[1,v],[2.01,v*.25]]){const o=ac.createOscillator(),e=ac.createGain();o.type='sine';o.frequency.value=h*m;
-    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(e).connect(out);o.start(t);o.stop(t+len)}
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(e).connect(out);if(rev)e.connect(rev);o.start(t);o.stop(t+len)}
 }
+// One bar of the valley's own music. Each place you finish adds a voice.
+const CHORD=[[146.83,220,349.23],[174.61,261.63,349.23],[196,293.66,392],[130.81,261.63,392]];
+function voice(h,t,len,v,type='triangle'){const o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.value=h;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+len*.35);e.gain.linearRampToValueAtTime(0,t+len);o.connect(e).connect(bed);o.start(t);o.stop(t+len)}
+function music(){
+  if(!ac||document.hidden||!S)return;const t=ac.currentTime+.05,c=CHORD[bar++%4],quiet=S.at==='make';
+  bed.gain.setTargetAtTime(quiet?0:1,t,.6);if(quiet)return;
+  c.forEach(h=>voice(h,t,6,.035));
+  if(S.a.hear.done)[c[1]*2,c[2]*2].forEach((h,i)=>voice(h,t+1.2+i*1.2,3,.018,'sine'));
+  if(S.a.mend.done)for(let i=0;i<4;i++)voice(c[0]/2,t+i*1.2,.5,.07,'sine');
+  if(S.ended)c.forEach((h,i)=>voice(h*2,t+i*.6,2.4,.022,'sine'));
+}
+function foot(){if(!ac)return;const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;n.buffer=noise;f.frequency.value=500+Math.random()*300;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);n.connect(f).connect(g).connect(out);n.start(t,Math.random()*2,.1)}
 const chime=()=>[293.66,440,587.33].forEach((h,i)=>ping(h,.16,2,i*.13));
 $('mute').onclick=()=>{muted=!muted;wake();if(out)out.gain.value=muted?0:.5;$('mute').textContent=muted?'Sound off':'Sound on'};
 
 /* ---------- art ---------- */
 // A cloaked valley person. Feet at 0,0, about 100 tall.
-const being=(x,y,s,cloak,dark,hat,flip=1,extra='')=>`<g transform="translate(${x} ${y}) scale(${s*flip} ${s})"><ellipse cx="0" cy="1" rx="34" ry="6" fill="#06191e" opacity=".35"/>
+const late=x=>`style="animation-delay:-${Math.abs(x*37%50)/10}s"`;
+const being=(x,y,s,cloak,dark,hat,flip=1,extra='')=>`<g transform="translate(${x} ${y}) scale(${s*flip} ${s})"><ellipse cx="0" cy="1" rx="34" ry="6" fill="#06191e" opacity=".35"/><g class="br" ${late(x)}>
 <path d="M-30 0C-34-40-22-78 0-82C24-78 34-40 31 0C18 5-16 5-30 0Z" fill="${cloak}"/><path d="M-30 0C-34-40-22-78 0-82C-14-60-16-24-8 3C-18 3-26 2-30 0Z" fill="${dark}"/>
-<ellipse cx="7" cy="-62" rx="16" ry="15" fill="#fff0d4"/><circle cx="4" cy="-63" r="2.3" fill="#0b272d"/><circle cx="15" cy="-63" r="2.3" fill="#0b272d"/><path d="M7-56q3 3 6 0" fill="none" stroke="#0b272d" stroke-width="1.6" stroke-linecap="round"/>
-${hat==='cone'?`<path d="M-20-72C-8-80 18-82 28-72L2-116Z" fill="${dark}"/>`:hat==='brim'?`<path d="M-26-73C-10-82 24-83 36-72C16-70-8-69-26-73Z" fill="${dark}"/><path d="M-12-75Q4-104 20-76Z" fill="${dark}"/>`:`<path d="M-17-62C-18-88 24-92 25-66C14-80-4-80-17-62Z" fill="${dark}"/>`}${extra}</g>`;
+<ellipse cx="7" cy="-62" rx="16" ry="15" fill="#fff0d4"/><g class="eye" ${late(x*3+y)}><circle cx="4" cy="-63" r="2.3" fill="#0b272d"/><circle cx="15" cy="-63" r="2.3" fill="#0b272d"/></g><path d="M7-56q3 3 6 0" fill="none" stroke="#0b272d" stroke-width="1.6" stroke-linecap="round"/>
+${hat==='cone'?`<path d="M-20-72C-8-80 18-82 28-72L2-116Z" fill="${dark}"/>`:hat==='brim'?`<path d="M-26-73C-10-82 24-83 36-72C16-70-8-69-26-73Z" fill="${dark}"/><path d="M-12-75Q4-104 20-76Z" fill="${dark}"/>`:`<path d="M-17-62C-18-88 24-92 25-66C14-80-4-80-17-62Z" fill="${dark}"/>`}${extra}</g></g>`;
 const lantern='<path d="M26-34h16" stroke="#0b272d" stroke-width="2.5"/><circle cx="43" cy="-20" r="24" fill="#ffd9a0" opacity=".28"/><rect x="36" y="-33" width="14" height="20" rx="4" fill="#fff0d4"/><path d="M43-29q6 8 0 13q-6-5 0-13" fill="#e5492f"/>';
 const flame=(n)=>`<svg viewBox="0 0 60 90" aria-hidden="true"><path d="M30 ${70-n*60}C${30+n*30} ${72-n*22} ${30+n*22} 84 30 84C${30-n*22} 84 ${30-n*30} ${72-n*22} 30 ${70-n*60}Z" fill="#e5492f"/><path d="M30 ${76-n*30}C${30+n*13} 74 ${30+n*10} 84 30 84C${30-n*10} 84 ${30-n*13} 74 30 ${76-n*30}Z" fill="#f5b79f"/></svg>`;
 const wheel=(x,y,r,on)=>`<g class="wheel ${on?'spin':''}"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#3b1a14" stroke-width="${r*.16}"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,c=Math.cos(a),s=Math.sin(a);return`<path d="M${x} ${y}L${x+c*r} ${y+s*r}" stroke="#5a2a1f" stroke-width="${r*.09}"/><circle cx="${x+c*r}" cy="${y+s*r}" r="${r*.13}" fill="#c9573f"/>`}).join('')}<circle cx="${x}" cy="${y}" r="${r*.18}" fill="#f5b79f"/></g>`;
@@ -174,21 +198,28 @@ const hills=(y,amp,step,seed,fill)=>{let d=`M-200 620L-200 ${y}`,x=-200,k=seed;w
 const SLOT=[720,1300,1880],HILL=2430,W=2750;
 const draw={
  make:x=>`<g transform="translate(${x} 478)">${[[-110,110,34],[-55,165,38],[62,175,40],[118,120,34]].map(([a,h,w])=>`<path d="M${a-w/2} 6C${a-w/2-4} ${-h*.6} ${a-w*.3} ${-h} ${a} ${-h}C${a+w*.45} ${-h} ${a+w/2+4} ${-h*.5} ${a+w/2} 6Z" fill="#5f9691"/><path d="M${a-w/2} 6C${a-w/2-4} ${-h*.6} ${a-w*.3} ${-h} ${a} ${-h}C${a-w*.2} ${-h*.6} ${a-w*.1} ${-h*.3} ${a-w*.12} 6Z" fill="#2c666a"/>`).join('')}
-  <path d="M-55-158Q4-118 62-168" fill="none" stroke="#fff0d4" stroke-width="1.5"/>${[[-28,-141,11],[4,-134,15],[36,-146,10]].map(([a,b,r])=>`<path d="M${a} ${b}v${22}" stroke="#fff0d4"/><circle cx="${a}" cy="${b+22+r}" r="${r}" fill="#ffe3b5"/>`).join('')}${being(6,8,.62,'#f5b79f','#c96e58','hood',-1)}</g>`,
- mend:x=>`<g transform="translate(${x} 480)"><path d="M-110 4V-104L-30-172L58-104V4Z" fill="#b9452f"/><path d="M-110 4V-104L-30-172L-46 4Z" fill="#862c1f"/><path d="M-128-94L-30-186L76-96L66-86L-30-164L-118-84Z" fill="#3b1a14"/><rect x="-28" y="-54" width="36" height="58" rx="17" fill="#3b1a14"/><rect x="-24" y="-118" width="28" height="28" rx="3" fill="#ffd9a0"/><path d="M-10-118v28M-24-104h28" stroke="#3b1a14" stroke-width="3"/>${wheel(98,-46,54,S.a.mend.done)}${being(-76,10,.62,'#2c7f80','#17505a','brim')}</g>`,
- hear:x=>`<g transform="translate(${x} 470)"><path d="M-150 14h70v8h-70zM-140 14v44M-96 14v44" fill="#3b1a14" stroke="#3b1a14" stroke-width="7"/>${being(-34,-6,.66,'#2c7f80','#17505a','hood',-1)}${being(46,-6,.66,'#e5492f','#a92f1c','hood')}<path d="M-92-20C-40-4 60-4 124-24C112 14 84 26 16 26C-50 26-80 14-92-20Z" fill="#d8432b"/><path d="M-92-20C-40-4 60-4 124-24L118-8C60 8-40 8-86-6Z" fill="#f5b79f"/><path d="M6-10V-128" stroke="#3b1a14" stroke-width="5"/><circle cx="6" cy="-120" r="30" fill="#ffd9a0" opacity=".25"/><rect x="-2" y="-132" width="16" height="22" rx="5" fill="#fff0d4"/><path d="M-90 34q30 8 60 0t60 0t60 0" stroke="#fff0d4" opacity=".5" fill="none" stroke-width="2"/></g>`};
+  <path d="M-55-158Q4-118 62-168" fill="none" stroke="#fff0d4" stroke-width="1.5"/>${(S.a.make.done?[0,1,2,3,4,5,6,7].flatMap(c=>{const n=S.make.g.filter(i=>i%8===c);return n.length?[[-46+c*14.5,-154+16*Math.sin((c+.5)/8*Math.PI)+Math.min(...n.map(i=>i/8|0))*6,6]]:[]}):[[-28,-141,11],[4,-134,15],[36,-146,10]]).map(([a,b,r])=>`<path d="M${a} ${b}v${22}" stroke="#fff0d4"/><circle cx="${a}" cy="${b+22+r}" r="${r}" fill="#ffe3b5"/>`).join('')}<g class="home">${being(6,8,.62,'#f5b79f','#c96e58','hood',-1)}</g></g>`,
+ mend:x=>`<g transform="translate(${x} 480)"><path d="M-110 4V-104L-30-172L58-104V4Z" fill="#b9452f"/><path d="M-110 4V-104L-30-172L-46 4Z" fill="#862c1f"/><path d="M-128-94L-30-186L76-96L66-86L-30-164L-118-84Z" fill="#3b1a14"/><rect x="-28" y="-54" width="36" height="58" rx="17" fill="#3b1a14"/><rect x="-24" y="-118" width="28" height="28" rx="3" fill="#ffd9a0"/><path d="M-10-118v28M-24-104h28" stroke="#3b1a14" stroke-width="3"/>${wheel(98,-46,54,S.a.mend.done)}<g class="home">${being(-76,10,.62,'#2c7f80','#17505a','brim')}</g>${S.a.mend.done?`<path d="M40-4q60-10 130 4l20 12H30Z" fill="#a5e6e0"/>${[0,2,4].map(d=>`<circle class="puff" style="animation-delay:-${d}s" cx="-62" cy="-158" r="9" fill="#fff0d4"/>`).join('')}`:''}${Array.from({length:Math.min(6,Math.max(0,S.mend.solved-1))*3},(_,i)=>{const a=-150+i*53%330,y=20+i*7%16;return`<path d="M${a} ${y}v-14" stroke="#5f9691" stroke-width="2.5"/><circle cx="${a}" cy="${y-16}" r="5" fill="#f5b79f"/><circle cx="${a}" cy="${y-16}" r="2" fill="#e5492f"/>`}).join('')}</g>`,
+ hear:x=>`<g transform="translate(${x} 470)"><path d="M-150 14h70v8h-70zM-140 14v44M-96 14v44" fill="#3b1a14" stroke="#3b1a14" stroke-width="7"/>${S.hear.way===3?being(-142,14,.5,'#d98a3d','#8f4f1c','brim')+being(-112,14,.46,'#8a4a5c','#5c2b3b','hood')+being(-176,30,.52,'#43827f','#17505a','cone'):''}<g class="bob"><g class="home">${being(-34,-6,.66,'#2c7f80','#17505a','hood',S.a.hear.done?1:-1)}${being(46,-6,.66,'#e5492f','#a92f1c','hood',S.a.hear.done?-1:1)}</g><path d="M-92-20C-40-4 60-4 124-24C112 14 84 26 16 26C-50 26-80 14-92-20Z" fill="#d8432b"/><path d="M-92-20C-40-4 60-4 124-24L118-8C60 8-40 8-86-6Z" fill="#f5b79f"/><path d="M6-10V-128" stroke="#3b1a14" stroke-width="5"/><circle cx="6" cy="-120" r="30" fill="#ffd9a0" opacity=".25"/><rect x="-2" y="-132" width="16" height="22" rx="5" fill="#fff0d4"/>${S.hear.way===0?'<path d="M-8-34h20v18h-20z" fill="#4a86a8"/><path d="M-8-34h20v5h-20z" fill="#2f5f7c"/>':S.hear.way===1?'<path d="M66-2q12-16 26-6l12-4-8 10q-12 14-30 0Z" fill="#4a86a8"/><circle cx="92" cy="-5" r="1.8" fill="#fff0d4"/>':S.hear.way===2?'<path d="M6-98h26" stroke="#3b1a14" stroke-width="4"/><path d="M20-78q2-18 10-18t10 18Z" fill="#ffd9a0"/><circle cx="30" cy="-76" r="3" fill="#3b1a14"/>':''}</g><path d="M-90 34q30 8 60 0t60 0t60 0" stroke="#fff0d4" opacity=".5" fill="none" stroke-width="2"/></g>`};
+const FOLK=[['#f5b79f','#c96e58','hood'],['#2c7f80','#17505a','brim'],['#2c7f80','#17505a','hood'],['#e5492f','#a92f1c','hood']],folkAt=i=>HILL-54+i*46;
+// At dawn everyone is on the hill; otherwise they are at home.
+const gather=on=>{$('folk').setAttribute('visibility',on?'visible':'hidden');document.querySelectorAll('.home').forEach(g=>g.setAttribute('visibility',on?'hidden':'visible'))};
+const sun=k=>$('sun')?.setAttribute('transform',`translate(${vw*.3} ${500-k*215})`);
 function paint(){
   const n=AREAS.filter(k=>S.a[k].done).length, d=S.ended?1:n*.22;
   $('world').innerHTML=`<defs><linearGradient id="sk" x2="0" y2="1"><stop offset="0" stop-color="#0f3f49"/><stop offset=".45" stop-color="#3b8685"/><stop offset=".7" stop-color="#f0ab93"/></linearGradient><linearGradient id="dw" x2="0" y2="1"><stop offset="0" stop-color="#5fb0ab"/><stop offset=".4" stop-color="#f8c9a8"/><stop offset=".7" stop-color="#ffefd0"/></linearGradient><linearGradient id="wa" x2="0" y2="1"><stop offset="0" stop-color="#f0ab93"/><stop offset="1" stop-color="#1c5f68"/></linearGradient></defs>
-  <rect id="s1" height="600" width="4000" fill="url(#sk)"/><rect height="600" width="4000" fill="url(#dw)" opacity="${d}"/>
-  <g data-p=".04"><g opacity="${1-d}">${Array.from({length:90},(_,i)=>`<circle cx="${(i*197)%1900}" cy="${(i*83)%230}" r="${.7+i%3*.5}" fill="#fff0d4"/>`).join('')}</g><circle cx="640" cy="150" r="112" fill="#fff0d4" opacity=".1"/><circle cx="640" cy="150" r="78" fill="#fff0d4"/><circle cx="616" cy="134" r="13" fill="#f3d8b4"/><circle cx="662" cy="172" r="19" fill="#f3d8b4"/><circle cx="668" cy="122" r="8" fill="#f3d8b4"/></g>
+  <rect id="s1" height="600" width="4000" fill="url(#sk)"/><rect id="dawnsky" height="600" width="4000" fill="url(#dw)" opacity="${d}"/><g id="sun"><circle r="150" fill="#fff0d4" opacity=".28"/><circle r="96" fill="#fff0d4" opacity=".4"/><circle r="58" fill="#fffaf0"/></g>
+  <g data-p=".04" id="night" opacity="${S.ended?.18:1}"><g opacity="${1-d}">${Array.from({length:90},(_,i)=>`<circle cx="${(i*197)%1900}" cy="${(i*83)%230}" r="${.7+i%3*.5}" fill="#fff0d4"/>`).join('')}</g><circle cx="640" cy="150" r="112" fill="#fff0d4" opacity=".1"/><circle cx="640" cy="150" r="78" fill="#fff0d4"/><circle cx="616" cy="134" r="13" fill="#f3d8b4"/><circle cx="662" cy="172" r="19" fill="#f3d8b4"/><circle cx="668" cy="122" r="8" fill="#f3d8b4"/></g>
   <g data-p=".15">${hills(370,150,330,41,'#7fb0a8')}</g><g data-p=".3">${hills(385,95,240,977,'#43827f')}</g>
-  <g data-p=".55"><rect x="-200" y="378" width="4200" height="230" fill="url(#wa)"/>${Array.from({length:60},(_,i)=>`<path d="M${i*71%3400} ${392+i*37%70}h${30+i%5*16}" stroke="#fff0d4" stroke-width="2" opacity=".32" stroke-linecap="round"/>`).join('')}</g>
+  <g data-p=".55"><rect x="-200" y="378" width="4200" height="230" fill="url(#wa)"/>${[0,1,2,3].map(g=>`<g class="glint" style="animation-delay:-${g*1.7}s" opacity=".32">${Array.from({length:60},(_,i)=>i%4===g?`<path d="M${i*71%3400} ${392+i*37%70}h${30+i%5*16}" stroke="#fff0d4" stroke-width="2" stroke-linecap="round"/>`:'').join('')}</g>`).join('')}</g>
   <g data-p="1"><path d="M-200 486C200 462 420 480 620 474C900 466 1050 484 1300 474C1600 464 1800 486 2050 474C2200 466 2300 410 2430 404C2580 398 2700 440 3400 430V640H-200Z" fill="#17505a"/><path d="M-200 512C300 494 700 510 1200 502C1700 494 1960 512 2160 494C2300 476 2360 430 2430 426C2540 424 2700 470 3400 460V640H-200Z" fill="#0f3a42"/>
   ${S.order.map((k,i)=>draw[k](SLOT[i])).join('')}
-  ${[-96,-32,32,96].map((a,i)=>`<path d="M${HILL+a} 412V312" stroke="#3b1a14" stroke-width="6"/><circle cx="${HILL+a}" cy="296" r="${S.ended?16+S.drops[i]*12:22}" fill="#ffd9a0" opacity="${S.ended&&S.drops[i]?.4:.08}"/><rect x="${HILL+a-11}" y="282" width="22" height="30" rx="6" fill="${S.ended&&S.drops[i]?'#fff0d4':'#2c666a'}" stroke="#3b1a14" stroke-width="3"/>`).join('')}
+  ${[-96,-32,32,96].map((a,i)=>`<path d="M${HILL+a} 412V312" stroke="#3b1a14" stroke-width="6"/><circle class="glow" cx="${HILL+a}" cy="296" r="${S.ended&&S.drops[i]>2?20+S.drops[i]*13:0}" fill="#ffd9a0" opacity=".45"/><rect class="glass" x="${HILL+a-11}" y="282" width="22" height="30" rx="6" fill="${S.ended&&S.drops[i]>2?'#fff0d4':'#2c666a'}" stroke="#3b1a14" stroke-width="3"/>`).join('')}
+  <g id="folk">${FOLK.map(([c,k,h],i)=>`<g class="f" transform="translate(${folkAt(i)} ${ground(folkAt(i))+8})">${being(0,0,.5,c,k,h,i>1?-1:1)}</g>`).join('')}</g>
   <g id="me">${being(0,0,.72,'#e5492f','#a92f1c','cone',1,lantern)}</g>
-  ${Array.from({length:120},(_,i)=>{const x=i*61%2900,y=606,h=26+i*17%50;return`<path d="M${x} ${y}q${i%2?9:-9} ${-h*.6} ${i%2?4:-4} ${-h}" stroke="#0b272d" stroke-width="4" fill="none" stroke-linecap="round"/>`}).join('')}</g>`;
+  ${S.ended?'':Array.from({length:34},(_,i)=>`<circle class="fly" style="animation-delay:-${i*1.3%9}s" cx="${i*173%2600}" cy="${440+i*47%110}" r="${2+i%3*.7}" fill="#ffd9a0"/>`).join('')}
+  ${[0,1,2,3].map(g=>`<g class="sway" style="animation-delay:-${g*1.1}s">${Array.from({length:120},(_,i)=>{if(i%4!==g)return'';const x=i*61%2900,y=606,h=26+i*17%50;return`<path d="M${x} ${y}q${i%2?9:-9} ${-h*.6} ${i%2?4:-4} ${-h}" stroke="#0b272d" stroke-width="4" fill="none" stroke-linecap="round"/>`}).join('')}</g>`).join('')}</g>`;
+  sun(S.ended?1:0);gather(S.at==='dawn');
   place();
 }
 let vw=900,target=null,want=null,face=1,step=0;
@@ -200,21 +231,31 @@ function place(){
   $('me')?.setAttribute('transform',`translate(${S.x} ${ground(S.x)-(target!=null&&!calm?Math.abs(Math.sin(step*11))*5:0)}) scale(${face} 1)`);
   return cam;
 }
-addEventListener('resize',place);
+addEventListener('resize',()=>{place();if(S)sun(S.ended&&S.at!=='dawn'?1:0)});
 const keys={};let last=0;
+let nextBeat=0,wcol=0,near=null;
+const ECHO={make:()=>'The stones are humming your tune to themselves.',mend:()=>S.mend.solved>1?'The wheel turns, and flowers have come up where the old channels run.':'The wheel turns. Somebody is baking.',
+ hear:()=>['Ansa has the blue tin between them. They are taking turns to talk.','There is a very bad blue bird on the bow. Both sisters are guarding it.','A bell rings from the mast. The other sister answers it every time.','There is a queue on the jetty, and everyone in it has a story.'][S.hear.way]};
+function nearby(t){
+  const dist=k=>Math.abs(S.x-SLOT[S.order.indexOf(k)]);
+  if(water)water.gain.value=.012+.05*clamp(1-Math.min(dist('hear'),S.a.mend.done?dist('mend'):9999)/420);
+  const n=AREAS.find(k=>S.a[k].done&&dist(k)<220)||null;if(n!==near){near=n;$('say').textContent=n?ECHO[n]():line()}
+  if(S.a.make.done&&dist('make')<520&&t>nextBeat){nextBeat=t+290;const v=.1*clamp(1.1-dist('make')/520);S.make.g.filter(i=>i%8===wcol).forEach(i=>ping(NOTES[i/8|0],v,1.6));wcol=(wcol+1)%8}
+}
 function tick(t){
   const dt=Math.min(.05,(t-last)/1000||0);last=t;
   if(S.begun&&!S.at){
-    const k=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);
+    const k=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);const was=step*3.5|0;
     if(k){target=clamp(S.x+k*40,60,2560);want=null}
     if(target!=null){const d=target-S.x,m=(want?620:330)*dt;face=d<0?-1:1;step+=dt;
       if(Math.abs(d)<=m||(calm&&!k)){S.x=target;target=null;if(want){const w=want;want=null;enter(w)}else hud()}else S.x+=Math.sign(d)*m;
-      place()}
+      place();if((step*3.5|0)!==was)foot()}
+    nearby(t);
   }
   requestAnimationFrame(tick);
 }
-addEventListener('keydown',e=>{if(S?.begun&&!S.at&&e.key.startsWith('Arrow')){keys[e.key]=1;e.preventDefault()}});
-addEventListener('keyup',e=>{delete keys[e.key]});addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
+addEventListener('keydown',e=>{if(S?.begun&&!S.at&&/^(Arrow(Left|Right)|Key[AD])$/.test(e.code)&&!e.metaKey&&!e.ctrlKey){keys[e.code]=1;e.preventDefault()}});
+addEventListener('keyup',e=>{delete keys[e.code]});addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
 const spot=k=>k==='hill'?HILL-140:SLOT[S.order.indexOf(k)]-(k==='hear'?115:165);
 function walk(k){want=k;target=spot(k)}
 $('world').onclick=e=>{
@@ -224,10 +265,10 @@ $('world').onclick=e=>{
 };
 const open=()=>AREAS.every(k=>S.a[k].visits);
 const CALL={make:'Follow the humming',mend:'See why the mill stopped',hear:'Go to the raised voices'};
+const line=()=>{const n=AREAS.filter(k=>S.a[k].visits).length;return S.ended?'Morning came. The valley is still here if you want to wander.':n===0?'Something hums among stones. A mill stands silent. Two voices argue on the water. Tap or use the arrow keys to walk.':n<3?'The sky is a little paler than it was.':'A path has opened to the four lamps on the hill. You can still go back anywhere.';};
 function hud(){
   $('intro').hidden=S.begun;$('hud').hidden=!S.begun||!!S.at;$('mute').hidden=!S.begun;
-  const n=AREAS.filter(k=>S.a[k].visits).length;
-  $('say').textContent=S.ended?'Morning came. The valley is still here if you want to wander.':n===0?'Something hums among stones. A mill stands silent. Two voices argue on the water.':n<3?'The sky is a little paler than it was.':'A path has opened to the four lamps on the hill. You can still go back anywhere.';
+  near=null;$('say').textContent=line();
   $('go').innerHTML=S.order.map(k=>`<button data-k="${k}" class="${S.a[k].visits?'quiet':''}">${S.a[k].visits?'Back to '+PLACE[k]:CALL[k]}</button>`).join('')+(S.ended?'<button data-k="end" class="red">See your map</button>':open()?'<button data-k="hill" class="red">Climb to the lamps</button>':'');place();
 }
 $('go').onclick=e=>{const k=e.target.dataset.k;if(k)k==='end'?finish():walk(k)};
@@ -244,7 +285,7 @@ function enter(k){
 }
 function show(){
   hud();for(const k of [...AREAS,'hill','end'])$(k).hidden=S.at!==k;
-  if(!S.at)return;
+  if(!S.at||S.at==='dawn')return;
   ({make:makeView,mend:mendView,hear:hearView,hill:hillView,end:endView})[S.at]();
   $(S.at).scrollTop=0;$(S.at).querySelector('h2')?.focus();
 }
@@ -354,7 +395,29 @@ function hillView(){
 }
 $('lamps').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.drops[+b.dataset.i]+=+b.dataset.d;wake();ping(b.dataset.d>0?440:349,.12,.8);hillView();$(b.id).focus();save()};
 $('down').onclick=()=>{S.at=null;show();save()};
-$('light').onclick=()=>{S.ended=true;chime();paint();finish()};
+$('light').onclick=()=>{wake();S.at='dawn';S.x=HILL-140;face=1;target=null;show();dawn()};
+let run=0;
+function dawn(){
+  const me=++run,t0=performance.now(),from=AREAS.filter(k=>S.a[k].done).length*.22,said=[],strong=S.drops.filter(d=>d>2).length;
+  $('hud').hidden=false;$('go').innerHTML='<button id="skip" class="quiet">Skip to morning</button>';place();
+  const tell=(i,t)=>{if(!said[i]){said[i]=1;$('say').textContent=t}};
+  const end=()=>{if(me!==run)return;run++;S.ended=true;S.at='dawn';save();paint();$('hud').hidden=false;$('say').textContent=strong?'Morning comes, by the light of what you chose.':'The last lamp goes out, and in the dark they see that morning has already begun.';$('go').innerHTML='<button id="see" class="red">See your map</button>';place();$('see').onclick=finish;$('see').focus()};
+  $('skip').onclick=end;if(calm)return end();
+  const G=[...document.querySelectorAll('.glow')],B=[...document.querySelectorAll('.glass')],F=[...document.querySelectorAll('.f')],lit=[];let beatAt=5.5,c=0;
+  gather(true);
+  const go=now=>{
+    if(me!==run)return;const t=(now-t0)/1000,k=clamp((t-6)/8),e=k*k*(3-2*k);
+    tell(0,'One by one, you give the lamps their oil.');
+    S.drops.forEach((d,i)=>{const a=t-1-i;if(a<0||!d)return;if(!lit[i]){lit[i]=1;ping([293.66,349.23,440,523.25][i],.2,3)}
+      const life=d>2?1:clamp(1-(t-6-d)/2),g=clamp(a/.8)*life;G[i].setAttribute('r',(20+d*13+Math.sin(t*7+i*2)*1.5)*g);B[i].setAttribute('fill',g>.15?'#fff0d4':'#2c666a')});
+    if(t>4.6)tell(1,S.a.hear.done?'The sisters come up the hill together. The others follow.':'People come up the hill to see.');
+    if(t>7.5)tell(2,strong===4||strong===0?'The small flames gutter, one after another.':S.drops.some(d=>d>0&&d<3)?'Some flames gutter. The full lamps hold.':'The full lamps hold.');
+    F.forEach((g,i)=>{const p=clamp((t-4.2-i*.5)/4),x=folkAt(i)+(1-p)*230;g.setAttribute('transform',`translate(${x} ${ground(x)+8-(p<1?Math.abs(Math.sin(t*8+i))*4:0)})`)});
+    $('dawnsky').setAttribute('opacity',from+(1-from)*e);$('night').setAttribute('opacity',1-.82*e);sun(e);
+    if(S.make.g.length&&t>beatAt){beatAt+=.29;S.make.g.filter(i=>i%8===c).forEach(i=>{ping(NOTES[i/8|0],.1,1.9);if(k>.4)ping(NOTES[i/8|0]*2,.03,1.9)});c=(c+1)%8}
+    t>15.5?end():requestAnimationFrame(go)};
+  requestAnimationFrame(go);
+}
 function finish(){S.at='end';show();save()}
 
 /* ---------- reading the walk ---------- */
@@ -422,12 +485,12 @@ function endView(){
   <div class="band"><h3>How far to trust this</h3><p><span>These are clues from one short walk, with rules of thumb behind them, not a tested assessment. The stones can’t judge musical talent, so their score only reflects how much you refined. Trust the week’s experiment over this map.</span></p><div class="row"><button id="copy">Copy my clues</button><button id="back" class="quiet">Wander again</button><button id="reset" class="quiet">Start a new walk</button></div><p id="copied" aria-live="polite"></p></div>`;
   summary=[`${document.title}: my clues`,head+'. '+sub,...R.top.map(k=>`${cap(PLACE[k])} (lit me up ${Math.round(R.E[k]*100)}/100, came easily ${Math.round(R.K[k]*100)}/100): ${clues(k).join(' ')}`),`Lamps: ${LAMP.map((l,i)=>`${l[1]} ${S.drops[i]}`).join(', ')}`,S.hear.way!=null?`With the sisters I chose to: ${WAYS[S.hear.way][1]}`:'',`Paths: ${R.jobs.map(j=>j[0]).join(', ')}`].filter(Boolean).join('\n');
   $('copy').onclick=()=>navigator.clipboard.writeText(summary).then(()=>$('copied').textContent='Copied.').catch(()=>{$('copied').style.whiteSpace='pre-wrap';$('copied').textContent=summary});
-  $('back').onclick=()=>{S.at=null;show();save()};
+  $('back').onclick=()=>{S.at=null;paint();show();save()};
   $('reset').onclick=()=>{S=blank();save();paint();show()};
 }
 function start(d){
   let old=d&&d.v===1?d:null;if(!old)try{const j=JSON.parse(localStorage.getItem(KEY));if(j?.v===1)old=j}catch(e){}
-  S=old||blank();paint();show();save();requestAnimationFrame(tick);
+  S=old||blank();if(S.at==='dawn')S.at=S.ended?'end':'hill';paint();show();save();requestAnimationFrame(tick);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
