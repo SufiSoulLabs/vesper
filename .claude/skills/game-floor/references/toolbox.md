@@ -36,7 +36,8 @@ Listed with sources and licences in `../../README.md`. How much each helped:
 - [Three.js](https://threejs.org) 0.180, MIT: our choice for 3D. In 2026 four of the top five in a 945-game AI contest used it.
 - [PixiJS](https://pixijs.com) 8, MIT: our choice for 2D. Its [open-games](https://github.com/pixijs/open-games) show what a readable cartoon character looks like.
 - Blender as a Python package (`pip install bpy`): modelling, rigging and export without a window.
-- Playwright with Chromium: plays and photographs the game. ffmpeg: sound. Pillow: pictures.
+- Playwright with Chromium: plays and photographs the game. ffmpeg: sound. Pillow, numpy, opencv-python-headless and cairosvg: pictures. esbuild was installed once along the way.
+- [pixijs-skills](https://github.com/pixijs/pixijs-skills): Pixi's official guides. The copy here came from the npm package.
 
 ## Free assets
 
@@ -44,7 +45,7 @@ Listed with sources and licences in `../../README.md`. How much each helped:
 |---|---|---|
 | Recorded human moves | [Quaternius](https://quaternius.com), Universal Animation Library 1 and 2 | CC0 |
 | Human anatomy, face shapes, skin weights | [MakeHuman](https://www.makehumancommunity.org), packaged in "anny" by Naver | CC0 |
-| City props; adventurers | [KayKit](https://kaylousberg.com) by Kay Lousberg | CC0 |
+| City props; adventurers | [City Builder Bits](https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0) `6397691` and [Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) `672074b`, by [Kay Lousberg](https://kaylousberg.com) | CC0 |
 | Fonts | Big Shoulders Display and Barlow, `@fontsource` on npm | see `skyline/fonts-LICENSE.txt` |
 
 ## Opened, not used in the current game
@@ -82,4 +83,22 @@ Tripo (models), Suno (music), ElevenLabs (voices), Higgsfield (all of these), Sp
 - [Claude Code best practices](https://www.anthropic.com/engineering/claude-code-best-practices): let it see its own work.
 - [A failed 40-hour metroidvania](https://forum.godotengine.org/t/post-mortem-of-my-failed-attempt-to-vibe-code-a-metroidvania-game/137567): stay small.
 
-Some of these were read in full and some only as search summaries, so open them again before leaning on a detail.
+- [Marvel's Spider-Man design analysis](https://gamedeveloper.com/design/marvel-s-spider-man-design-analysis) and [its director on the movement](https://gamedeveloper.com/design/making-insomniac-s-i-spider-man-i-do-what-a-spider-can): hitting a wall becomes a wall run, and good timing is rewarded. Both read.
+- [Bringing the Spider-Verse into Unreal](https://80.lv/articles/bringing-the-spider-verse-into-unreal-engine-5): cyan and magenta edge light, ink lines from depth and surface direction. Read.
+- [Claude Code's current best practices](https://code.claude.com/docs/en/best-practices): give it a check that passes or fails, and ask for evidence. Mostly read.
+- [Dead Cells' 3D to 2D characters](https://80.lv/articles/case-study-dead-cells-character-art-pipeline), read, and [a longer account](https://www.jikguard.com/news/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-dead-cells), seen only in search results.
+- [Rive prices](https://rive.app/pricing) and [Rive against Spine](https://rive.app/rive-vs-spine): why we use neither.
+- [Tools behind the contest winner](https://gamedevaihub.com/claude-code-game-development/) and [their cost](https://gamesbuiltwithai.com/blog/how-to-make-a-game-with-ai).
+
+Looked up, but either blocked or with no clear record that we read them. Leads, not sources:
+
+- Fights and movement: [enemies with distinct functions](https://gamasutra.com/design/designing-enemies-with-distinct-functions), [making combat suck less](https://gamedeveloper.com/design/making-combat-suck-less), [the art of the platformer](https://www.gamedeveloper.com/design/the-art-of-the-platformer), [why Spider-Man's swing works](https://www.theringer.com/2018/09/24/video-games/marvels-spider-man-swing-success)
+- Look and character: [rewriting the visual rule book](https://www.awn.com/print/animationworld/rewriting-visual-rule-book-spider-man-spider-verse), [a pencil effect in Three.js](https://tympanus.net/codrops/2022/11/29/sketchy-pencil-effect-with-three-js-post-processing/), [how Gris evolves](https://www.mcvuk.com/development/50-shades-of-gris-how-nomada-studio-created-a-game-that-evolves-visually-not-only-mechanically), [2D animation tips](https://gamedeveloper.com/art/5-tips-for-making-great-animations-for-2d-games), [relating to the heroine of Night in the Woods](https://www.gamedeveloper.com/design/helping-players-relate-to-the-heroine-of-i-night-in-the-woods-i-), [free 2D characters](https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d)
+- Making games with AI: [lessons from four shipped browser games](https://community.deeplearning.ai/t/lessons-from-shipping-4-production-webgl2-html5-browser-games-with-heavy-claude-ai-assistance/896779), [five things](https://ashexplained.com/claude-code-game-5-things/), [can you vibe code a game?](https://vbgnt.com/blog/can-you-vibe-code-a-game/)
+- Engines: [Pixi performance tips](https://pixijs.com/8.x/guides/concepts/performance-tips), [Phaser](https://docs.phaser.io/)
+
+## Searches that found the good things
+
+Reuse these with the current year: "three.js Spider-Verse shader comic halftone hatching open source MIT", "Claude Code skill three.js game development SKILL.md github", "free CC0 humanoid animation library GLB parkour", "adaptive game music Web Audio vertical layering stems MIT", "action game enemy variety each enemy asks a different question", "AI coded game looks generic distinctive art style".
+
+Some of the first group were read in full and some only as search summaries, so open them again before leaning on a detail.

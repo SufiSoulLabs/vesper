@@ -5,7 +5,7 @@ description: The starting standard for any new game in this repository - process
 
 # The game floor
 
-Vesper (`skyline/`) is the floor: the next game starts at least this good. Read this page first, then the reference you need.
+Vesper (`skyline/`) is the floor: the next game starts from here, so the effort of getting this far is never repeated. Reuse what is solved without rediscovering it, and spend the time on what makes the new game different. Read this page first, then the reference you need.
 
 - `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
 - `references/toolbox.md` every skill, repo, tool and free asset: what it was good for, what was skipped, what was refused
