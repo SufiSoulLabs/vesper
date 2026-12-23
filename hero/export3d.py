@@ -1,18 +1,22 @@
-"""Vesper as a live 3D character: python export3d.py give|keep OUT.glb LIBRARY1.glb LIBRARY2.glb
+"""Vesper as a live 3D character: python export3d.py body.npz OUT.glb LIBRARY1.glb LIBRARY2.glb
 
-Everything becomes two skinned meshes: "body", with its colours in the vertices (alpha 0 = this part shines), and "face", with a drawing.
+Two skinned meshes: "body", with its colours in the vertices (alpha 0 = this part shines), and "face", with a drawing and four face shapes.
+body.npz comes from human.py. The face drawing is saved beside OUT as face.png.
 """
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / ".claude/skills/character-animation-pipeline/scripts")]
 import bpy
-import vesper as V
+import charkit
+import face3
+import numpy as np
+import vesper3 as V
 from actions import make_gait
-from charkit import lin
+from svgpng import svg2png
 from poses import POSES
 
-side, out = sys.argv[1], Path(sys.argv[2]).resolve()
+source, out = sys.argv[1], Path(sys.argv[2]).resolve()
 F = lambda x, y, z, r=0: (x, y, z, r)  # noqa: E731
 P = {
     "jump": dict(hip=(.0, 0, .02), lean=8, curl=-4, hips=(0, -8), chest=(0, -18), head=(-16, 6, 0), foot_r=F(.10, -.05, .27, -20), foot_l=F(-.12, .05, .02, -60),
@@ -31,7 +35,16 @@ P = {
                    hand_l=(-.12, .09, -.02), hand_r=(-.14, -.09, -.01), elbows=.6),
     "land": POSES["land"][0],
 }
-c = V.build(V.make_faces(out.parent / "faces", side=side), side=side)
+parts, J = V.pieces(source)
+at = lambda n, **k: tuple(float(x) for x in np.array(J[n]) * [1, k.get("side", 1), 1])  # noqa: E731
+hip = J["l-upper-leg"]; spine = lambda n: (0.0, 0.0, float(J[n][2]))  # noqa: E731
+charkit.CENTER_BONES[:] = [("Root", None, (0, 0, 0), (.1, 0, 0)), ("Hip", "Root", (0, 0, float(hip[2])), spine("spine-4")), ("Spine1", "Hip", spine("spine-4"), spine("spine-2")), ("Spine2", "Spine1", spine("spine-2"), at("neck")),
+                           ("Neck", "Spine2", at("neck"), (.012, 0, 1.040)), ("Head", "Neck", (.012, 0, 1.040), (.012, 0, 1.19))]
+charkit.LEFT_BONES[:] = [(n, p, at(a), at(b)) for n, p, a, b in (("Thigh", "Hip", "l-upper-leg", "l-knee"), ("Calf", "L_Thigh", "l-knee", "l-ankle"), ("Foot", "L_Calf", "l-ankle", "l-foot-1"), ("Clavicle", "Spine2", "l-clavicle", "l-shoulder"),
+                         ("Upperarm", "L_Clavicle", "l-shoulder", "l-elbow"), ("Forearm", "L_Upperarm", "l-elbow", "l-hand"), ("Hand", "L_Forearm", "l-hand", "l-finger-3-1"))]
+c = charkit.Character()
+c.leg_scale = (c.joint("L_Thigh").z - c.joint("L_Foot").z) / .36
+c.arm_scale = ((c.joint("L_Forearm") - c.joint("L_Upperarm")).length + (c.joint("L_Hand") - c.joint("L_Forearm")).length) / .178
 run = make_gait(24, .165, .34, lift=.115, knee=30, lean=17, push=62, bounce=.030, sway=.004, roll=2, twist=7, chest=11, tilt=1,
                 arm=(-58, 34), out=12, bend=(72, 100), inward=12, shoulder=10, wrist=10, palm=20, grip=.6)
 c.animate("run", run["keys"], 24, True, run["layer"])
@@ -134,20 +147,6 @@ if LIBS:
     record(0, {k: v for k, v in WANT.items() if v in ("Sprint_Loop", "Jog_Fwd_Loop", "Idle_Loop", "Roll")})
     record(1, {k: v for k, v in WANT.items() if v.startswith(("Ninja", "Slide"))})
 
-SHINE = ("light", "hot", "line")
-meshes = [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_render]
-face = [o for o in meshes if o.data.materials[0] == c.mats["face"]]
-body = [o for o in meshes if o not in face]
-for o in body:
-    name = next(n for n, m in c.mats.items() if m == o.data.materials[0])
-    r = c.looks[c.mats[name].name]["color"]
-    rgb = lin("#%02x%02x%02x" % tuple(r))
-    a = o.data.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
-    a.data.foreach_set("color", [*rgb[:3], 0.0 if name in SHINE else 1.0] * len(o.data.vertices))
-    for layer in list(o.data.uv_layers):
-        o.data.uv_layers.remove(layer)
-
-
 def plain(name, image=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -158,31 +157,45 @@ def plain(name, image=None):
     return m
 
 
-for objs, name, mat in ((body, "body", plain("body")), (face, "face", plain("face"))):
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in objs:
-        o.data.materials.clear()
-        o.data.materials.append(mat)
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = objs[0]
-    if len(objs) > 1:
-        bpy.ops.object.join()
-    o = bpy.context.view_layer.objects.active
-    o.name = name
-    before = len(o.data.vertices)
-    goal = 15000 if name == "body" else 2000
-    if before > goal:                                                 # light enough for a phone
-        d = o.modifiers.new("d", "DECIMATE")
-        d.ratio = goal / before
-        bpy.ops.object.modifier_move_to_index(modifier="d", index=0)
-        bpy.ops.object.modifier_apply(modifier="d")
-    print(name, before, "->", len(o.data.vertices))
-    if name == "body":
-        o.data.color_attributes.active_color_index = 0
+def skin(name, p, uv=None, shapes=False):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(p.v.tolist(), [], p.f.tolist())
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    me.normals_split_custom_set_from_vertices(p.n.tolist())
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    me.materials.append(plain(name))
+    if uv is None:
+        a = me.color_attributes.new("Color", "BYTE_COLOR", "POINT")
+        a.data.foreach_set("color", p.a[:, 6:10].ravel())
+        me.color_attributes.active_color_index = 0
+    else:
+        layer, ix = me.uv_layers.new(), np.zeros(len(me.loops), int)
+        me.loops.foreach_get("vertex_index", ix)
+        layer.data.foreach_set("uv", uv[ix].ravel())
+    w = p.a[:, 10:10 + len(V.BONES)]
+    for k, b in enumerate(V.BONES):
+        g = o.vertex_groups.new(name=b)
+        for i in np.flatnonzero(w[:, k] > .01):
+            g.add([int(i)], float(w[i, k]), "REPLACE")
+    if shapes:
+        o.shape_key_add(name="Basis")
+        for k, n in enumerate(("blink", "effort", "smile", "awe")):
+            q = p.v + p.a[:, 10 + len(V.BONES) + 3 * k:][:, :3]
+            o.shape_key_add(name=n).data.foreach_set("co", q.ravel())
+    o.parent = c.arm
+    o.modifiers.new("Armature", "ARMATURE").object = c.arm
+    print(name, len(p.v), "points", len(p.f), "triangles")
+
+
+skin("body", parts["body"])
+u = np.stack(face3.uv(parts["face"].v), 1)
+skin("face", V.join(parts["face"], parts["lash"]), np.concatenate([u, np.tile([.015, .985], (len(parts["lash"].v), 1))]), True)
+svg2png(bytestring=face3.svg().encode(), write_to=str(out.parent / "face.png"), output_width=1024, output_height=1024)
 bpy.ops.object.select_all(action="DESELECT")
 for o in bpy.data.objects:
     if o.type == "ARMATURE" or o.name in ("body", "face"):
         o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out), export_format="GLB", use_selection=True, export_animations=True, export_animation_mode="ACTIONS", export_vertex_color="ACTIVE",
-                          export_image_format="NONE", export_optimize_animation_size=True, export_force_sampling=True, export_yup=True)
+                          export_image_format="NONE", export_optimize_animation_size=True, export_force_sampling=True, export_yup=True, export_morph=True, export_morph_normal=False)
 print("saved", out.stat().st_size, "actions", [a.name for a in bpy.data.actions])

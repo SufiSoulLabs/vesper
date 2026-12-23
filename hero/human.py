@@ -1,0 +1,80 @@
+"""The body under the costume: python human.py MPFB2_DATA_FOLDER FACE_UNITS_FOLDER body.npz
+
+Shapes MakeHuman's CC0 base mesh into Vesper: an androgynous, athletic adult with drawn-for-comics features.
+Saves points (faces +X, left +Y, up +Z), triangles, joints, skin weights per bone, and face shapes for blinking and feeling.
+"""
+import gzip, json, sys
+from pathlib import Path
+import numpy as np
+
+MACRO = {"universal-male-young-averagemuscle-averageweight": .45, "universal-male-young-maxmuscle-averageweight": .55,
+         "african-male-young": .55, "asian-male-young": .22, "caucasian-male-young": .23,
+         "proportions/male-young-maxmuscle-averageweight-idealproportions": .85}
+BOTH = lambda name, v: {f"eyes/l-{name}": v, f"eyes/r-{name}": v}  # noqa: E731
+FACE = {**BOTH("eye-scale-incr", 1.15), **BOTH("eye-height2-incr", .75), **BOTH("eye-corner2-up", .15), **BOTH("eye-bag-decr", .9), **BOTH("eye-eyefold-up", .4),
+        "head/head-oval": .35, "head/head-square": .20, "head/head-age-decr": .35, "head/head-scale-vert-decr": .15,
+        "chin/chin-width-incr": .10, "chin/chin-prominent-incr": .25, "chin/chin-bones-incr": .30, "chin/chin-jaw-drop-decr": .2,
+        "cheek/l-cheek-bones-incr": .30, "cheek/r-cheek-bones-incr": .30, "cheek/l-cheek-volume-incr": .15, "cheek/r-cheek-volume-incr": .15,
+        "nose/nose-scale-horiz-decr": .45, "nose/nose-scale-vert-decr": .30, "nose/nose-point-up": .20, "nose/nose-width2-decr": .3, "eyebrows/eyebrows-trans-up": .35, "eyebrows/eyebrows-angle-down": .15,
+        "mouth/mouth-scale-horiz-incr": .25, "mouth/mouth-angles-up": .35, "mouth/mouth-upperlip-volume-decr": .15}
+UNITS = {"blink": ["eyeBlinkLeft", "eyeBlinkRight"], "effort": ["browDownLeft", "browDownRight", "eyeSquintLeft", "eyeSquintRight", "noseSneerLeft", "noseSneerRight", "mouthStretchLeft", "mouthStretchRight", "mouthPressLeft", "mouthPressRight"],
+         "smile": ["mouthSmileLeft", "mouthSmileRight", "cheekSquintLeft", "cheekSquintRight", "browInnerUp"], "awe": ["eyeWideLeft", "eyeWideRight", "browInnerUp", "jawOpen"]}
+
+
+def target(path):
+    raw = gzip.open(path, "rt") if str(path).endswith(".gz") else open(path)
+    rows = [l.split() for l in raw if l.strip() and not l.startswith("#")]
+    if not rows: print("empty", Path(path).name); return np.zeros(0, int), np.zeros((0, 3))
+    a = np.array(rows, float)
+    return a[:, 0].astype(int), a[:, 1:4]
+
+
+def load(data, units):
+    data, units, V, F = Path(data), Path(units), [], []
+    for l in open(data / "3dobjs/base.obj"):
+        p = l.split()
+        if p[:1] == ["v"]: V.append([float(x) for x in p[1:4]])
+        elif p[:1] == ["f"]: F.append([int(q.split("/")[0]) - 1 for q in p[1:]])
+    V = np.array(V)
+    for n, w in {**{f"macrodetails/{k}": v for k, v in MACRO.items()}, **FACE}.items():
+        f = data / "targets" / f"{n}.target.gz"
+        if not f.exists(): print("no", n); continue
+        i, d = target(f); V[i] += d * w
+    shapes = {}
+    for k, names in UNITS.items():
+        D = np.zeros_like(V)
+        for n in names:
+            f = units / f"{n}.target"; i, d = target(f); D[i] += d * (.35 if n == "jawOpen" else 1)
+        shapes[k] = D
+    turn = lambda a: a[:, [2, 0, 1]] * .1                             # metres; +X forward, +Y left, +Z up  # noqa: E731
+    g = json.load(open(data / "mesh_metadata/basemesh_vertex_groups.json"))
+    ids = lambda n: np.concatenate([np.arange(a, b + 1) for a, b in g[n]])  # noqa: E731
+    V = turn(V); J = {n[6:]: V[ids(n)].mean(0) for n in g if n.startswith("joint-")}
+    w = json.load(open(data / "rigs/standard/weights.game_engine.json"))["weights"]
+    return V, F, J, w, {k: turn(d) for k, d in shapes.items()}, ids
+
+
+if __name__ == "__main__":
+    V, F, J, w, shapes, ids = load(sys.argv[1], sys.argv[2])
+    # heroic proportions: 1.13 tall, legs a little long, head a little big; then everything stands on zero
+    b = ids("body"); V, shapes = V * 1.0, dict(shapes); k = 1.13 / np.ptp(V[b, 2]); floor = V[b, 2].min()
+    hip, neck = J["l-upper-leg"][2], J["neck"].copy()
+
+    def grow(p):
+        p = np.array(p, float); z = p[..., 2]; long = 1.075; p[..., 2] = np.where(z < hip, hip + (z - hip) * long, z)
+        t = np.clip((z - neck[2] - .035) / .05, 0, 1)[..., None]; t = t * t * (3 - 2 * t); p = p + (p - neck) * t * .075
+        p[..., 2] -= hip + (floor - hip) * long; return p * k
+    V = grow(V); J = {n: grow(p) for n, p in J.items()}; shapes = {n: d * k * 1.075 for n, d in shapes.items()}
+    names = sorted(w); W = np.zeros((len(V), len(names)), np.float32)
+    for k, n in enumerate(names):
+        for i, x in w[n]: W[int(i), k] = x
+    keep = {"body": ids("body"), "eyeL": ids("helper-l-eye"), "eyeR": ids("helper-r-eye"), "lash": np.concatenate([ids(f"helper-{s}-eyelashes-{k}") for s in "lr" for k in (1, 2)]), "teeth": ids("helper-upper-teeth")}
+    out = {}
+    for k, i in keep.items():
+        m = -np.ones(len(V), int); m[i] = np.arange(len(i)); q = [[m[a] for a in f] for f in F if all(m[a] >= 0 for a in f)]
+        tri = [t for f in q for t in ([f[:3]] if len(f) == 3 else [[f[0], f[1], f[2]], [f[0], f[2], f[3]]])]
+        out[k + "_v"], out[k + "_f"], out[k + "_w"] = V[i], np.array(tri), W[i]
+        for s, d in shapes.items(): out[f"{k}_{s}"] = d[i].astype(np.float32)
+    np.savez_compressed(sys.argv[3], bones=names, joints=list(J), joint_at=np.array(list(J.values())), **out)
+    print({k: v.shape for k, v in out.items() if k.endswith(("_v", "_f"))}, "height", V[keep["body"], 2].min(), V[keep["body"], 2].max(), Path(sys.argv[3]).stat().st_size)
+    for n in ("l-shoulder", "l-elbow", "l-hand", "l-upper-leg", "l-knee", "l-ankle", "neck", "head", "head-2", "l-eye", "mouth"): print(n, J[n].round(3))

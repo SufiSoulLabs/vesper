@@ -1,2 +1,4 @@
 Recorded moves: Universal Animation Library 1 and 2 by Quaternius, https://quaternius.com, CC0 1.0.
 Cloth cape: written for this game after the method described in threejs-ops, https://github.com/0xDarkMatter/claude-mods, MIT, which credits "Oil paint" by blendi, MIT.
+Vesper's anatomy, face shapes and skin weights start from MakeHuman data, https://www.makehumancommunity.org, CC0 1.0, as packaged in "anny" by Naver. The costume, hair, eyes and drawn face are made for this game.
+The comic look follows ideas (no code or pictures) from two MIT projects: spider-verse-look in https://github.com/IshaanKalra2103/creative-skills and https://github.com/ishuagrawal/spiderverse-3d.
