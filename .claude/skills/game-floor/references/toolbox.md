@@ -56,11 +56,18 @@ Listed with sources and licences in `../../README.md`. How much each helped:
 - [claude-code-game-studios](https://github.com/Donchitos/claude-code-game-studios) `abc0de7`, MIT: 49 agents. Too much for one small game.
 - `htdt/godogen`: seen in search, never opened. A lead if a game moves to Godot.
 
+## The two references for how things look
+
+- **Anti-slop: [Hallmark](https://github.com/Nutlope/hallmark)** `04977e1`, MIT. Numbered checks with the fix beside each. Chosen because its rules can be answered yes or no. In `library/anti-slop/`.
+- **Aesthetic: [taste-skill](https://github.com/Leonxlnx/taste-skill)** `bada7b7`, MIT. Chosen for its guides to drawing, depth and light, which work for any picture. In `library/aesthetic/`. Not installed as a skill, because it runs a command whenever Claude stops.
+- [anime-game-builder](https://github.com/amirmushichge/anime-game-builder) `d3e30c9`: no licence, so only ideas in our own words. When a place feels empty, show one interrupted everyday scene before adding a crowd. Change something on the way back.
+- Seen in search, not opened: `gokayfem/reference-to-game` (MIT), `madebymustafa/design-taste` (MIT), `pbakaus/impeccable`, `bitjaru/styleseed`, `agiwhitelist/auteur`, `op7418/guizang-game-skill` (AGPL, so do not copy from it).
+
 ## Refused by the permission check in our sessions
 
 We never read these properly, so this says nothing about their quality. Do not fetch them another way.
 
-`majidmanzarpour/threejs-game-skills`, `efeislekel/game-forge-claude-skill`, `cjdum/claude-gamedev-skills`, `Xyloforge/claude-game-skills`, `droppedoutofcontext/claude-3d-character-skill`, `VelkinaStudio/inkwell`, `ig-shadow-walker/openClothSim`, `latentastronaut/la-sfx-skill`, `kirbycope/godot-3d-player-controller-v2`, `jrejaud/claude-game-playtest-skills`.
+`majidmanzarpour/threejs-game-skills`, `efeislekel/game-forge-claude-skill`, `cjdum/claude-gamedev-skills`, `Xyloforge/claude-game-skills`, `droppedoutofcontext/claude-3d-character-skill`, `VelkinaStudio/inkwell`, `ig-shadow-walker/openClothSim`, `latentastronaut/la-sfx-skill`, `kirbycope/godot-3d-player-controller-v2`, `jrejaud/claude-game-playtest-skills`, `EveryInc/compound-engineering-plugin`, `Kulaxyz/self-learning-skills`.
 
 ## Paid, not used
 
@@ -97,6 +104,11 @@ For the endless city:
 - [city-tour](https://github.com/jstrait/city-tour) (MIT): a generated city in Three.js. Read, not used.
 - [Storylets](https://emshort.blog/2019/11/29/storylets-you-want-them/): small pieces of story unlocked by what has happened. Seen only as a search summary. The arrival lines in `skyline/places.js` follow the idea.
 - [open-world-car-game](https://github.com/blessedwanderrer-pixel/open-world-car-game) (MIT): only its description was read.
+
+For the neighbours and the speed:
+
+- [Performance guide from NotBlox](https://github.com/iErcann/NotBlox/blob/main/PERFORMANCE.md): under 200 draw calls, instancing, one light with shadows. Read. Our own trap was different: few calls, far too many triangles.
+- [Prototype's open world](https://gamedeveloper.com/game-platforms/q-a-creating-intrigue-in-i-prototype-i-s-open-worlds), [how Sunset Overdrive was built](https://gamedeveloper.com/design/how-insomniac-squeezed-last-gen-tech-to-build-the-open-world-i-sunset-overdrive-i-) and [Dying Light 2's navigation](https://www.gamedeveloper.com/design/here-s-why-dying-light-2-s-open-world-is-hypnotic-to-navigate). All read: events the player may ignore, simple jobs in open places, and hand-made spots inside a generated city.
 
 Looked up, but either blocked or with no clear record that we read them. Leads, not sources:
 

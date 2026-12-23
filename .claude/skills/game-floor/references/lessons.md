@@ -39,6 +39,22 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - One tool per weak spot. Name the weakest part of the game, then look for that.
 - Say plainly what was used, what was only read and what was refused.
 
+## About neighbours and small jobs
+
+- **An empty roof needs a home, not a crowd.** One table laid for supper, a string of lanterns and somebody beside it changed the title screen more than any effect.
+- **Light tells you where people are.** The homes were dark lumps until each stood in its own warm pool. Objects people own should be lit by their own lamp, not only by the sun.
+- **Whatever the player is looking for is never in shadow.** The kite, the cat and the parcel are drawn flat and bright.
+- **Pay in something that stays.** Points are forgotten. A lantern line that you can ride, and that is still there next week, is not.
+- **Optional means optional.** Small jobs never move the mission's marker, never count towards it and go quiet in a boss fight.
+- **One balloon at a time.** The nearest person speaks, and the caption steps out of the way.
+- **Additive light on a bright floor turns white.** Mix towards the colour instead, and leave the alpha channel alone if it carries the glow.
+
+## About speed
+
+- **Count triangles as well as draw calls.** 65 calls looked healthy while 562,000 triangles went by in every frame, whatever the view. Record each draw's size and sort the list; the waste is in the first five lines.
+- The hero was drawn twice in full detail, once for himself and once for his outline. The outline never needed it, and in play neither does he. Keep full detail for close-ups.
+- Anything repeated across a city needs a distance limit.
+
 ## Bugs worth remembering
 
 - **State that outlives a restart.** The light-off effect put the windows out again after they had been given back. Clear effects on restart, and test finishing, replaying and finishing again.
@@ -56,4 +72,4 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 
 - The bots are hit once at most, so Vesper is probably too easy for a skilled player.
 - Not measured on a real phone or graphics card, and never heard by the one who wrote the music.
-- Next ideas: a tuning panel so the owner can shape the feel, people in the streets, small optional choices during the mission, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
+- Next ideas: a tuning panel so the owner can shape the feel, people down in the streets, neighbours whose troubles continue from one visit to the next, things the player can build or change in a district, music for each kind of district, addresses that friends can share.

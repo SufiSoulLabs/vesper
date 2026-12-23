@@ -13,6 +13,7 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 - `references/comic-look.md` how the printed look works
 - `references/toolbox.md` where everything came from: what it was good for, what was skipped, what was refused, and the reading
 - `references/lessons.md` mistakes and bugs, so nobody pays for them twice
+- `references/learning.md` how an agent gets better at this, and what keeps it out of loops
 
 ## Do not search again
 
@@ -26,6 +27,9 @@ The owner has already paid for the search. The useful skills, tools and movement
 | A 2D game | the `pixijs` skill, and `city/` as an example |
 | Design, genre rules, pacing, balance | `library/game-designer/` |
 | Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
+| Deciding what a view is about, before you build it | `library/aesthetic/` (taste-skill): the one aesthetic reference |
+| Finding what looks machine-made, once it is built | `library/anti-slop/` (Hallmark): the one anti-slop reference |
+| Neighbours, small jobs and a place that remembers | `skyline/life.js` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
 | A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
@@ -77,6 +81,7 @@ Optional. Start the new game in its own empty folder. If it happens to need some
 | `comic.js` | live panels rendered from the game | shots, words, page design |
 | `sound.js` | layers that change on the bar, ducking, fallback tune | score, sounds |
 | `job.js` | stages, warnings before attacks, choice, restart | the mission, the numbers in `F` |
+| `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
 | `cape.js`, `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
 | `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
 | `playtest.js`, `bot.js`, `soundcheck.js` | how every scene is driven and photographed | scenes and names |
@@ -107,6 +112,8 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 - [ ] Every attack that can hurt gives a warning you can see.
 - [ ] Peaks have rests between them.
 - [ ] Both sides of the choice tempt, and the world shows which one was taken.
+- [ ] The weakest view has a near, a middle and a far, and one subject (`library/aesthetic/`).
+- [ ] No text covers text, nothing is said twice, and no screen would suit another game (`library/anti-slop/`).
 - [ ] Titles and endings belong to the game's world. Nothing looks like a landing page.
 - [ ] Every scene and every ending runs with no errors; the bots finish.
 - [ ] Only free tools, every licence recorded in a credits file.

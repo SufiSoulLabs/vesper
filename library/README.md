@@ -13,6 +13,8 @@ The skills, tools and files that were worth keeping from the making of Vesper, s
 | `storyboarding` | Planning panels and shots | `SKILL.md` | the same | MIT |
 | `cozy-tracker` | Composing music as code and rendering it | `skills/cozy-tracker/SKILL.md`, then `skyline/score/score.mjs` as a worked example | gandtr/cozy-tracker `cae32fe` | MIT, with parts under their own licences: `THIRD-PARTY-NOTICES.md` |
 | `procwright` | Worlds made by rules: the same address gives the same place, and how to judge hundreds at once | `determinism.md`, then `evaluation.md` | m4bwav/procwright `861f309`, two guides of many | MIT |
+| `anti-slop` | Checking a finished screen for what looks machine-made. **The one anti-slop reference** | `README.md` | Nutlope/hallmark `04977e1`, six guides of many | MIT |
+| `aesthetic` | Deciding what a view is about and composing it. **The one aesthetic reference** | `README.md` | Leonxlnx/taste-skill `bada7b7`, seven guides of many | MIT |
 | `motion` | Recorded human movement, about 90 clips | the list below | Universal Animation Library 1 and 2 by Quaternius | CC0 |
 
 More skills are in `../.claude/skills/`, which Claude Code loads by itself: game feel, playtesting, game assets, character animation, Blender and PixiJS.

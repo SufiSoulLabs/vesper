@@ -5,7 +5,7 @@ import { propMaterial, depthMaterial } from './look.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), INK = [.10, .08, .20];
 
 // who they are: skin, hair, coat, trousers or skirt, scarf, hair shape, height, and how broad they stand
-const WHO = [
+export const WHO = [
   { skin: [.42, .24, .20], hair: [.78, .76, .84], coat: [.93, .40, .24], legs: [.24, .20, .46], scarf: [1, .84, .37], cut: 'bun', tall: .90, wide: 1.18, skirt: true },
   { skin: [.86, .62, .50], hair: [.30, .14, .16], coat: [.20, .52, .66], legs: [.15, .14, .32], scarf: [.98, .36, .50], cut: 'crop', tall: 1.06, wide: 1.0 },
   { skin: [.62, .40, .30], hair: [.10, .07, .16], coat: [.98, .78, .34], legs: [.34, .22, .50], scarf: [.24, .72, .78], cut: 'long', tall: .98, wide: .92, skirt: true },
@@ -13,8 +13,8 @@ const WHO = [
   { skin: [.78, .52, .40], hair: [.12, .08, .18], coat: [.96, .52, .64], legs: [.22, .30, .52], scarf: [1, .95, .84], cut: 'puffs', tall: .66, wide: .86 },
   { skin: [.70, .46, .36], hair: [.92, .90, .92], coat: [.30, .48, .36], legs: [.28, .20, .30], scarf: [.90, .30, .30], cut: 'crop', tall: .96, wide: 1.12 }];
 
-function paint(parts) { return (g, c, x = 0, y = 0, z = 0) => { g.translate(x, y, z); const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set(c, i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.deleteAttribute('uv'); parts.push(g); }; }
-function figure(w) {
+export function paint(parts) { return (g, c, x = 0, y = 0, z = 0) => { g.translate(x, y, z); const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set(c, i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.deleteAttribute('uv'); parts.push(g); }; }
+export function figure(w) {
   const parts = [], add = paint(parts), ball = (r, sx = 1, sy = 1, sz = 1) => new THREE.SphereGeometry(r, 10, 8).scale(sx, sy, sz), k = w.wide, coat = (pts, c) => add(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x * k, y)), 11).scale(1, 1, .72), c);
   for (const s of [-1, 1]) { add(new THREE.CylinderGeometry(.075, .062, .52, 7), w.skirt ? w.skin : w.legs, s * .105 * k, .32); add(new THREE.BoxGeometry(.13, .09, .27), INK, s * .105 * k, .05, .05); }
   if (w.skirt) coat([[.30, .36], [.25, .62], [.19, .86]], w.legs); else coat([[.20, .52], [.21, .70], [.19, .84]], w.legs);
@@ -26,7 +26,7 @@ function figure(w) {
   if (w.cut === 'cap') { add(new THREE.CylinderGeometry(.158, .168, .11, 10), w.scarf, 0, 1.79, -.02); add(new THREE.BoxGeometry(.21, .024, .15), w.scarf, 0, 1.752, .17); }
   return mergeGeometries(parts.map(q => q.index ? q.toNonIndexed() : q));
 }
-function arm(w) { const parts = [], add = paint(parts); add(new THREE.CylinderGeometry(.070, .058, .30, 7), w.coat, 0, -.14); add(new THREE.SphereGeometry(.070, 8, 6), w.coat); add(new THREE.CylinderGeometry(.058, .050, .24, 7), w.coat, 0, -.40, .012); add(new THREE.CylinderGeometry(.062, .062, .04, 7), w.scarf, 0, -.51, .012); add(new THREE.SphereGeometry(.052, 7, 6).scale(.8, 1.2, 1), w.skin, 0, -.565, .02); return mergeGeometries(parts.map(q => q.index ? q.toNonIndexed() : q)); }
+export function arm(w) { const parts = [], add = paint(parts); add(new THREE.CylinderGeometry(.070, .058, .30, 7), w.coat, 0, -.14); add(new THREE.SphereGeometry(.070, 8, 6), w.coat); add(new THREE.CylinderGeometry(.058, .050, .24, 7), w.coat, 0, -.40, .012); add(new THREE.CylinderGeometry(.062, .062, .04, 7), w.scarf, 0, -.51, .012); add(new THREE.SphereGeometry(.052, 7, 6).scale(.8, 1.2, 1), w.skin, 0, -.565, .02); return mergeGeometries(parts.map(q => q.index ? q.toNonIndexed() : q)); }
 
 export function makePeople({ scene, W, lamp, roof, count = 16 }) {
   const each = Math.ceil(count / WHO.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), S = V(), a = V(), b = V(), mat = propMaterial();
