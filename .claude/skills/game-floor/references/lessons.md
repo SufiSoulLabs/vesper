@@ -90,6 +90,9 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Look at the character alone before writing what he does.** Two rounds of pictures were enough.
 - **An opponent who cannot see the player must move until he can.** If no roof has a view, he lands on the player's own.
 - **After a hit, slow him down for half a second.** At full speed nobody saw that he had been hit.
+- **A test that tested nothing must say so.** A later change delayed his entrance, and `duel.mjs` went on printing clean zeros for a rival who never came. It now fails when he does not arrive.
+- **Rerun every check after the last change, pictures included.** Three faults in his clothes were only visible in new photographs, and one only from behind.
+- **Measure cost by switching the thing on and off in the same view.** Two separate moments compared two different views: it said 2,000 triangles, the truth was 78,000.
 - **Time can run backwards for one frame** after a page has been busy. Never let a time step be less than zero.
 
 ## About judging
