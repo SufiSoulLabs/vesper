@@ -20,6 +20,7 @@ Meridian Power took the light out of Ninth Street. Run, climb, glide and ride ca
 - `tour.js` takes the same photographs of every kind of district: `node tour.js FOLDER`. They are judged with the game floor's `critic.md`.
 - `playtest.js` plays it with real keys and touches: `node playtest.js SCENE FOLDER`, with the folder served on port 8124. Scenes: flight, glide, climb, drain, wall, rail, dash, roll, along, smash, hurt, give, keep, story, shutter, moth, burn, folk, phone, phoneside, phonejob, ship, shipdown, slips, garden, stacks, blackout, edge, neighbours, helpcat, helplend, helpparcel.
 - `PLAYTEST.md` is the sheet for watching a real person play.
+- `courier.mjs` sends 120 couriers across the city and counts snags, roofs flown past and landings. Run it after any change to movement.
 - `bot.js` finishes the whole mission by itself: `node bot.js [SECONDS_BETWEEN_DASHES] [give|keep] [burn] [at=X,Z]`, where `at` is a district. `soundcheck.js` measures the music in every state, `soundlevels.mjs` every effect. `fair.mjs` plays many missions with human reactions and mistakes to see how hard the game is.
 
 The look has rules: tones meet in printed dots and never blend, far things misprint and never blur, speed leaves crisp copies, poses are held between drawings (`T.twos`), and sounds are lettered into the city.

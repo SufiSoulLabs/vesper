@@ -188,3 +188,15 @@ Pages: [the five best of 945 AI-made browser games](https://gamesbyai.win/blog/v
 Only for a gap the library does not cover: "three.js Spider-Verse shader comic halftone hatching open source MIT", "Claude Code skill three.js game development SKILL.md github", "free CC0 humanoid animation library GLB parkour", "adaptive game music Web Audio vertical layering stems MIT", "action game enemy variety each enemy asks a different question", "AI coded game looks generic distinctive art style".
 
 Some of the first group were read in full and some only as search summaries, so open them again before leaning on a detail.
+
+## Aiming for big-studio quality, 24 December 2026
+
+The studios' own slides taught more than any skill collection. Slides open directly from `media.gdcvault.com`, even where the video page is closed.
+
+- [Building traversal in Marvel's Spider-Man](https://media.gdcvault.com/gdc2019/presentations/Sheahan_Doug_ConcreteJungleGym.pdf), Doug Sheahan, Insomniac. The best single thing to read before making anything that moves fast. Used in `skyline/game.js`, `clears`.
+- [Evolving God of War's combat](https://media.gdcvault.com/gdc2019/presentations/Sheth_Mihir_EvolvingCombat.pdf), Mihir Sheth, Santa Monica Studio. Read before making a fight against several enemies with a close camera.
+- [Crackdown's level design](https://blogofarcanesecrets.wordpress.com/2019/03/16/crackdowns-sublimely-subtle-level-design/). Read before deciding how a hero grows.
+- [Summer Cycle](https://github.com/StarKnightt/summer-cycle) `7b0c25a`, MIT: a finished painted 3D game made with Claude, with its brief. Worth knowing: one small shader for each kind of surface instead of one for all doubled its speed, and it checks the screen's own refresh rate before lowering quality.
+- Looked at and not stored, because the library already covers them: [open-game-skills](https://github.com/jammyfu/open-game-skills) `cdd133e` (about 170 short rule sheets, few numbers) and [game-dev-craft-skill](https://github.com/07shb7/game-dev-craft-skill) `117c3b5` (a good glossary). Both MIT.
+- Closed to us: Unreal's camera article. Sucker Punch offers its Infamous effects slides on its own site; not opened yet.
+

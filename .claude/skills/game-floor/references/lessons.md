@@ -153,4 +153,14 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
   - Check the whole path against every building by calculation before looking at pictures.
   - The first lesson after the loss is how to get the power back, not the fifth.
   - Panels not drawn yet are pencil frames. An empty page looks broken.
+- **What separates big-studio movement is invisible help.** From Insomniac's own slides on Spider-Man (link in the toolbox), then measured here with `skyline/courier.mjs`, 120 trips before and after:
+  - People blame the game for a corner they clipped. So he clears roof edges he would just miss, and slips past corners he would just clip. Dead stops fell from 39 to 5.
+  - Help only where he is already heading. The first version steered people around the very roof they wanted, and trips got slower. Stop helping when he steers at the wall, brakes or turns away.
+  - After a lift over an edge, take the extra upward speed away again, or he sails past.
+  - "Do not grab a wall yet" must mean the wall he just left, not every wall. That one rule caused the worst crashes.
+  - Players go full speed and only then try to stop. Pulling back must brake hard, in every kind of flight. Roofs flown past fell from 0.56 to 0.34 a trip.
+  - One camera rule for all moves beats a special camera for each. Speed widens the view, and a burst leaves the camera behind. Vesper already did this.
+- **A crowd fight stays fair when few may attack.** God of War gives out a limited number of turns, and only to enemies the player can see. Vesper already does both (`F.atOnce`, `seen`). Not done yet: knocking a beaten enemy towards the middle of the picture, and an arrow for a threat behind you.
+- **Growth the player can see beats numbers.** In Crackdown the city is the ladder: buildings that took a climb become one jump. For Vesper: reach, not percentages.
+- **Measure a snag, do not guess it.** Half of the first count was couriers braking on purpose. Look at single cases before changing the game.
 - Next ideas: a tuning panel so the owner can shape the feel, people down in the streets, neighbours whose troubles continue from one visit to the next, things the player can build or change in a district, music for each kind of district, addresses that friends can share.

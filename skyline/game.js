@@ -12,7 +12,7 @@ import { makeBolts } from './bolt.js';
 import { makeFlight } from './flight.js';
 
 // ---------------------------------------------------------------- every number that decides how it feels
-export const T = { twos: 14, run: 16, quick: 14, air: 3.2, jump: 17.5, gravity: 44, dive: 78, glideFall: 5, glideSpeed: 25, swoop: .85, climb: 21, wallJump: 17, rail: 32, drainTime: 1.7, launch: 42, launchMore: 62, tether: 34, coyote: .12, buffer: .3, wallRun: 24, dash: 52, dashTime: .2, dashes: 2, roll: .5, spring: 1.35 };
+export const T = { twos: 14, run: 16, quick: 14, air: 3.2, jump: 17.5, gravity: 44, dive: 78, glideFall: 5, glideSpeed: 25, swoop: .85, brake: 2.6, ahead: .5, lip: 4.5, corner: 2.4, climb: 21, wallJump: 17, rail: 32, drainTime: 1.7, launch: 42, launchMore: 62, tether: 34, coyote: .12, buffer: .3, wallRun: 24, dash: 52, dashTime: .2, dashes: 2, roll: .5, spring: 1.35 };
 const $ = id => document.getElementById(id), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = (r, dt) => 1 - Math.exp(-r * dt);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches, UP = V(0, 1, 0), DOWN = V(0, -1, 0);
 const gl = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); gl.outputColorSpace = THREE.LinearSRGBColorSpace; document.body.prepend(gl.domElement);
@@ -89,7 +89,7 @@ function travel([dx, dz]) {
   moving = true; job.close(); city.at = [city.at[0] + dx, city.at[1] + dz]; $('turn').firstChild.textContent = placeAt(...city.at).name; $('turn').hidden = false; Sound.play('page');
   setTimeout(() => { settle(); if (dx) P.p.x = -dx * (EDGE + 6); if (dz) P.p.z = -dz * (EDGE + 6); P.p.y = Math.max(P.p.y, 78); P.v.set(dx * 34, 4, dz * 34); P.lead.set(dx, 0, dz); P.mode = 'air'; P.air = 1; P.rail = P.drain = P.wall = null; P.dashT = P.fly = P.roll = P.flip = 0; P.dash = T.dashes; P.old.copy(P.p); P.show.copy(P.p); C.yaw = Math.atan2(-dx, -dz); C.pitch = .1; for (const q of tail.pts) q.copy(P.p); hero.position.copy(P.p); ready(); moving = false; $('turn').hidden = true; past = performance.now(); arrive(); }, 90);
 }
-function leave(mode) { P.mode = mode; P.rail = null; P.wall = null; P.air = 0; P.glide = false; P.roll = 0; }
+function leave(mode) { if (mode !== 'air') P.over = 0; if (P.wall) P.from = P.wall.g; P.mode = mode; P.rail = null; P.wall = null; P.air = 0; P.glide = false; P.roll = 0; }
 const flip = (len = .5) => { P.flip = P.flipLen = len; }, refill = () => { P.dash = T.dashes; };
 function jump(v) { P.v.y = Math.max(v, P.v.y * .4 + v); P.buffer = 0; P.coyote = 0; leave('air'); Sound.play('jump'); }
 // The airship is out of reach for most jumps. Once its cages are broken, lightning ties him to it from a distance, and he hangs there while he drinks
@@ -98,7 +98,7 @@ const nearby = () => { if (P.mode === 'wall' && P.wall.g) return P.wall.g; let b
 function launch() {
   const b = P.drain, k = P.charge; P.drain = null; if (k >= .12) sayT = Math.min(sayT, .01); b.on = 0; W.set(b); if (k < .12) { P.charge = 0; return; }
   cam.getWorldDirection(tmp); tmp.y = clamp(tmp.y + .42, .30, .95); if (P.mode === 'wall' && tmp.dot(P.n) < .25) tmp.addScaledVector(P.n, .6 - Math.min(0, tmp.dot(P.n))); tmp.normalize();
-  leave('air'); P.v.copy(tmp).multiplyScalar(T.launch + T.launchMore * k); P.p.y += .3; P.kick = 1; refill(); flip(.6); P.fly = 1.5 * k + .5; P.power = k; P.noWall = .3; P.noRail = .5; stats.launches++; said.launch = 1; P.lead.set(tmp.x, 0, tmp.z).normalize();
+  leave('air'); P.from = b; P.v.copy(tmp).multiplyScalar(T.launch + T.launchMore * k); P.p.y += .3; P.kick = 1; refill(); flip(.6); P.fly = 1.5 * k + .5; P.power = k; P.noWall = .3; P.noRail = .5; stats.launches++; said.launch = 1; P.lead.set(tmp.x, 0, tmp.z).normalize();
   if (b.ship && k > .97) job.sink(); job.blast(P.p, 8 + 7 * k); W.stir(P.p, 24); Sound.play('boom'); Sound.play('blast'); shake(.75 * k + .2); stop = calm ? 0 : .07; $('white').style.transition = 'none'; $('white').style.opacity = calm ? 0 : .35 * k; requestAnimationFrame(() => { $('white').style.transition = 'opacity .35s'; $('white').style.opacity = 0; }); ring(P.p, tmp, 13, HOT, .7); word(k > .6 ? 'FWOOOM!' : 'FWOOM!', beside(1.5, 2.6), 1.5 + k * .6, '#ff3f7f', .95); flash = calm ? 0 : .10; ring(P.p, UP, 22, GOLD, .8); for (let i = 0; i < 7; i++) { const t = i * .9 + time; bolts.strike(V(P.p.x, P.p.y + .4, P.p.z), V(P.p.x + Math.cos(t) * (7 + 7 * k), P.p.y - .6, P.p.z + Math.sin(t) * (7 + 7 * k)), { life: .42, w: .16, split: 1 }); } burst(P.p, 70, 26, HOT, .9);
 }
 function dash(go) {                                                      // a burst of stored light: twice in the air, and a spark gives them back
@@ -106,6 +106,19 @@ function dash(go) {                                                      // a bu
   const f = job.pick(P.p, tmp); P.aim = f; let best = null, close = 48; if (f) { best = f; close = f.p.distanceTo(P.p); } else for (const q of W.sparks) { if (q.off > 0) continue; tmp2.subVectors(q.p, P.p); tmp2.y -= 1; const d = tmp2.length(); if (d < close && tmp2.dot(tmp) / d > .86) { close = d; best = q; } } if (best) { tmp.subVectors(best.p, P.p); tmp.y -= 1; tmp.normalize(); }
   if (P.mode === 'wall' && tmp.dot(P.n) < .3) tmp.addScaledVector(P.n, .5 - Math.min(0, tmp.dot(P.n))).normalize(); if (P.mode === 'ground' || P.mode === 'wall') P.p.y += .1;
   P.dv.copy(tmp).multiplyScalar(Math.max(T.dash, Math.min(speed() + 8, 90))); const away = f && f.van ? Math.max(0, job.chase.v.dot(tmp)) : 0; P.dashT = best ? Math.min(away ? 1.2 : .75, Math.max(T.dashTime, close / Math.max(18, P.dv.length() - away))) : T.dashTime;   /* a dash at something running away lasts until it gets there */ leave('air'); P.air = .1; P.noWall = .06; P.noRail = 0; P.fly = 0; P.kick = .8; P.v.copy(P.dv); if (Math.hypot(tmp.x, tmp.z) > .1) P.lead.set(tmp.x, 0, tmp.z).normalize(); flip(.42); word('FWIP!', beside(), .8, '#26c9f2', .45); Sound.play('dash'); shake(.16); ring(P.p, tmp, 6, BLUE, .4); burst(P.p, 16, 10, HOT, .5);
+}
+// The city is on his side: what he would clip in the next half second, he just clears. Never while he turns away, brakes, or homes in on something
+function clears(dt) {
+  const s = flat(); if (P.over && P.p.y > P.over) { P.v.y = Math.min(P.v.y, 7); P.over = 0; }   // over the edge, not into the sky
+  if (s < 14 || P.aim || wish.dot(P.v) < 0) return; const ux = P.v.x / s, uz = P.v.z / s; let b = null, t = T.ahead, onX = false;
+  for (const o of W.all) { if (o.y1 < P.p.y - 30 || o.y0 > P.p.y + 40 || P.noWall > 0 && o.g && o.g === P.from) continue; const x0 = o.x0 - RAD, x1 = o.x1 + RAD, z0 = o.z0 - RAD, z1 = o.z1 + RAD, ax = P.v.x ? ((P.v.x > 0 ? x0 : x1) - P.p.x) / P.v.x : P.p.x > x0 && P.p.x < x1 ? -1 : 9, az = P.v.z ? ((P.v.z > 0 ? z0 : z1) - P.p.z) / P.v.z : P.p.z > z0 && P.p.z < z1 ? -1 : 9, a = Math.max(ax, az);
+    if (a <= 0 || a >= t) continue; const x = P.p.x + P.v.x * a, y = P.p.y + P.v.y * a, z = P.p.z + P.v.z * a; if (x < x0 - .01 || x > x1 + .01 || z < z0 - .01 || z > z1 + .01 || y > o.y1 || y + TALL < o.y0) continue; b = o; t = a; onX = ax > az; }
+  if (!b) return; const lip = b.y1 - P.p.y - P.v.y * t, need = (b.y1 + .4 - P.p.y) / t + (P.glide ? 0 : 22 * t);
+  if (lip < T.lip && need < Math.max(30, P.v.y + 14)) { if (P.v.y < need) { if (need > 9 && P.flip <= 0 && !P.glide) flip(.5); P.v.y = mix(P.v.y, need, ease(30, dt)); P.over = b.y1 + .3; } return; }
+  const at = onX ? P.p.z + P.v.z * t : P.p.x + P.v.x * t, lo = at - (onX ? b.z0 : b.x0) + RAD, hi = (onX ? b.z1 : b.x1) + RAD - at, way = lo < hi ? -1 : 1, side = Math.min(lo, hi); if (side > T.corner || (onX ? wish.z : wish.x) * way < -.5) return;
+  const far = onX ? wish.x / P.v.x : wish.z / P.v.z; if (wish.lengthSq() > .02 && far > .001 && ((onX ? wish.z : wish.x) / far * t + (onX ? P.p.z : P.p.x) - at) * way < -T.corner) return;   // he is steering for the wall itself
+  const gx = onX ? P.p.x + P.v.x * t : at + way * (side + 1), gz = onX ? at + way * (side + 1) : P.p.z + P.v.z * t; if (W.all.some(o => o !== b && gx > o.x0 && gx < o.x1 && gz > o.z0 && gz < o.z1 && P.p.y < o.y1 && P.p.y + TALL > o.y0)) return;   // no gap there
+  const push = way * (side + .3) / t * ease(16, dt); if (onX) P.v.z += push; else P.v.x += push; const k = s / flat(); P.v.x *= k; P.v.z *= k; P.lead.set(P.v.x, 0, P.v.z).normalize();
 }
 function step(dt) {
   job.carry(dt);
@@ -148,11 +161,12 @@ function step(dt) {
     P.lifted -= dt; P.glide = !!held.J && (P.v.y < 3 || P.lifted > 0) && P.air > .22 && P.fly < .1; const s = flat();
     if (P.glide) {                                                    // opening the scarf turns falling speed into forward speed
       const y = P.v.y, to = mix(y, -T.glideFall, ease(y < -14 ? 3.4 : 7, dt)); let f = s + Math.max(0, to - y) * T.swoop * (y < -10 ? 1 : 0); f = f < T.glideSpeed ? mix(f, T.glideSpeed, ease(2.2, dt)) : mix(f, T.glideSpeed, ease(.16, dt)); f = Math.min(f, 74); P.v.y = to;
-      if (go) P.lead.lerp(wish, ease(2.6, dt)).normalize(); P.v.x = P.lead.x * f; P.v.z = P.lead.z * f; if (P.air > 1.2) said.glide = 1; P.open = 1;
+      const back = go ? Math.max(0, -wish.dot(P.lead)) : 0; if (back > .5 && s > 9) f = mix(s, 4, ease(T.brake * back, dt)); if (go && (back <= .5 || s < 20)) P.lead.lerp(wish, ease(2.6, dt)).normalize(); P.v.x = P.lead.x * f; P.v.z = P.lead.z * f; if (P.air > 1.2) said.glide = 1; P.open = 1;
     } else {
-      const g = P.fly > 0 ? 15 : P.v.y > 0 && !held.J ? T.gravity * 1.6 : P.v.y < 0 ? T.gravity * 1.12 : T.gravity; P.v.y = Math.max(P.v.y - g * dt, -T.dive); if (go) { const cap = Math.max(T.run, s); P.v.x = mix(P.v.x, wish.x * cap, ease(P.fly > 0 ? .9 : T.air, dt)); P.v.z = mix(P.v.z, wish.z * cap, ease(P.fly > 0 ? .9 : T.air, dt)); } if (s > 2) P.lead.set(P.v.x, 0, P.v.z).normalize();
+      const g = P.fly > 0 ? 15 : P.v.y > 0 && !held.J ? T.gravity * 1.6 : P.v.y < 0 ? T.gravity * 1.12 : T.gravity; P.v.y = Math.max(P.v.y - g * dt, -T.dive); if (go) { const cap = Math.max(T.run, s), hold = P.fly > 0 && wish.dot(P.v) > -.5 * s ? .9 : T.air; P.v.x = mix(P.v.x, wish.x * cap, ease(hold, dt)); P.v.z = mix(P.v.z, wish.z * cap, ease(hold, dt)); } if (s > 2) P.lead.set(P.v.x, 0, P.v.z).normalize();
     }
   }
+  if (P.mode === 'air') clears(dt);
   P.p.addScaledVector(P.v, dt); let ground = false; const fell = P.v.y;
   if (P.p.y <= 0) { P.p.y = 0; ground = true; P.roof = null; }
   if (P.mode === 'air' && flat() > 14 && P.noWall <= 0 && P.dashT <= 0) for (const b of W.solids) if (P.p.y < b.y1 && P.p.y + TALL > b.y0) {   // streets push back gently, so flying down the middle is easy
@@ -161,8 +175,8 @@ function step(dt) {
     if (b.y0 > 5 && P.old.y + TALL <= b.y0 + .6 && P.v.y > 0) { P.p.y = b.y0 - TALL; P.v.y = -2; P.dashT = P.fly = 0; continue; }   // bumped its belly
     if (P.old.y >= b.y1 - .5 - Math.max(0, flat() - 20) * .03 && P.v.y <= 0) { P.p.y = b.y1; ground = true; P.roof = b; continue; }
     const d = [P.p.x - b.x0 + RAD, b.x1 + RAD - P.p.x, P.p.z - b.z0 + RAD, b.z1 + RAD - P.p.z], i = d.indexOf(Math.min(...d)); tmp.set(i === 0 ? -1 : i === 1 ? 1 : 0, 0, i === 2 ? -1 : i === 3 ? 1 : 0); P.p.addScaledVector(tmp, d[i]); const into = P.v.dot(tmp);
-    if (!b.soft && into < 0 && P.noWall <= 0 && (go && -wish.dot(tmp) > .35 || into < -16)) { const x = P.v.x + tmp.x * -into, z = P.v.z + tmp.z * -into; P.carry = clamp(-into * .9, 11, 40); P.hang = 0; P.counted = 0; P.dashT = 0; P.flip = 0; P.mode = 'wall'; P.wall = b; P.n.copy(tmp); P.rail = null; P.glide = false; P.fly = 0; P.v.set(x, clamp(-into * .55 + Math.max(0, P.v.y) * .5, 6, 34), z); if (into < -20) { shake(.25); Sound.play('hit'); burst(P.p, 12, 8, PEACH, .4); } ground = false; return; }
-    if (into < 0) P.v.addScaledVector(tmp, -into);
+    if (!b.soft && into < 0 && (P.noWall <= 0 || b.g && b.g !== P.from) && (go && -wish.dot(tmp) > .35 || into < -16)) { const x = P.v.x + tmp.x * -into, z = P.v.z + tmp.z * -into; P.carry = clamp(-into * .9, 11, 40); P.hang = 0; P.counted = 0; P.dashT = 0; P.flip = 0; P.mode = 'wall'; P.wall = b; P.n.copy(tmp); P.rail = null; P.glide = false; P.fly = 0; P.v.set(x, clamp(-into * .55 + Math.max(0, P.v.y) * .5, 6, 34), z); if (into < -20) { shake(.25); Sound.play('hit'); burst(P.p, 12, 8, PEACH, .4); } ground = false; return; }
+    if (into < 0) { const was = flat(); P.v.addScaledVector(tmp, -into); const now = flat(); if (now > was * .5 && now > 1) { const k = mix(now, was, .8) / now; P.v.x *= k; P.v.z *= k; if (P.glide) P.lead.set(P.v.x, 0, P.v.z).normalize(); } }   // a graze is a slide, not a crash
   }
   if (ground) { if (P.mode === 'air') { P.mode = 'ground'; P.glide = false; P.fly = 0; const hard = -fell; P.dashT = 0; P.flip = 0; P.land = 0; if (hard > 17 && go && flat() > 9) { P.roll = T.roll; stats.rolls++; const f = flat(), n = Math.min(54, Math.max(f, 20) + hard * .12); P.v.x *= n / f; P.v.z *= n / f; Sound.play('roll'); } else P.land = hard > 30 ? .5 : hard > 14 ? .16 : 0; Sound.play('land'); if (hard > 30) { word('KRAK!', beside(1, 2), 1.1, '#ff5b3a', .6); if (hard > 60) flash = calm ? 0 : .07; shake(clamp(hard / 110, .2, .65)); job.blast(P.p, 5 + hard * .08); ring(P.p, UP, 5 + hard * .12, GOLD); burst(P.p, 26, 13, GOLD, .6); Sound.play('hit'); } else burst(P.p, 5, 3, PEACH, .35); } P.v.y = 0; } else if (P.mode === 'ground') { leave('air'); P.v.y = Math.min(P.v.y, 0); }
   if (P.mode === 'air' && P.noRail <= 0 && P.v.y < 4) for (const r of W.rails) { tmp.subVectors(r.B, r.A); const t = clamp(tmp2.subVectors(P.p, r.A).dot(tmp) / (r.len * r.len), 0, 1); if (t < .015 || t > .985) continue; r.at(t, tmp2); const near = Math.hypot(P.p.x - tmp2.x, P.p.z - tmp2.z); if (near < 1.9 && P.p.y - tmp2.y < 1.2 && P.old.y - tmp2.y > -1.4) { const a = P.v.x * tmp.x + P.v.z * tmp.z; P.dir = a >= 0 ? 1 : -1; P.ride = Math.max(24, flat()); P.mode = 'rail'; P.rail = r; P.t = t; P.glide = false; P.fly = 0; word('SKRRR!', beside(1, 1.8), .8, '#26c9f2', .5); Sound.play('hit'); shake(.15); burst(tmp2, 14, 8, BLUE, .5); break; } }
