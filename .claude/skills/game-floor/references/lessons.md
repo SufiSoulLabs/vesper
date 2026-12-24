@@ -125,11 +125,16 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **A shadow edge needs blurring and then cutting.** Average nine samples into a curve, then make it hard again. Sharpening four samples keeps the stairs.
 - **Do not paint moving things in the colours of the background.** Violet and indigo cars were picked fairly and still vanished into a purple city.
 
+- **Take the colour away.** `scripts/value.py` puts each picture beside a grey copy and a tiny one. Nine pictures of Vesper, 24 December 2026: whenever he flies, dashes or rolls with buildings behind him, he sinks into their lit windows in grey and is gone at thumbnail size. Against a plain roof or a dark wall he reads well. The windows are the brightest and busiest thing in the frame. Hue alone was holding him up. **Not fixed yet.** Things to try: calm the windows directly behind him, keep one clear light edge around him, and let detail live at the sides.
+- **Look at what the markers cover.** In the same pictures the target marker sits on his back, one marker lies over the cage counter, and the message box covers his feet. Not fixed yet.
+
 ## About speed
 
 - **Count triangles as well as draw calls.** 65 calls looked healthy while 562,000 triangles went by in every frame, whatever the view. Record each draw's size and sort the list; the waste is in the first five lines.
 - The hero was drawn twice in full detail, once for himself and once for his outline. The outline never needed it, and in play neither does he. Keep full detail for close-ups.
 - Anything repeated across a city needs a distance limit.
+
+- **Slow is not the same as struggling.** Some phones draw 30 pictures a second on purpose to save power. `game.js` reads that as trouble, blurs the picture in three steps within about seven seconds, and never sharpens it again. Found by calculation, not on a phone. **Not fixed yet.** Lower quality only if it makes pictures come faster, put it back if it does not, and change it rarely.
 
 ## Bugs worth remembering
 
@@ -172,6 +177,11 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Paint must lose to the hero.** The first version used pure yellow, cream and violet, and he vanished in it. Mix every paint with the roof's own colour until he is the brightest thing there.
 - **A puddle that mirrors the top of a night sky is a black hole.** Bend the reflection down to the horizon, where the colour is.
 - **Give a pattern a far version.** Past a certain size only its average colour is drawn, or it sparkles.
+
+## About gifts and marks the player makes (read, not built)
+
+- Making things must be a free present, never the way forward.
+- Give the player's marks one style nobody else in the city uses, so they know their own from far away.
 
 ## Not solved yet
 

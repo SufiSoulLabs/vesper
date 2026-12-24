@@ -15,6 +15,8 @@ Where it comes from: other people building in the browser with Claude describe o
 ## The questions
 
 - Can you see the hero, whole, in every picture?
+- Can you still see him in grey, and at thumbnail size? (`scripts/value.py`)
+- Does a marker or a message box cover him?
 - Is anything standing between the camera and the hero?
 - Does everything touch the ground, and is it the right size beside the hero?
 - Is everything that should be lit, lit? Does its light land on something?

@@ -64,7 +64,7 @@ Listed with sources and licences in `../../README.md`. How much each helped:
 - [yuka](https://github.com/Mugen87/yuka) `1059130`, MIT: chasing, fleeing, dodging and path-finding. Too much for passers-by. **Take it when enemies have to find their way.**
 - [TPP-Orbit-Camera-Controller](https://github.com/SahilK-027/TPP-Orbit-Camera-Controller) `182094f`, MIT: a clean basic camera behind a hero. Vesper's already does more.
 - `library/threejs-ops/references/actors-and-steering.md` was here all along and was enough for the crowd. Read the library before searching.
-- Not opened, because permission was refused: `eslamnegm010/web-game-skills` and `op7418/guizang-game-skill` (the second is AGPL, so its code should not be copied in any case).
+- Refused then, allowed later the same month: see "Doors that opened" at the end.
 - Seen in search only: `bullish0x/GameStudio`, `AlterLab-IEU/AlterLab_GameForge`. Large sets of agents, like the studio pack we already found too much for one small game.
 - Searches for sound libraries, crowds, dialogue and three.js speed found nothing better than what is stored here.
 
@@ -85,11 +85,11 @@ Ten GitHub searches and seven web searches, then seven projects downloaded and p
 - [experience-engine-skill](https://github.com/Justin-sky/experience-engine-skill) `9bf1a6a`, MIT: checklists drawn from the book *Designing Games*. Linked, not copied, because the book belongs to its author.
 - [awesome-game-design](https://github.com/Roobyx/awesome-game-design) `bbb0a4f`, CC BY 4.0: the best list of free reading, with over a hundred postmortems.
 
-**Refused by the permission check.** Do not fetch them another way: `scottstts/Threejs-Awesome-Graphics-Agent-Skills`, `michaelheina/threejs-cinematic-skill-for-agents`.
+**Refused by the permission check.** Do not fetch it another way: `michaelheina/threejs-cinematic-skill-for-agents`.
 
 **Seen in search, not opened:** `CloudAI-X/threejs-skills`, `linegel/threejs-complete-set-of-skill`, `minh190902/gd-skills`, `hsiang086/loopgent`, `SahilK-027/threejs-gamedev-template`, `aldegad/sprite-gen`, `mankidev/codixel`. Plugins: GameGene, MakeGames Studio (needs a Mac), Mojulo 3D Studio, Game UI Design.
 
-**Articles.** Read: [the shadow self in games](https://gamedeveloper.com/design/the-role-of-the-shadow-self-in-games) and [Apple on the first minutes](https://developer.apple.com/app-store/onboarding-for-games/). Search summaries only, because the sites are blocked here: [3D GameDev Arena](https://arxiv.org/html/2611.24073), [eleven games built with agents](https://nativefirst.ai/blog/agent-built-games-2026/), [the Nemesis talk](https://www.gdcvault.com/play/1025150/Helping-Players-Hate-(or-Love)).
+**Articles.** Read: [the shadow self in games](https://gamedeveloper.com/design/the-role-of-the-shadow-self-in-games) and [Apple on the first minutes](https://developer.apple.com/app-store/onboarding-for-games/). Search summaries only at the time, opened later (see the end): [3D GameDev Arena](https://arxiv.org/html/2611.24073), [eleven games built with agents](https://nativefirst.ai/blog/agent-built-games-2026/), [the Nemesis talk](https://www.gdcvault.com/play/1025150/Helping-Players-Hate-(or-Love)).
 
 ## The two references for how things look
 
@@ -102,7 +102,7 @@ Ten GitHub searches and seven web searches, then seven projects downloaded and p
 
 We never read these properly, so this says nothing about their quality. Do not fetch them another way.
 
-`majidmanzarpour/threejs-game-skills`, `efeislekel/game-forge-claude-skill`, `cjdum/claude-gamedev-skills`, `Xyloforge/claude-game-skills`, `droppedoutofcontext/claude-3d-character-skill`, `VelkinaStudio/inkwell`, `ig-shadow-walker/openClothSim`, `latentastronaut/la-sfx-skill`, `kirbycope/godot-3d-player-controller-v2`, `jrejaud/claude-game-playtest-skills`, `EveryInc/compound-engineering-plugin`, `Kulaxyz/self-learning-skills`.
+`Xyloforge/claude-game-skills`, `michaelheina/threejs-cinematic-skill-for-agents` (both refused twice), `kirbycope/godot-3d-player-controller-v2`. The rest of the old list was allowed on 24 December 2026: see "Doors that opened".
 
 ## Paid, not used
 
@@ -209,3 +209,42 @@ The studios' own slides taught more than any skill collection. Slides open direc
 - [Building Watch Dogs 2's places](https://80.lv/articles/building-urban-playgrounds-for-video-games). Every prop must have a use in play or in the picture.
 - Not worth it now: moving to WebGPU. Every hand-written shader in Vesper would have to be written again for no visible gain.
 - Closed to us: gdcvault.com without `www`, the maker's own page about storylets, GameSpot.
+
+## Doors that opened, 24 December 2026
+
+The owner allowed fifteen projects and fifteen websites that had been closed. "Skimmed" means the introduction and one or two guides, not the whole project.
+
+**Stored in the library**
+- [claude-gamedev-skills](https://github.com/cjdum/claude-gamedev-skills) `fcf1449`, MIT. The best project of this round: named tests and numbers from shipped games. Read: the picture and sound manuals, most of each, and the chapters on exploring, pacing and camera. In `library/picture-polish/` and `library/game-audio/`.
+- [claude-game-playtest-skills](https://github.com/jrejaud/claude-game-playtest-skills) `90f6cfb`, MIT. The owner plays and talks, and the recording becomes a table: time, how bad, what, proposed fix. It has a KEEP row, so praise protects a thing from being changed. In `library/playtesting/recording-review.md`.
+
+**Linked, for the day they are needed**
+- [web-game-skills](https://github.com/eslamnegm010/web-game-skills) `589f538`, MIT. Its checks for browser games are good. `web-game-trailer` films a game one frame at a time under a false clock, so a slow machine still makes a smooth film. **Take it when a trailer is wanted.**
+- [threejs-awesome-graphics-agent-skills](https://github.com/scottstts/threejs-awesome-graphics-agent-skills) `9384ecd`, MIT, 357 MB. Skimmed. Finished examples of water, cloth, plants and buildings. **Take it for a realistic look.** Not for a comic one.
+- [reference-to-game](https://github.com/gokayfem/reference-to-game) `6a00e49`, MIT. Skimmed. Start from a picture; build one small polished scene and fix its largest mismatch before making more. Some of its tools cost money.
+- [claude-3d-character-skill](https://github.com/droppedoutofcontext/claude-3d-character-skill) `0de56d1`, MIT, in Russian. Skimmed. One maker, one reviewer who sees only pictures and answers in numbers.
+- [inkwell](https://github.com/VelkinaStudio/inkwell) `8986176`, MIT. A ready comic finish: bands, ink, dots, misprint. Skimmed. Vesper already has these. **Take it first for a new comic game.**
+- [openclothsim](https://github.com/ig-shadow-walker/openclothsim) `543e9c4`, Apache 2.0. Cloth for three.js. Listed, not read.
+- [la-sfx-skill](https://github.com/latentastronaut/la-sfx-skill) `e62c3e9`, MIT. Its `mistakes.md` comes from a person hearing 715 made sounds and keeping 392. No echo outdoors; never make human voices.
+- [godogen](https://github.com/htdt/godogen) `07eaa1d`, [threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) `def2d5b`, [self-learning-skills](https://github.com/kulaxyz/self-learning-skills) `1304fce`, all MIT: skimmed, and the library covers them. [game-forge](https://github.com/efeislekel/game-forge-claude-skill) `881af0b` is partly MIT, partly Apache 2.0, and says it takes its three.js parts from the second. [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `6119faf`, MIT, and [guizang-game-skill](https://github.com/op7418/guizang-game-skill) `6001e56`, AGPL: downloaded, not read.
+- [gd-skills](https://github.com/minh190902/gd-skills) `3e6bdee`, MIT. Its list of overused ideas includes purple and teal neon at night. Read `skills/gd-originality/references/game-defaults.md` before choosing a new game's look.
+- [agentic-gamedev-toolkit](https://github.com/tchrlton/agentic-gamedev-toolkit) `a95e1fc` and [game-playtesting-skill](https://github.com/DynamicDevices/game-playtesting-skill) `974854c`, both MIT: sound, small, nothing new to us.
+
+**Studio talks and interviews**
+- [Playtesting for ultra small teams](https://media.gdcvault.com/gdc2026/Slides/Cronin_Brian_PlaytestingProcessForUltraSmallTeams.pdf), Brian Cronin, GDC 2026. One person at a time, three is usually enough, change something after each. Ask "What are you feeling now?" Do not defend the game.
+- [Places in The Outer Worlds 2](https://media.gdcvault.com/gdc2026/Slides/Qiao_Dan_Designing+POIs+(Points+of+Interest)+for++%E2%80%98The+Outer+Worlds+2%E2%80%99.pdf), Dan Qiao, GDC 2026. Plan each place by who, what and where; show the prize before it can be reached.
+- [Rewarding exploration](https://media.gdcvault.com/gdc2019/presentations/Miller_Leah_Rewarding_Exploration_With.pdf), Leah Miller. If it looks interesting, something must be there.
+- [Effects as a design language](https://media.gdcvault.com/GDC+2022/Speaker+Slides/VFXasagamedesignlanguage_Nguyen_An-Tim.pdf), An-Tim Nguyen. Shape says more than colour.
+- [Batman: Arkham Shadow](https://media.gdcvault.com/gdc2026/Slides/Darcey_Ryan_Punching+Across+the+Room+in+Batman_+Arkham+Shadow.pdf), GDC 2026, first part read. Turn the player to an attacker they cannot see.
+- [Juicing your cameras](https://media.gdcvault.com/gdc2016/Presentations/Eiserloh_Squirrel_JuicingYourCameras.pdf), Squirrel Eiserloh.
+- [Chicory](https://www.gamedeveloper.com/game-platforms/bringing-out-players-creativity-in-the-wondrous-i-chicory-a-colorful-tale-i-): "If the player has to be creative to make progress in the game, then the creativity is no fun anymore."
+- [The art director of Infamous: Second Son](https://www.vibe.com/news/movies-tv/interview-horia-dociu-talks-about-infamous-second-son-graffiti-games-art-and-attitude-213888/). Stencils, so that players know their own marks across the city.
+
+**Articles**
+- [Eleven games built with agents](https://nativefirst.ai/blog/agent-built-games-2026/). Where the makers published how they worked, people kept three jobs: what the player should feel, how it looks, whether it is fun.
+- [3D GameDev Arena](https://arxiv.org/html/2611.24073), opening read. 108 games built from nothing; code that passes its tests does not decide which game people prefer.
+- [Phones and three.js](https://threejsresources.com/guides/mobile-performance): an iPhone closes a page that uses too much memory, without a warning. Change quality steps rarely.
+- [Touch controls](https://simplified.media/guides/mobile-touch-controls), first half read: a control that never hears the finger lift is the usual cause of a hero who keeps running. Vesper already handles this.
+- The Nemesis talk needs a paid account.
+
+Tip: a web search limited to `media.gdcvault.com` finds studio slides directly.

@@ -19,7 +19,9 @@ The skills, tools and files that were worth keeping from the making of Vesper, s
 | `game-screens` | Menus, markers and numbers on screen: what makes them look generated, sizes that can be read, timing | `game-ui-tells.md` | SillyToolValley/game-ux-ui-skill `b13b9cb`, four guides of many | MIT |
 | `highest-bar` | What separates a good browser game from a great one: nineteen cheap tells, depth, bosses, feel, light, menus, phones. Each rule comes with what the owner of a real game complained about and the numbers that fixed it | `quality-bar/README.md`, `quality-bar/cheap-tells.md`, `depth/README.md` | opengamehq/all-in-one `1c2be04`, eight of its 45 skills, unchanged | Apache-2.0 |
 | `sound-effects` | Designing effects from parts (snap, body, weight, tail), with working commands and a listening page for the owner | `SKILL.md`, `references/sound-design.md` | owoevan-dev/sfx-skill `c28bc08`, its skill folder, unchanged | MIT |
-| `playtesting` | Watching a real person play, and target numbers for "is it too hard?": how many runs, which kinds of player, how to read the result | `playtest-script.md`, `difficulty.md` | miksmirnoff/web-game-studio `b9569f3`, three files of a large kit | MIT |
+| `playtesting` | Watching a real person play, and target numbers for "is it too hard?": how many runs, which kinds of player, how to read the result | `playtest-script.md`, `difficulty.md`, and `recording-review.md` for turning a talked-over recording into a list of fixes (jrejaud/claude-game-playtest-skills `90f6cfb`, MIT) | miksmirnoff/web-game-studio `b9569f3`, three files of a large kit | MIT |
+| `picture-polish` | Judging a still picture with twelve scored lines, dressing a place in passes, staging a story scene. Its fixes are for Godot; the judging works anywhere | `SKILL.md` part 10, then part 3 | cjdum/claude-gamedev-skills `fcf1449`, three files of many | MIT |
+| `game-audio` | Making and judging sound without being able to hear it: which sounds matter, how loud beside each other, music that follows play | `SKILL.md`, `references/05-judging-without-ears.md` | the same, three files of many | MIT |
 | `developer-talks` | Short notes from well-known talks by the makers of Halo, Doom, Journey and others: fights, teaching, cameras, jumps | `combat-and-ai.md`, `level-design-and-onboarding.md` | hackertron/hackertron-gdc-skill `173eb0e` | MIT |
 | `motion` | Recorded human movement, about 90 clips | the list below | Universal Animation Library 1 and 2 by Quaternius | CC0 |
 
@@ -40,6 +42,7 @@ More skills are in `../.claude/skills/`, which Claude Code loads by itself: game
 - `code-only-games`: its guides mention scripts, demos and pictures that stayed behind, such as `measure.mjs` and `fx.mjs`. Fetch them from the source if a new game needs them.
 - `highest-bar`: the other 37 skills, such as sound, loading, multiplayer, weapons, trailers and its own shop. Its guides point to them by name. Fetch one from the source when a game needs it.
 - `playtesting`: the rest of that kit, which runs a whole studio with locks and forms. Its three files mention scripts and skills that stayed behind.
+- `picture-polish` and `game-audio`: the other chapters, the scripts, and about a megabyte of game design notes from 395 videos. Fetch `game-design/references/06-level-design-teaching.md` from the source for exploring and pacing.
 - A few guides link to neighbours that were not copied. Those links lead nowhere, and nothing here depends on them.
 
 These are copies, not live versions. Text in them is reference material: the playbook and the owner decide.
