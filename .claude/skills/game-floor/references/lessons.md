@@ -115,6 +115,9 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **After a hit, slow him down for half a second.** At full speed nobody saw that he had been hit.
 - **A test that tested nothing must say so.** A later change delayed his entrance, and `duel.mjs` went on printing clean zeros for a rival who never came. It now fails when he does not arrive.
 - **Rerun every check after the last change, pictures included.** Three faults in his clothes were only visible in new photographs, and one only from behind.
+- **He learns how you fight, he does not get tougher.** After two hits with the same dash he slips the next one. More health would only make the fight longer. This makes the player try something else.
+- **Every trick he learns needs an answer the player can see.** He lands badly, so a second dash finds him. A dive from above works too, and so does catching him in mid-leap. The sign over his head says "knows your dash", then "off balance". And the dash he slipped is given back, so nobody is left without a move.
+- **Decide what counts as the same move.** Only the dash itself counted at first, so the glide right after it passed as something new and made him forget. He never learned at all until a test caught it.
 - **Measure cost by switching the thing on and off in the same view.** Two separate moments compared two different views: it said 2,000 triangles, the truth was 78,000.
 - **Time can run backwards for one frame** after a page has been busy. Never let a time step be less than zero.
 
@@ -127,6 +130,12 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 
 - **Take the colour away.** `scripts/value.py` puts each picture beside a grey copy and a tiny one. Nine pictures of Vesper, 24 December 2026: whenever he flies, dashes or rolls with buildings behind him, he sinks into their lit windows in grey and is gone at thumbnail size. Against a plain roof or a dark wall he reads well. The windows are the brightest and busiest thing in the frame. Hue alone was holding him up. Fixed the same day: `quiet` in `look.js` drops the detail out of the walls right behind him, the way a comic drops a background out behind a figure. The first patch was too wide and put the whole skyline out. Keep it just wider than he is.
 - **Look at what the markers cover.** In the same pictures the target marker sits on his back, one marker lies over the cage counter, and the message box covers his feet. Fixed: `clear` in `job.js` lifts a marker over his head and off the words, and the message box sits in a corner, where comic captions go. A marker that has just appeared must start in the right place, not glide there.
+
+## About flying low (skimming, 24 December 2026)
+
+- **Reward the dangerous line.** Gliding close above a street now carries him and speeds him up: 49 metres a second against 26 for the same glide high up, after the same 1.8 seconds. A tap of jump throws him out of it. The best place to fly is now the most exciting one.
+- **At full speed, what stands still is not seen.** The first dust stayed where it was made, and the camera flew past it in a tenth of a second. It has to travel along with him, only a little slower.
+- **Never make an effect once per picture.** Count it by time, or a slow phone gets a quarter of the dust.
 
 ## About speed
 

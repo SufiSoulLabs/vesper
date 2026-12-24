@@ -31,6 +31,7 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 - `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
 - `references/comic-look.md` how the printed look works
 - `references/toolbox.md` where everything came from: what it was good for, what was skipped, what was refused, and the reading
+- `references/hunt.md` 155 more game projects and skills, opened on 24 December 2026, one line each. Look here before searching again
 - `references/lessons.md` mistakes and bugs, so nobody pays for them twice
 - `references/critic.md` how to judge the pictures before the owner has to
 - `references/learning.md` how an agent gets better at this, and what keeps it out of loops

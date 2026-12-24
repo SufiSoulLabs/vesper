@@ -276,3 +276,7 @@ Tip: a web search limited to `media.gdcvault.com` finds studio slides directly.
 - Looked for a project like ours on 24 December 2026: a handbook, a finished comic hero game and its parts together. Not found. [SpiderVerse](https://github.com/kutluhangil/SpiderVerse) is listed and not opened.
 - **[Papertrails](https://github.com/xikhar/papertrails)** `5a284f7`, MIT. A walk through a paper pop-up world, and one of the best looking browser games we have seen. Its folding, wind, music and day-and-night files were read in part, and one picture looked at. It gave us the wind: a gust is worked out from place and time alone, so neighbours meet the same front one after another and nothing has to be stored. Also worth opening for things that spring up and wobble (`src/world/fold.js`), and for one settings file per system with the reason beside each number. An earlier note here said it was a swinging game with its own skill. Both were wrong: it had been listed without being opened.
 - **[Swing City](https://github.com/gubs1888/swing-city)** `4592427`, MIT. Its swing and lens files read. Open `src/traversal.js` if a game ever needs a rope swing: it keeps the speed when the rope catches, and prefers anchors ahead that do not drag the player into the ground. Vesper glides, so nothing was taken.
+
+## 155 more, 24 December 2026
+
+The largest hunt so far has its own page: [hunt.md](hunt.md). What it taught, what to open first for a different game, and every project opened, so nobody searches for them twice.
