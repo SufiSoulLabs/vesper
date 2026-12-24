@@ -61,6 +61,17 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - A speech bubble needs the speaker in the picture. While somebody talks he turns to them and the camera moves aside so his cape does not hide them.
 - Tips belong at the edge as soon as a fight starts. Ours sat on top of the enemies.
 
+## About the last blow
+
+- Hold the enemy's death back until the picture is over. Sparks hid the hero for months; delaying the burst by half a second solved it without removing one spark.
+- Order: a held breath, one frame in ink, one comic panel held for half a second, the burst in slow motion, then home. About a second and a half in all, and only for a last blow, so it stays special.
+- Draw only the people and leave the rest as paper. Put them on their own camera layer. Anything far away is background, and that is all the shader needs to know.
+- Look from behind his shoulder on the sunlit side, so he is big, and test for walls before choosing.
+- Everything stands still but the cloth.
+- Move the camera and you must also move the eye that the shaders use. The skin turned pink because they still had the old one.
+- "Stop the world" must be a switch, not a short countdown. On a slow machine the countdown ran out between two pictures and the enemy died early.
+- With reduced motion switched on there is no flash and no cut, only the plain hit.
+
 ## About borrowed things, and the street
 
 - **The owner said "the car etc aren't rendering well", and it was three faults, not one.** Stock models that never got the style, lamps that were never lit, and a road painted half a block off, under the houses. When one thing looks wrong, stand next to it and look at everything around it.
@@ -180,4 +191,4 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
   - Two choices, two kinds of growth. Giving back lends reach. Keeping makes him drink faster and dash more, and never gets him to a star. Neither can buy the other.
   - Test with the limits the player has. The first measurement tilted the view further than a mouse can.
 - **Measure a snag, do not guess it.** Half of the first count was couriers braking on purpose. Look at single cases before changing the game.
-- Next ideas: a tuning panel so the owner can shape the feel, a true impact picture on the last blow (sparks still hide him), something on the big empty roofs, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
+- Next ideas: a tuning panel so the owner can shape the feel, something on the big empty roofs, things the player can build or change in a district, music for each kind of district, addresses that friends can share.

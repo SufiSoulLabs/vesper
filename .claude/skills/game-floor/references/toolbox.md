@@ -205,7 +205,7 @@ The studios' own slides taught more than any skill collection. Slides open direc
 - [AI-driven dynamic dialog](https://cdn.fastly.steamstatic.com/apps/valve/2012/GDC2012_Ruskin_Elan_DynamicDialog.pdf), Elan Ruskin, Valve, 2012. The best find of this round. Read it before writing a single line for a character. Used in `skyline/talk.js`.
 - [Emily Short's notes on that talk](https://emshort.blog/2012/03/16/gdc-2012-talk-on-dynamic-dialogue/) and [Anna Kipnis of Double Fine](https://www.gamedeveloper.com/audio/q-a-double-fine-s-anna-kipnis-digs-into-the-mechanics-of-good-dialog): a repeated line breaks the spell faster than a missing one.
 - [storylet-framework](https://github.com/wildwinter/storylet-framework) `9b51755` and [Storylet Studio](https://github.com/storylet-studio/storylets), both MIT. The same idea as a full library with an editor. Not stored: our version is about 15 lines. Take one of these if a game has many hundreds of lines or a second writer.
-- [How Demon Slayer draws a fight](https://jbsiraudin.github.io/blog/demon-slayer-visual-grammar). The blow is one frame; what comes before and after is held long. Not used yet.
+- [How Demon Slayer draws a fight](https://jbsiraudin.github.io/blog/demon-slayer-visual-grammar). The blow is one frame; what comes before and after is held long. Used in `skyline/finale.js`.
 - [Building Watch Dogs 2's places](https://80.lv/articles/building-urban-playgrounds-for-video-games). Every prop must have a use in play or in the picture.
 - Not worth it now: moving to WebGPU. Every hand-written shader in Vesper would have to be written again for no visible gain.
 - Closed to us: gdcvault.com without `www`, the maker's own page about storylets, GameSpot.
