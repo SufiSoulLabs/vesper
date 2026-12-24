@@ -7,6 +7,7 @@ The comic story pages follow the panel rules (ideas, no code or pictures) in ske
 Music: composed for this game, built and rendered with cozy-tracker by Gand (Arda Karaduman), https://github.com/gandtr/cozy-tracker, MIT, whose synthesized instruments it uses.
 Lightning: the idea of a strike that grows and splits comes from Lightning-VFX by Sahil K, https://github.com/SahilK-027/Lightning-VFX, MIT. No code was copied.
 Umbra learning a move and answering it: the idea comes from Shadow Of The Wheel by ngoduchieu2007-cpu, https://github.com/ngoduchieu2007-cpu/Shadow-Of-The-Wheel, MIT. No code was copied.
+Pen strokes on dark walls: the idea of hatching that follows the light comes from Moebius Core by Checkpoint-Forge, https://github.com/Checkpoint-Forge/moebius-core, MIT. No code was copied.
 Skimming: the idea that air close to the ground carries a glider comes from wind-glider by big-dimple, https://github.com/big-dimple/wind-glider. No code was copied.
 Wind: the idea of a gust worked out from place and time comes from Papertrails by xikhar, https://github.com/xikhar/papertrails, MIT. No code was copied.
 Pacing, title and ending pages follow advice (no code) in ai-game-designer by bunhine0452, https://github.com/bunhine0452/ai-game-designer, MIT.

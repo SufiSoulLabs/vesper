@@ -138,6 +138,14 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **At full speed, what stands still is not seen.** The first dust stayed where it was made, and the camera flew past it in a tenth of a second. It has to travel along with him, only a little slower.
 - **Never make an effect once per picture.** Count it by time, or a slow phone gets a quarter of the dust.
 
+## About the street (24 December 2026)
+
+- **Look where the player goes now.** Skimming brought him down to the pavement, where the walls were blank. Shops, painted shutters and doors changed the look of the game more than any other single step that week.
+- **Paint it, do not build it.** All of it is drawn in the wall's own paint (`shop()` in `skyline/look.js`), with no new shapes. It goes dark and comes back with the building.
+- **Printed dots are for small sizes.** Large ones on a wall look like leopard skin. Pen strokes suit big dark walls, one way only: crossed, they look like tartan, and wavy, like wood.
+- **Wet asphalt pulls lights into tall streaks.** Mirrored windows looked like scribble. A few wide streaks look like rain.
+- **Paint is not free.** The first version was about a quarter slower at street level. Skipping what is sunlit or far away brought it to 10 to 14% with software drawing. Not measured on a real graphics card.
+
 ## About speed
 
 - **Count triangles as well as draw calls.** 65 calls looked healthy while 562,000 triangles went by in every frame, whatever the view. Record each draw's size and sort the list; the waste is in the first five lines.
