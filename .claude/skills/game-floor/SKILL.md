@@ -36,7 +36,7 @@ The owner has already paid for the search. The useful skills, tools and movement
 | Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
 | Deciding what a view is about, before you build it | `library/aesthetic/` (taste-skill): the one aesthetic reference |
 | Finding what looks machine-made, once it is built | `library/anti-slop/` (Hallmark): the one anti-slop reference |
-| Neighbours, small jobs and a place that remembers | `skyline/life.js` |
+| Neighbours, small jobs and a place that remembers | `skyline/life.js`, and `skyline/talk.js` for what they say |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
 | A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |

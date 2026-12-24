@@ -49,6 +49,18 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **One balloon at a time.** The nearest person speaks, and the caption steps out of the way.
 - **Additive light on a bright floor turns white.** Mix towards the colour instead, and leave the alpha channel alone if it carries the glow.
 
+## About people who remember
+
+- One flat list of facts about the world, and a table of lines that each name the facts they need. The line that needs the most wins. General lines catch the rest. A new line is a new row, never new code (`skyline/talk.js`).
+- Say a line once, ever, and only count it once he has had time to read it. When the good ones run out, say something very short.
+- What he did for this very person beats everything they have heard about him. Without that rule the cat's owner talked about the street lamps.
+- People give their name before their opinion.
+- Two people who answer each other are worth ten who talk to him. One field in the row does it.
+- Leave a pause between speakers. Back to back they become noise.
+- Show it as well as say it: the rescued cat has kittens the next time, the kite has company.
+- A speech bubble needs the speaker in the picture. While somebody talks he turns to them and the camera moves aside so his cape does not hide them.
+- Tips belong at the edge as soon as a fight starts. Ours sat on top of the enemies.
+
 ## About borrowed things, and the street
 
 - **The owner said "the car etc aren't rendering well", and it was three faults, not one.** Stock models that never got the style, lamps that were never lit, and a road painted half a block off, under the houses. When one thing looks wrong, stand next to it and look at everything around it.
@@ -168,4 +180,4 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
   - Two choices, two kinds of growth. Giving back lends reach. Keeping makes him drink faster and dash more, and never gets him to a star. Neither can buy the other.
   - Test with the limits the player has. The first measurement tilted the view further than a mouse can.
 - **Measure a snag, do not guess it.** Half of the first count was couriers braking on purpose. Look at single cases before changing the game.
-- Next ideas: a tuning panel so the owner can shape the feel, people down in the streets, neighbours whose troubles continue from one visit to the next, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
+- Next ideas: a tuning panel so the owner can shape the feel, a true impact picture on the last blow (sparks still hide him), something on the big empty roofs, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
