@@ -1,5 +1,8 @@
 // The one rule the game is about: every launch costs somebody. A home he drinks stays dark, tonight and every night after, until he brings it one of the lights he carries. Giving throws him as high as taking.
-const HOME = ['Somebody is reading in there.', 'Dinner is on the stove in there.', 'A birthday. Seven candles, and the big light on.', 'A child in there is not asleep yet.', 'Somebody is on the phone to their mother.', 'Two people are dancing in the kitchen.', 'Somebody has just come home from the night shift.', 'An old man is winning at cards.', 'Somebody left the hall light on for a son.', 'A baby in there has finally gone quiet.', 'Somebody is learning the trumpet, badly.', 'Four people are laughing at one small television.', 'Somebody is sewing a hem for tomorrow.', 'Somebody is writing a letter and starting again.'];
+const HOME = [                                                          // one row for every hand in hands.js: who draws this street
+  ['Four people are laughing at one small television.', 'Somebody has just come home from the night shift.', 'Two people are dancing in the kitchen.'], ['Somebody is reading in there.', 'An old man is winning at cards.', 'Somebody is winding a clock.'],
+  ['A child in there is not asleep yet.', 'A birthday. Seven candles, and the big light on.', 'Two children are drawing on the wall.'], ['Somebody is learning the trumpet, badly.', 'A record is on, and nobody is sitting down.', 'Somebody is printing posters for Saturday.'],
+  ['Somebody is building a boat, on paper.', 'Somebody is mending a radio.', 'Somebody is late with a drawing for Monday.'], ['Somebody is sewing a hem for tomorrow.', 'A blanket is nearly finished in there.', 'A baby in there has finally gone quiet.'], ['Somebody is writing a letter and starting again.', 'Dinner is on the stove in there.', 'Somebody left the hall light on for a son.']];
 const V_ = { x: 0, y: 0, z: 0 };
 export function makeDebt({ W, P, J, city, place, street, fx, touch }) {
   const mine = () => city.dark[place.key] ||= [], at = g => W.groups.indexOf(g), D = { took: 0, paid: 0 }; let note = 0;
@@ -7,7 +10,7 @@ export function makeDebt({ W, P, J, city, place, street, fx, touch }) {
   const gap = g => { let d = 1e9; for (const b of g.parts) d = Math.min(d, Math.hypot(Math.max(b.x0 - P.p.x, 0, P.p.x - b.x1), Math.max(b.y0 - P.p.y, 0, P.p.y - b.y1), Math.max(b.z0 - P.p.z, 0, P.p.z - b.z1))); return d; };
   Object.defineProperty(D, 'count', { get: () => (city.dark[place.key] || []).length });
   return Object.assign(D, {
-    who: g => g === W.tower ? 'The night cleaners are up here. Eleven of them.' : g === W.home ? 'Your own roof. Mrs. Okafor is cooking down there.' : HOME[(at(g) * 5 + place.hash(71)) % HOME.length],
+    who: g => g === W.tower ? 'The night cleaners are up here. Eleven of them.' : g === W.home ? 'Your own roof. Mrs. Okafor is cooking down there.' : HOME[g.hand || 0][(at(g) + place.hash(71)) % 3],
     take(g) { if (g.ship || g.owed || at(g) < 0) return; g.owed = true; g.rest = 1e9; mine().push(at(g)); D.took++; keep(); if (!city.told.includes('debt')) { city.told.push('debt'); note = 1.1; } },
     pay(g) { g.owed = false; g.paid = true; g.lit = g.h; g.on = 0; g.rest = 0; W.set(g); city.dark[place.key] = mine().filter(i => i !== at(g)); D.paid++; J.light--; keep(); },
     // the homes from earlier evenings are still dark. The street the evening is about has its own story, so it is never on the list

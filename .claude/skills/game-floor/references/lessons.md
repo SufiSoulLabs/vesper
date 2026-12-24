@@ -149,6 +149,14 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 - **Say who, at the moment of choosing.** "Dinner is on the stove in there" appears while the button is held and he can still let go.
 - **A getter does not survive `Object.assign`.** It is read once and frozen. The counter stayed at zero until a picture showed it.
 
+## About a look nobody has (24 December 2026)
+
+- **A new look comes from the game's own rule, not from a list of styles.** About 500 projects were opened, two links out from the design ones. None held the answer. "Light is what he takes" did: so light became the thing that draws, and dark became paper.
+- **Make it visible the same hour, on a copy.** One picture settled what a page of argument could not.
+- **Do it once, over the finished picture.** `skyline/hands.js` reads depth, finds the spot in the world, asks which home is nearest, and redraws. Patterns are tied to walls and streets, and change size in steps with distance, so they neither swim nor flicker.
+- **The hero keeps his ink lines in every hand.** In pure stitches or blueprint he vanished.
+- **Say what was checked.** No game with this was found in the searches made. That is not proof that none exists.
+
 ## About the street (24 December 2026)
 
 - **Look where the player goes now.** Skimming brought him down to the pavement, where the walls were blank. Shops, painted shutters and doors changed the look of the game more than any other single step that week.
