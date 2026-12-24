@@ -27,6 +27,8 @@ The owner has already paid for the search. The useful skills, tools and movement
 | Water, glass, grass, weather, vehicles, a character camera | `library/threejs-skills/` |
 | A 2D game | the `pixijs` skill, and `city/` as an example |
 | Design, genre rules, pacing, balance | `library/game-designer/` |
+| Difficulty tuned for real people, sound judged without hearing it, layered effects, phone limits | `library/code-only-games/` |
+| Menus and numbers on screen | `library/game-screens/` |
 | Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
 | Deciding what a view is about, before you build it | `library/aesthetic/` (taste-skill): the one aesthetic reference |
 | Finding what looks machine-made, once it is built | `library/anti-slop/` (Hallmark): the one anti-slop reference |

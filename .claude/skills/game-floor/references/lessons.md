@@ -121,6 +121,14 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Counting things in tests.** A check expected four lit buildings and the street had eight. Read the expected number from the game.
 - **Placeholder wording.** "0 burned and 0 fell" reads like a form. Leave out zeros and write for one, none and many.
 
+## What the search of 24 December showed about Vesper
+
+- **Our test player is too good.** Its reactions are nearly instant, and its slower setting only waits longer between dashes. People see late, aim a little wrong and choose badly now and then. Give the error once per decision, because an error in every frame averages out. See `library/code-only-games/testing/bots.md`.
+- **Sound can be judged by measuring.** Our six tracks lose 2 to 5 dB when everything below 450 Hz is removed, as a phone speaker does. The guide's limit is 9. But the music for keeping the light is 5 dB quieter than the music for giving it back. The effects are not measured yet.
+- **Nothing brings the picture back** if a phone takes the graphics away while the game is in the background.
+- **Shaders are not prepared beforehand**, so the first big effect may stutter.
+- **Working is not the same as fun.** Several write-ups agree: games passed every check and still bored people. Only a person playing can tell.
+
 ## Not solved yet
 
 - The bots are hit once at most, so Vesper is probably too easy for a skilled player.

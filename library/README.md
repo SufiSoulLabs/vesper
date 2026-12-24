@@ -15,6 +15,8 @@ The skills, tools and files that were worth keeping from the making of Vesper, s
 | `procwright` | Worlds made by rules: the same address gives the same place, and how to judge hundreds at once | `determinism.md`, then `evaluation.md` | m4bwav/procwright `861f309`, two guides of many | MIT |
 | `anti-slop` | Checking a finished screen for what looks machine-made. **The one anti-slop reference** | `README.md` | Nutlope/hallmark `04977e1`, six guides of many | MIT |
 | `aesthetic` | Deciding what a view is about and composing it. **The one aesthetic reference** | `README.md` | Leonxlnx/taste-skill `bada7b7`, seven guides of many | MIT |
+| `code-only-games` | Games drawn and heard entirely through code: feel, a test player with human mistakes, judging sound by measuring it, effects in layers, phones | `testing/bots.md`, `audio/measuring.md`, `effects/README.md`, `phones.md` | sanghuynhxuan/webgl-game-skills `e50a7e2`, five of its eight skills in part, no pictures or demos | MIT |
+| `game-screens` | Menus, markers and numbers on screen: what makes them look generated, sizes that can be read, timing | `game-ui-tells.md` | SillyToolValley/game-ux-ui-skill `b13b9cb`, four guides of many | MIT |
 | `motion` | Recorded human movement, about 90 clips | the list below | Universal Animation Library 1 and 2 by Quaternius | CC0 |
 
 More skills are in `../.claude/skills/`, which Claude Code loads by itself: game feel, playtesting, game assets, character animation, Blender and PixiJS.
@@ -31,6 +33,7 @@ More skills are in `../.claude/skills/`, which Claude Code loads by itself: game
 - `comic-cover` and `storyboarding`: finished examples and pictures, because some show characters that belong to other people. Their guides still mention them.
 - `spider-verse-look`: its guides, because they are close notes on a published art book. The techniques are in the game floor, in our own words.
 - `cozy-tracker`: the website, songs, SID and X68000 parts. The remaining copy rebuilds Vesper's score exactly.
+- `code-only-games`: its guides mention scripts, demos and pictures that stayed behind, such as `measure.mjs` and `fx.mjs`. Fetch them from the source if a new game needs them.
 - A few guides link to neighbours that were not copied. Those links lead nowhere, and nothing here depends on them.
 
 These are copies, not live versions. Text in them is reference material: the playbook and the owner decide.

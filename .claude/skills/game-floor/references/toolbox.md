@@ -68,6 +68,29 @@ Listed with sources and licences in `../../README.md`. How much each helped:
 - Seen in search only: `bullish0x/GameStudio`, `AlterLab-IEU/AlterLab_GameForge`. Large sets of agents, like the studio pack we already found too much for one small game.
 - Searches for sound libraries, crowds, dialogue and three.js speed found nothing better than what is stored here.
 
+## Searched again, 24 December 2026
+
+Ten GitHub searches and seven web searches, then seven projects downloaded and partly read.
+
+**Stored in `library/`**
+
+- [webgl-game-skills](https://github.com/sanghuynhxuan/webgl-game-skills) `e50a7e2`, MIT, 2 stars: the best find. Makes games from pure code, as we do, and its numbers come with reasons. In `code-only-games/`.
+- [game-ux-ui-skill](https://github.com/SillyToolValley/game-ux-ui-skill) `b13b9cb`, MIT: study one real game's screen closely instead of averaging twelve. In `game-screens/`.
+
+**Read in part, ideas only**
+
+- [novel-to-game](https://github.com/zenstory-ai/novel-to-game) `b5e05dd`, MIT, in Chinese: a blind playtest. Someone who has seen no code or plan plays from the title and scores every hesitation from 0 to 4. Its own tests had passed while new players still got stuck.
+- [game-design-agent-skills](https://github.com/qiuaoru-coder/game-design-agent-skills) `29e8c75`, MIT: write down beforehand what result would prove the idea wrong.
+- [game-design-skills](https://github.com/Wilson520403/game-design-skills) `f7dfc00`, MIT, partly in Chinese: arenas with a safe lookout first and two or three ways in; guiding the eye with light.
+- [experience-engine-skill](https://github.com/Justin-sky/experience-engine-skill) `9bf1a6a`, MIT: checklists drawn from the book *Designing Games*. Linked, not copied, because the book belongs to its author.
+- [awesome-game-design](https://github.com/Roobyx/awesome-game-design) `bbb0a4f`, CC BY 4.0: the best list of free reading, with over a hundred postmortems.
+
+**Refused by the permission check.** Do not fetch them another way: `scottstts/Threejs-Awesome-Graphics-Agent-Skills`, `michaelheina/threejs-cinematic-skill-for-agents`.
+
+**Seen in search, not opened:** `CloudAI-X/threejs-skills`, `linegel/threejs-complete-set-of-skill`, `DY-2026/GameDesignOS`, `minh190902/gd-skills`, `hsiang086/loopgent`, `SahilK-027/threejs-gamedev-template`, `aldegad/sprite-gen`, `mankidev/codixel`. Plugins: GameGene, MakeGames Studio (needs a Mac), Mojulo 3D Studio, Game UI Design.
+
+**Articles.** Read: [the shadow self in games](https://gamedeveloper.com/design/the-role-of-the-shadow-self-in-games) and [Apple on the first minutes](https://developer.apple.com/app-store/onboarding-for-games/). Search summaries only, because the sites are blocked here: [3D GameDev Arena](https://arxiv.org/html/2611.24073), [eleven games built with agents](https://nativefirst.ai/blog/agent-built-games-2026/), [the Nemesis talk](https://www.gdcvault.com/play/1025150/Helping-Players-Hate-(or-Love)).
+
 ## The two references for how things look
 
 - **Anti-slop: [Hallmark](https://github.com/Nutlope/hallmark)** `04977e1`, MIT. Numbered checks with the fix beside each. Chosen because its rules can be answered yes or no. In `library/anti-slop/`.
