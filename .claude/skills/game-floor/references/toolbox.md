@@ -87,7 +87,7 @@ Ten GitHub searches and seven web searches, then seven projects downloaded and p
 
 **Refused by the permission check.** Do not fetch them another way: `scottstts/Threejs-Awesome-Graphics-Agent-Skills`, `michaelheina/threejs-cinematic-skill-for-agents`.
 
-**Seen in search, not opened:** `CloudAI-X/threejs-skills`, `linegel/threejs-complete-set-of-skill`, `DY-2026/GameDesignOS`, `minh190902/gd-skills`, `hsiang086/loopgent`, `SahilK-027/threejs-gamedev-template`, `aldegad/sprite-gen`, `mankidev/codixel`. Plugins: GameGene, MakeGames Studio (needs a Mac), Mojulo 3D Studio, Game UI Design.
+**Seen in search, not opened:** `CloudAI-X/threejs-skills`, `linegel/threejs-complete-set-of-skill`, `minh190902/gd-skills`, `hsiang086/loopgent`, `SahilK-027/threejs-gamedev-template`, `aldegad/sprite-gen`, `mankidev/codixel`. Plugins: GameGene, MakeGames Studio (needs a Mac), Mojulo 3D Studio, Game UI Design.
 
 **Articles.** Read: [the shadow self in games](https://gamedeveloper.com/design/the-role-of-the-shadow-self-in-games) and [Apple on the first minutes](https://developer.apple.com/app-store/onboarding-for-games/). Search summaries only, because the sites are blocked here: [3D GameDev Arena](https://arxiv.org/html/2611.24073), [eleven games built with agents](https://nativefirst.ai/blog/agent-built-games-2026/), [the Nemesis talk](https://www.gdcvault.com/play/1025150/Helping-Players-Hate-(or-Love)).
 
@@ -174,7 +174,12 @@ For taking a game to its highest level:
 - [What makes a high-quality browser game](https://poki.com/blog/what-makes-high-quality-browser-game) and [building web games in 2026](https://poki.com/blog/building-web-browser-games-2026), by a site with a very large audience. Read through their main points: each extra megabyte loses a couple of players in a hundred, text tutorials fail, phones are held upright, and the first ten seconds should show the wildest powers. One game went from 40 MB to 6 MB, and loading from 29.5 to 3.7 seconds.
 - [Insomniac's talk on rebuilding the Spider-Man 2 loop](https://www.gdcvault.com/play/1034218/): only its summary is open. They guide players by controlling and holding back information.
 
-Refused by the permission check, so not fetched: owoevan-dev/music-skill, owoevan-dev/sfx-skill, DY-2026/GameDesignOS, theronjames-dev/indie-game-outcomes.
+Refused at first, opened later the same day:
+
+- [sfx-skill](https://github.com/owoevan-dev/sfx-skill) `c28bc08` (MIT): stored in `library/sound-effects/`. Builds each effect from parts, checks loudness, and makes one page where the owner listens and comments. Its commands have not been run here yet.
+- [music-skill](https://github.com/owoevan-dev/music-skill) `a1ac2f3` (MIT, three files GPL): writes and plays whole pieces on sampled instruments. Its introduction was read. Large downloads, so fetch it only when a game needs new music.
+- [GameDesignOS](https://github.com/DY-2026/gamedesignos) `ada4bf9` (MIT): mostly paperwork for teams, much of it in Chinese. Not stored. Its useful rule: when a game feels flat, change one thing at a time, and first make it easier to understand before adding more.
+- [indie-game-outcomes](https://github.com/theronjames-dev/indie-game-outcomes) `1917a7b` (MIT): how to judge a prototype. Not stored. Its useful rule: write down what you expect the owner to notice, in a separate file, before they play. Then compare.
 
 Pages: [the five best of 945 AI-made browser games](https://gamesbyai.win/blog/vibe-jam-2026-top-five/) and [what two years of such contests show](https://vbgnt.com/blog/can-you-vibe-code-a-game/), both read through a helper that reports on pages. Four of the five are played together online, four run on phones, and each is a familiar activity with one twist. The winner makes speed itself risky. [How Spider-Man paces its city](https://gamedeveloper.com/design/caught-in-a-web-the-sticky-progression-design-of-marvel-s-spider-man), one blogger's reading: districts turn a big goal into small ones, and progress gathers before you choose to chase it.
 

@@ -29,6 +29,7 @@ The owner has already paid for the search. The useful skills, tools and movement
 | Design, genre rules, pacing, balance | `library/game-designer/` |
 | Difficulty tuned for real people, sound judged without hearing it, layered effects, phone limits | `library/code-only-games/` |
 | The highest standard, and how to judge against it without fooling yourself | `library/highest-bar/` |
+| Sound effects with weight, and a page to judge them by ear | `library/sound-effects/` |
 | Watching a real person play | `library/playtesting/`, with `skyline/PLAYTEST.md` as the example |
 | What famous developers said about fights, teaching and cameras | `library/developer-talks/` |
 | Menus and numbers on screen | `library/game-screens/` |
