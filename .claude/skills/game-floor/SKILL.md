@@ -5,6 +5,8 @@ description: The starting standard for any new game in this repository - process
 
 # The game floor
 
+> "Everything you had to search and learn to reach here, someone with that handbook already begins with." (the owner)
+
 **What the owner means by the floor.** Where Vesper stands today is where the next game begins. The effort it took to get here is never spent twice: not the searching, not the tools, not the solved problems. All of the new effort goes into reaching somewhere Vesper did not. Looking for new things is welcome. Looking again for the same things is not.
 
 **So on day one a new game already has:**
