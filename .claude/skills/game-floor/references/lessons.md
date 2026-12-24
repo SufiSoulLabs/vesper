@@ -211,3 +211,4 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
   - Test with the limits the player has. The first measurement tilted the view further than a mouse can.
 - **Measure a snag, do not guess it.** Half of the first count was couriers braking on purpose. Look at single cases before changing the game.
 - Next ideas: a tuning panel so the owner can shape the feel, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
+- **Written down is not the same as ready to use.** The owner asked for a floor and got a list of files to borrow from. Trying to start a different game from it showed that the controls, camera and sound could not be lifted without Vesper, and that nothing said where the anatomy came from. Test a handbook by starting something else with it.

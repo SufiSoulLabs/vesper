@@ -5,6 +5,17 @@ description: The starting standard for any new game in this repository - process
 
 # The game floor
 
+**What the owner means by the floor.** Where Vesper stands today is where the next game begins. The effort it took to get here is never spent twice: not the searching, not the tools, not the solved problems. All of the new effort goes into reaching somewhere Vesper did not. Looking for new things is welcome. Looking again for the same things is not.
+
+**So on day one a new game already has:**
+
+- **Controls, camera, sound, smooth pictures and a test player** that work on a computer and a phone: `library/parts/`. Do not write these again.
+- **A way to make a human hero for free**, with a real body and about 90 recorded moves: `hero/README.md`. The body and the moves come ready. The clothes, hair and face are the design work.
+- **A way to make music** by writing it, in layers: `library/cozy-tracker/`.
+- **The standards** to judge it by, and the mistakes not to make: `references/`.
+
+What it does not have, on purpose: an idea, a look, a hero or a world. Those are the new effort.
+
 **The next game is a new game, not another Vesper.** The owner wants to keep the learning, not the hero, the city, the story, the comic look or the genre. What carries over is knowledge: which skills and tools help, what works, and which mistakes to skip. Vesper (`skyline/`) is only the worked example it came from.
 
 So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where a page here describes Vesper's choice, take the reason and not the choice. Read this page first, then the reference you need.
@@ -22,7 +33,8 @@ The owner has already paid for the search. The useful skills, tools and movement
 
 | You need | Open |
 |---|---|
-| One solved part, such as touch controls | `skyline/`, see *Borrowing code from Vesper* below |
+| Controls, camera, main loop, sharpness, sound, a test player | `library/parts/` |
+| Another part Vesper solved | `skyline/`, see *Borrowing code from Vesper* below |
 | A 3D game's structure, movement, shaders, worlds | `library/threejs-ops/SKILL.md` |
 | Water, glass, grass, weather, vehicles, a character camera | `library/threejs-skills/` |
 | A 2D game | the `pixijs` skill, and `city/` as an example |
@@ -70,7 +82,7 @@ Each step ends with something the owner can play or see. Do not start the next w
 
 1. **Aim.** Verb, feeling, hero, and the one moment people will describe to a friend. Ask for three to five games, films or clips they love.
 2. **Gather.** Take what the game needs from the table above. Most of it is one read away.
-3. **Grey boxes.** Only movement and camera. If it is not a thrill in 30 seconds, change the idea.
+3. **Grey boxes.** Only movement and camera, built on `library/parts/`, so this starts with how it feels and not with plumbing. If it is not a thrill in 30 seconds, change the idea.
 4. **Hero.** Silhouette, face, costume, then motion. Judge the face in close-up *and* tiny.
 5. **Look.** Write four or five rules (see craft), then apply them to everything.
 6. **One mission, whole.** Start, rise, rest, peak, choice, ending, play again. Three good minutes beat thirty thin ones.
@@ -83,14 +95,14 @@ When the owner says "better", name the weakest part of the game out loud and reb
 
 ## Borrowing code from Vesper
 
-Optional. Start the new game in its own empty folder. If it happens to need something Vesper already solved, such as touch controls or music in layers, lift that one part and restyle it. Do not copy the whole folder, and do not offer a sequel or a reskin.
+Optional. Start the new game in its own empty folder. For controls, camera, loop and sound take the clean versions in `library/parts/`, not the ones here. If it happens to need something else Vesper already solved, such as traffic or a crowd, lift that one part and restyle it. Do not copy the whole folder, and do not offer a sequel or a reskin.
 
 | File | Reuse | Replace |
 |---|---|---|
-| `game.js` | input for keys, mouse and touch, camera, timing, movement, effects | the verb, the numbers in `T` |
+| `game.js` | movement on walls, cables and in the air, effects | the verb, the numbers in `T` |
 | `look.js` | shadows, drawing passes, glow | the style rules |
 | `comic.js` | live panels rendered from the game | shots, words, page design |
-| `sound.js` | layers that change on the bar, ducking, fallback tune | score, sounds |
+| `sound.js` | a list of about 25 effects with their measured loudness, a tune that plays while files load | score, sounds |
 | `job.js` | stages, warnings before attacks, choice, restart | the mission, the numbers in `F` |
 | `flight.js` | an opening the player steers but cannot fail: a drawn path, a tube to move in, a camera that knows where to look | the path, the power, the reason it is lost |
 | `street.js` | vehicles, lamps, light on the ground, traffic that keeps the rules | the designs and colours |
@@ -99,7 +111,6 @@ Optional. Start the new game in its own empty folder. If it happens to need some
 | `rival.js` | an opponent who wants the same thing as the player, and remembers | what he wants, his page |
 | `chase.js` | something that runs away through traffic, and stops when beaten | the truck, its route, the reward |
 | `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
-| `sharp.js` | how sharp the picture is: lowers it only when that helps, and puts it back. Take it as it is | nothing |
 | `cape.js`, `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
 | `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
 | `playtest.js`, `tour.js`, `bot.js`, `soundcheck.js` | how every scene is driven and photographed | scenes and names |
@@ -157,4 +168,4 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 
 Free tools only, unless the owner agrees to a cost. Learn techniques from work you admire; never copy its characters, art or names. If a repo is refused by a permission check, do not fetch it another way: do without it and say so. This repository is public, so nothing private goes in it.
 
-Add what you learn to the references before you finish. Then compare everything you opened or used with what is written down: the first time we did, about twenty pages were missing. The floor should rise with each game.
+Add what you learn to the references before you finish. If the new game solved something every game needs, clean it and put it in `library/parts/`. Then compare everything you opened or used with what is written down: the first time we did, about twenty pages were missing. The floor should rise with each game.

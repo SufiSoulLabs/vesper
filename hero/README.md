@@ -19,4 +19,23 @@ The page's fonts are Big Shoulders Display and Barlow (npm: @fontsource/big-shou
 python hero/export3d.py hero/body.npz OUT/hero.glb library/motion/universal-1.glb library/motion/universal-2.glb
 ```
 
-`../skyline/pack.sh` does that and then packs the result for the game. For a new hero, copy `vesper3.py` and `face3.py` and change the clothes, hair and face there.
+`../skyline/pack.sh` does that and then packs the result for the game. 
+## A different hero
+
+Copy this folder to a new one beside it (the scripts look for `.claude/` and `library/` next to their own folder), and work there. Vesper stays Vesper.
+
+1. **Body.** `human.py` mixes real human shapes. The lists at its top set age, build, height and features. It needs the free MakeHuman data (CC0, 107 MB, so not kept here):
+
+   ```bash
+   pip download --no-deps anny==0.6.2 -d WORK && cd WORK && python3 -m zipfile -e anny-*.whl x && cd -
+   python hero/human.py WORK/x/anny/data/mpfb2 WORK/x/anny/data/faceunits01/targets/faceunits WORK/body.npz
+   ```
+
+   The shapes to choose from are the file names in `mpfb2/targets/`. Unchanged, this makes exactly the `body.npz` kept here (checked 24 December 2026).
+2. **Clothes and hair:** a copy of `vesper3.py`. **Face:** a copy of `face3.py`.
+3. **Moves:** `export3d.py` lists the recorded ones it keeps, and adds poses nobody recorded.
+4. **Look at the face** close up and tiny before anything else. What went wrong with Vesper's is in the game floor: `craft.md`, *Hero*, and `lessons.md`.
+
+Tried with an older, heavier woman's body: bones, moves and clothes followed with no change to the code, but Vesper's shoulder guard no longer fitted. Most of the difference people see is clothes, hair and face, so expect the work to be in step 2.
+
+A creature or an animal is not covered: this body is human.

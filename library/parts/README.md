@@ -1,0 +1,23 @@
+# Parts
+
+The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned of him. No look, no story, no hero. They need only Three.js (a copy is in `skyline/vendor/`). Copy the ones you want into the new game's folder. How to use each is written at the top of its file.
+
+| Part | What it saves you |
+|---|---|
+| `input.js` | Keys, mouse, and a phone's stick and buttons with both thumbs at once. Early presses count, and nothing sticks when the window loses focus |
+| `camera.js` | Follows from behind, never looks through a wall, shakes when told to, respects people who turn movement off |
+| `loop.js` | Equal steps for the rules, smooth pictures on any screen, freezing and slow motion |
+| `sharp.js` | Lowers sharpness only when that helps. `loop.js` uses it. The same file as `skyline/sharp.js` |
+| `sound.js` | Effects made by code, and music in layers that change on the bar. Works with no sound files |
+| `play.cjs` | Plays the game with real keys and touches, on a computer screen and a phone, takes pictures, fails on any error |
+
+`input.js` and `sound.js` also suit a 2D game. The numbers in `camera.js` suit a runner on foot: change them.
+
+`check/` is a bare yard with a ball. It proves the parts work together. It is not a starting point for a game: that is the new idea's job. After changing a part, from the top of the repository:
+
+```bash
+python3 -m http.server 8125 &       # stop it when finished
+node library/parts/play.cjs library/parts/check/plan.cjs OUT
+```
+
+Tested in Chromium without a graphics card, on 24 December 2026. Not yet on a real phone. Vesper still uses his own older versions of these, apart from `sharp.js`.
