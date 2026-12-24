@@ -19,6 +19,7 @@ float sunlit(vec3 w, vec3 n){ vec3 p = (uShM * vec4(w + n * .45, 1.)).xyz * .5 +
   for (int y = -1; y <= 1; y++) { float row = 0.; for (int x = -1; x <= 1; x++) row += (x < 0 ? a.x : x > 0 ? c.x : b.x) * step(z, texture2D(uSh, (i + vec2(float(x), float(y)) + .5) / uShN).r); lit += row * (y < 0 ? a.y : y > 0 ? c.y : b.y); }
   return smoothstep(.40, .60, lit); }
 void aside(vec3 w){ vec3 a = uMan - uCam; float l = length(a), t = dot(w - uCam, a) / max(l * l, .01); if (t > 0. && t < 1. - .35 / max(l, .4) && length(w - uCam - a * t) < .30 + 1.0 * t) discard; }   // street things step out of the way when they come between the camera and Vesper
+float quiet(vec3 w){ vec3 a = uMan - uCam, d = w - uCam; float l = length(a), r = length(d), t = dot(d, a) / max(l * l, .01); if (t <= 0.) return 0.; return (1. - smoothstep(1.2, 3.3, length(d / t - a))) * smoothstep(l + 1., l + 8., r); }   // 1 right behind Vesper: the city goes quiet there, the way a comic drops the background out behind a figure
 float dots(vec2 p, float tone){ p = mat2(.7071, -.7071, .7071, .7071) * p; float d = length(fract(p) - .5), a = fwidth(p.x) * 1.2; return mix(1. - smoothstep(tone * .72 - a, tone * .72 + a, d), tone * tone * 1.4, clamp(a * 2.4 - .3, 0., 1.)); }
 const vec3 INK = vec3(.05, .043, .118);
 `;
@@ -83,7 +84,7 @@ void main(){ vec3 N = normalize(vN), base = hue(vI.z), c; float lit = vI.y, on =
   else { bool side = abs(N.x) > .5; float hw = side ? vS.z * .5 : vS.x * .5, u = side ? vP.z : vP.x, y = vP.y;
     float style = floor(hash(vec2(vI.x, 2.)) * 3.), n = max(1., floor((hw * 2. - 1.6) / (style > 1.5 ? 4.2 : 3.1))), cw = (hw * 2. - 1.6) / n, fh = 3.7; vec2 q = vec2((u + hw - .8) / cw, (y - 1.2) / fh), id = floor(q), f = fract(q); float rows = floor((H - 2.2) / fh);
     vec3 lite = base * 1.22 + vec3(.24, .08, .02), dark = base * .54 + vec3(.01, 0., .04); float tone = (1. - smoothstep(0., H * .75, y)) * .62; dark = mix(dark, dark * vec3(.60, .55, .72), dots(vec2(u, y) * 1.25, tone)); c = mix(dark, lite, sun); c *= mix(.70, 1.04, smoothstep(0., H, y));
-    vec2 aa = fwidth(q); float far = clamp(max(aa.x, aa.y) * 1.6 - .25, 0., 1.);
+    vec2 aa = fwidth(q); float hush = quiet(vW), far = max(clamp(max(aa.x, aa.y) * 1.6 - .25, 0., 1.), hush);
     float inside = step(0., q.x) * step(q.x, n) * step(0., q.y) * step(q.y, rows); vec2 half_ = style < .5 ? vec2(.27, .31) : style < 1.5 ? vec2(.40, .24) : vec2(.36, .33), b = abs(f - vec2(.5, .52)) - half_; vec2 slip = vec2(hash(id + vI.x * 31.) - .5, hash(id.yx + vI.x * 17.) - .5) * vec2(.10, .07), bp = abs(f - vec2(.5, .52) - slip) - half_; float w = (1. - smoothstep(-aa.x, aa.x, bp.x)) * (1. - smoothstep(-aa.y, aa.y, bp.y)) * inside;   // the colour never quite lands inside its ink
     vec2 b2 = b - vec2(.045, .045); float ink = (1. - smoothstep(-aa.x, aa.x, b2.x)) * (1. - smoothstep(-aa.y, aa.y, b2.y)) * inside; float sill = inside * step(abs(f.y - (.52 - half_.y - .075)), .035) * step(b.x, .06) * (1. - far);
     vec2 key = id + vec2(floor(vI.x * 97. + .5), floor(N.x * 3. + N.z * 7. + 20.5)); float r = hash(key), glowing = step(r, .62) * step((id.y + 1.) * fh, lit + .01);
@@ -94,7 +95,7 @@ void main(){ vec3 N = normalize(vN), base = hue(vI.z), c; float lit = vI.y, on =
     float band = abs(fract(y / (fh * 6.)) - .02) * fh * 6.; c = mix(c, mix(base * 1.15 + .04, vec3(1., .66, .48), sun * .7), (1. - smoothstep(.22, .22 + fwidth(y) * 1.5, band)) * .8);
     float dx = hw - abs(u), dy = H - y, pw = fwidth(dx) * 1.5, ph = fwidth(y) * 1.5; float rim = 1. - smoothstep(.34, .34 + pw, dx); c = mix(c, vec3(1., .62, .46), rim * mix(.10, .85, sun)); c = mix(c, mix(base * 1.5, vec3(1., .66, .48), sun * .8 + .2), (1. - smoothstep(.55, .55 + ph, dy)) * .85);
     c = mix(INK, c, smoothstep(max(.07, pw * .6), max(.07, pw * .6) + pw, dx)); c = mix(INK, c, smoothstep(0., ph + .1, abs(dy - .75)));
-    if (on > .5) { float k = y - lit; float g = exp(-abs(k) * .8) + step(k, 0.) * .06; c += vec3(1., .66, .24) * g * .75; glow = max(glow, min(.42, g * .5)); } }
+    if (on > .5) { float k = y - lit; float g = exp(-abs(k) * .8) + step(k, 0.) * .06; c += vec3(1., .66, .24) * g * .75; glow = max(glow, min(.42, g * .5)); } c = mix(c, c * vec3(.62, .58, .78), hush); }
   c = mix(c, c * vec3(.62, .62, .92), uNight * (1. - min(1., glow * 2.))); c *= uTint; gl_FragColor = vec4(haze(c, vW), glow * exp(-length(vW - uCam) * .0035)); }`;
 export const townMaterial = () => new THREE.ShaderMaterial({ uniforms: U, vertexShader: TOWN_V, fragmentShader: TOWN_F });
 export const depthMaterial = () => new THREE.ShaderMaterial({ colorWrite: false, side: THREE.DoubleSide, vertexShader: 'void main(){ gl_Position = projectionMatrix * viewMatrix * instanceMatrix * vec4(position, 1.); }', fragmentShader: 'void main(){ gl_FragColor = vec4(1.); }' });

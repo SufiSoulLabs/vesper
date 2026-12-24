@@ -30,7 +30,9 @@ The owner has already paid for the search. The useful skills, tools and movement
 | Difficulty tuned for real people, sound judged without hearing it, layered effects, phone limits | `library/code-only-games/` |
 | The highest standard, and how to judge against it without fooling yourself | `library/highest-bar/` |
 | Sound effects with weight, and a page to judge them by ear | `library/sound-effects/` |
-| Watching a real person play | `library/playtesting/`, with `skyline/PLAYTEST.md` as the example |
+| Judging one picture, or dressing an empty place | `library/picture-polish/SKILL.md`, part 10, then part 3 |
+| Judging sound without hearing it, and music that follows play | `library/game-audio/SKILL.md` |
+| Watching a real person play, or turning a talked-over recording into a list of fixes | `library/playtesting/`, with `skyline/PLAYTEST.md` as the example |
 | What famous developers said about fights, teaching and cameras | `library/developer-talks/` |
 | Menus and numbers on screen | `library/game-screens/` |
 | Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
@@ -97,6 +99,7 @@ Optional. Start the new game in its own empty folder. If it happens to need some
 | `rival.js` | an opponent who wants the same thing as the player, and remembers | what he wants, his page |
 | `chase.js` | something that runs away through traffic, and stops when beaten | the truck, its route, the reward |
 | `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
+| `sharp.js` | how sharp the picture is: lowers it only when that helps, and puts it back. Take it as it is | nothing |
 | `cape.js`, `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
 | `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
 | `playtest.js`, `tour.js`, `bot.js`, `soundcheck.js` | how every scene is driven and photographed | scenes and names |
@@ -108,6 +111,7 @@ Keep the test hook: one global object (`window.vesper`) with a read-only `now` a
 ```bash
 cd skyline && python3 -m http.server 8124 &       # stop it when finished
 node playtest.js drain OUT                        # one scene: real keys, screenshots, errors
+bash all.sh OUT                                   # every scene, four at a time, about nine minutes
 node tour.js OUT                                  # the same photographs of every kind of place; judge with critic.md
 node crowd.mjs 0,0 1,0                            # five minutes of crowd in seconds: walls, cars, overlaps, stuck, lost
 node chase.mjs 0,0 1,0                            # five minutes of truck in seconds: walls, cars, people, getting stuck
@@ -116,12 +120,14 @@ node bot.js 0 give                                # finishes the mission; try 1.
 node fair.mjs 6                                   # how hard it is: whole missions with beginner, average and expert hands
 node reach.mjs                                    # does he grow: out of reach at first, in reach after the first street
 node courier.mjs 40                               # does moving feel smooth: snags, roofs flown past, landings
+node sharp.mjs                                    # ten pretend phones: weak, hot, saving power
 node soundcheck.js                                # measures the music in every state
 node soundlevels.mjs                              # every effect: loud enough, and still there on a phone
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 
 - **Look at the pictures.** Most faults found in Vesper were in screenshots of tests that had passed.
+- **Look at them without colour as well:** `scripts/value.py OUT.png a.png b.png`. If you lose the hero in the grey or the tiny copy, the player will lose him in motion.
 - Play it with a clumsy bot too, and with every ending. After an ending, play again: reset bugs hide there.
 - Three or four browsers at once is the limit on a machine with no graphics card, where it runs at 4 to 18 frames a second. So wait for game states, never for seconds.
 - Check a phone upright and sideways.
@@ -131,6 +137,9 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 - [ ] The first ten seconds are the most exciting thing the game can do, in the player's own hands. Not a title, a page to read or a hero standing still. Then take it away and let them win it back. `skyline/flight.js` is the example.
 - [ ] A stranger can start, understand, finish and replay it without help.
 - [ ] The hero reads from their shadow, and their face says who they are.
+- [ ] The hero is easy to find in a grey, thumbnail-sized picture, in every kind of place and at full speed.
+- [ ] No marker, message or button sits on the hero, and none sits on another.
+- [ ] A phone that is saving power still gets a sharp picture.
 - [ ] Every action answers in movement, light and sound at once.
 - [ ] Every attack that can hurt gives a warning you can see.
 - [ ] Peaks have rests between them.
@@ -148,4 +157,4 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 
 Free tools only, unless the owner agrees to a cost. Learn techniques from work you admire; never copy its characters, art or names. If a repo is refused by a permission check, do not fetch it another way: do without it and say so. This repository is public, so nothing private goes in it.
 
-Add what you learn to the references before you finish. The floor should rise with each game.
+Add what you learn to the references before you finish. Then compare everything you opened or used with what is written down: the first time we did, about twenty pages were missing. The floor should rise with each game.

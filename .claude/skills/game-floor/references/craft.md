@@ -15,7 +15,8 @@ Write the rules down and let them decide arguments. Vesper's:
 5. Sounds are lettered into the city.
 
 - **Few colours, with jobs.** Violet night, coral and gold sun, cyan for things you can use, hot pink for danger and for the hero's edge.
-- **Separate the hero.** A rim colour found nowhere else, and a value contrast with the background.
+- **Separate the hero.** A rim colour found nowhere else, and a value contrast with the background. Colour alone is not enough: Vesper had both rules and still vanished in grey. What worked was taking the detail out of the city right behind him (full within 1.2 metres of him, gone by 3.3), and nowhere else.
+- **Words live in the corners.** Captions bottom left, or top left on a phone held sideways, where thumbs are not. The middle belongs to the hero.
 - **Big shapes before detail.** Stepped towers first, then fire escapes, then lit rooms behind the windows.
 - **Glow is a signal.** Only things that matter shine. In Vesper the output's alpha channel holds the glow.
 - **Avoid the generated look.** No tagline, no centred landing page, no lines of facts split by dots. An ending can be an object from the world, such as the evening paper.

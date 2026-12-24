@@ -245,6 +245,21 @@ The owner allowed fifteen projects and fifteen websites that had been closed. "S
 - [3D GameDev Arena](https://arxiv.org/html/2611.24073), opening read. 108 games built from nothing; code that passes its tests does not decide which game people prefer.
 - [Phones and three.js](https://threejsresources.com/guides/mobile-performance): an iPhone closes a page that uses too much memory, without a warning. Change quality steps rarely.
 - [Touch controls](https://simplified.media/guides/mobile-touch-controls), first half read: a control that never hears the finger lift is the usual cause of a hero who keeps running. Vesper already handles this.
+- [Three.js advice, a hundred tips](https://www.utsubo.com/blog/threejs-best-practices-100-tips), the phone parts: about 100 drawing calls a frame, and low-precision numbers where they will do. [Browser graphics advice from Mozilla](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices), skimmed.
 - The Nemesis talk needs a paid account.
+
+## Pages the notes had missed
+
+Found on 24 December 2026 by comparing everything opened with everything written here.
+
+**Opened, at least in part**
+- [Enemy attacks and telegraphing](https://www.gamedeveloper.com/design/enemy-attacks-and-telegraphing), [consequences in Unsighted](https://www.gamedeveloper.com/design/exploring-meaningful-consequences-unsighted).
+- [Music in changeable sections](https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-), Winifred Phillips: music for exploring should ebb, even into silence.
+- [Cities for high speed, Sunset Overdrive](https://gamedeveloper.com/design/video-designing-cities-for-high-speed-traversal-in-i-sunset-overdrive-i-), [how Infamous tricks an open world](https://www.gamedeveloper.com/game-platforms/gdc-i-infamous-i-open-world-trickery), [the particles of Second Son](https://www.gamedeveloper.com/programming/-i-infamous-second-son-i-particle-system-explained-at-gdc-2014).
+- [Common third-person camera problems](https://gamedeveloper.com/design/third-person-camera-view-in-games---a-record-of-the-most-common-problems-in-modern-games-solutions-taken-from-new-and-retro-games).
+- [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html), CC0: bodies that fit the movement library. Looked at, not used.
+
+**Tried and closed at the time, so leads only**
+- [How Hi-Fi Rush draws in cartoon](https://80.lv/articles/the-making-of-hi-fi-rush-s-3d-toon-rendering-style), [the look of Orbitals](https://www.unrealengine.com/tech-blog/stepping-inside-a-retro-anime-inspired-game-a-look-into-the-rendering-of-orbitals), [six ingredients of a third-person camera](https://www.unrealengine.com/tech-blog/six-ingredients-for-a-dynamic-third-person-camera), [enemy design](https://gamedesignskills.com/game-design/enemy-design/).
 
 Tip: a web search limited to `media.gdcvault.com` finds studio slides directly.
