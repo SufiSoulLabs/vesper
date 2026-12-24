@@ -69,6 +69,17 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **"Never appear in view" needs an exception for fast arrivals,** or every street he drops into is empty.
 - Choose hair, coat and skirt separately. Whole ready-made characters repeat within one queue.
 
+## About chases
+
+- **Let the thing that flees use the space nobody else uses.** The truck drives down the middle of the road, between the lanes. It needs no overtaking and hits nobody.
+- **The city makes way.** Cars wait at the crossing it is heading for, and people step back or jump clear. That is cheaper than making the truck clever, and it looks better.
+- **Keep it near.** It turns towards the player while the chase is on and slows down when they fall behind. Only when the time is up does it really leave.
+- **A hit must keep you in the chase.** He bounces up with the truck's own speed, so the next dash is always possible.
+- **An attack on a moving target must allow for its movement.** The dash was timed for a target standing still and ended just short. The player would only have felt that the game was unfair.
+- **When a simulation reports a problem, print who and why before changing the game.** People were being hit because the test had not passed on the truck's warning. The first repair was made to the wrong thing.
+- **Zero is believable once the same counter has caught something.**
+- Slow test computers: wait in game time, not in seconds.
+
 ## About judging
 
 - **The first photo tour found three faults in ten minutes that every test had passed:** street posts in front of the hero, shadow edges like stairs, and cars that all looked purple. See `critic.md`.

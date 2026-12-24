@@ -27,10 +27,10 @@ export function placeAt(x, z) {
 // ---- what the city remembers
 const SAVE = 'vesper-city';
 export function openCity() {
-  const c = { at: [0, 0], done: {}, told: [], help: {} }; try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && Array.isArray(s.at) && s.at.length === 2 && s.at.every(Number.isInteger) && s.done && typeof s.done === 'object') { c.at = s.at; for (const k in s.done) if (/^-?\d+,-?\d+$/.test(k) && /^(give|keep)$/.test(s.done[k])) c.done[k] = s.done[k]; if (Array.isArray(s.told)) c.told = s.told; if (s.help && typeof s.help === 'object') for (const k in s.help) if (/^-?\d+,-?\d+$/.test(k) && Array.isArray(s.help[k])) c.help[k] = s.help[k].filter(v => /^(kite|cat|parcel|moths|lend|race)$/.test(v)); } } catch {}
+  const c = { at: [0, 0], done: {}, told: [], help: {}, trucks: 0 }; try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && Array.isArray(s.at) && s.at.length === 2 && s.at.every(Number.isInteger) && s.done && typeof s.done === 'object') { c.at = s.at; for (const k in s.done) if (/^-?\d+,-?\d+$/.test(k) && /^(give|keep)$/.test(s.done[k])) c.done[k] = s.done[k]; if (Array.isArray(s.told)) c.told = s.told; c.trucks = Math.min(2, Math.max(0, Math.floor(+s.trucks) || 0)); if (s.help && typeof s.help === 'object') for (const k in s.help) if (/^-?\d+,-?\d+$/.test(k) && Array.isArray(s.help[k])) c.help[k] = s.help[k].filter(v => /^(kite|cat|parcel|moths|lend|race)$/.test(v)); } } catch {}
   const count = k => Object.values(c.done).filter(v => v === k).length;
-  return Object.assign(c, { count, save() { try { localStorage.setItem(SAVE, JSON.stringify({ at: c.at, done: c.done, told: c.told, help: c.help })); } catch {} }, forget() { c.at = [0, 0]; c.done = {}; c.told = []; c.help = {}; c.save(); },
-    dashes: () => count('keep') ? 3 : 2, loan: () => Math.min(3, count('give')) });   // keep a street's light and you stay strong; give it back and the next district lends you some
+  return Object.assign(c, { count, save() { try { localStorage.setItem(SAVE, JSON.stringify({ at: c.at, done: c.done, told: c.told, help: c.help, trucks: c.trucks })); } catch {} }, forget() { c.at = [0, 0]; c.done = {}; c.told = []; c.help = {}; c.trucks = 0; c.save(); },
+    dashes: () => count('keep') ? 3 : 2, loan: () => Math.min(3, count('give')) + c.trucks });   // keep a street's light and you stay strong; give it back and the next district lends you some. Two stopped trucks are remembered too
 }
 // Lines for arriving. The first true one that has not been said is said once; after that the place speaks for itself.
 const LINES = [

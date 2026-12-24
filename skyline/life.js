@@ -19,7 +19,7 @@ const SAY = {
   moths: [['They are in with my birds! Get away!', 'Get them out of there!', 'Forty birds, and every one of them thanks you.'], ['Those things keep diving at my washing.', 'Behind you!', 'You can come to dinner. I mean it.']],
   lend: [['One light would do us. Just the one.', 'Come close and hold {E}.', 'Look, Papa. The kettle.'], ['We are four, with one candle.', 'Come close and hold {E}.', 'Now I can see who has been eating the jam.']],
   race: [['Bet you cannot do my rings before I count to thirty.', 'Go on, then! One, two, three...', 'I counted slowly for you. Do not tell anyone.'], ['Nobody has ever done my rings. Nobody.', 'One! Two! Three!', 'All right. You are fast. My sister is faster.']] };
-export const PAPER = { kite: 'got a kite down', cat: 'found a cat', parcel: 'delivered a parcel', moths: 'cleared the moths off a family\'s roof', lend: 'left a light with a house that had none', race: 'beat a child\'s count to thirty' };
+export const PAPER = { kite: 'got a kite down', cat: 'found a cat', parcel: 'delivered a parcel', moths: 'cleared the moths off a family\'s roof', lend: 'left a light with a house that had none', race: 'beat a child\'s count to thirty', truck: 'stopped a Meridian truck in the middle of the traffic' };
 
 // ---- the things people keep on roofs, each a few metres wide and drawn as one object
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), pipe = (r, h, n = 6) => new THREE.CylinderGeometry(r, r, h, n);

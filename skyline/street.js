@@ -41,6 +41,14 @@ function van() {
   cabin(add, .60, 1.86, .94, 1.12, .60, 1.12, .84, 1.98, []); wheels(add, 1.02, [-1.56, 1.52], .40); face(add, .92, 2.40, .76); tail(add, .96, -2.58, .80);
   for (const s of [-1, 1]) { add(box(.03, .52, 3.2), OWN, s * 1.02, .74, -.94); add(box(.03, .64, 1.9), CORAL, s * 1.03, 1.62, -.95); add(box(.04, .10, 1.4), CREAM, s * 1.04, 1.74, -.95); add(box(.04, .10, .9), CREAM, s * 1.04, 1.52, -.72); } seams(add, 1.02, .42, 1.14, [.72]); add(box(.03, 1.6, .03), INK, 0, 1.35, -2.61); return done(p);
 }
+export function runner() {                                              // Meridian's own truck: ink and yellow, a ram in front, three caged lights on its back
+  const p = [], add = paint(p), NIGHT = [.20, .15, .44], ROSE = [1, .28, .52]; add(ribs([[-2.7, .96, .46, 2.16], [-2.56, 1.06, .34, 2.26], [.72, 1.06, .32, 2.26], [.98, 1.0, .32, 2.10]]), NIGHT); add(ribs([[.72, 1.04, .32, 1.30], [1.9, 1.0, .34, 1.18], [2.5, .88, .46, .96]]), SUN); add(box(1.8, .18, 4.8), INK, 0, .30);
+  cabin((g, c) => add(g, c === OWN ? SUN : c), .60, 1.88, .95, 1.20, .60, 1.10, .84, 2.04, []); wheels(add, 1.06, [-1.6, 1.54], .46); face(add, .94, 2.46, .80); tail(add, .98, -2.70, .86);
+  for (const s of [-1, 1]) { add(box(.03, .20, 3.3), SUN, s * 1.065, .70, -.95); add(box(.03, .07, 3.3), ROSE, s * 1.07, .90, -.95); const horn = new THREE.TorusGeometry(.42, .11, 4, 14, Math.PI * 1.25).rotateZ(-Math.PI * 1.125 + Math.PI / 2).scale(1, 1, .3).rotateY(s * Math.PI / 2); add(horn, SUN, s * 1.08, 1.58, -.95); add(box(.05, .5, .05), STEEL, s * .8, .62, 2.86); add(box(.10, .14, .55), INK, s * .7, .46, 2.72); }
+  for (const y of [.42, .66, .90]) add(box(2.0, .10, .12), y === .66 ? SUN : INK, 0, y, 2.92 + (y - .42) * .1);
+  for (let i = 0; i < 3; i++) { const z = -.2 - i * .92; add(tube(.50, .56, .14), INK, 0, 2.32, z); add(tube(.52, .46, .12), SUN, 0, 3.18, z); add(tube(.2, .46, .14), INK, 0, 3.30, z); for (let k = 0; k < 5; k++) { const t = k * 1.257 + .3; add(box(.05, .82, .05), STEEL, Math.cos(t) * .45, 2.76, z + Math.sin(t) * .45); } }
+  add(box(.5, .22, .4), INK, 0, 2.12, .9); for (const s of [-1, 1]) add(box(.22, .14, .16), glow(1, .22, .42), s * .34, 2.22, .98); return done(p);
+}
 function bus() {                                                        // a lit room with wheels: from the roofs this is what you notice
   const p = [], add = paint(p); add(ribs([[-4.9, 1.12, .44, 2.86], [-4.75, 1.24, .32, 2.98], [4.55, 1.24, .32, 2.98], [4.85, 1.10, .44, 2.84]]), OWN); add(ribs([[-4.6, 1.10, 2.90, 3.14], [4.4, 1.10, 2.90, 3.14]]), CREAM); add(box(2.0, .2, 9), INK, 0, .30); wheels(add, 1.24, [-2.9, 3.0], .48);
   for (const s of [-1, 1]) { add(box(.04, 1.14, 8.7), INK, s * 1.235, 1.98, -.05); for (let i = 0; i < 7; i++) { const z = -3.75 + i * 1.18; add(box(.06, .94, 1.0), WARM, s * 1.24, 1.98, z); if ((i * 5 + (s > 0 ? 1 : 3)) % 4 < 2) { add(ball(.17).scale(.3, 1, 1), DARK, s * 1.265, 1.90, z + .12); add(box(.06, .34, .46), DARK, s * 1.265, 1.66, z + .12); } } add(box(.05, .10, 9.0), CREAM, s * 1.245, 1.12, -.05); add(box(.05, .06, 9.0), CREAM, s * 1.245, .98, -.05); }
@@ -77,9 +85,9 @@ export const lightMaterial = () => new THREE.ShaderMaterial({ transparent: true,
 // ---- traffic. Both streets of a crossing share one clock: go, get out of the way, then the other one goes
 export const CYCLE = { go: 9, amber: 2, clear: 1.6 };
 export function lights(t) { const half = CYCLE.go + CYCLE.amber + CYCLE.clear, k = (t % (half * 2)), s = q => q < CYCLE.go ? 2 : q < CYCLE.go + CYCLE.amber ? 1 : 0; return { x: s(k), z: k >= half ? s(k - half) : 0 }; }
-export function drive(cars, dt, t, pitch, span) {
+export function drive(cars, dt, t, pitch, span, siren) {
   const on = lights(t); for (const c of cars) {
-    const side = c.side, pos = c.at * side, n = Math.floor((pos - pitch / 2) / pitch) + 1, stop = n * pitch + pitch / 2 - 8.6 - c.long / 2 - pos; let room = 1e9; const sign = c.along ? on.x : on.z; if (sign === 2) c.saw = c.go = false; else if (!c.saw) { c.saw = true; c.go = sign === 1 && stop < c.now * c.now / 14; } if (stop > 20) c.go = false; if (sign < 2 && !c.go && stop > -1.5 && stop < 40) room = stop;   // on amber a driver makes up their mind once
+    const side = c.side, pos = c.at * side, n = Math.floor((pos - pitch / 2) / pitch) + 1, stop = n * pitch + pitch / 2 - 8.6 - c.long / 2 - pos; let room = 1e9; const sign = c.along ? on.x : on.z; if (sign === 2) c.saw = c.go = false; else if (!c.saw) { c.saw = true; c.go = sign === 1 && stop < c.now * c.now / 14; } if (stop > 20) c.go = false; if (sign < 2 && !c.go && stop > -1.5 && stop < 40) room = stop; if (siren && siren.on && siren.far < 48 && stop > -1.5 && stop < 40 && Math.abs((n * pitch + pitch / 2) * side - (c.along ? siren.x : siren.z)) < 1 && Math.abs(c.lane.z - (c.along ? siren.z : siren.x)) < 1) room = Math.max(0, stop);   // everybody lets a madman through; on amber a driver makes up their mind once
     for (const o of c.lane.list) if (o !== c) { let g = (o.at - c.at) * side; if (g < 0) g += span * 2; g -= (o.long + c.long) / 2 + 1.8; if (g < room) room = g; }
     const want = Math.min(c.v, Math.max(0, Math.sqrt(Math.max(0, room) * 9))); c.now += Math.max(-16 * dt, Math.min(5 * dt, want - c.now)); if (room <= .05) c.now = 0; c.at += c.now * side * dt; if (c.at * side > span) c.at -= span * 2 * side;
   } return on;

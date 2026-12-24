@@ -52,7 +52,8 @@ export function makeWalkers({ scene, place, solids, pitch, half, few }) {
 
   let begun = false, mood = '', beat = -1; const want = new THREE.Vector3(), last = new THREE.Vector3(1e6, 0, 0);
   function stir(p, r) { for (const w of all) { const d = Math.hypot(w.p.x - p.x, w.p.z - p.z); if (d < r && Math.abs(p.y - w.p.y) < 9) w.scare = 1.1 + rnd() * .6; } }
-  function tick(dt, time, clock, eye, P) {
+  function cheer(p, r) { for (const w of all) if (Math.hypot(w.p.x - p.x, w.p.z - p.z) < r) { w.see = 4 + rnd() * 2; w.rest = w.see + 6; w.nosy = Math.max(w.nosy, .6); } }
+  function tick(dt, time, clock, eye, P, siren) {
     hurry = P.v.length() > 24 || P.p.y > 20 || last.distanceTo(P.p) > 30 ? .5 : hurry - dt; rush = hurry > 0; last.copy(P.p); ahead.set(P.p.x - eye.x, 0, P.p.z - eye.z).normalize(); if (!begun) { begun = true; for (const w of all) place1(w, eye, true); } const draw = Math.floor(time * 12) !== beat; beat = Math.floor(time * 12); const fast = P.v.length(), cx = P.p.x - eye.x, cy = P.p.y - eye.y, cz = P.p.z - eye.z, cc = cx * cx + cy * cy + cz * cz || 1;
     const lanes = new Map(), kerb = new Map(); for (const w of all) if (w.p.y > -9) { const k = w.lane = (((w.from.i + 50) * 101 + w.from.j + 50) * 4 + w.from.c) * 16 + w.to.c * 4 + (w.cross === 'x' ? 1 : w.cross ? 2 : 0), l = lanes.get(k); l ? l.push(w) : lanes.set(k, [w]); if (w.cross && !w.ready) { const c = k >> 4; w.slot = kerb.get(c) || 0; kerb.set(c, w.slot + 1); } }
     for (const w of all) {
@@ -60,7 +61,8 @@ export function makeWalkers({ scene, place, solids, pitch, half, few }) {
       const dx = P.p.x - w.p.x, dz = P.p.z - w.p.z, d = Math.hypot(dx, dz) || .01, high = P.p.y - w.p.y, near = d < 8 && high < 4; w.see = Math.max(0, w.see - dt); w.rest = Math.max(0, w.rest - dt); w.scare = Math.max(0, w.scare - dt);
       if (near && fast > 15 && d < 5 && !w.scare) w.scare = .9; if (!w.see && !w.rest && !w.cross) { if (near && w.nosy > .25) { w.see = 2.2 + w.nosy * 2; w.rest = w.see + 9; } else if (high > 5 && high < 70 && d < 46 && fast > 9 && w.nosy > .5) { w.see = 1.4 + w.nosy; w.rest = w.see + 7; } }
       // how fast they want to go: stop to look, stop at the kerb, hurry over the road
-      const sour = mood === 'keep', stop = w.see > 0 && !(sour && near); let v = w.pace * (sour ? 1.2 : 1) * (w.cross && w.ready ? 1.35 : 1); const mine = w.cross ? w.long : w.long; if (w.cross && !w.ready) { if (may(w, clock)) w.ready = true; else v = 0; } if (stop && !(w.cross && w.ready)) v = 0; if (w.scare > 0) v *= w.cross ? 1.4 : .3;
+      const sour = mood === 'keep', stop = w.see > 0 && !(sour && near); let v = w.pace * (sour ? 1.2 : 1) * (w.cross && w.ready ? 1.35 : 1); const mine = w.cross ? w.long : w.long; if (w.cross && !w.ready) { if (may(w, clock) && !(siren && siren.on && siren.far < 70 && Math.hypot(w.p.x - siren.x, w.p.z - siren.z) < 18)) w.ready = true; else v = 0; } if (stop && !(w.cross && w.ready)) v = 0; if (w.scare > 0) v *= w.cross ? 1.4 : .3;
+      if (siren && siren.on) { const l = Math.hypot(w.p.x - siren.p.x, w.p.z - siren.p.z); if (w.cross && w.ready && l < 40) { const m = w.u - w.long / 2; if (m < -2.8) v = 0; else if (m < 5) { v = m < -.1 ? -7 : 8; w.scare = Math.max(w.scare, .4); } } else if (l < 9 && !w.scare) w.scare = .8; }   // nobody argues with a truck: wait, step back, or jump clear
       for (const o of lanes.get(w.lane) || []) if (o !== w && !(w.cross && !w.ready)) { const g = o.u - w.u; if ((g > 0 || g === 0 && o.n > w.n) && g < .95) v = Math.min(v, g < .7 ? 0 : o.pace * .8); }   // keep a step behind whoever is in front
       w.u += v * dt; if (w.u >= mine) { const over = w.u - mine; plan(w); w.u = w.cross ? 0 : over; }
       at(w, want); if (w.cross && !w.ready) { const s = w.slot * .62 + .1; w.cross === 'x' ? want.z -= Z[w.from.c] * s : want.x -= X[w.from.c] * s; }   // a queue along the kerb, not a heap
@@ -73,5 +75,5 @@ export function makeWalkers({ scene, place, solids, pitch, half, few }) {
       mesh.setMatrixAt(w.n, M.compose(w.p, Q.setFromAxisAngle(UP, w.yaw), S.setScalar(size)));
     } mesh.instanceMatrix.needsUpdate = true; if (draw) act.needsUpdate = true;
   }
-  return { tick, stir, all, faces: geometry.attributes.position.count / 3, feel(k) { mood = k; }, open };
+  return { tick, stir, cheer, all, faces: geometry.attributes.position.count / 3, feel(k) { mood = k; }, open };
 }
