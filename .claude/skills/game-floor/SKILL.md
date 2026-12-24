@@ -28,6 +28,8 @@ The owner has already paid for the search. The useful skills, tools and movement
 | A 2D game | the `pixijs` skill, and `city/` as an example |
 | Design, genre rules, pacing, balance | `library/game-designer/` |
 | Difficulty tuned for real people, sound judged without hearing it, layered effects, phone limits | `library/code-only-games/` |
+| Watching a real person play | `library/playtesting/`, with `skyline/PLAYTEST.md` as the example |
+| What famous developers said about fights, teaching and cameras | `library/developer-talks/` |
 | Menus and numbers on screen | `library/game-screens/` |
 | Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
 | Deciding what a view is about, before you build it | `library/aesthetic/` (taste-skill): the one aesthetic reference |
@@ -69,7 +71,8 @@ Each step ends with something the owner can play or see. Do not start the next w
 6. **One mission, whole.** Start, rise, rest, peak, choice, ending, play again. Three good minutes beat thirty thin ones.
 7. **Sound.** Music that follows play, and a sound for every action.
 8. **Test, look, fix.** See below. Repeat until the pictures and the numbers are both right.
-9. **Hand over.** Say what was not checked, and ask one precise question about how it felt.
+9. **Watch one stranger play**, in silence, before more polish. Ask what hooked, bored and confused them.
+10. **Hand over.** Say what was not checked, and ask one precise question about how it felt.
 
 When the owner says "better", name the weakest part of the game out loud and rebuild that. Do not add a little to everything.
 

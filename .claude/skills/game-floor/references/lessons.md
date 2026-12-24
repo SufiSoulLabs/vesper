@@ -133,6 +133,14 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Measure what the player hears, not the raw file.** The music for keeping the light is 5 dB quieter as a file, but the game already turned it up. Only about 1 dB is left. That warning was wrong.
 - **Try a suspected fault before fixing it.** The picture did come back after a phone took the graphics away. What was missing was the pause and the shadows.
 
+- **A test player cannot vouch for a person.** In a [record of thirteen AI-made games](https://github.com/wharton-generative-ai-labs/gamedev-skillset/blob/main/docs/GAME-LESSONS.md), one passed every check and its owner still called it "very very broken". The mouse had never been captured, and no bot noticed, because bots set the aim directly. Ours does that too. So aiming, touch, menus and understanding stay "not checked" until someone plays.
+- **Ask what a warning looks like to a stranger.** In that record a deadly thing was taken for a reward while every test passed.
+- **Check where things are, not what the variables say,** above all after a restart.
+- **About 100 games for a direction, 200 for a verdict.** Six or twelve show only large faults. Near the middle, 100 games are still about 10 points out either way.
+- **"Too hard here" means measure everything again.** One shared number moves every stage.
+- **Do not blame the test player too fast.** One average player in six stood at the airship for 15 minutes. It looked like a clumsy bot. It was the game: the ship had swallowed the last light of the building he was drinking from, so his charge froze and nothing told him why. Whenever two things feed on the same thing, decide what happens when it runs out.
+- **The same luck does not give the same game.** One stuck game finished when it was replayed. Record the path of every game that gets stuck while it happens.
+
 ## Not solved yet
 
 - Difficulty is tuned with simulated hands only. No person has been timed yet.

@@ -152,6 +152,23 @@ Looked up, but either blocked or with no clear record that we read them. Leads, 
 - Making games with AI: [lessons from four shipped browser games](https://community.deeplearning.ai/t/lessons-from-shipping-4-production-webgl2-html5-browser-games-with-heavy-claude-ai-assistance/896779), [five things](https://ashexplained.com/claude-code-game-5-things/), [can you vibe code a game?](https://vbgnt.com/blog/can-you-vibe-code-a-game/)
 - Engines: [Pixi performance tips](https://pixijs.com/8.x/guides/concepts/performance-tips), [Phaser](https://docs.phaser.io/)
 
+## Searched once more, 24 December 2026
+
+Stored: `library/playtesting/` and `library/developer-talks/`. Opened and worth knowing:
+
+- [plinkfx](https://github.com/maximilianfeix/plinkfx): 303 sound effects written as code, CC0, with a player of about 3 kB. `npm i plinkfx`. It also stops thirty coins from sounding at once. The quickest free start for sound in a new game. Not used yet, and not heard.
+- [three-procedural-locomotion](https://github.com/PabloMesquida/three-procedural-locomotion) (MIT): a person who walks, runs, turns, climbs stairs and balances on ledges with no recorded animation. For a hero on foot. Young and still changing, so pin a version. Only its description was read.
+- [web-game-studio](https://github.com/miksmirnoff/web-game-studio) (MIT): eighteen skills for browser games from idea to release, written after a real project. Goals, testing, story, sound, speed and places were read in part. Good rules, heavy process.
+- [gamedev-skillset](https://github.com/wharton-generative-ai-labs/gamedev-skillset) (MIT): its `docs/GAME-LESSONS.md` is an honest account of thirteen AI-made games. Read in full.
+- [gstack-game](https://github.com/fagemx/gstack-game) (MIT): `player-experience` walks through a game as one kind of player, second by second. That one was read.
+- [systemic-game-design-skill](https://github.com/pauloperrotta/systemic-game-design-skill) (MIT): long notes on one textbook. For games built from systems, such as an economy or an ecology. Two chapters read. Not stored, because it follows the book closely.
+- [indie-game-design](https://github.com/rhino-ty/indie-game-design) (MIT): short presets by genre. Only listed. [fourgames/resources](https://github.com/fourgames/resources) (MIT): a list of free tools for pictures and sound. Skimmed.
+- [game-design-skills-bundle](https://github.com/Stanestane/game-design-skills-bundle): about a hundred design checks, **non-commercial licence**, so nothing was taken. Only listed.
+
+Refused by the permission check, so not fetched: owoevan-dev/music-skill, owoevan-dev/sfx-skill, DY-2026/GameDesignOS, theronjames-dev/indie-game-outcomes.
+
+Pages: [the five best of 945 AI-made browser games](https://gamesbyai.win/blog/vibe-jam-2026-top-five/) and [what two years of such contests show](https://vbgnt.com/blog/can-you-vibe-code-a-game/), both read through a helper that reports on pages. Four of the five are played together online, four run on phones, and each is a familiar activity with one twist. The winner makes speed itself risky. [How Spider-Man paces its city](https://gamedeveloper.com/design/caught-in-a-web-the-sticky-progression-design-of-marvel-s-spider-man), one blogger's reading: districts turn a big goal into small ones, and progress gathers before you choose to chase it. [Its designer's talk on rebuilding that loop](https://www.gdcvault.com/play/1034218/) could not be opened here.
+
 ## Searches that found the good things
 
 Only for a gap the library does not cover: "three.js Spider-Verse shader comic halftone hatching open source MIT", "Claude Code skill three.js game development SKILL.md github", "free CC0 humanoid animation library GLB parkour", "adaptive game music Web Audio vertical layering stems MIT", "action game enemy variety each enemy asks a different question", "AI coded game looks generic distinctive art style".
