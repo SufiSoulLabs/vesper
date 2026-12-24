@@ -263,3 +263,10 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 - **Never describe a project from its listing.** A search result was written down as a swinging game with its own skill. Opened, it was a quiet walking game with no skill at all.
 - **A handbook must travel.** It was only useful inside its own repository until it was packed as a plugin. Pack it from the same files, with no second copy to keep in step, and test it from a folder that knows nothing.
 - **Only what moves should pay for moving.** The wind first ran on every house and car and cost about 8% of the speed. Given only to washing, plants, parasols and trees, the cost could no longer be measured. Check that the "before" copy is really the old one: ours was once an older game still running on that port.
+
+## About keeping to the look that was chosen
+
+- The owner chose the comic look by reacting to real pictures. A written guide to someone's taste never outranks that. Before trying another look, say plainly that it is a departure and why.
+- "Too flat" is a note about light and depth. It is not a reason to drop the comic look: light the scene properly first, then print the comic look over that light.
+- Offer a new look as the same moment two ways, with a switch, so it can be judged by eye.
+- Print dots belong on open sky and water. On walls and people they read as messy.
