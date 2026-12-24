@@ -84,6 +84,8 @@ Optional. Start the new game in its own empty folder. If it happens to need some
 | `job.js` | stages, warnings before attacks, choice, restart | the mission, the numbers in `F` |
 | `street.js` | vehicles, lamps, light on the ground, traffic that keeps the rules | the designs and colours |
 | `walkers.js` | a crowd in one drawing call, routes, queues, reactions | the people and their manners |
+| `umbra.js` | a second character on the first one's skeleton and moves, with another head, clothes and outline | everything he looks like |
+| `rival.js` | an opponent who wants the same thing as the player, and remembers | what he wants, his page |
 | `chase.js` | something that runs away through traffic, and stops when beaten | the truck, its route, the reward |
 | `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
 | `cape.js`, `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
@@ -100,6 +102,7 @@ node playtest.js drain OUT                        # one scene: real keys, screen
 node tour.js OUT                                  # the same photographs of every kind of place; judge with critic.md
 node crowd.mjs 0,0 1,0                            # five minutes of crowd in seconds: walls, cars, overlaps, stuck, lost
 node chase.mjs 0,0 1,0                            # five minutes of truck in seconds: walls, cars, people, getting stuck
+node duel.mjs 0,0 1,0                             # the rival in seconds: standing on air, idle, how much he takes
 node bot.js 0 give                                # finishes the mission; try 1.3, keep and burn as well
 node soundcheck.js                                # measures the music in every state
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png

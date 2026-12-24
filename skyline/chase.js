@@ -43,7 +43,7 @@ export function makeChase({ scene, W, P, J, fx, Sound, city, pitch, foe, foes, w
 
   function tick(dt, now) {
     clock = now; if (dt <= 0) return; const busy = J.cut > 0 || J.choosing;
-    if (!T.state || T.state === 'wreck') { if (!busy && (J.stage === 'done' || J.stage === 'cages' && J.cages >= R.afterCages)) wait -= dt; if (T.state === 'wreck' && T.p.distanceTo(P.p) > 70) hide(); if (wait <= 0) { wait = R.again; start(); } if (!T.state) return; }
+    if (!T.state || T.state === 'wreck') { if (!busy && !J.rival.on && (J.stage === 'done' || J.stage === 'cages' && J.cages >= R.afterCages)) wait -= dt; if (T.state === 'wreck' && T.p.distanceTo(P.p) > 70) hide(); if (wait <= 0) { wait = R.again; start(); } if (!T.state) return; }
     if (T.foe && !foes.includes(T.foe)) { hide(); return; } if (T.foe && T.state !== 'leave' && (J.stage === 'boss' || J.stage === 'ship')) T.state = 'leave';
     if (!busy && T.state !== 'wreck') {
       const far = T.p.distanceTo(P.p); if (T.state === 'cruise' && far < R.wake) { T.state = 'flee'; Sound.play('honk'); } left -= dt; if (left <= 0 && (T.state === 'flee' || T.state === 'cruise')) { T.state = 'leave'; fx.say('It is getting away.', 3); }

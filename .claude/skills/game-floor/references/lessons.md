@@ -80,6 +80,18 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Zero is believable once the same counter has caught something.**
 - Slow test computers: wait in game time, not in seconds.
 
+## About a rival
+
+- **Give the choice a face.** The player may keep the light or give it back. Umbra is somebody who always keeps it.
+- **Build him from the hero's own sign, turned round.** Vesper is the crescent, so Umbra is the eclipse. One idea decided his head, his colours and his crown.
+- **A new outline needs new cloth, not new colours.** Recoloured, he was still Vesper in a hat. The mantle and the long coat made him somebody else, on the same skeleton and the same moves.
+- **He wants what the player wants.** He races for the same cages. That is more alarming than somebody who only attacks.
+- **What he takes can be won back, now or later.** A loss that is remembered becomes a reason to meet again.
+- **Look at the character alone before writing what he does.** Two rounds of pictures were enough.
+- **An opponent who cannot see the player must move until he can.** If no roof has a view, he lands on the player's own.
+- **After a hit, slow him down for half a second.** At full speed nobody saw that he had been hit.
+- **Time can run backwards for one frame** after a page has been busy. Never let a time step be less than zero.
+
 ## About judging
 
 - **The first photo tour found three faults in ten minutes that every test had passed:** street posts in front of the hero, shadow edges like stairs, and cars that all looked purple. See `critic.md`.

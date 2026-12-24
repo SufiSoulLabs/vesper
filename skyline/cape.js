@@ -4,12 +4,12 @@ import * as THREE from 'three';
 import { capeMaterial } from './look.js';
 const N = 9, M = 13, LONG = 1.5, STEP = 1 / 120, CUT = 6;            // columns, rows, length; below row CUT it splits into two tails
 export class Cape {
-  constructor(scene, bones) {
+  constructor(scene, bones, material = capeMaterial()) {
     this.bones = bones; const n = N * M; this.p = new Float32Array(n * 3); this.q = new Float32Array(n * 3); this.links = []; const id = (r, c) => r * N + c, wide = r => .46 + .74 * (r / (M - 1)) ** .8, mid = (N - 1) / 2, ix = [], uv = new Float32Array(n * 2);
     const link = (a, b, l, k) => this.links.push([a, b, l, k]), split = (r, c, d) => r > CUT && c < mid && c + d > mid - .001;
     for (let r = 0; r < M; r++) for (let c = 0; c < N; c++) { const w = wide(r) / (N - 1), h = LONG / (M - 1); uv[id(r, c) * 2] = c / (N - 1); uv[id(r, c) * 2 + 1] = r / (M - 1);
       if (c + 1 < N && !split(r, c, 1)) link(id(r, c), id(r, c + 1), w, 1); if (r + 1 < M) link(id(r, c), id(r + 1, c), h, 1); if (r + 1 < M && c + 1 < N && !split(r + 1, c, 1)) { link(id(r, c), id(r + 1, c + 1), Math.hypot(w, h), .5); link(id(r, c + 1), id(r + 1, c), Math.hypot(w, h), .5); ix.push(id(r, c), id(r + 1, c), id(r, c + 1), id(r, c + 1), id(r + 1, c), id(r + 1, c + 1)); } if (r + 2 < M) link(id(r, c), id(r + 2, c), h * 2, .07); }
-    this.g = new THREE.BufferGeometry(); this.g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); this.g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); this.g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); this.g.setIndex(ix); this.m = new THREE.Mesh(this.g, capeMaterial()); this.m.frustumCulled = false; scene.add(this.m);
+    this.g = new THREE.BufferGeometry(); this.g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); this.g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); this.g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); this.g.setIndex(ix); this.m = new THREE.Mesh(this.g, material); this.m.frustumCulled = false; scene.add(this.m);
     this.acc = 0; this.fresh = 1; this.A = new THREE.Vector3(); this.B = new THREE.Vector3(); this.F = new THREE.Vector3(); this.T = new THREE.Vector3(); this.bits = [['Hip', 'Neck', .235], ['Neck', 'Head', .15], ['L_Thigh', 'L_Calf', .15], ['R_Thigh', 'R_Calf', .15], ['L_Calf', 'L_Foot', .11], ['R_Calf', 'R_Foot', .11], ['L_Upperarm', 'L_Forearm', .10], ['R_Upperarm', 'R_Forearm', .10]].map(b => [...b, new THREE.Vector3(), new THREE.Vector3()]);
   }
   tick(dt, at, vel, back, floor, time) {
