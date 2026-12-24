@@ -13,6 +13,7 @@ export const RULES = [
   ['ok-umbra', { who: 'okafor', umbra: [1, 99] }, 'The other one came by. Same boots as you. No manners.'],
   ['ok-many', { who: 'okafor', lit: true, gives: [5, 99] }, 'Five streets. And you still have not eaten.', ['tobi', 'I am going to be Vesper when I am big.']],
   ['ok-more', { who: 'okafor', lit: true, dark: false, keeps: [1, 99] }, 'You gave us ours back. I hear somebody else is still waiting.'],
+  ['ok-art', { who: 'okafor', art: true }, 'I had to go up two floors to see what you did to that roof.', ['tobi', 'She took a picture.']],
   ['to-first', { who: 'tobi' }, 'Is the cape heavy?'],
   ['to-fly', { who: 'tobi', gives: [1, 99], flew: true }, 'You FLEW. I was watching. You actually flew.', ['okafor', 'He has not blinked since.']],
   ['to-dark', { who: 'tobi', dark: true }, 'I told everybody you would come back for our light.'],
@@ -34,6 +35,7 @@ export const RULES = [
   ['hurt', { hurts: [2, 99] }, 'You fell past my window. Twice.'], ['burned', { burned: [1, 99] }, 'I saw the flash. Whose light was that?'], ['carry', { light: [3, 99] }, 'You are glowing. Did you know you are glowing?'],
   ['trucks', { trucks: [1, 9] }, 'No Meridian vans today. Funny, that.'], ['umbra', { umbra: [1, 99] }, 'There are two of you. The other one does not say hello.'], ['flew', { flew: true }, 'Nobody told me you could fly. Nobody tells me anything.'],
   ['p-uptown', { place: 'uptown' }, 'The office lights stay on. Nobody is in there. Think about that.'], ['p-slips', { place: 'slips' }, 'The ferry finds us by smell now.'], ['p-garden', { place: 'garden' }, 'The trees do not know it is night any more.'], ['p-stacks', { place: 'stacks' }, 'We make the power here. We do not get any.'], ['p-blackout', { place: 'blackout' }, 'You get used to it. That is the worst part.'],
+  ['art', { art: true }, 'Was that you, with the paint? I hang my washing facing it now.'], ['arts', { roofs: [3, 99] }, 'You can tell which roofs are yours. From anywhere.'],
   ['new', {}, 'Did you jump here? From where?'], ['new2', {}, 'Lovely evening. Would be nice to see it.']];
 const IDLE = { okafor: ['Eat something.', 'Go on. I will keep a plate warm.'], tobi: ['Do the thing! With the lightning!', 'Hi, Vesper.'], cold: ['...'], other: ['Evening.', 'Mind how you go.', 'There he is.'] };
 

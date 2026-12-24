@@ -9,6 +9,7 @@ import { drawMap } from './places.js';
 import { makePeople } from './people.js';
 import { makeLife, paperLine } from './life.js';
 import { makeChase, R as CHASE } from './chase.js';
+import { makePaint } from './paint.js';
 import { makeRival, B as RIVAL } from './rival.js';
 
 // every number that decides whether a fight is fair
@@ -65,7 +66,7 @@ export function makeJob({ place, city, scene, W, P, C, T, U, cam, Sound, touch, 
   function reset() {
     ship.stop(); Object.assign(J, { hearts: 0, full: false, rise: 0, land: 0 }); fall = null; J.chase?.reset(); J.rival?.reset(); J.stolen = 0; foes.length = bolts.length = 0; met.clear(); for (const [x, z, y] of camps) for (let k = 0; k < 3; k++) { const px = x + (k - 1) * 9, pz = z + (k === 1 ? 6 : 0); foes.push(foe(px, y ? y + k * 4 : top(px, pz) + 6 + k, pz, foes.length, false, place.foes[foes.length])); }
     Object.assign(J, { flew: false, debt: false, stage: 'cages', cages: 0, light: city.loan(), burned: 0, burns: 0, hurts: 0, safe: 0, heat: 0, time: 0, choice: '', cut: 0, hold: 0, choosing: false, best: 0, wake: 0, met: 0, lent: city.loan() }); T.dashes = city.dashes(); T.drainTime = 1.7 * city.thirst(); P.wing = city.flight(); wave = []; for (const g of W.groups) if (g.home0 === undefined) g.home0 = g.lit; for (const g of W.groups) if (place.kind === 'blackout' && g.lit !== g.home0) { g.lit = g.home0; g.on = 0; g.rest = g.lit ? 0 : 1e9; W.set(g); } for (const g of street) { g.lit = 0; g.on = 0; g.rest = 1e9; W.set(g); } flame.visible = beam.visible = false; W.news('');
-    close(); $('d3').hidden = T.dashes < 3; Sound.mood(''); Sound.boss(false); life.reset();
+    close(); $('d3').hidden = T.dashes < 3; Sound.mood(''); Sound.boss(false); life.reset(); J.art?.reset();
   }
 
   // coming back: a street you lit is still lit, and a street you left dark is still waiting for you
@@ -176,7 +177,7 @@ export function makeJob({ place, city, scene, W, P, C, T, U, cam, Sound, touch, 
     if (J.land > 0 && (J.land -= dt) <= 0) { J.land = 0; ship.fall(); J.cut = 1; Sound.boss(false); fx.story('down', () => { J.cut = 0; J.stage = 'lamp'; J.full = true; beam.visible = true; T.dashes = 3; $('d3').hidden = false; fx.refill(); fx.say('You have never held this much light. Take it to the old lamp.', 6); }); }
     if (J.tell > 0 && (J.tell -= dt) <= 0) fx.say('That was somebody\'s kitchen. It was easy, though.', 4.5);
     if (fall) for (const q of fall) if ((q.t -= dt) < 0 && q.g.lit > 0) { if (!q.rung) { q.rung = 1; Sound.play('dark'); } q.g.lit = Math.max(0, q.g.lit - dt * 95); q.g.on = q.g.lit > 0 ? 1 : 0; W.set(q.g); }
-    folk.tick(dt, clock, J.choice, P, cam.position); life.tick(dt, clock, held, help); if (J.stage === 'lamp' && !J.met && lamp.distanceTo(P.p) < 46) { J.met = 1; fx.say('They came up to the roof to see.', 3.5); }
+    folk.tick(dt, clock, J.choice, P, cam.position); life.tick(dt, clock, held, help); J.art.tick(dt, clock, held, help); if (J.stage === 'lamp' && !J.met && lamp.distanceTo(P.p) < 46) { J.met = 1; fx.say('They came up to the roof to see.', 3.5); }
     if ((J.choice === 'keep' || J.full) && (J.fizz = (J.fizz || 0) - dt) <= 0) { J.fizz = .25 + Math.random() * .7; const t = Math.random() * 6.28; fx.bolt(P.p.clone().setY(P.p.y + .3 + Math.random() * 1.4), d.set(Math.cos(t) * 1.4, Math.random() * 1.8, Math.sin(t) * 1.4).add(P.p), { life: .16, w: .035 }); }
     if (flame.visible) { flame.rotation.y = clock * 2; flame.scale.setScalar(1 + .12 * Math.sin(clock * 9)); } beam.material.opacity = J.stage === 'lamp' ? .2 + .08 * Math.sin(clock * 4) : .12;
     for (const w of wave) { w.t -= dt; if (w.t < 0 && w.g.lit < w.g.h) { if (!w.rung) { w.rung = 1; Sound.note(++wave.rung || (wave.rung = 1)); } w.g.lit = Math.min(w.g.h, w.g.lit + dt * 55); w.g.on = w.g.lit < w.g.h ? 1 : 0; w.g.rest = 0; W.set(w.g); } }
@@ -189,6 +190,7 @@ export function makeJob({ place, city, scene, W, P, C, T, U, cam, Sound, touch, 
   const blast = (p, r) => { for (const f of foes) if (alive(f) && f.p.distanceTo(p) < r + (f.boss ? 3 : 0)) smash(f, true); };
   let fall = null; J.night = () => { fall = null; for (const g of street) { g.lit = g.on = 0; W.set(g); } }; J.veil = on => { for (const m of [body, plate, wings, core, eye]) m.visible = !on; }; J.lights = () => { fall = null; for (const g of street) { g.lit = g.h; g.on = 0; W.set(g); } }; J.dusk = (after = .5) => { fall = street.map((g, i) => ({ g, t: after + i / street.length * 1.2 })); for (const g of street) { g.lit = g.h; g.on = 0; W.set(g); } };   // the first thing anyone sees: four buildings going out
   J.still = (dt, on) => { const c = J.cut; J.cut = 1; ship.move(dt); for (const f of foes) if (f.heart) f.p.copy(ship.c).add(f.at); tick(dt * (on ? 1 : 0), {}); J.cut = c; };   // the city keeps breathing behind a comic page, and nobody moves
+  J.life = life; J.art = makePaint({ scene, W, P, J, fx, Sound, city, place, touch, homes: life.homes, street });
   J.idle = (dt, t) => life.tick(dt, t, {}, { ...help, live: false });   // the neighbours are up before the game starts
   J.smash = smash; J.hurt = hurt; J.chase = makeChase({ scene, W, P, J, fx, Sound, city, pitch: PITCH, foe, foes, wasp, touch });
   J.rival = makeRival({ scene, W, P, J, fx, Sound, city, cam, top, foe, foes, sight, shatter, opened, place });

@@ -33,6 +33,8 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 
 The owner has already paid for the search. The useful skills, tools and movement files are stored in `library/` at the top of this repository.
 
+Not all of it is equally tested. `library/README.md` and `.claude/skills/README.md` say for each one whether it is proven in Vesper, only read, or barely used. Reach for the proven ones first.
+
 | You need | Open |
 |---|---|
 | Controls, camera, main loop, sharpness, sound, a warning for danger out of sight, a test player | `library/parts/` |
@@ -54,6 +56,7 @@ The owner has already paid for the search. The useful skills, tools and movement
 | Finding what looks machine-made, once it is built | `library/anti-slop/` (Hallmark): the one anti-slop reference |
 | A last blow worth waiting for | `skyline/finale.js`, and the `fin` part of the last shader in `skyline/look.js` |
 | Neighbours, small jobs and a place that remembers | `skyline/life.js`, and `skyline/talk.js` for what they say |
+| Something the player makes, remembered in a few letters | `skyline/paint.js` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
 | A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
@@ -113,6 +116,7 @@ Optional. Start the new game in its own empty folder. For controls, camera, loop
 | `rival.js` | an opponent who wants the same thing as the player, and remembers | what he wants, his page |
 | `chase.js` | something that runs away through traffic, and stops when beaten | the truck, its route, the reward |
 | `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
+| `paint.js` | paint that follows the feet, the repeat round the middle, clean merged shapes, the short save | the colours and what is painted on |
 | `cape.js`, `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
 | `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
 | `playtest.js`, `tour.js`, `bot.js`, `soundcheck.js` | how every scene is driven and photographed | scenes and names |

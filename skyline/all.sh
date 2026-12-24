@@ -5,5 +5,5 @@ run(){ for s in "$@"; do timeout 110 node playtest.js "$s" "$o" > "$o/$s.log" 2>
 run phonelast flight climb drain wall rail roll along smash give keep talk talkagain &
 run lastboss lastcage story shutter moth burn folk phonejob ship shipdown slips garden &
 run stacks soar lastrival talkdark phonetalk blackout edge neighbours helpcat helplend helpparcel hurt &
-run truck truckgone phonetruck umbra umbrawins phoneumbra reach phonesoar glide dash phone phoneside behind phonebehind &
+run truck truckgone phonetruck umbra umbrawins phoneumbra reach phonesoar glide dash phone phoneside behind phonebehind paint phonepaint &
 wait

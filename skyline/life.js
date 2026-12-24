@@ -20,7 +20,7 @@ const SAY = {
   moths: [['They are in with my birds! Get away!', 'Get them out of there!', 'Forty birds, and every one of them thanks you.'], ['Those things keep diving at my washing.', 'Behind you!', 'You can come to dinner. I mean it.']],
   lend: [['One light would do us. Just the one.', 'Come close and hold {E}.', 'Look, Papa. The kettle.'], ['We are four, with one candle.', 'Come close and hold {E}.', 'Now I can see who has been eating the jam.']],
   race: [['Bet you cannot do my rings before I count to thirty.', 'Go on, then! One, two, three...', 'I counted slowly for you. Do not tell anyone.'], ['Nobody has ever done my rings. Nobody.', 'One! Two! Three!', 'All right. You are fast. My sister is faster.']] };
-export const PAPER = { kite: 'got a kite down', cat: 'found a cat', parcel: 'delivered a parcel', moths: 'cleared the moths off a family\'s roof', lend: 'left a light with a house that had none', race: 'beat a child\'s count to thirty', truck: 'stopped a Meridian truck in the middle of the traffic', umbra: 'took a light from the one who keeps them' };
+export const PAPER = { kite: 'got a kite down', cat: 'found a cat', parcel: 'delivered a parcel', moths: 'cleared the moths off a family\'s roof', lend: 'left a light with a house that had none', race: 'beat a child\'s count to thirty', roof: 'painted a roof, and nobody has complained', truck: 'stopped a Meridian truck in the middle of the traffic', umbra: 'took a light from the one who keeps them' };
 
 // ---- the things people keep on roofs, each a few metres wide and drawn as one object
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), pipe = (r, h, n = 6) => new THREE.CylinderGeometry(r, r, h, n);
@@ -113,7 +113,7 @@ export function makeLife({ place, city, scene, W, P, fx, Sound, touch, ray, cam,
 
   // ---- small talk. Stop beside anybody and they say what they know about you
   const cooler = () => city.count('keep') > city.count('give');
-  function facts(q, ctx) { const j = jobs.find(o => o.who === q), d = city.done[place.key]; return { ...ctx.facts(), who: q.name || 'other', place: place.kind, lit: d === 'give', dark: d === 'keep', gives: city.count('give'), keeps: city.count('keep'), stars: city.starCount(), freed: !!city.stars[place.key], trucks: city.trucks, umbra: city.umbra, helped: j && before.has(j.kind) ? j.kind : '', cold: cooler() && !(j && j.state === 'done') }; }
+  function facts(q, ctx) { const j = jobs.find(o => o.who === q), d = city.done[place.key]; return { ...ctx.facts(), who: q.name || 'other', place: place.kind, lit: d === 'give', dark: d === 'keep', gives: city.count('give'), keeps: city.count('keep'), stars: city.starCount(), freed: !!city.stars[place.key], trucks: city.trucks, umbra: city.umbra, art: !!city.art[place.key], roofs: city.painted(), helped: j && before.has(j.kind) ? j.kind : '', cold: cooler() && !(j && j.state === 'done') }; }
   function speak(q, l) { talk = { q, words: l.words, then: l.then, t: 1.9 + l.words.length * .055 }; q.told = true; talk.id = l.id; talk.half = talk.t / 2; }
   function chat(dt, ctx) {
     for (const q of people) if (q.told && q.p.distanceTo(P.p) > 26) q.told = false; if (!ctx.live || !ctx.calm || jobs.some(j => j.state === 'on')) { talk = null; return; }
