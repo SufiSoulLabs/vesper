@@ -68,11 +68,11 @@ window.Sound = (() => {
   }
   const p = () => .94 + Math.random() * .12;
   // How many times louder than written, measured with soundlevels.mjs. The music sits near -28, warnings and blows belong beside it, small sounds 6 to 12 below
-  const LIFT = { aim: 7, near: 2.5, hit: 6.5, hurt: 3.6, blast: 2, jump: 1.8, empty: 3.5, step: 14, birds: 2, dark: 1.5, dash: 1.2 };
+  const LIFT = { aim: 7, near: 2, hit: 6.5, hurt: 3.6, blast: 2, jump: 1.8, empty: 3.5, step: 14, birds: 2, dark: 1.5, dash: 1.2 };
   const cue = (n, side) => { if (!cues[n]) return; const out = sfx, g = ac.createGain(); g.gain.value = LIFT[n] || 1; if (side && ac.createStereoPanner) { const q = ac.createStereoPanner(); q.pan.value = side * .8; g.connect(q).connect(out); } else g.connect(out); sfx = g; try { cues[n](ac.currentTime + .005); } finally { sfx = out; } };
   const cues = {
     jump: t => { tone(t, 210 * p(), .14, 'triangle', .22, sfx, 430); hiss(t, .12, .3, 1300, 'bandpass', sfx, 2200); },
-    land: t => { tone(t, 95 * p(), .13, 'sine', .4, sfx, 45); hiss(t, .09, .16, 500, 'lowpass', sfx); hiss(t, .10, .85, 1150 * p(), 'bandpass', sfx, 620); },
+    land: t => { tone(t, 95 * p(), .13, 'sine', .4, sfx, 45); hiss(t, .09, .16, 500, 'lowpass', sfx); hiss(t, .10, 1.05, 1300 * p(), 'bandpass', sfx, 720); },
     step: t => hiss(t, .035, .06, 700 * p(), 'bandpass', sfx),
     blast: t => { hiss(t, .3, .42, 4200, 'bandpass', sfx, 300); tone(t, 880 * p(), .22, 'sawtooth', .2, sfx, 90); tone(t, 1700 * p(), .06, 'square', .09, sfx, 500); },
     tink: t => { for (const [f, v] of [[1870, .16], [2790, .10], [4310, .06]]) tone(t, f * p(), .5, 'sine', v, sfx); hiss(t, .05, .3, 5200, 'highpass', sfx); tone(t, 190, .12, 'square', .1, sfx, 90); },
@@ -85,7 +85,7 @@ window.Sound = (() => {
     skid: t => { hiss(t, .7, .26, 2600, 'bandpass', sfx, 1500); for (const f of [980, 1240]) tone(t, f * p(), .6, 'sawtooth', .035, sfx, f * .7); },
     birds: t => { for (let i = 0; i < 14; i++) hiss(t + i * .045 + Math.random() * .03, .035, .10, 1500 + Math.random() * 900, 'bandpass', sfx); },
     empty: t => tone(t, 150, .1, 'square', .08, sfx, 110),
-    drain: t => { tone(t, 160, .75, 'sine', .3, sfx, 960); tone(t, 242, .75, 'triangle', .15, sfx, 1450); hiss(t, .7, .32, 700, 'bandpass', sfx, 4000); },
+    drain: t => { tone(t, 160, .75, 'sine', .3, sfx, 960); tone(t, 242, .75, 'triangle', .15, sfx, 1450); hiss(t, .7, .40, 800, 'bandpass', sfx, 4000); },
     dark: t => { tone(t, 120, .5, 'sawtooth', .16, sfx, 40); hiss(t, .06, .3, 2500, 'highpass', sfx); },
     hit: t => { hiss(t, .1, .3, 1800, 'bandpass', sfx); tone(t, 320 * p(), .1, 'square', .1, sfx, 120); },
     boom: t => { hiss(t, .6, .55, 900, 'lowpass', sfx, 80); tone(t, 110, .5, 'sine', .55, sfx, 30); hiss(t, .5, .75, 1900, 'bandpass', sfx, 520); },
@@ -93,7 +93,7 @@ window.Sound = (() => {
     dash: t => { hiss(t, .26, .34, 900, 'bandpass', sfx, 5200); tone(t, 520 * p(), .2, 'sawtooth', .1, sfx, 1400); tone(t, 95, .16, 'sine', .4, sfx, 50); },
     roll: t => { hiss(t, .32, .55, 800, 'bandpass', sfx, 1700); tone(t, 120, .2, 'sine', .4, sfx, 48); },
     spring: t => { tone(t, 180, .3, 'triangle', .3, sfx, 760); tone(t + .03, 360, .3, 'sine', .16, sfx, 1520); hiss(t, .2, .16, 1400, 'bandpass', sfx, 5000); },
-    near: t => { for (const k of [0, .09]) { tone(t + k, k ? 1180 : 880, .08, 'square', .06, sfx); tone(t + k, 230, .07, 'sine', .3, sfx, 120); } },   // two quick knocks, from the side it comes from
+    near: t => { for (const k of [0, .09]) { tone(t + k, k ? 1180 : 880, .08, 'square', .06, sfx); tone(t + k, 230, .07, 'sine', .2, sfx, 120); } },   // two quick knocks, from the side it comes from
     aim: t => tone(t, 620, .16, 'square', .045, sfx, 900),
     give: t => [50, 57, 62, 66, 69, 74].forEach((n, i) => tone(t + i * .11, hz(n + 12), 1.5, 'triangle', .16, sfx)),
     keep: t => [50, 49, 45, 38].forEach((n, i) => tone(t + i * .16, hz(n), 1.4, 'sawtooth', .13, sfx)),
