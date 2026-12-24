@@ -23,6 +23,7 @@ Meridian Power took the light out of Ninth Street. Run, climb, glide and ride ca
 - `PLAYTEST.md` is the sheet for watching a real person play.
 - `talk.js` what neighbours say. Every line names the facts it needs and is said once. To add a line, add a row.
 - `warn.js` the pink spike that points at danger you cannot see, and turns white when it is time to move.
+- `late.mjs` counts what the graphics chip has to prepare in the middle of play. Each one can be a freeze. After loading it should stay near none.
 - `sharp.js` how sharp the picture is, and when to change it. `node sharp.mjs` tries it on ten pretend phones.
 - `finale.js` the last blow on a cage, the Collector, Umbra or the ship: a frame in ink, a comic panel, then the burst. Times in `T`, at the top.
 - `star.js` the caged star over every district, the stars he freed in the sky, and why flight matters. How much a relit street lends is `flight`, `reach` and `thirst` in `places.js`.

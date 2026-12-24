@@ -218,3 +218,7 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Shapes that cross must merge.** Outlining every stroke gave scribbles. Keep the ink of one colour on a sheet under its paint, and crossing lines become one bold shape with one clean edge.
 - **Never wipe the old one until the new one exists.** Starting to repaint and walking off first erased the painting. The old one now stays until the new one has more than thirty steps in it.
 - **Label what you store.** After weeks of collecting, nobody could say which guides had helped. Each one now says proven, read or barely used, with the reason.
+- **First find out how much luck there is in the measurement.** The same game, measured twice with six beginners, gave 44 hits and then 32. Any change would have looked like a success. Use about twenty games on each side, and count hits per minute in short games.
+- **Easing the attacks after two hits did nothing.** Longer warnings and fewer attacks for a while: 156 hits against 150 without, 24 games each. Taken out again.
+- **The first shot from out of sight goes wide.** The idea is from BioShock. Beginners were hit from out of sight 28 times instead of 45, twenty games each. All hits together stayed the same, 98 and 95. So it is probably fairer, and not easier.
+- **Throw the old place away last.** Every trip to a new district built 21 graphics programs again that the game already had. Keeping the old materials until the new district is ready brought that to none. `node late.mjs` counts it.
