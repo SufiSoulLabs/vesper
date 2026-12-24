@@ -5,6 +5,7 @@ Meridian Power took the light out of Ninth Street. Run, climb, glide and ride ca
 - `game.js` movement, camera, input and effects. Every number that decides the feel is in `T`, at the top.
 - `job.js` the mission: three drones (Lantern shoots, Shutter is armoured in front, Moth dives), the Collector, being hit, the choice and both endings. Every number that decides whether a fight is fair is in `F`, at the top.
 - `places.js` the endless city: five kinds of district, each made from its address, plus names, arrival lines, the map and what is remembered (in the player's own browser). `ship.js` the airship: numbers in `S`, at the top.
+- `flight.js` the first ten seconds: he flies at full power, the player steers, then Ninth Street goes dark and he falls. The path is `LINE`, the feel is `G`. Escape skips it.
 - `comic.js` the story pages: opening, the Collector, both endings. Each panel is a live shot of the game, and its shots and words are in `pages`.
 - `bolt.js` Vesper's lightning, redrawn fourteen times a second. `people.js` the neighbours on the lamp roof.
 - `life.js` life on the other roofs: homes, neighbours, pigeons, and three small troubles in every district (a kite, a cat, a parcel, moths, a dark house, a race). Nobody has to help. Whoever does gets a lantern line to ride, and it is still there next time. Numbers in `L`, words in `SAY`.
@@ -17,7 +18,7 @@ Meridian Power took the light out of Ninth Street. Run, climb, glide and ride ca
 - `umbra.js` what the rival looks like, and `rival.js` what he does. `duel.mjs` runs him in several districts without a picture.
 - `chase.js` the Meridian truck: where it drives, how it is stopped, and what happens if it is not. `chase.mjs` runs five minutes of it without a picture.
 - `tour.js` takes the same photographs of every kind of district: `node tour.js FOLDER`. They are judged with the game floor's `critic.md`.
-- `playtest.js` plays it with real keys and touches: `node playtest.js SCENE FOLDER`, with the folder served on port 8124. Scenes: glide, climb, drain, wall, rail, dash, roll, along, smash, hurt, give, keep, story, shutter, moth, burn, folk, phone, phoneside, phonejob, ship, shipdown, slips, garden, stacks, blackout, edge, neighbours, helpcat, helplend, helpparcel.
+- `playtest.js` plays it with real keys and touches: `node playtest.js SCENE FOLDER`, with the folder served on port 8124. Scenes: flight, glide, climb, drain, wall, rail, dash, roll, along, smash, hurt, give, keep, story, shutter, moth, burn, folk, phone, phoneside, phonejob, ship, shipdown, slips, garden, stacks, blackout, edge, neighbours, helpcat, helplend, helpparcel.
 - `PLAYTEST.md` is the sheet for watching a real person play.
 - `bot.js` finishes the whole mission by itself: `node bot.js [SECONDS_BETWEEN_DASHES] [give|keep] [burn] [at=X,Z]`, where `at` is a district. `soundcheck.js` measures the music in every state, `soundlevels.mjs` every effect. `fair.mjs` plays many missions with human reactions and mistakes to see how hard the game is.
 

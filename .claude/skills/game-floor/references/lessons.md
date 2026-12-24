@@ -145,5 +145,12 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
 - Not measured on a real phone or graphics card, and never heard by the one who wrote the music.
-- **Vesper against the highest bar, 24 December 2026, judged from its own pictures.** Holds up: the city, the comic look, one great verb. Falls short, worst first: (1) the opening is a nearly blank page and then a hero standing still under an instruction, when it should begin in mid-flight; (2) nothing grows, so the second evening plays like the first; (3) the player is alone, while four of the five best contest games are shared; (4) large plain roofs right under the camera; (5) distance markers cover the score labels.
+- **Vesper against the highest bar, 24 December 2026, judged from its own pictures.** Holds up: the city, the comic look, one great verb. Falls short, worst first: (1) the opening was a nearly blank page and then a hero standing still under an instruction (rebuilt the same day, see below); (2) nothing grows, so the second evening plays like the first; (3) the player is alone, while four of the five best contest games are shared; (4) large plain roofs right under the camera; (5) distance markers cover the score labels.
+- **An opening that shows everything** (`skyline/flight.js`). He is flying on the first frame, the player steers, and the loss of the power *is* the story: the street goes dark, and so does he. What it took:
+  - Free flight would let a stranger crash or miss the view. A drawn path with room to steer around it feels free and always arrives.
+  - A camera straight behind a climbing hero shows two boot soles and empty sky. Sit a little above, and lean towards the landmark.
+  - Lights going out cannot be seen from overhead, because roofs have no windows. Look from about 35 degrees, and start only when the player is already looking.
+  - Check the whole path against every building by calculation before looking at pictures.
+  - The first lesson after the loss is how to get the power back, not the fifth.
+  - Panels not drawn yet are pencil frames. An empty page looks broken.
 - Next ideas: a tuning panel so the owner can shape the feel, people down in the streets, neighbours whose troubles continue from one visit to the next, things the player can build or change in a district, music for each kind of district, addresses that friends can share.

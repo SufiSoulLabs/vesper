@@ -89,6 +89,7 @@ Optional. Start the new game in its own empty folder. If it happens to need some
 | `comic.js` | live panels rendered from the game | shots, words, page design |
 | `sound.js` | layers that change on the bar, ducking, fallback tune | score, sounds |
 | `job.js` | stages, warnings before attacks, choice, restart | the mission, the numbers in `F` |
+| `flight.js` | an opening the player steers but cannot fail: a drawn path, a tube to move in, a camera that knows where to look | the path, the power, the reason it is lost |
 | `street.js` | vehicles, lamps, light on the ground, traffic that keeps the rules | the designs and colours |
 | `walkers.js` | a crowd in one drawing call, routes, queues, reactions | the people and their manners |
 | `umbra.js` | a second character on the first one's skeleton and moves, with another head, clothes and outline | everything he looks like |
@@ -124,7 +125,7 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 
 ## The bar
 
-- [ ] The first ten seconds are the most exciting thing the game can do, in the player's own hands. Not a title, a page to read or a hero standing still. **Vesper fails this line.**
+- [ ] The first ten seconds are the most exciting thing the game can do, in the player's own hands. Not a title, a page to read or a hero standing still. Then take it away and let them win it back. `skyline/flight.js` is the example.
 - [ ] A stranger can start, understand, finish and replay it without help.
 - [ ] The hero reads from their shadow, and their face says who they are.
 - [ ] Every action answers in movement, light and sound at once.

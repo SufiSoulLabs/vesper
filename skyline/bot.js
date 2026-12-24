@@ -10,10 +10,10 @@ const args = process.argv.slice(2), slow = +args.find(a => /^[\d.]+$/.test(a)) |
   await p.addInitScript(() => { Element.prototype.requestPointerLock = () => Promise.resolve(); });
   if (at) await p.addInitScript(at => { if (!localStorage.getItem('vesper-city')) localStorage.setItem('vesper-city', JSON.stringify({ at, done: {}, told: [] })); }, at);
   await p.goto(url); await p.waitForFunction(() => !document.getElementById('go').disabled, null, { timeout: 40000 });
-  await p.click('#go'); await p.waitForTimeout(100); await p.evaluate(() => vesper.comic.skip());
+  await p.click('#go'); await p.waitForTimeout(100); await p.evaluate(() => vesper.skip());
   const began = Date.now(); let q; await K.down('w');
   while (Date.now() - began < 480000) {
-    if (await p.evaluate(() => vesper.comic.on)) { await p.waitForTimeout(400); await p.evaluate(() => vesper.comic.skip()); await K.up('w'); await K.down('w'); continue; }
+    if (await p.evaluate(() => vesper.comic.on)) { await p.waitForTimeout(400); await p.evaluate(() => vesper.skip()); await K.up('w'); await K.down('w'); continue; }
     if (args.includes('notruck')) await p.evaluate(() => vesper.job.chase.reset());
     q = await p.evaluate(sloppy => {                                    // look at the nearest drone, or the lamp once they are gone
       const n = vesper.now, j = n.job; let goal = null, d = 1e9;

@@ -5,7 +5,7 @@ const [out, ...only] = process.argv.slice(2), AT = { uptown: [0, 0], slips: [1, 
 const SPOTS = [['corner', 19, .1, 19, .8, .02], ['road', 26, .1, 44, 0, .04], ['kerb', 32.5, .1, 60, 1.2, .0], ['above', 26, 30, 60, 0, .5], ['roof', 0, 'roof', 0, .6, .12], ['up', 26, .1, 26, 2.4, -.5]];
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 1000, height: 600 } }); let errors = 0; p.on('pageerror', e => { errors++; console.log('ERROR', e.message); });
-  await p.goto('http://127.0.0.1:8124/index.html'); await p.waitForFunction(() => !document.getElementById('go').disabled, null, { timeout: 60000 }); await p.click('#go');
+  await p.goto('http://127.0.0.1:8124/index.html'); await p.waitForFunction(() => !document.getElementById('go').disabled, null, { timeout: 60000 }); await p.click('#go'); await p.evaluate(() => vesper.skip());
   for (let i = 0; i < 30 && await p.evaluate(() => vesper.now.page !== -1 || vesper.now.state !== 'play'); i++) { await p.waitForTimeout(300); await p.keyboard.press('Space'); } await p.waitForFunction(() => vesper.now.page === -1, null, { timeout: 30000 });
   await p.addStyleTag({ content: '#say,#ask,#mark,#lock,#hud,#jobline{display:none!important}' });
   for (const kind of only.length ? only : Object.keys(AT)) {
