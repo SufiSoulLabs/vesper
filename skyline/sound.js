@@ -26,6 +26,7 @@ window.Sound = (() => {
     noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     next = ac.currentTime + .1; setInterval(tick, 60); load();
     document.addEventListener('visibilitychange', () => document.hidden ? ac.suspend() : ac.resume());
+    for (const e of ['pointerdown', 'touchend', 'keydown']) addEventListener(e, () => { if (ac.state !== 'running' && !document.hidden) ac.resume().catch(() => {}); }, true);   // a phone call stops the sound, and only a touch may start it again
   }
   function tone(t, f, len, type, vol, out, to) {
     const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
@@ -66,34 +67,37 @@ window.Sound = (() => {
     }
   }
   const p = () => .94 + Math.random() * .12;
+  // How many times louder than written, measured with soundlevels.mjs. The music sits near -28, warnings and blows belong beside it, small sounds 6 to 12 below
+  const LIFT = { aim: 7, hit: 6.5, hurt: 3.6, blast: 2, jump: 1.8, empty: 3.5, step: 14, birds: 2, dark: 1.5, dash: 1.2 };
+  const cue = n => { if (!cues[n]) return; const out = sfx, g = ac.createGain(); g.gain.value = LIFT[n] || 1; g.connect(out); sfx = g; try { cues[n](ac.currentTime + .005); } finally { sfx = out; } };
   const cues = {
-    jump: t => { tone(t, 210 * p(), .14, 'triangle', .22, sfx, 430); hiss(t, .1, .08, 900, 'bandpass', sfx); },
-    land: t => { tone(t, 95 * p(), .13, 'sine', .4, sfx, 45); hiss(t, .09, .16, 500, 'lowpass', sfx); },
+    jump: t => { tone(t, 210 * p(), .14, 'triangle', .22, sfx, 430); hiss(t, .12, .3, 1300, 'bandpass', sfx, 2200); },
+    land: t => { tone(t, 95 * p(), .13, 'sine', .4, sfx, 45); hiss(t, .09, .16, 500, 'lowpass', sfx); hiss(t, .10, .85, 1150 * p(), 'bandpass', sfx, 620); },
     step: t => hiss(t, .035, .06, 700 * p(), 'bandpass', sfx),
     blast: t => { hiss(t, .3, .42, 4200, 'bandpass', sfx, 300); tone(t, 880 * p(), .22, 'sawtooth', .2, sfx, 90); tone(t, 1700 * p(), .06, 'square', .09, sfx, 500); },
     tink: t => { for (const [f, v] of [[1870, .16], [2790, .10], [4310, .06]]) tone(t, f * p(), .5, 'sine', v, sfx); hiss(t, .05, .3, 5200, 'highpass', sfx); tone(t, 190, .12, 'square', .1, sfx, 90); },
-    page: t => { hiss(t, .16, .22, 1400, 'bandpass', sfx, 5200); tone(t + .10, 130, .12, 'sine', .4, sfx, 60); },
+    page: t => { hiss(t, .18, 1.25, 1400, 'bandpass', sfx, 5200); tone(t + .10, 130, .12, 'sine', .4, sfx, 60); },
     zap: t => { for (let i = 0; i < 5; i++) { const k = t + i * .034 + Math.random() * .02; tone(k, 2400 * p() - i * 300, .06, 'sawtooth', .11, sfx, 180); hiss(k, .05, .30, 5200 - i * 600, 'bandpass', sfx, 900); } tone(t, 62, .30, 'square', .10, sfx, 48); },
-    burn: t => { hiss(t, .9, .5, 6200, 'bandpass', sfx, 200); tone(t, 74, .9, 'sine', .7, sfx, 26); for (const n of [62, 63, 69]) tone(t, hz(n), .8, 'sawtooth', .07, sfx, hz(n - 12)); },
+    burn: t => { hiss(t, .9, .62, 6200, 'bandpass', sfx, 420); tone(t, 74, .9, 'sine', .7, sfx, 26); for (const n of [62, 63, 69]) tone(t, hz(n), .8, 'sawtooth', .07, sfx, hz(n - 12)); },
     cheer: t => { for (let i = 0; i < 16; i++) { const k = t + Math.random() * .9, f = 210 + Math.random() * 330; const o = ac.createOscillator(), g = ac.createGain(), b = ac.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, k); o.frequency.linearRampToValueAtTime(f * 1.35, k + .22); o.frequency.linearRampToValueAtTime(f * .9, k + .9); b.type = 'bandpass'; b.frequency.value = 760 + Math.random() * 500; b.Q.value = 3; g.gain.setValueAtTime(0, k); g.gain.linearRampToValueAtTime(.07, k + .1); g.gain.exponentialRampToValueAtTime(.001, k + 1); o.connect(b).connect(g).connect(sfx); o.start(k); o.stop(k + 1.05); } for (let i = 0; i < 26; i++) hiss(t + .3 + Math.random() * 1.8, .03, .13, 1500 + Math.random() * 900, 'bandpass', sfx); },
     horn: t => { for (const [n, v] of [[26, .34], [33, .20], [38, .16], [39, .10]]) { tone(t, hz(n), 2.9, 'sawtooth', v * .5, sfx, hz(n) * .97); tone(t + .05, hz(n) * 1.006, 2.8, 'square', v * .22, sfx); } hiss(t, 2.4, .12, 240, 'lowpass', sfx, 90); },   // a very large thing saying good evening
     honk: t => { for (const k of [0, .24]) for (const [f, v] of [[311, .10], [392, .09], [466, .06]]) tone(t + k, f, k ? .5 : .16, 'sawtooth', v, sfx, f * .985); },
     skid: t => { hiss(t, .7, .26, 2600, 'bandpass', sfx, 1500); for (const f of [980, 1240]) tone(t, f * p(), .6, 'sawtooth', .035, sfx, f * .7); },
     birds: t => { for (let i = 0; i < 14; i++) hiss(t + i * .045 + Math.random() * .03, .035, .10, 1500 + Math.random() * 900, 'bandpass', sfx); },
     empty: t => tone(t, 150, .1, 'square', .08, sfx, 110),
-    drain: t => { tone(t, 160, .75, 'sine', .3, sfx, 960); tone(t, 242, .75, 'triangle', .15, sfx, 1450); hiss(t, .7, .1, 400, 'bandpass', sfx, 4000); },
+    drain: t => { tone(t, 160, .75, 'sine', .3, sfx, 960); tone(t, 242, .75, 'triangle', .15, sfx, 1450); hiss(t, .7, .32, 700, 'bandpass', sfx, 4000); },
     dark: t => { tone(t, 120, .5, 'sawtooth', .16, sfx, 40); hiss(t, .06, .3, 2500, 'highpass', sfx); },
     hit: t => { hiss(t, .1, .3, 1800, 'bandpass', sfx); tone(t, 320 * p(), .1, 'square', .1, sfx, 120); },
-    boom: t => { hiss(t, .6, .55, 900, 'lowpass', sfx, 80); tone(t, 110, .5, 'sine', .55, sfx, 30); },
+    boom: t => { hiss(t, .6, .55, 900, 'lowpass', sfx, 80); tone(t, 110, .5, 'sine', .55, sfx, 30); hiss(t, .5, .75, 1900, 'bandpass', sfx, 520); },
     hurt: t => { tone(t, 300, .25, 'sawtooth', .22, sfx, 80); hiss(t, .15, .25, 900, 'bandpass', sfx); },
     dash: t => { hiss(t, .26, .34, 900, 'bandpass', sfx, 5200); tone(t, 520 * p(), .2, 'sawtooth', .1, sfx, 1400); tone(t, 95, .16, 'sine', .4, sfx, 50); },
-    roll: t => { hiss(t, .32, .26, 420, 'lowpass', sfx, 1500); tone(t, 120, .2, 'sine', .4, sfx, 48); },
+    roll: t => { hiss(t, .32, .55, 800, 'bandpass', sfx, 1700); tone(t, 120, .2, 'sine', .4, sfx, 48); },
     spring: t => { tone(t, 180, .3, 'triangle', .3, sfx, 760); tone(t + .03, 360, .3, 'sine', .16, sfx, 1520); hiss(t, .2, .16, 1400, 'bandpass', sfx, 5000); },
     aim: t => tone(t, 620, .16, 'square', .045, sfx, 900),
     give: t => [50, 57, 62, 66, 69, 74].forEach((n, i) => tone(t + i * .11, hz(n + 12), 1.5, 'triangle', .16, sfx)),
     keep: t => [50, 49, 45, 38].forEach((n, i) => tone(t + i * .16, hz(n), 1.4, 'sawtooth', .13, sfx)),
   };
   const note = n => { if (!ac || ac.state !== 'running') return; const k = [0, 3, 5, 7, 10], m = 74 + k[(n - 1) % 5] + 12 * Math.min(2, (n - 1) / 5 | 0), t = ac.currentTime + .005; tone(t, hz(m), .7, 'triangle', .22, sfx); tone(t, hz(m + 12), .4, 'sine', .1, sfx); tone(t + .07, hz(m + 7), .6, 'triangle', .12, sfx); };   // sparks caught in a row climb a scale
-  return { note, start, play: n => { if (ac && ac.state === 'running') { if (n === 'boom' || n === 'burn') duck(); cues[n](ac.currentTime + .005); } }, heat: v => { const n = performance.now(), dt = Math.min(.5, (n - heatAt) / 1000); heatAt = n; heat += (v - heat) * (1 - Math.exp(-1.2 * dt)); }, wind: v => { if (!ac) return; if (!s0) { s0 = ac.createBufferSource(); s0.buffer = noise; s0.loop = true; wf = ac.createBiquadFilter(); wf.type = 'bandpass'; wf.Q.value = .8; wg = ac.createGain(); wg.gain.value = 0; s0.connect(wf).connect(wg).connect(sfx); s0.start(); } wg.gain.setTargetAtTime(v * .5, ac.currentTime, .12); wf.frequency.setTargetAtTime(260 + v * 1500, ac.currentTime, .12); }, mood: v => { mood = v; step = 0; heat = 0; if (ac) next = Math.max(next, ac.currentTime + (v ? .9 : .1)); },
+  return { note, start, play: n => { if (ac && ac.state === 'running') { if (n === 'boom' || n === 'burn') duck(); cue(n); } }, heat: v => { const n = performance.now(), dt = Math.min(.5, (n - heatAt) / 1000); heatAt = n; heat += (v - heat) * (1 - Math.exp(-1.2 * dt)); }, wind: v => { if (!ac) return; if (!s0) { s0 = ac.createBufferSource(); s0.buffer = noise; s0.loop = true; wf = ac.createBiquadFilter(); wf.type = 'bandpass'; wf.Q.value = .8; wg = ac.createGain(); wg.gain.value = 0; s0.connect(wf).connect(wg).connect(sfx); s0.start(); } wg.gain.setTargetAtTime(v * .5, ac.currentTime, .12); wf.frequency.setTargetAtTime(260 + v * 1500, ac.currentTime, .12); }, mood: v => { mood = v; step = 0; heat = 0; if (ac) next = Math.max(next, ac.currentTime + (v ? .9 : .1)); },
     boss: v => { big = v === true ? 'boss' : v; }, toggle() { on = !on; if (master) master.gain.setTargetAtTime(on ? .55 : 0, ac.currentTime, .03); return on; }, state: () => ac ? ac.state : 'none', now: () => ({ score: !!score, playing, fight: fightOn, layers: Object.fromEntries(Object.entries(layer).map(([n, q]) => [n, q.to])) }) };
 })();

@@ -121,16 +121,18 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Counting things in tests.** A check expected four lit buildings and the street had eight. Read the expected number from the game.
 - **Placeholder wording.** "0 burned and 0 fell" reads like a form. Leave out zeros and write for one, none and many.
 
-## What the search of 24 December showed about Vesper
+## About testing with human hands
 
-- **Our test player is too good.** Its reactions are nearly instant, and its slower setting only waits longer between dashes. People see late, aim a little wrong and choose badly now and then. Give the error once per decision, because an error in every frame averages out. See `library/code-only-games/testing/bots.md`.
-- **Sound can be judged by measuring.** Our six tracks lose 2 to 5 dB when everything below 450 Hz is removed, as a phone speaker does. The guide's limit is 9. But the music for keeping the light is 5 dB quieter than the music for giving it back. The effects are not measured yet.
-- **Nothing brings the picture back** if a phone takes the graphics away while the game is in the background.
-- **Shaders are not prepared beforehand**, so the first big effect may stutter.
-- **Working is not the same as fun.** Several write-ups agree: games passed every check and still bored people. Only a person playing can tell.
+- **A bot that never errs says nothing about difficulty.** `skyline/fair.mjs` plays with late eyes, crooked aim and wrong choices, without drawing, so a mission takes seconds. The first run showed that an average player was hit 0 or 1 times in a whole mission.
+- **Check the test before believing it.** Its first results were nonsense, because the game had not started and only the test's clock ran. If an expert hand does badly, suspect the hand first.
+- **Then look at where the shots go, not only at the result.** Faster and better aimed shots changed nothing. They missed by 10 metres, because speed itself is the shield of a fast hero. Danger must fit how the hero moves: here shots bend after you, and dashing through one shakes it off.
+- **An enemy must not take away the only way to reach it.** The airship emptied the very buildings you launch from. Now you can pull that light back.
+- **Measure sounds inside the game's mix.** `skyline/soundlevels.mjs` found the warning before a shot at -50 while the music sits near -28: practically silent. Blows were nearly as quiet, and landing and explosions vanished on a phone.
+- **Measure what the player hears, not the raw file.** The music for keeping the light is 5 dB quieter as a file, but the game already turned it up. Only about 1 dB is left. That warning was wrong.
+- **Try a suspected fault before fixing it.** The picture did come back after a phone took the graphics away. What was missing was the pause and the shadows.
 
 ## Not solved yet
 
-- The bots are hit once at most, so Vesper is probably too easy for a skilled player.
+- Difficulty is tuned with simulated hands only. No person has been timed yet.
 - Not measured on a real phone or graphics card, and never heard by the one who wrote the music.
 - Next ideas: a tuning panel so the owner can shape the feel, people down in the streets, neighbours whose troubles continue from one visit to the next, things the player can build or change in a district, music for each kind of district, addresses that friends can share.

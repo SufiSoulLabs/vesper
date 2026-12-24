@@ -39,7 +39,7 @@ The owner has already paid for the search. The useful skills, tools and movement
 | A world made by rules, or one without an end | `library/procwright/`, with `skyline/places.js` as the example |
 | Story pages | `skyline/comic.js`, `library/storyboarding/` |
 | Impact and polish | the `game-feel` skill |
-| Testing | `playtest.js`, `bot.js`, `soundcheck.js`, and the `web-game-playtest` skill |
+| Testing | `playtest.js`, `bot.js`, `fair.mjs`, `soundcheck.js`, `soundlevels.mjs`, and the `web-game-playtest` skill |
 
 Search only when the new game needs something none of these cover. Name the gap first, look for that one thing, and store what you use in `library/` with its licence.
 
@@ -106,7 +106,9 @@ node crowd.mjs 0,0 1,0                            # five minutes of crowd in sec
 node chase.mjs 0,0 1,0                            # five minutes of truck in seconds: walls, cars, people, getting stuck
 node duel.mjs 0,0 1,0                             # the rival in seconds: standing on air, idle, how much he takes
 node bot.js 0 give                                # finishes the mission; try 1.3, keep and burn as well
+node fair.mjs 6                                   # how hard it is: whole missions with beginner, average and expert hands
 node soundcheck.js                                # measures the music in every state
+node soundlevels.mjs                              # every effect: loud enough, and still there on a phone
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 

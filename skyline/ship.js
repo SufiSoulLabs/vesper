@@ -54,6 +54,8 @@ export function makeShip({ scene, W, fx, Sound }) {
     for (const z of [-34, -12, 12, 34]) fx.burst(a.set(c.x, c.y + 8, c.z + z), 60, 40, [1, .84, .42], 1.7); for (const q of bits) { q.on = true; q.p.set(c.x + (Math.random() - .5) * 22, c.y + Math.random() * 16, c.z + (Math.random() - .5) * 84); q.v.subVectors(q.p, c).setLength(16 + Math.random() * 30); q.v.y = Math.abs(q.v.y) * .7 + Math.random() * 16; q.s.set(1 + Math.random() * 4, .4 + Math.random() * 1.2, 1.5 + Math.random() * 6); q.r = Math.random() * 6; }
   }
   function stop() { unhook(); T.falling = 0; T.broke = false; for (const q of bits) q.on = false; for (const g of T.eaten) { g.g.lit = g.g.h; g.g.on = 0; g.g.rest = 0; W.set(g.g); } T.eaten.length = 0; }
+  // It empties the very roofs you chase it across. So its catch can be taken back: hold LIGHT there and the windows come home, ready to launch you
+  function pull(b) { const i = T.on ? T.eaten.findIndex(e => e.g === b) : -1; if (i < 0) return false; T.eaten.splice(i, 1); b.lit = b.h; b.rest = 0; b.on = 1; W.set(b); T.bite = Math.max(T.bite, S.bite); fx.bolt(V(c.x, c.y - 5, c.z), a.set(b.x, b.parts.at(-1).y1, b.z).clone(), { life: .5, w: .4, split: 1 }); fx.say('You pulled its light back out of the ship.', 2.4); return true; }
   const live = p => p.off < 1e8;
   function tick(dt, clock, P, street) {
     const shown = T.on || T.falling > 0 && !T.broke, sag = T.falling; if (T.falling > 0) T.falling += dt;
@@ -65,5 +67,5 @@ export function makeShip({ scene, W, fx, Sound }) {
     if (T.falling > 0 && !T.broke) { if (T.falling > T.next) { T.next += .2; T.n++; a.set(c.x + (Math.random() - .5) * 24, c.y + 3 + Math.random() * 14, c.z - 40 + T.n * 9.5); fx.burst(a, 26, 22, [1, .7, .3], 1.3); fx.ring(a, UP, 22, [1, .88, .55], .5); fx.shake(.4); Sound.play(T.n % 2 ? 'boom' : 'hit'); } if (T.falling > 1.7) burst(); }
     let i = 0; for (const q of bits) { if (q.on) { q.v.y -= 30 * dt; q.p.addScaledVector(q.v, dt); q.r += dt * 3; if (q.p.y < -4) q.on = false; M.compose(q.p, Q.setFromAxisAngle(K.set(.6, .5, .62), q.r), q.s); } else M.makeScale(0, 0, 0); scrap.setMatrixAt(i++, M); } scrap.instanceMatrix.needsUpdate = true;
   }
-  unhook(); zero(body); zero(ports); zero(scrap); return Object.assign(T, { start, move, tick, fall, stop, deck: () => a.copy(c).setY(c.y + 16).clone() });
+  unhook(); zero(body); zero(ports); zero(scrap); return Object.assign(T, { start, move, tick, fall, stop, pull, deck: () => a.copy(c).setY(c.y + 16).clone() });
 }
