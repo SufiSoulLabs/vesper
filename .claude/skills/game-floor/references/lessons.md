@@ -138,6 +138,17 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **At full speed, what stands still is not seen.** The first dust stayed where it was made, and the camera flew past it in a tenth of a second. It has to travel along with him, only a little slower.
 - **Never make an effect once per picture.** Count it by time, or a slow phone gets a quarter of the dust.
 
+## About the idea in the middle (24 December 2026)
+
+The owner asked whether the game stood out, and wanted it brutal. The answer was: the look, yes; the game, no. Then the middle was rebuilt.
+
+- **Ask it early, not after months: what does the player do here that they do nowhere else?** If the hero could be swapped for any other hero, the idea is not in the game yet, only in the story.
+- **Look for the rule that lies.** The story said he takes light from people. The rules said the windows come back by themselves. Fixing that one lie did more for the game than ten new features.
+- **Give the good choice the same thrill as the bad one.** Paying a light back throws him just as high as taking one. A kind act that feels like a chore will be skipped.
+- **One rule, said everywhere.** The same debt is in the windows (candles), the counter, the neighbours' words, the comic page, the paper, the map and what the next district lends. No second system was added.
+- **Say who, at the moment of choosing.** "Dinner is on the stove in there" appears while the button is held and he can still let go.
+- **A getter does not survive `Object.assign`.** It is read once and frozen. The counter stayed at zero until a picture showed it.
+
 ## About the street (24 December 2026)
 
 - **Look where the player goes now.** Skimming brought him down to the pavement, where the walls were blank. Shops, painted shutters and doors changed the look of the game more than any other single step that week.
