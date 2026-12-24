@@ -19,6 +19,10 @@ export const RULES = [
   ['to-dark', { who: 'tobi', dark: true }, 'I told everybody you would come back for our light.'],
   ['to-keeps', { who: 'tobi', keeps: [2, 99] }, 'I was going to dress up as you. I am not sure now.'],
   ['to-trucks', { who: 'tobi', trucks: [1, 9] }, 'You stopped a whole truck! With your hands!'],
+  // whoever lives in a building he drank says so. Whoever got their light back says that too
+  ['ok-ours', { who: 'okafor', ours: true }, 'The onions were half done. HALF.', ['tobi', 'I held the torch.']], ['ok-paid', { who: 'okafor', back: true }, 'You brought it back. Good. Now you can eat.'], ['to-ours', { who: 'tobi', ours: true }, 'It is all right. You needed it. Did you need it?'],
+  ['ours', { ours: true }, 'That was our kitchen you jumped off.'], ['ours2', { ours: true }, 'We were at the table. Then we were not.'], ['ours3', { ours: true }, 'You could have asked.'], ['ours4', { ours: true, light: [1, 99] }, 'You are carrying one. I can see it from here.'], ['ours5', { ours: true, hurts: [2, 99] }, 'I am angry with you. Are you hurt?'],
+  ['back', { back: true }, 'It came back. I did not think it would.'], ['back2', { back: true }, 'Borrowed, then. Not stolen. I will tell the others.'], ['owe-many', { owes: [4, 99] }, 'Four homes on this hill, all dark. We talk to each other, you know.'], ['owe-none', { took: 0, gives: [1, 99] }, 'You climbed. All the way. I watched you not take it.'],
   // people he did something for on an earlier evening
   ['cat', { helped: 'cat' }, 'Biscuit had kittens. That one has your hair.'], ['cat2', { helped: 'cat', after: 'cat' }, 'The small one climbs everything. We call her Vesper.'],
   ['kite', { helped: 'kite' }, 'Now everybody on the stairs has made one.'], ['parcel', { helped: 'parcel' }, 'I saved you two biscuits. It was four. It has been a long week.'],
