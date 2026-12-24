@@ -198,5 +198,5 @@ The studios' own slides taught more than any skill collection. Slides open direc
 - [Crackdown's level design](https://blogofarcanesecrets.wordpress.com/2019/03/16/crackdowns-sublimely-subtle-level-design/). Read before deciding how a hero grows.
 - [Summer Cycle](https://github.com/StarKnightt/summer-cycle) `7b0c25a`, MIT: a finished painted 3D game made with Claude, with its brief. Worth knowing: one small shader for each kind of surface instead of one for all doubled its speed, and it checks the screen's own refresh rate before lowering quality.
 - Looked at and not stored, because the library already covers them: [open-game-skills](https://github.com/jammyfu/open-game-skills) `cdd133e` (about 170 short rule sheets, few numbers) and [game-dev-craft-skill](https://github.com/07shb7/game-dev-craft-skill) `117c3b5` (a good glossary). Both MIT.
-- Closed to us: Unreal's camera article. Sucker Punch offers its Infamous effects slides on its own site; not opened yet.
+- Closed to us: Unreal's camera article. The Infamous effects talk ([The Visual Effects of inFAMOUS: Second Son](https://www.gdcvault.com/play/1020158/The-Visual-Effects-of-inFAMOUS)) is a free video. The studio's old slide pages now lead to its front page, so do not look for them again.
 
