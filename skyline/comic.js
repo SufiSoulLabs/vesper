@@ -28,7 +28,7 @@ export function makeComic({ gl, cam, W, P, job, ray, draw, pace = 1 }) {
     open: [[drone(1, 7, -.8), 'Meridian Power put the light in cages.', 2.2], [face(1.35, 1.42, -.12), 'Vesper would like it back.', 2.2]],
     star: [[k => { side.copy(U.uSun.value).setY(0).normalize(); eye.copy(P.p).addScaledVector(side, -4.4 + k * .7); eye.x += side.z * 1.7; eye.z -= side.x * 1.7; eye.y += .75; look.copy(P.p).addScaledVector(side, 9); look.y += 2.1; return 54; }, words.star, 4.2]],
     boss: [[drone(9, 13, 2.2, -.4, .06), 'Meridian noticed.', 1.7], [drone(9, 21, -9, -1), 'They sent the Collector.', 2.3]],
-    give: [[lamp, 'One by one,', 2.2], [street, 'the windows remembered.', 4.2], [face(3.1, 1.7, .12, .95), job.owes.count ? (job.owes.count === 1 ? 'One home was still dark. He knew which one.' : `${job.owes.count} homes were still dark. He knew which ones.`) : job.place.thanks, 3.4]],
+    give: [[lamp, 'One by one,', 2.2], [street, 'the windows remembered.', 4.2], [face(3.1, 1.7, .12, .95), job.owes.count ? (job.owes.count === 1 ? 'The water kept one light for him. He knew which one.' : `${job.owes.count} lights were still in the water. He knew each one.`) : job.place.thanks, 3.4]],
     keep: [[face(1.05, 1.60, .05), 'It was so warm.', 2.6], [street, `${job.place.street} was not.`, 2.9], [face(3.5, 1.7, .2, .9), 'He told himself he would come back.', 3]]
   });
   function next() {

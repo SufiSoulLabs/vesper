@@ -145,15 +145,17 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 - **Ask it early, not after months: what does the player do here that they do nowhere else?** If the hero could be swapped for any other hero, the idea is not in the game yet, only in the story.
 - **Look for the rule that lies.** The story said he takes light from people. The rules said the windows come back by themselves. Fixing that one lie did more for the game than ten new features.
 - **Give the good choice the same thrill as the bad one.** Paying a light back throws him just as high as taking one. A kind act that feels like a chore will be skipped.
-- **One rule, said everywhere.** The same debt is in the windows (candles), the counter, the neighbours' words, the comic page, the paper, the map and what the next district lends. No second system was added.
+- **One rule, said everywhere.** The same debt is in the windows (candles), the counter, the neighbours' words, the comic page, the paper and the map. No second system was added.
+- **Consequence without scolding.** The first version said "dark because of you" and "owed". The owner's own work is about gentleness, so now the water at the door keeps each home's light safe until he brings one back. Same rule, kinder words, no fine from the next district. A pool with the windows still lit says it better than any counter.
 - **Say who, at the moment of choosing.** "Dinner is on the stove in there" appears while the button is held and he can still let go.
 - **A getter does not survive `Object.assign`.** It is read once and frozen. The counter stayed at zero until a picture showed it.
 
 ## About a look nobody has (24 December 2026)
 
+- **The owner turned this look down, and it was taken out.** "Every light draws" gave each home its own drawing style. On paper it was the boldest idea of all. In pictures it was "messy" and "unclear". It must read at a glance first, and be new second. The code is in the history at `63dd0cc`.
 - **A new look comes from the game's own rule, not from a list of styles.** About 500 projects were opened, two links out from the design ones. None held the answer. "Light is what he takes" did: so light became the thing that draws, and dark became paper.
 - **Make it visible the same hour, on a copy.** One picture settled what a page of argument could not.
-- **Do it once, over the finished picture.** `skyline/hands.js` reads depth, finds the spot in the world, asks which home is nearest, and redraws. Patterns are tied to walls and streets, and change size in steps with distance, so they neither swim nor flicker.
+- **Do it once, over the finished picture.** `hands.js` (in the history) read depth, finds the spot in the world, asks which home is nearest, and redraws. Patterns are tied to walls and streets, and change size in steps with distance, so they neither swim nor flicker.
 - **The hero keeps his ink lines in every hand.** In pure stitches or blueprint he vanished.
 - **Say what was checked.** No game with this was found in the searches made. That is not proof that none exists.
 

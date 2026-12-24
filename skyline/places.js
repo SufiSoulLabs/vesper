@@ -33,7 +33,7 @@ export function openCity() {
     // growth. A street given back lends him flight, a little more each time, and then a longer reach. A street he keeps makes him drink faster. Neither can buy the other
     painted: () => Object.values(c.art).reduce((n, q) => n + Object.keys(q).length, 0),
     starCount: () => Object.keys(c.stars).length, flight: () => count('give') ? Math.min(9, 3 + count('give') + .5 * Object.keys(c.stars).length) : 0, reach: () => count('give') > 1 ? 90 : 0, thirst: () => Math.max(.55, .86 ** count('keep')),
-    dashes: () => count('keep') ? 3 : 2, loan: () => Math.min(3, Object.keys(c.done).filter(k => c.done[k] === 'give' && !c.dark[k]).length) + c.trucks });   // keep a street's light and you stay strong; give it back, leave no home dark behind you, and the next district lends you some. Two stopped trucks are remembered too
+    dashes: () => count('keep') ? 3 : 2, loan: () => Math.min(3, Object.keys(c.done).filter(k => c.done[k] === 'give').length) + c.trucks });   // keep a street's light and you stay strong; give it back and the next district lends you some. Two stopped trucks are remembered too
 }
 // Lines for arriving. The first true one that has not been said is said once; after that the place speaks for itself.
 const LINES = [
