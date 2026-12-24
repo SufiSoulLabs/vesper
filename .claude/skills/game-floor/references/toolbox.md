@@ -60,6 +60,10 @@ Listed with sources and licences in `../../README.md`. How much each helped:
 
 - [mixel-desktop](https://github.com/mixel-games/mixel-desktop) `2c2207e`, MIT: read four of its own guides (quality, depth, sound, feel). Used the ninety-second test. Its advice on feel, warnings and music matches what Vesper already does. Many of its other skills are for Godot and other engines.
 - [ZzFX](https://github.com/KilledByAPixel/ZzFX) `7e0cd48`, MIT: a whole sound maker in under 1 KB. Vesper's sounds are already made in code, so it was not added. **Take it first for a new small game.**
+- [three-vat](https://github.com/MikeFernandez-Pro/three-vat) `185937b`, MIT: bakes recorded moves into a texture so hundreds of people cost a handful of drawing calls. Needs three.js 0.186 or newer, and ours is 0.180. We used the idea in `walkers.js`. **Take the library itself when a new game needs a crowd with recorded motion.**
+- [yuka](https://github.com/Mugen87/yuka) `1059130`, MIT: chasing, fleeing, dodging and path-finding. Too much for passers-by. **Take it when enemies have to find their way.**
+- [TPP-Orbit-Camera-Controller](https://github.com/SahilK-027/TPP-Orbit-Camera-Controller) `182094f`, MIT: a clean basic camera behind a hero. Vesper's already does more.
+- `library/threejs-ops/references/actors-and-steering.md` was here all along and was enough for the crowd. Read the library before searching.
 - Not opened, because permission was refused: `eslamnegm010/web-game-skills` and `op7418/guizang-game-skill` (the second is AGPL, so its code should not be copied in any case).
 - Seen in search only: `bullish0x/GameStudio`, `AlterLab-IEU/AlterLab_GameForge`. Large sets of agents, like the studio pack we already found too much for one small game.
 - Searches for sound libraries, crowds, dialogue and three.js speed found nothing better than what is stored here.

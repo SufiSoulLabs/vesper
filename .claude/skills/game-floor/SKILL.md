@@ -83,6 +83,7 @@ Optional. Start the new game in its own empty folder. If it happens to need some
 | `sound.js` | layers that change on the bar, ducking, fallback tune | score, sounds |
 | `job.js` | stages, warnings before attacks, choice, restart | the mission, the numbers in `F` |
 | `street.js` | vehicles, lamps, light on the ground, traffic that keeps the rules | the designs and colours |
+| `walkers.js` | a crowd in one drawing call, routes, queues, reactions | the people and their manners |
 | `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
 | `cape.js`, `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
 | `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
@@ -96,6 +97,7 @@ Keep the test hook: one global object (`window.vesper`) with a read-only `now` a
 cd skyline && python3 -m http.server 8124 &       # stop it when finished
 node playtest.js drain OUT                        # one scene: real keys, screenshots, errors
 node tour.js OUT                                  # the same photographs of every kind of place; judge with critic.md
+node crowd.mjs 0,0 1,0                            # five minutes of crowd in seconds: walls, cars, overlaps, stuck, lost
 node bot.js 0 give                                # finishes the mission; try 1.3, keep and burn as well
 node soundcheck.js                                # measures the music in every state
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png

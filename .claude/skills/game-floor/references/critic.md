@@ -22,7 +22,7 @@ Where it comes from: other people building in the browser with Claude describe o
 - Are edges of shadows and shapes clean?
 - Do things that should differ, differ? Count the colours.
 - Does anything look borrowed from another game?
-- Is anybody there? Would you call the place alive?
+- Is anybody there? Do they notice the hero? Do two people beside each other look like twins?
 - Which picture would you be embarrassed to show? Begin there.
 
 A critic only finds what it is asked about. When the owner sees something this list missed, **add the question the same day**.

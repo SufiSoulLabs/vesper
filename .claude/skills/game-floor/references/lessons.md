@@ -59,6 +59,16 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Let a moving world run for ten hidden seconds** before the player arrives.
 - When a generator loses a feature, keep using up its random numbers, or every place after it moves.
 
+## About crowds
+
+- **Measure the space first.** The pavement was one metre wide with lamp posts down the middle. Nobody could have walked there, so nobody would have looked right there.
+- **Routes, queues and small dodges are enough** for passers-by. No path-finding library is needed.
+- **Let the graphics chip swing the limbs.** 150 people with moving arms and legs cost two drawing calls and 600 triangles each.
+- **People are believable when they answer.** Looking round, waving, pointing up and jumping back at a landing matter more than how they are drawn.
+- **A perfect score is a reason to look again.** A crowd test reported no overlaps at all because half the people had no valid position, and every comparison with "not a number" is false. Count the invalid ones first, and always count who is not moving.
+- **"Never appear in view" needs an exception for fast arrivals,** or every street he drops into is empty.
+- Choose hair, coat and skirt separately. Whole ready-made characters repeat within one queue.
+
 ## About judging
 
 - **The first photo tour found three faults in ten minutes that every test had passed:** street posts in front of the hero, shadow edges like stairs, and cars that all looked purple. See `critic.md`.
