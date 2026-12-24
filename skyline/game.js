@@ -11,7 +11,7 @@ import { makeComic } from './comic.js';
 import { makeBolts } from './bolt.js';
 
 // ---------------------------------------------------------------- every number that decides how it feels
-export const T = { twos: 14, run: 16, quick: 14, air: 3.2, jump: 17.5, gravity: 44, dive: 78, glideFall: 5, glideSpeed: 25, swoop: .85, climb: 21, wallJump: 17, rail: 32, drainTime: 1.7, launch: 42, launchMore: 62, coyote: .12, buffer: .3, wallRun: 24, dash: 52, dashTime: .2, dashes: 2, roll: .5, spring: 1.35 };
+export const T = { twos: 14, run: 16, quick: 14, air: 3.2, jump: 17.5, gravity: 44, dive: 78, glideFall: 5, glideSpeed: 25, swoop: .85, climb: 21, wallJump: 17, rail: 32, drainTime: 1.7, launch: 42, launchMore: 62, tether: 34, coyote: .12, buffer: .3, wallRun: 24, dash: 52, dashTime: .2, dashes: 2, roll: .5, spring: 1.35 };
 const $ = id => document.getElementById(id), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = (r, dt) => 1 - Math.exp(-r * dt);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches, UP = V(0, 1, 0), DOWN = V(0, -1, 0);
 const gl = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); gl.outputColorSpace = THREE.LinearSRGBColorSpace; document.body.prepend(gl.domElement);
@@ -89,6 +89,8 @@ function travel([dx, dz]) {
 function leave(mode) { P.mode = mode; P.rail = null; P.wall = null; P.air = 0; P.glide = false; P.roll = 0; }
 const flip = (len = .5) => { P.flip = P.flipLen = len; }, refill = () => { P.dash = T.dashes; };
 function jump(v) { P.v.y = Math.max(v, P.v.y * .4 + v); P.buffer = 0; P.coyote = 0; leave('air'); Sound.play('jump'); }
+// The airship is out of reach for most jumps. Once its cages are broken, lightning ties him to it from a distance, and he hangs there while he drinks
+const hull = (o, b = job.ship.g.parts[0]) => o.set(clamp(P.p.x, b.x0, b.x1), clamp(P.p.y, b.y0, b.y1), clamp(P.p.z, b.z0, b.z1)), tether = () => { const s = job.ship; return s.on && !s.g.locked && s.g.lit > 0 && hull(tmp).distanceTo(P.p) < T.tether ? s.g : null; };
 const nearby = () => { if (P.mode === 'wall' && P.wall.g) return P.wall.g; let best = null, d = 4; for (const b of W.solids) { const dx = Math.max(b.x0 - P.p.x, 0, P.p.x - b.x1), dz = Math.max(b.z0 - P.p.z, 0, P.p.z - b.z1), dy = Math.max(0, P.p.y - b.y1, b.y0 - P.p.y - TALL), q = Math.hypot(dx, dz) + dy; if (q < d) { d = q; best = b.g; } } return best; };
 function launch() {
   const b = P.drain, k = P.charge; P.drain = null; if (k >= .12) sayT = Math.min(sayT, .01); b.on = 0; W.set(b); if (k < .12) { P.charge = 0; return; }
@@ -112,8 +114,8 @@ function step(dt) {
   if (hit.X && !P.drain) dash(go); hit.X = 0; if (hit.Q && !P.drain) job.burn(); hit.Q = 0;
   if (P.drain) {
     const b = P.drain; if (held.E && P.charge < 1 && b.lit > 0) { const q = dt / T.drainTime / (b.slow || 1); P.charge = Math.min(1, P.charge + q); b.lit = Math.max(0, b.lit - b.h * q); if (b.lit <= 0) P.charge = 1; b.on = 1; W.set(b); if (b.lit <= 0 || P.charge >= 1) { b.lit = 0; b.on = 0; W.set(b); stats.drained++; said.drain = 1; word('VMMMM', beside(2.6, 2.2), 1.1, '#ff9d3f', .8); Sound.play('dark'); shake(.4); } }
-    if (!held.E) launch(); else { P.v.multiplyScalar(1 - ease(16, dt)); P.p.y += P.mode === 'air' ? Math.sin(time * 3) * dt * .4 : 0; if (P.mode === 'ground') P.v.y = 0; return; }
-  } else if (hit.E) { const b = nearby(); if (b && b.ship && b.locked) { Sound.play('empty'); say('Its cages still feed it. Break them first.', 2.4); } else if (b && (b.lit > b.h * .3 || job.ship.pull(b))) { P.drain = b; P.charge = 0; if (P.mode === 'rail') leave('air'); Sound.play('drain'); } else { Sound.play('empty'); say(b ? 'This one is dark. Find lit windows.' : 'Get close to a building.', 1.6); } } hit.E = 0;
+    if (!held.E) launch(); else { if (b.ship) { const far = hull(tmp).distanceTo(P.p); if (far > 2.6) { P.mode = 'air'; P.p.addScaledVector(tmp.sub(P.p).normalize(), Math.min(far - 2.5, 26 * dt)); if ((P.tie = (P.tie || 0) - dt) <= 0) { P.tie = .09; bolts.strike(hull(tmp).clone(), hand, { life: .16, w: .22, split: 1 }); } } } P.v.multiplyScalar(1 - ease(16, dt)); P.p.y += P.mode === 'air' ? Math.sin(time * 3) * dt * .4 : 0; if (P.mode === 'ground') P.v.y = 0; return; }
+  } else if (hit.E) { const b = tether() || nearby(); if (b && b.ship && b.locked) { Sound.play('empty'); say('Its cages still feed it. Break them first.', 2.4); } else if (b && (b.lit > b.h * .3 || job.ship.pull(b))) { P.drain = b; P.charge = 0; if (P.mode === 'rail') leave('air'); Sound.play('drain'); } else { Sound.play('empty'); say(b ? 'This one is dark. Find lit windows.' : 'Get close to a building.', 1.6); } } hit.E = 0;
 
   if (P.mode === 'rail') {
     const r = P.rail; r.at(P.t, tmp); r.at(clamp(P.t + .01 * P.dir, 0, 1), tmp2); tmp2.sub(tmp); if (tmp2.lengthSq() < 1e-9) tmp2.subVectors(r.B, r.A).multiplyScalar(P.dir); tmp2.normalize(); P.ride = clamp(P.ride + (-tmp2.y * 40 + (T.rail - P.ride) * .8) * dt, 18, 70); P.t += P.dir * P.ride * dt / r.len; r.at(clamp(P.t, 0, 1), P.p); P.v.copy(tmp2).multiplyScalar(P.ride); P.lead.set(tmp2.x, 0, tmp2.z).normalize(); said.rail = 1;

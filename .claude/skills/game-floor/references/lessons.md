@@ -127,6 +127,8 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Check the test before believing it.** Its first results were nonsense, because the game had not started and only the test's clock ran. If an expert hand does badly, suspect the hand first.
 - **Then look at where the shots go, not only at the result.** Faster and better aimed shots changed nothing. They missed by 10 metres, because speed itself is the shield of a fast hero. Danger must fit how the hero moves: here shots bend after you, and dashing through one shakes it off.
 - **An enemy must not take away the only way to reach it.** The airship emptied the very buildings you launch from. Now you can pull that light back.
+- **Six lucky games are not proof.** Six beginners all finished, so it was reported as fixed. The next six did not: three were stuck at the airship. Repeat with other luck before saying "always".
+- **The last step of a won fight must be easy.** With every cage broken, players still had to land on a moving ship, and each miss cost 120 metres. Now lightning ties him to it from a distance.
 - **Measure sounds inside the game's mix.** `skyline/soundlevels.mjs` found the warning before a shot at -50 while the music sits near -28: practically silent. Blows were nearly as quiet, and landing and explosions vanished on a phone.
 - **Measure what the player hears, not the raw file.** The music for keeping the light is 5 dB quieter as a file, but the game already turned it up. Only about 1 dB is left. That warning was wrong.
 - **Try a suspected fault before fixing it.** The picture did come back after a phone took the graphics away. What was missing was the pause and the shadows.

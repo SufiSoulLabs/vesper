@@ -26,6 +26,7 @@ function player({ hand: H, limit }) {                                // runs ins
     if (!still || t > until) { goal = known.length ? known[known.length > 1 && R() < H.slip ? 1 : 0].f : null; until = t + 2.2 + R(); err = [G() * H.aim, G() * H.aim]; }
     let to = null, d = 1e9; const e = known.find(e => e.f === goal); if (j.stage === 'lamp') to = J.lamp.toArray(); else if (ship && !j.ship.hearts) to = [j.ship.p[0], j.ship.p[1] + 18, j.ship.p[2]]; else if (e) { to = e.p.map((v, i) => v + e.v[i] * H.see * .6); d = e.d; }
     const off = to ? look(to, dt, j.stage === 'lamp' ? .3 : 1) : 9, up = to ? to[1] - n.p[1] : 0;
+    if (ship && t > roam && !j.ship.hearts && Math.hypot(n.p[0] - j.ship.p[0], n.p[2] - j.ship.p[2]) < 28 && Math.abs(up - 18) < 24) { plan = 'drink'; planT = t; key('Space', false); key('KeyE', true); return; }
     if (ship && t > roam && n.mode !== 'air' && n.mode !== 'rail' && (!j.ship.hearts && j.ship.rider || up > 34)) { plan = 'drink'; planT = t; key('Space', false); key('KeyE', true); return; }
     if (d < 44 && off < .16 && t > ready && n.dash > 0) { ready = t + H.wait + R() * .2; tap('ShiftLeft'); err = [G() * H.aim, G() * H.aim]; } else if (n.mode === 'ground' && !down.Space) tap('Space', .6);
   };
