@@ -272,3 +272,6 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 - "Too flat" is a note about light and depth. It is not a reason to drop the comic look: light the scene properly first, then print the comic look over that light.
 - Offer a new look as the same moment two ways, with a switch, so it can be judged by eye.
 - Print dots belong on open sky and water. On walls and people they read as messy.
+
+## Soft is not blurred
+The owner asked for the city to feel soft, like a painting. A brush filter over the old picture came back as "you've just made it vague". When a reference is named, open it, run it and read how it is made before changing anything. Halcyon turned out to be sharp paintings, mist, few colours and still water. The direction that followed, and what made it work, is in `library/next-look/README.md`.
