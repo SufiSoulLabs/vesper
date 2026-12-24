@@ -165,9 +165,18 @@ Stored: `library/playtesting/` and `library/developer-talks/`. Opened and worth 
 - [indie-game-design](https://github.com/rhino-ty/indie-game-design) (MIT): short presets by genre. Only listed. [fourgames/resources](https://github.com/fourgames/resources) (MIT): a list of free tools for pictures and sound. Skimmed.
 - [game-design-skills-bundle](https://github.com/Stanestane/game-design-skills-bundle): about a hundred design checks, **non-commercial licence**, so nothing was taken. Only listed.
 
+For taking a game to its highest level:
+
+- [opengamehq/all-in-one](https://github.com/opengamehq/all-in-one) (Apache-2.0): 45 skills written while making real browser games. The best find of every search so far. Eight are stored in `library/highest-bar/`. Quality bar and depth were mostly read, the rest by their rules only.
+- [nara-motion](https://github.com/Mateus-Az/nara-motion) (Apache-2.0): a character who picks from 314 recorded takes by where you want to go, with feet that stay planted. Flat ground only, so not for Vesper's roofs. Strong for a new game on foot. Check its notice about the recordings first. Description read.
+- [Rebuilding NieR's systems in a browser](https://github.com/iniGlowee/rebuilding-nier-browser) (MIT): an account, not code. Half read. A weapon that aims itself while you move is worth remembering.
+- [Trystero](https://dev.to/bandinopla/effortless-serverless-multiplayer-in-threejs-with-trystero-3551) (MIT): players see each other without a server of our own, free. It cannot remember anyone who has left.
+- [What makes a high-quality browser game](https://poki.com/blog/what-makes-high-quality-browser-game) and [building web games in 2026](https://poki.com/blog/building-web-browser-games-2026), by a site with a very large audience. Read through their main points: each extra megabyte loses a couple of players in a hundred, text tutorials fail, phones are held upright, and the first ten seconds should show the wildest powers. One game went from 40 MB to 6 MB, and loading from 29.5 to 3.7 seconds.
+- [Insomniac's talk on rebuilding the Spider-Man 2 loop](https://www.gdcvault.com/play/1034218/): only its summary is open. They guide players by controlling and holding back information.
+
 Refused by the permission check, so not fetched: owoevan-dev/music-skill, owoevan-dev/sfx-skill, DY-2026/GameDesignOS, theronjames-dev/indie-game-outcomes.
 
-Pages: [the five best of 945 AI-made browser games](https://gamesbyai.win/blog/vibe-jam-2026-top-five/) and [what two years of such contests show](https://vbgnt.com/blog/can-you-vibe-code-a-game/), both read through a helper that reports on pages. Four of the five are played together online, four run on phones, and each is a familiar activity with one twist. The winner makes speed itself risky. [How Spider-Man paces its city](https://gamedeveloper.com/design/caught-in-a-web-the-sticky-progression-design-of-marvel-s-spider-man), one blogger's reading: districts turn a big goal into small ones, and progress gathers before you choose to chase it. [Its designer's talk on rebuilding that loop](https://www.gdcvault.com/play/1034218/) could not be opened here.
+Pages: [the five best of 945 AI-made browser games](https://gamesbyai.win/blog/vibe-jam-2026-top-five/) and [what two years of such contests show](https://vbgnt.com/blog/can-you-vibe-code-a-game/), both read through a helper that reports on pages. Four of the five are played together online, four run on phones, and each is a familiar activity with one twist. The winner makes speed itself risky. [How Spider-Man paces its city](https://gamedeveloper.com/design/caught-in-a-web-the-sticky-progression-design-of-marvel-s-spider-man), one blogger's reading: districts turn a big goal into small ones, and progress gathers before you choose to chase it.
 
 ## Searches that found the good things
 

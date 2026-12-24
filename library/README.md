@@ -17,6 +17,7 @@ The skills, tools and files that were worth keeping from the making of Vesper, s
 | `aesthetic` | Deciding what a view is about and composing it. **The one aesthetic reference** | `README.md` | Leonxlnx/taste-skill `bada7b7`, seven guides of many | MIT |
 | `code-only-games` | Games drawn and heard entirely through code: feel, a test player with human mistakes, judging sound by measuring it, effects in layers, phones | `testing/bots.md`, `audio/measuring.md`, `effects/README.md`, `phones.md` | sanghuynhxuan/webgl-game-skills `e50a7e2`, five of its eight skills in part, no pictures or demos | MIT |
 | `game-screens` | Menus, markers and numbers on screen: what makes them look generated, sizes that can be read, timing | `game-ui-tells.md` | SillyToolValley/game-ux-ui-skill `b13b9cb`, four guides of many | MIT |
+| `highest-bar` | What separates a good browser game from a great one: nineteen cheap tells, depth, bosses, feel, light, menus, phones. Each rule comes with what the owner of a real game complained about and the numbers that fixed it | `quality-bar/README.md`, `quality-bar/cheap-tells.md`, `depth/README.md` | opengamehq/all-in-one `1c2be04`, eight of its 45 skills, unchanged | Apache-2.0 |
 | `playtesting` | Watching a real person play, and target numbers for "is it too hard?": how many runs, which kinds of player, how to read the result | `playtest-script.md`, `difficulty.md` | miksmirnoff/web-game-studio `b9569f3`, three files of a large kit | MIT |
 | `developer-talks` | Short notes from well-known talks by the makers of Halo, Doom, Journey and others: fights, teaching, cameras, jumps | `combat-and-ai.md`, `level-design-and-onboarding.md` | hackertron/hackertron-gdc-skill `173eb0e` | MIT |
 | `motion` | Recorded human movement, about 90 clips | the list below | Universal Animation Library 1 and 2 by Quaternius | CC0 |
@@ -36,6 +37,7 @@ More skills are in `../.claude/skills/`, which Claude Code loads by itself: game
 - `spider-verse-look`: its guides, because they are close notes on a published art book. The techniques are in the game floor, in our own words.
 - `cozy-tracker`: the website, songs, SID and X68000 parts. The remaining copy rebuilds Vesper's score exactly.
 - `code-only-games`: its guides mention scripts, demos and pictures that stayed behind, such as `measure.mjs` and `fx.mjs`. Fetch them from the source if a new game needs them.
+- `highest-bar`: the other 37 skills, such as sound, loading, multiplayer, weapons, trailers and its own shop. Its guides point to them by name. Fetch one from the source when a game needs it.
 - `playtesting`: the rest of that kit, which runs a whole studio with locks and forms. Its three files mention scripts and skills that stayed behind.
 - A few guides link to neighbours that were not copied. Those links lead nowhere, and nothing here depends on them.
 

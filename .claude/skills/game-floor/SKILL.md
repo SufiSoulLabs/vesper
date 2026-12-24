@@ -28,6 +28,7 @@ The owner has already paid for the search. The useful skills, tools and movement
 | A 2D game | the `pixijs` skill, and `city/` as an example |
 | Design, genre rules, pacing, balance | `library/game-designer/` |
 | Difficulty tuned for real people, sound judged without hearing it, layered effects, phone limits | `library/code-only-games/` |
+| The highest standard, and how to judge against it without fooling yourself | `library/highest-bar/` |
 | Watching a real person play | `library/playtesting/`, with `skyline/PLAYTEST.md` as the example |
 | What famous developers said about fights, teaching and cameras | `library/developer-talks/` |
 | Menus and numbers on screen | `library/game-screens/` |
@@ -122,7 +123,7 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 
 ## The bar
 
-- [ ] The first ten seconds show something changing, not a title and a paragraph.
+- [ ] The first ten seconds are the most exciting thing the game can do, in the player's own hands. Not a title, a page to read or a hero standing still. **Vesper fails this line.**
 - [ ] A stranger can start, understand, finish and replay it without help.
 - [ ] The hero reads from their shadow, and their face says who they are.
 - [ ] Every action answers in movement, light and sound at once.

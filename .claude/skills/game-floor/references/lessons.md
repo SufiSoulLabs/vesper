@@ -145,4 +145,5 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
 - Not measured on a real phone or graphics card, and never heard by the one who wrote the music.
+- **Vesper against the highest bar, 24 December 2026, judged from its own pictures.** Holds up: the city, the comic look, one great verb. Falls short, worst first: (1) the opening is a nearly blank page and then a hero standing still under an instruction, when it should begin in mid-flight; (2) nothing grows, so the second evening plays like the first; (3) the player is alone, while four of the five best contest games are shared; (4) large plain roofs right under the camera; (5) distance markers cover the score labels.
 - Next ideas: a tuning panel so the owner can shape the feel, people down in the streets, neighbours whose troubles continue from one visit to the next, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
