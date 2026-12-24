@@ -164,6 +164,15 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Do not blame the test player too fast.** One average player in six stood at the airship for 15 minutes. It looked like a clumsy bot. It was the game: the ship had swallowed the last light of the building he was drinking from, so his charge froze and nothing told him why. Whenever two things feed on the same thing, decide what happens when it runs out.
 - **The same luck does not give the same game.** One stuck game finished when it was replayed. Record the path of every game that gets stuck while it happens.
 
+## About big empty surfaces (roofs, 24 December 2026)
+- **Half of every picture was one flat colour.** Players of a rooftop game look at roofs more than at anything else. Photograph the ground they stand on, not only the skyline.
+- **Paint before props.** Skylights, painted suns, stripes, ball courts, tar patches and rain puddles are all drawn on the flat roof. No new objects, nothing to trip over, and the same time per frame in the software test (256 before, 263 after, on a computer without a graphics chip).
+- **One idea to a roof.** The building's own number picks it. Some roofs stay plain, so the painted ones are noticed.
+- **Tie the decoration to the main verb.** The skylights look into lit rooms, and go black when Vesper drinks the building. Now standing on a roof shows what he is taking.
+- **Paint must lose to the hero.** The first version used pure yellow, cream and violet, and he vanished in it. Mix every paint with the roof's own colour until he is the brightest thing there.
+- **A puddle that mirrors the top of a night sky is a black hole.** Bend the reflection down to the horizon, where the colour is.
+- **Give a pattern a far version.** Past a certain size only its average colour is drawn, or it sparkles.
+
 ## Not solved yet
 
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
@@ -191,4 +200,4 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
   - Two choices, two kinds of growth. Giving back lends reach. Keeping makes him drink faster and dash more, and never gets him to a star. Neither can buy the other.
   - Test with the limits the player has. The first measurement tilted the view further than a mouse can.
 - **Measure a snag, do not guess it.** Half of the first count was couriers braking on purpose. Look at single cases before changing the game.
-- Next ideas: a tuning panel so the owner can shape the feel, something on the big empty roofs, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
+- Next ideas: a tuning panel so the owner can shape the feel, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
