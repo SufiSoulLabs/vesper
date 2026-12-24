@@ -15,6 +15,17 @@ Small browser games, each better than the last, and what was learned making them
 | `wanderer/` | An earlier character |
 | [`.claude/skills/`](.claude/skills/README.md) | Skills used, with sources and licences |
 
+## Use the game floor in another project
+
+In Claude Code, in any folder:
+
+```
+/plugin marketplace add SufiSoulLabs/vesper
+/plugin install game-floor@sufisoullabs
+```
+
+Then say what you want to make: *"Use the game floor. I want a game about…"* It brings the whole library along, about 40 MB. To fetch newer lessons later: `/plugin marketplace update sufisoullabs`, then `/plugin update game-floor@sufisoullabs`.
+
 ## Play Vesper
 
 ```bash

@@ -6,4 +6,5 @@ Fight design (taking turns, a warning before every shot, very short freezes on a
 The comic story pages follow the panel rules (ideas, no code or pictures) in sketch-storyboarding and comic-cover, https://github.com/IshaanKalra2103/creative-skills, MIT.
 Music: composed for this game, built and rendered with cozy-tracker by Gand (Arda Karaduman), https://github.com/gandtr/cozy-tracker, MIT, whose synthesized instruments it uses.
 Lightning: the idea of a strike that grows and splits comes from Lightning-VFX by Sahil K, https://github.com/SahilK-027/Lightning-VFX, MIT. No code was copied.
+Wind: the idea of a gust worked out from place and time comes from Papertrails by xikhar, https://github.com/xikhar/papertrails, MIT. No code was copied.
 Pacing, title and ending pages follow advice (no code) in ai-game-designer by bunhine0452, https://github.com/bunhine0452/ai-game-designer, MIT.

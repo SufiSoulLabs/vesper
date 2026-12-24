@@ -2,7 +2,7 @@
 // Help somebody and they string a line of lanterns to another roof. It stays there for good, and you can ride it.
 import * as THREE from 'three';
 import { mergeGeometries } from './vendor/BufferGeometryUtils.js';
-import { propMaterial, depthMaterial } from './look.js';
+import { propMaterial, depthMaterial, loosen } from './look.js';
 import { WHO, paint, figure, arm } from './people.js';
 import { PITCH } from './world.js';
 import { pick } from './talk.js';
@@ -24,6 +24,7 @@ export const PAPER = { kite: 'got a kite down', cat: 'found a cat', parcel: 'del
 
 // ---- the things people keep on roofs, each a few metres wide and drawn as one object
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), pipe = (r, h, n = 6) => new THREE.CylinderGeometry(r, r, h, n);
+const LOOSE = { wash: (x, y) => Math.abs(x) < 3.35 && y > .75 && y < 2.59 ? (2.62 - y) * .62 : 0, table: (x, y) => y > 2.3 ? (y - 1.9) * .10 : 0, coop: () => 0, beds: (x, y, z) => y > .55 && z > -1.5 ? (y - .5) * .16 : 0 };   // what the wind may take hold of
 function kit(kind) {
   const parts = [], add = paint(parts), chair = (x, z, c, turn) => { const p = [], put = paint(p); put(box(.62, .07, .58), c, 0, .45); put(box(.62, .62, .07), c, 0, .80, -.29); for (const a of [-1, 1]) for (const b of [-1, 1]) put(box(.05, .45, .05), INK, a * .27, .22, b * .25); const g = mergeGeometries(p.map(q => q.toNonIndexed())); g.rotateY(turn); g.translate(x, 0, z); parts.push(g); };
   if (kind === 'wash') {                                                // two lines of washing, always mid-flap
@@ -38,7 +39,7 @@ function kit(kind) {
   } else {                                                              // tomatoes and beans in old crates
     [[-1.7, 0], [0, .3], [1.7, -.1]].forEach(([x, z], i) => { add(box(1.4, .5, .9), WOOD, x, .25, z); add(box(1.2, .06, .7), INK, x, .52, z); for (let k = 0; k < 4; k++) { const h = .9 + ((i * 3 + k * 5) % 4) * .24, a = x - .48 + k * .32; add(pipe(.02, h + .2, 4), CREAM, a, .5 + h / 2, z); add(new THREE.IcosahedronGeometry(.26, 0).scale(1, 1.5, 1), k % 2 ? LEAF : [.36, .68, .40], a, .5 + h * .55, z); add(new THREE.IcosahedronGeometry(.2, 0), LEAF, a, .5 + h * .95, z); if ((i + k) % 2) add(new THREE.OctahedronGeometry(.1), CORAL, a + .12, .5 + h * .5, z + .22); } }); chair(.9, 1.7, PLUM, 3.4); add(new THREE.CylinderGeometry(.2, .15, .3, 8), TEAL, -.6, .15, 1.3); add(pipe(.03, .4, 4).rotateZ(.9), TEAL, -.86, .26, 1.3);
   }
-  for (const x of [-3.9, 3.9]) add(pipe(.05, 3.5), INK, x, 1.75, -2.2); return mergeGeometries(parts.map(q => q.index ? q.toNonIndexed() : q));   // two poles at the back of every home hold its lanterns
+  for (const x of [-3.9, 3.9]) add(pipe(.05, 3.5), INK, x, 1.75, -2.2); return loosen(mergeGeometries(parts.map(q => q.index ? q.toNonIndexed() : q)), LOOSE[kind]);   // two poles at the back of every home hold its lanterns
 }
 function thing(kind) {
   const parts = [], add = paint(parts);
@@ -52,7 +53,7 @@ function bird() { const parts = [], add = paint(parts), c = [.80, .80, .96]; add
 export function makeLife({ place, city, scene, W, P, fx, Sound, touch, ray, cam, moths, street, lamp }) {
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), S = V(), a = V(), b = V(), O = new THREE.Matrix4().makeScale(0, 0, 0), E = new THREE.Euler(), mat = propMaterial(true), key = touch ? 'LIGHT' : 'E';
   let seed = place.hash(60) % 2147483645 + 1; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const make = (g, m, n, shade) => { const q = new THREE.InstancedMesh(g, m, n); q.frustumCulled = false; for (let i = 0; i < n; i++) q.setMatrixAt(i, O); scene.add(q); if (shade) { const s = new THREE.InstancedMesh(g, depthMaterial(), n); s.instanceMatrix = q.instanceMatrix; s.frustumCulled = false; W.shadows.add(s); q.twin = s; } return q; };
+  const make = (g, m, n, shade) => { const q = new THREE.InstancedMesh(g, m, n); q.frustumCulled = false; for (let i = 0; i < n; i++) q.setMatrixAt(i, O); scene.add(q); if (shade) { const s = new THREE.InstancedMesh(g, depthMaterial(!!g.attributes.loose), n); s.instanceMatrix = q.instanceMatrix; s.frustumCulled = false; W.shadows.add(s); q.twin = s; } return q; };
 
   // ---- find roofs with room, nearest first, and give each a home
   const homes = [], pool = { uptown: ['table', 'wash', 'coop', 'table'], slips: ['wash', 'wash', 'table', 'coop'], garden: ['beds', 'beds', 'table', 'wash'], stacks: ['wash', 'coop', 'table', 'wash'], blackout: ['table', 'wash', 'beds', 'coop'] }[place.kind];
@@ -60,7 +61,8 @@ export function makeLife({ place, city, scene, W, P, fx, Sound, touch, ray, cam,
   const roofs = W.groups.filter(g => g !== W.tower && !g.park && !street.includes(g) && Math.abs(g.x) < PITCH * 3.6 && Math.abs(g.z) < PITCH * 3.6).map(g => ({ g, b: g.parts.at(-1) })).filter(q => Math.min(q.b.w, q.b.d) > 12.5).sort((p, q) => (p.g === W.home ? -1e9 : Math.hypot(p.g.x, p.g.z)) - (q.g === W.home ? -1e9 : Math.hypot(q.g.x, q.g.z)));
   for (const { g, b: r } of roofs) { if (homes.length >= 22) break; const mine = g === W.home; if (!mine && rnd() < .25) continue; for (let k = 0; k < 40; k++) { const turn = mine ? -.5 : Math.floor(rnd() * 4) * Math.PI / 2, x = mine && k < 6 ? g.x - .5 - k : r.x + (rnd() - .5) * (r.w - 10), z = mine && k < 6 ? g.z - 1.5 - k : r.z + (rnd() - .5) * (r.d - 10); if (mine && Math.hypot(x - g.x, z - g.z - 9) < 8 || !clear(x, z, r.y1, 4.4)) continue; homes.push({ g, r, x, z, y: r.y1, turn, kind: mine ? 'table' : pool[homes.length % 4], i: homes.length, glow: 0 }); break; } }
   const put = (h, dx, dz, o = V()) => o.set(h.x + Math.cos(h.turn) * dx + Math.sin(h.turn) * dz, h.y, h.z - Math.sin(h.turn) * dx + Math.cos(h.turn) * dz);
-  for (const k of ['wash', 'table', 'coop', 'beds']) { const list = homes.filter(h => h.kind === k); if (!list.length) continue; const m = make(kit(k), mat, list.length, true); list.forEach((h, i) => m.setMatrixAt(i, M.compose(a.set(h.x, h.y, h.z), Q.setFromAxisAngle(UP, h.turn), S.set(1, 1, 1)))); }
+  const airy = propMaterial(true, true);
+  for (const k of ['wash', 'table', 'coop', 'beds']) { const list = homes.filter(h => h.kind === k); if (!list.length) continue; const m = make(kit(k), airy, list.length, true); list.forEach((h, i) => m.setMatrixAt(i, M.compose(a.set(h.x, h.y, h.z), Q.setFromAxisAngle(UP, h.turn), S.set(1, 1, 1)))); }
   const BULBS = 8, bulbs = make(new THREE.OctahedronGeometry(.30, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }), homes.length * BULBS), PAINT = [rgb(1, .84, .42), rgb(1, .45, .55), rgb(.45, .92, 1)];
   homes.forEach((h, i) => { for (let k = 0; k < BULBS; k++) { const t = (k + .5) / BULBS * 2 - 1; put(h, t * 3.9, -2.2, a).y += 3.4 - .75 * (1 - t * t); bulbs.setMatrixAt(i * BULBS + k, M.compose(a, Q.identity(), S.set(1, 1.35, 1))); bulbs.setColorAt(i * BULBS + k, PAINT[k % 3]); } });
 

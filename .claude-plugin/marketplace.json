@@ -1,0 +1,6 @@
+{
+  "name": "sufisoullabs",
+  "owner": { "name": "SufiSoulLabs" },
+  "description": "The game floor: what making Vesper taught, ready for the next game.",
+  "plugins": [{ "name": "game-floor", "source": "./", "description": "Begin a browser game where the last one ended: tested parts, a free hero and music workshop, design standards and lessons." }]
+}

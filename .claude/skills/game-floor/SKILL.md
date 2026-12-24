@@ -1,9 +1,15 @@
 ---
 name: game-floor
-description: The starting standard for any new game in this repository - process, quality bar, proven numbers, free tools and mistakes already paid for, learned while making Vesper. Use it before planning, starting, restyling or judging any game here, and when asked to make a game better.
+description: The starting standard for any browser game - process, quality bar, proven numbers, tested parts (controls, camera, sound, test player), a free hero and music workshop, and mistakes already paid for, learned while making Vesper. Use it before planning, starting, restyling or judging a game, and when asked to make a game better.
 ---
 
 # The game floor
+
+**Where the files are.** Every path below, such as `library/parts/`, starts at `${CLAUDE_SKILL_DIR}/../../..`. That is the top of the Vesper repository, or of its installed copy when this came as a plugin. In an installed copy:
+
+- Read from it and copy out of it, but never write in it: the next update would erase that. Copy what the game needs into the game's own folder, with its licence.
+- "The owner" is the person you are working for.
+- Keep new lessons in that project's own notes. Offer to bring the best ones back to the Vesper repository afterwards.
 
 > "Everything you had to search and learn to reach here, someone with that handbook already begins with." (the owner)
 
@@ -56,6 +62,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Finding what looks machine-made, once it is built | `library/anti-slop/` (Hallmark): the one anti-slop reference |
 | A last blow worth waiting for | `skyline/finale.js`, and the `fin` part of the last shader in `skyline/look.js` |
 | Neighbours, small jobs and a place that remembers | `skyline/life.js`, and `skyline/talk.js` for what they say |
+| Wind that moves everything loose, and air that follows the hero | `AIR` and `loosen` in `skyline/look.js` |
 | Something the player makes, remembered in a few letters | `skyline/paint.js` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
 | A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |

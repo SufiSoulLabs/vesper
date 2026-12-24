@@ -1,0 +1,8 @@
+{
+  "name": "game-floor",
+  "description": "Begin a browser game where the last one ended: tested parts, a free hero and music workshop, design standards, and every mistake already paid for while making Vesper.",
+  "author": { "name": "SufiSoulLabs" },
+  "homepage": "https://github.com/SufiSoulLabs/vesper",
+  "keywords": ["game", "threejs", "browser", "game-design"],
+  "skills": ["./.claude/skills/game-floor", "./.claude/skills/game-feel", "./.claude/skills/web-game-playtest", "./.claude/skills/pixijs"]
+}

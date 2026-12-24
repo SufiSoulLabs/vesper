@@ -1,5 +1,6 @@
 // Everything that stands or drives in the street, drawn here so that it shares one hand with Vesper: flat faces, one lamp, ink in the gaps.
 // Colours above 2 are lamps (2 is taken off again when drawing). Pure white is "whatever colour this one was painted".
+import { loosen } from './look.js';
 import * as THREE from 'three';
 import { mergeGeometries } from './vendor/BufferGeometryUtils.js';
 import { paint } from './people.js';
@@ -70,7 +71,7 @@ function tree() { const p = [], add = paint(p); add(tube(.14, .24, 1.9, 6), WOOD
 function tank() { const p = [], add = paint(p); for (const x of [-1, 1]) for (const z of [-1, 1]) add(box(.26, 2.5, .26), INK, x * 1.35, 1.22, z * 1.35); for (const a of [0, 1]) for (const s of [-1, 1]) add(box(a ? .12 : 3.5, .12, a ? 3.5 : .12).rotateZ(a ? 0 : s * .55).rotateX(a ? s * .55 : 0), INK, a ? s * 1.35 : 0, 1.25, a ? 0 : s * 1.35); add(box(4.2, .2, 4.2), DARK, 0, 2.45); for (let i = 0; i < 18; i++) add(new THREE.CylinderGeometry(2.05, 2.15, 3.6, 1, 1, true, i * Math.PI / 9, Math.PI / 9), i % 3 ? (i % 2 ? WOOD : [.62, .34, .30]) : [.82, .50, .38], 0, 4.35); for (const y of [3.0, 4.2, 5.6]) add(tube(2.18, 2.2, .12, 18), INK, 0, y); add(new THREE.ConeGeometry(2.55, 1.5, 18), CORAL, 0, 6.90); add(new THREE.ConeGeometry(2.62, .22, 18), INK, 0, 6.14); add(ball(.2), CREAM, 0, 7.7); return done(p); }
 function unit() { const p = [], add = paint(p); add(box(1.7, .16, 1.3), INK, 0, .08); add(box(1.6, 1.0, 1.2), STEEL, 0, .66); for (let i = 0; i < 5; i++) add(box(1.3, .06, .04), INK, 0, .36 + i * .15, .61); add(tube(.46, .46, .10, 12), INK, 0, 1.20); for (const a of [0, 1.05, 2.1]) add(box(.80, .03, .13).rotateY(a), CREAM, 0, 1.26); add(tube(.09, .09, .1), CORAL, 0, 1.28); add(box(.34, .22, .03), SUN, .52, .92, .62); return done(p); }
 
-export const things = dark => ({ watertower: tank(), streetlight: lamp(!dark), car_taxi: car(true), car_sedan: car(false), car_van: van(), car_bus: bus(), bench: bench(), box_A: unit(), dumpster: skip(), bush: planter(), tree: tree(), trafficlight_A: signal(), firehydrant: hydrant() });
+export const things = dark => ({ watertower: tank(), streetlight: lamp(!dark), car_taxi: car(true), car_sedan: car(false), car_van: van(), car_bus: bus(), bench: bench(), box_A: unit(), dumpster: skip(), bush: loosen(planter(), (x, y) => Math.max(0, y - .75) * .16), tree: loosen(tree(), (x, y) => Math.max(0, y - 1.6) * .17), trafficlight_A: signal(), firehydrant: hydrant() });
 export const LONG = { car_taxi: 4.7, car_sedan: 4.7, car_van: 5.2, car_bus: 9.8 };
 export const COATS = [[.98, .36, .40], [.22, .62, .80], [.96, .56, .28], [1, .88, .62], [.36, .72, .60], [.94, .50, .66], [.24, .56, .52]];
 
