@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { makeUmbra, COLD } from './umbra.js';
 
-export const B = { hp: 4, from: 4, leave: 2, time: 80, take: 2.6, speed: 36, strike: 62, aim: .8, strikeTime: .75, rest: 2.6, see: 44, hurt: 2.0, reach: 3.6, guard: 1.2, lift: 26, slip: 9, open: 1.7 };
+export const B = { hp: 4, from: 4, leave: 2, time: 80, take: 2.6, speed: 36, strike: 62, aim: .8, strikeTime: .75, rest: 2.6, see: 44, hurt: 2.0, reach: 3.6, guard: 1.2, lift: 26, slip: 9, open: 2.4 };
 const $ = id => document.getElementById(id);
 
 export function makeRival({ scene, W, P, J, fx, Sound, city, cam, top, foe, foes, sight, shatter, opened, place }) {
@@ -23,16 +23,16 @@ export function makeRival({ scene, W, P, J, fx, Sound, city, cam, top, foe, foes
     fx.story('umbra', () => { J.cut = 0; fx.say(city.owed ? `Umbra still has ${city.owed === 1 ? 'a light' : `${city.owed} lights`} from last time. Beat him and they come home.` : 'He is after your cages. Hit him and he drops what he took.', 6); });
   }
   function leave(words) { T.state = 'gone'; T.v.set(0, 0, 0); k = 0; Sound.boss(false); if (T.foe) { T.foe.hp = 0; T.foe = null; } if (prey) prey.held = false; prey = null; $('umbra').style.opacity = 0; line.visible = false; if (T.held) { J.stolen = (J.stolen || 0) + T.held; city.owed = Math.min(20, city.owed + T.held); T.held = 0; city.save(); } if (words) fx.say(words, 4.5); flat(a.subVectors(T.p, P.p), dir); if (dir.lengthSq() < .5) dir.set(1, 0, 0); Sound.play('dash'); }
-  // He learns. Two hits with the same dash and he knows it: the next one goes past him. But he lands badly, so a second dash, or a drop from above, still finds him. Anything he has not seen before makes him forget
-  const reads = () => city.knows > 1 && (T.state === 'stand' || T.state === 'aim' || T.state === 'take');
+  // He learns. Two hits with the same dash and he knows it (three, until he has been beaten once): the next one goes past him. But he lands badly, so a second dash, or a drop from above, still finds him. Anything he has not seen before makes him forget
+  const known = () => city.knows > (city.umbra ? 1 : 2), reads = () => known() && (T.state === 'stand' || T.state === 'aim' || T.state === 'take');
   const dashing = () => P.fly <= 0 && P.v.lengthSq() > 34 * 34 && (P.dashT > 0 || P.v.y > -28);   // a launch or a dive is something else
   function slip() {
     if (prey) prey.held = false; prey = null; line.visible = false; T.foe.guard = .5; X.copy(P.v).setY(0).normalize(); Z.set(-X.z, 0, X.x); let found = false; for (const d of [7, -7, 5, -5]) { b.copy(T.p).addScaledVector(Z, d); b.y = under(b.x, b.z, T.p.y + 1); if (Math.abs(b.y - T.p.y) < 1 && !blocked(b)) { found = true; break; } } if (!found) perch(b);
     hop(b, 26, 'open'); arc = Math.min(arc, found ? 2.2 : arc); P.aim = null; T.slips++; fx.refill(); fx.ring(T.mid, X, 6, COLD, .35); fx.word('AGAIN?', a.copy(T.mid).addScaledVector(UP, 2.2), .9, '#4dffc4', .7); Sound.play('dash'); fx.say(T.slips === 1 ? 'He knows that dash now. Hit him as he lands, or drop on him from above.' : 'He saw it coming. Now, while he lands.', 3.4);
   }
   function struck(cold, dashed) {
-    const f = T.foe; if (!f) return; const knew = city.knows; city.knows = dashed ? Math.min(2, knew + 1) : 0; if (prey) prey.held = false; prey = null; line.visible = false; f.guard = B.guard; cool = 1.6; const give = n => { if (!n) return; if (cold) { J.burned += n; return; } J.light += n; for (let i = 0; i < Math.min(4, n); i++) fx.bolt(T.mid, null, { life: .4 + i * .08, w: .16, split: 1 }); };
-    if (f.hp > 0) { const n = Math.min(1, T.held); T.held -= n; give(n); fx.say(knew > 1 && !dashed ? 'He had never seen that one.' : n ? 'He dropped one. It is yours again.' : ['', 'He is slowing down. Once more.', 'He felt that.', 'So he can be hit.'][f.hp], 2.6); hop(toRoof(18, 28, a), 21, 'stand'); arc += 4; T.reel = .5; return; }
+    const f = T.foe; if (!f) return; const knew = known(); city.knows = dashed ? Math.min(3, city.knows + 1) : 0; if (prey) prey.held = false; prey = null; line.visible = false; f.guard = B.guard; cool = 1.6; const give = n => { if (!n) return; if (cold) { J.burned += n; return; } J.light += n; for (let i = 0; i < Math.min(4, n); i++) fx.bolt(T.mid, null, { life: .4 + i * .08, w: .16, split: 1 }); };
+    if (f.hp > 0) { const n = Math.min(1, T.held); T.held -= n; give(n); fx.say(knew && !dashed ? 'He had never seen that one.' : n ? 'He dropped one. It is yours again.' : ['', 'He is slowing down. Once more.', 'He felt that.', 'So he can be hit.'][f.hp], 2.6); hop(toRoof(18, 28, a), 21, 'stand'); arc += 4; T.reel = .5; return; }
     const back = T.held + city.owed, extra = city.owed + 1; T.held = 0; city.owed = 0; city.umbra++; city.save(); give(back + 1); J.lent += extra; J.life.today.push('umbra'); T.foe = null; $('umbra').style.opacity = 0; Sound.boss(false); hop(ledge(a), 20, 'beaten'); T.reel = .5; if (cold) fx.word('SMASH!', b.copy(T.mid).setY(T.mid.y + 3), 1.3, '#4dffc4', 1); fx.ring(T.mid, UP, 34, COLD, .9); fx.burst(T.mid, 80, 26, COLD, 1); if (cold) fx.flash(.1); Sound.play('boom');
     fx.say(back ? `He dropped all of it, and one of his own.` : 'He dropped a light of his own.', 3.4);
   }
@@ -65,6 +65,6 @@ export function makeRival({ scene, W, P, J, fx, Sound, city, cam, top, foe, foes
     if (T.state !== 'strike' && T.state !== 'gone') T.v.subVectors(T.p, old).divideScalar(dt); if (T.state !== 'stand' && Math.random() < dt * 30) fx.dot(T.mid.x, T.mid.y, T.mid.z, (Math.random() - .5) * 3, 1 + Math.random() * 3, (Math.random() - .5) * 3, .6, .5, COLD);
     pump(dt);
   }
-  function hud(pin) { const el = $('umbra'), f = T.foe; if (!f || J.cut > 0 || J.choosing) { el.style.opacity = 0; return; } pin(el, a.copy(T.mid).setY(T.mid.y + 2.4), true); const m = `${'◆'.repeat(f.hp)}${'◇'.repeat(B.hp - f.hp)}${T.state === 'open' ? ' off balance' : city.knows > 1 ? ' knows your dash' : T.held + city.owed ? ` holds ${T.held + city.owed}` : ''}`; if (el.lastElementChild.textContent !== m) el.lastElementChild.textContent = m; }
+  function hud(pin) { const el = $('umbra'), f = T.foe; if (!f || J.cut > 0 || J.choosing) { el.style.opacity = 0; return; } pin(el, a.copy(T.mid).setY(T.mid.y + 2.4), true); const m = `${'◆'.repeat(f.hp)}${'◇'.repeat(B.hp - f.hp)}${T.state === 'open' ? ' off balance' : known() ? ' knows your dash' : T.held + city.owed ? ` holds ${T.held + city.owed}` : ''}`; if (el.lastElementChild.textContent !== m) el.lastElementChild.textContent = m; }
   return Object.assign(T, { tick, hud, dashing, ready: () => T.state === 'aim' ? Math.min(1, k / B.aim) : 0, struck, start, hide, look, reset() { hide(); T.met = false; T.near = 0; T.took = 0; } });
 }
