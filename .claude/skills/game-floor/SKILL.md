@@ -113,6 +113,7 @@ node chase.mjs 0,0 1,0                            # five minutes of truck in sec
 node duel.mjs 0,0 1,0                             # the rival in seconds: standing on air, idle, how much he takes
 node bot.js 0 give                                # finishes the mission; try 1.3, keep and burn as well
 node fair.mjs 6                                   # how hard it is: whole missions with beginner, average and expert hands
+node reach.mjs                                    # does he grow: out of reach at first, in reach after the first street
 node courier.mjs 40                               # does moving feel smooth: snags, roofs flown past, landings
 node soundcheck.js                                # measures the music in every state
 node soundlevels.mjs                              # every effect: loud enough, and still there on a phone

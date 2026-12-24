@@ -145,7 +145,7 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
 - Not measured on a real phone or graphics card, and never heard by the one who wrote the music.
-- **Vesper against the highest bar, 24 December 2026, judged from its own pictures.** Holds up: the city, the comic look, one great verb. Falls short, worst first: (1) the opening was a nearly blank page and then a hero standing still under an instruction (rebuilt the same day, see below); (2) nothing grows, so the second evening plays like the first; (3) the player is alone, while four of the five best contest games are shared; (4) large plain roofs right under the camera; (5) distance markers cover the score labels.
+- **Vesper against the highest bar, 24 December 2026, judged from its own pictures.** Holds up: the city, the comic look, one great verb. Falls short, worst first: (1) the opening was a nearly blank page and then a hero standing still under an instruction (rebuilt the same day, see below); (2) nothing grows, so the second evening plays like the first (built the same day, see below); (3) the player is alone, while four of the five best contest games are shared; (4) large plain roofs right under the camera; (5) distance markers cover the score labels.
 - **An opening that shows everything** (`skyline/flight.js`). He is flying on the first frame, the player steers, and the loss of the power *is* the story: the street goes dark, and so does he. What it took:
   - Free flight would let a stranger crash or miss the view. A drawn path with room to steer around it feels free and always arrives.
   - A camera straight behind a climbing hero shows two boot soles and empty sky. Sit a little above, and lean towards the landmark.
@@ -161,6 +161,11 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
   - Players go full speed and only then try to stop. Pulling back must brake hard, in every kind of flight. Roofs flown past fell from 0.56 to 0.34 a trip.
   - One camera rule for all moves beats a special camera for each. Speed widens the view, and a burst leaves the camera behind. Vesper already did this.
 - **A crowd fight stays fair when few may attack.** God of War gives out a limited number of turns, and only to enemies the player can see. Vesper already does both (`F.atOnce`, `seen`). Not done yet: knocking a beaten enemy towards the middle of the picture, and an arrow for a threat behind you.
-- **Growth the player can see beats numbers.** In Crackdown the city is the ladder: buildings that took a climb become one jump. For Vesper: reach, not percentages.
+- **Growth the player can see beats numbers.** In Crackdown the city is the ladder: buildings that took a climb become one jump. For Vesper: reach, not percentages. Built on 24 December 2026 (`skyline/star.js`, `flight` and `reach` in `places.js`):
+  - Hang the prize where he can see it before he can have it. The first star hung straight over the tower and nobody would have looked up. Now it leans out past the tower, and lit beads run down its chain so the eye follows it.
+  - Prove the lock and the key with one test (`reach.mjs`): never without a relit street, yes from the tower with one, yes from home with four.
+  - A gift that only just reaches is a gift that fails. Three seconds of flight worked for a perfect launch and failed one time in four otherwise. Four seconds, a wide catch and a gentle pull near the star made it six out of six.
+  - Two choices, two kinds of growth. Giving back lends reach. Keeping makes him drink faster and dash more, and never gets him to a star. Neither can buy the other.
+  - Test with the limits the player has. The first measurement tilted the view further than a mouse can.
 - **Measure a snag, do not guess it.** Half of the first count was couriers braking on purpose. Look at single cases before changing the game.
 - Next ideas: a tuning panel so the owner can shape the feel, people down in the streets, neighbours whose troubles continue from one visit to the next, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
