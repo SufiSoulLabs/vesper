@@ -59,6 +59,13 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 - **Let a moving world run for ten hidden seconds** before the player arrives.
 - When a generator loses a feature, keep using up its random numbers, or every place after it moves.
 
+## About judging
+
+- **The first photo tour found three faults in ten minutes that every test had passed:** street posts in front of the hero, shadow edges like stairs, and cars that all looked purple. See `critic.md`.
+- **Things between the camera and the hero step aside.** `aside()` in `look.js` leaves out the part of a post or a bus that would cover him.
+- **A shadow edge needs blurring and then cutting.** Average nine samples into a curve, then make it hard again. Sharpening four samples keeps the stairs.
+- **Do not paint moving things in the colours of the background.** Violet and indigo cars were picked fairly and still vanished into a purple city.
+
 ## About speed
 
 - **Count triangles as well as draw calls.** 65 calls looked healthy while 562,000 triangles went by in every frame, whatever the view. Record each draw's size and sort the list; the waste is in the first five lines.

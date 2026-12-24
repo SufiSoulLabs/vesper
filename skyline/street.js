@@ -64,7 +64,7 @@ function unit() { const p = [], add = paint(p); add(box(1.7, .16, 1.3), INK, 0, 
 
 export const things = dark => ({ watertower: tank(), streetlight: lamp(!dark), car_taxi: car(true), car_sedan: car(false), car_van: van(), car_bus: bus(), bench: bench(), box_A: unit(), dumpster: skip(), bush: planter(), tree: tree(), trafficlight_A: signal(), firehydrant: hydrant() });
 export const LONG = { car_taxi: 4.7, car_sedan: 4.7, car_van: 5.2, car_bus: 9.8 };
-export const COATS = [[.98, .36, .40], [.22, .62, .80], [.96, .56, .28], [.56, .42, .84], [.36, .72, .60], [.94, .50, .66], [.36, .44, .82]];
+export const COATS = [[.98, .36, .40], [.22, .62, .80], [.96, .56, .28], [1, .88, .62], [.36, .72, .60], [.94, .50, .66], [.24, .56, .52]];
 
 // ---- light lying on the road. Two flat steps, as everywhere else that something glows
 const flat = list => { const pos = [], col = []; for (const [pts, c, a, y] of list) for (let i = 1; i + 1 < pts.length; i++) for (const q of [pts[0], pts[i], pts[i + 1]]) { pos.push(q[0], y, q[1]); col.push(...c, a); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('ink', new THREE.Float32BufferAttribute(col, 4)); return g; };

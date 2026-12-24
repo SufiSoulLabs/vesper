@@ -13,6 +13,7 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 - `references/comic-look.md` how the printed look works
 - `references/toolbox.md` where everything came from: what it was good for, what was skipped, what was refused, and the reading
 - `references/lessons.md` mistakes and bugs, so nobody pays for them twice
+- `references/critic.md` how to judge the pictures before the owner has to
 - `references/learning.md` how an agent gets better at this, and what keeps it out of loops
 
 ## Do not search again
@@ -85,7 +86,7 @@ Optional. Start the new game in its own empty folder. If it happens to need some
 | `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
 | `cape.js`, `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
 | `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
-| `playtest.js`, `bot.js`, `soundcheck.js` | how every scene is driven and photographed | scenes and names |
+| `playtest.js`, `tour.js`, `bot.js`, `soundcheck.js` | how every scene is driven and photographed | scenes and names |
 
 Keep the test hook: one global object (`window.vesper`) with a read-only `now` and helpers to place and aim the player. Build it on day one.
 
@@ -94,6 +95,7 @@ Keep the test hook: one global object (`window.vesper`) with a read-only `now` a
 ```bash
 cd skyline && python3 -m http.server 8124 &       # stop it when finished
 node playtest.js drain OUT                        # one scene: real keys, screenshots, errors
+node tour.js OUT                                  # the same photographs of every kind of place; judge with critic.md
 node bot.js 0 give                                # finishes the mission; try 1.3, keep and burn as well
 node soundcheck.js                                # measures the music in every state
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
@@ -114,6 +116,7 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 - [ ] Peaks have rests between them.
 - [ ] Both sides of the choice tempt, and the world shows which one was taken.
 - [ ] Every place the player can reach has been photographed up close, and nothing in it looks borrowed.
+- [ ] A round of `references/critic.md` finds nothing a player would mention.
 - [ ] The weakest view has a near, a middle and a far, and one subject (`library/aesthetic/`).
 - [ ] No text covers text, nothing is said twice, and no screen would suit another game (`library/anti-slop/`).
 - [ ] Titles and endings belong to the game's world. Nothing looks like a landing page.

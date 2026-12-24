@@ -56,6 +56,14 @@ Listed with sources and licences in `../../README.md`. How much each helped:
 - [claude-code-game-studios](https://github.com/Donchitos/claude-code-game-studios) `abc0de7`, MIT: 49 agents. Too much for one small game.
 - `htdt/godogen`: seen in search, never opened. A lead if a game moves to Godot.
 
+## Searched by weak spot, December 2026
+
+- [mixel-desktop](https://github.com/mixel-games/mixel-desktop) `2c2207e`, MIT: read four of its own guides (quality, depth, sound, feel). Used the ninety-second test. Its advice on feel, warnings and music matches what Vesper already does. Many of its other skills are for Godot and other engines.
+- [ZzFX](https://github.com/KilledByAPixel/ZzFX) `7e0cd48`, MIT: a whole sound maker in under 1 KB. Vesper's sounds are already made in code, so it was not added. **Take it first for a new small game.**
+- Not opened, because permission was refused: `eslamnegm010/web-game-skills` and `op7418/guizang-game-skill` (the second is AGPL, so its code should not be copied in any case).
+- Seen in search only: `bullish0x/GameStudio`, `AlterLab-IEU/AlterLab_GameForge`. Large sets of agents, like the studio pack we already found too much for one small game.
+- Searches for sound libraries, crowds, dialogue and three.js speed found nothing better than what is stored here.
+
 ## The two references for how things look
 
 - **Anti-slop: [Hallmark](https://github.com/Nutlope/hallmark)** `04977e1`, MIT. Numbered checks with the fix beside each. Chosen because its rules can be answered yes or no. In `library/anti-slop/`.
