@@ -68,8 +68,8 @@ window.Sound = (() => {
   }
   const p = () => .94 + Math.random() * .12;
   // How many times louder than written, measured with soundlevels.mjs. The music sits near -28, warnings and blows belong beside it, small sounds 6 to 12 below
-  const LIFT = { aim: 7, hit: 6.5, hurt: 3.6, blast: 2, jump: 1.8, empty: 3.5, step: 14, birds: 2, dark: 1.5, dash: 1.2 };
-  const cue = n => { if (!cues[n]) return; const out = sfx, g = ac.createGain(); g.gain.value = LIFT[n] || 1; g.connect(out); sfx = g; try { cues[n](ac.currentTime + .005); } finally { sfx = out; } };
+  const LIFT = { aim: 7, near: 2.5, hit: 6.5, hurt: 3.6, blast: 2, jump: 1.8, empty: 3.5, step: 14, birds: 2, dark: 1.5, dash: 1.2 };
+  const cue = (n, side) => { if (!cues[n]) return; const out = sfx, g = ac.createGain(); g.gain.value = LIFT[n] || 1; if (side && ac.createStereoPanner) { const q = ac.createStereoPanner(); q.pan.value = side * .8; g.connect(q).connect(out); } else g.connect(out); sfx = g; try { cues[n](ac.currentTime + .005); } finally { sfx = out; } };
   const cues = {
     jump: t => { tone(t, 210 * p(), .14, 'triangle', .22, sfx, 430); hiss(t, .12, .3, 1300, 'bandpass', sfx, 2200); },
     land: t => { tone(t, 95 * p(), .13, 'sine', .4, sfx, 45); hiss(t, .09, .16, 500, 'lowpass', sfx); hiss(t, .10, .85, 1150 * p(), 'bandpass', sfx, 620); },
@@ -93,12 +93,13 @@ window.Sound = (() => {
     dash: t => { hiss(t, .26, .34, 900, 'bandpass', sfx, 5200); tone(t, 520 * p(), .2, 'sawtooth', .1, sfx, 1400); tone(t, 95, .16, 'sine', .4, sfx, 50); },
     roll: t => { hiss(t, .32, .55, 800, 'bandpass', sfx, 1700); tone(t, 120, .2, 'sine', .4, sfx, 48); },
     spring: t => { tone(t, 180, .3, 'triangle', .3, sfx, 760); tone(t + .03, 360, .3, 'sine', .16, sfx, 1520); hiss(t, .2, .16, 1400, 'bandpass', sfx, 5000); },
+    near: t => { for (const k of [0, .09]) { tone(t + k, k ? 1180 : 880, .08, 'square', .06, sfx); tone(t + k, 230, .07, 'sine', .3, sfx, 120); } },   // two quick knocks, from the side it comes from
     aim: t => tone(t, 620, .16, 'square', .045, sfx, 900),
     give: t => [50, 57, 62, 66, 69, 74].forEach((n, i) => tone(t + i * .11, hz(n + 12), 1.5, 'triangle', .16, sfx)),
     keep: t => [50, 49, 45, 38].forEach((n, i) => tone(t + i * .16, hz(n), 1.4, 'sawtooth', .13, sfx)),
   };
   const note = n => { if (!ac || ac.state !== 'running') return; const k = [0, 3, 5, 7, 10], m = 74 + k[(n - 1) % 5] + 12 * Math.min(2, (n - 1) / 5 | 0), t = ac.currentTime + .005; tone(t, hz(m), .7, 'triangle', .22, sfx); tone(t, hz(m + 12), .4, 'sine', .1, sfx); tone(t + .07, hz(m + 7), .6, 'triangle', .12, sfx); };   // sparks caught in a row climb a scale
   let low = false; const dim = v => { low = v; if (scoreOut) scoreOut.gain.setTargetAtTime(v ? .02 : .62, ac.currentTime, v ? .25 : .6); };   // the music goes out with the lights
-  return { note, start, dim, play: n => { if (ac && ac.state === 'running') { if (n === 'boom' || n === 'burn') duck(); cue(n); } }, heat: v => { const n = performance.now(), dt = Math.min(.5, (n - heatAt) / 1000); heatAt = n; heat += (v - heat) * (1 - Math.exp(-1.2 * dt)); }, wind: v => { if (!ac) return; if (!s0) { s0 = ac.createBufferSource(); s0.buffer = noise; s0.loop = true; wf = ac.createBiquadFilter(); wf.type = 'bandpass'; wf.Q.value = .8; wg = ac.createGain(); wg.gain.value = 0; s0.connect(wf).connect(wg).connect(sfx); s0.start(); } wg.gain.setTargetAtTime(v * .5, ac.currentTime, .12); wf.frequency.setTargetAtTime(260 + v * 1500, ac.currentTime, .12); }, mood: v => { mood = v; step = 0; heat = 0; if (ac) next = Math.max(next, ac.currentTime + (v ? .9 : .1)); },
+  return { note, start, dim, play: (n, side = 0) => { if (ac && ac.state === 'running') { if (n === 'boom' || n === 'burn') duck(); cue(n, side); } }, heat: v => { const n = performance.now(), dt = Math.min(.5, (n - heatAt) / 1000); heatAt = n; heat += (v - heat) * (1 - Math.exp(-1.2 * dt)); }, wind: v => { if (!ac) return; if (!s0) { s0 = ac.createBufferSource(); s0.buffer = noise; s0.loop = true; wf = ac.createBiquadFilter(); wf.type = 'bandpass'; wf.Q.value = .8; wg = ac.createGain(); wg.gain.value = 0; s0.connect(wf).connect(wg).connect(sfx); s0.start(); } wg.gain.setTargetAtTime(v * .5, ac.currentTime, .12); wf.frequency.setTargetAtTime(260 + v * 1500, ac.currentTime, .12); }, mood: v => { mood = v; step = 0; heat = 0; if (ac) next = Math.max(next, ac.currentTime + (v ? .9 : .1)); },
     boss: v => { big = v === true ? 'boss' : v; }, toggle() { on = !on; if (master) master.gain.setTargetAtTime(on ? .55 : 0, ac.currentTime, .03); return on; }, state: () => ac ? ac.state : 'none', now: () => ({ score: !!score, playing, fight: fightOn, layers: Object.fromEntries(Object.entries(layer).map(([n, q]) => [n, q.to])) }) };
 })();

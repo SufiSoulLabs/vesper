@@ -10,7 +10,7 @@
 html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:600 17px/1.35 Body,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{position:fixed;inset:0;display:block}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}[hidden]{display:none!important}
 #say{position:fixed;left:50%;top:max(13vh,104px);transform:translate(-50%,-12px) rotate(-1.2deg);width:max-content;max-width:min(560px,86vw);text-wrap:balance;text-align:center;font:900 clamp(18px,2.3vw,26px)/1.1 Display;color:var(--ink);background:var(--sun);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--rose);padding:11px 18px 9px;opacity:0;pointer-events:none}#say.on{opacity:1;transform:translate(-50%,0) rotate(-1.2deg)}
-body.fin :is(#hud,#play,#jobline,#say,#mark,#lock,#ask,#umbra,#truck,#pad,#mute){opacity:0!important;transition:none}
+body.fin :is(#hud,#play,#jobline,#say,#mark,#lock,#ask,#umbra,#truck,#pad,#mute,.warn){opacity:0!important;transition:none}
 #say.low{left:max(20px,env(safe-area-inset-left));top:auto;bottom:max(4vh,22px);max-width:min(430px,36vw);text-align:left;transform:translate(0,12px) rotate(-1.2deg)}#say.low.on{transform:rotate(-1.2deg)}@media(pointer:coarse){#say.low{top:calc(max(14px,env(safe-area-inset-top)) + 92px);bottom:auto;max-width:33vw}}
 #hud{position:fixed;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));display:flex;gap:10px;align-items:center;pointer-events:none}
 #hud svg{width:38px;height:38px;filter:drop-shadow(0 0 8px var(--sun))}#bar{width:min(38vw,240px);height:18px;border:3px solid var(--ink);background:#0d0b1eb0;transform:skewX(-18deg);overflow:hidden}#bar.wing{border-color:var(--paper)}#fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--butter));transform-origin:left;transform:scaleX(0)}
@@ -35,7 +35,7 @@ body.fin :is(#hud,#play,#jobline,#say,#mark,#lock,#ask,#umbra,#truck,#pad,#mute)
 #intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px max(24px,6vw) max(30px,env(safe-area-inset-bottom));background:linear-gradient(75deg,#0d0b1ef2 8%,#0d0b1e00 56%)}@media(orientation:portrait){#intro{background:linear-gradient(#0d0b1e00 48%,#0d0b1ef2 78%)}}
 h1{font:900 min(clamp(92px,25vw,220px),36vh)/.8 Display;letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:0 100%;text-shadow:-5px 3px 0 var(--sky),6px 6px 0 var(--rose)}#intro p{max-width:min(27em,88vw);margin-top:14px}@media(orientation:landscape){#intro p{max-width:min(27em,46vw)}}#go{align-self:flex-start;margin-top:18px;background:var(--coral);color:var(--ink);font:900 27px/1 Display;padding:17px 28px 16px;transform:skewX(-8deg);box-shadow:6px 6px 0 var(--sun)}#keys{opacity:.85;font-size:15px}
 @media(hover:hover) and (pointer:fine){#pad{display:none}}
-body.spent #pad,body.flight :is(#jobline,#mark,#truck,#umbra,#lock,#ask,#J,#E,#Q){display:none!important}
+body.spent #pad,body.flight :is(.warn,#jobline,#mark,#truck,#umbra,#lock,#ask,#J,#E,#Q){display:none!important}
 /* a panel not yet drawn is a pencil frame on the page, never a blank sheet */
 .cell:not(.on){opacity:1;transform:none;background:repeating-linear-gradient(-52deg,#26c9f22b 0 2px,#0000 2px 13px);border:2px solid #26c9f27a}.cell:not(.on)>*{visibility:hidden}
 </style></head><body>

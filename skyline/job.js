@@ -1,4 +1,5 @@
 // The job: Meridian's lantern drones carry the light they took from Ninth Street. Break the cages, face the Collector, then choose who gets it.
+import { makeWarn } from './warn.js';
 import * as THREE from 'three';
 import { makeShip, CAGES } from './ship.js';
 import { mergeGeometries } from './vendor/BufferGeometryUtils.js';
@@ -132,7 +133,14 @@ export function makeJob({ place, city, scene, W, P, C, T, U, cam, Sound, touch, 
     shy[id] = shy[id] === undefined || Math.abs(up - shy[id]) > 60 ? up : shy[id] + (up - shy[id]) * .22; return y + shy[id]; };
   const pin = (el, p, edge) => { a.copy(p).project(cam); const back = a.z > 1; let x = back ? -a.x : a.x, y = back ? -a.y : a.y; const k = Math.max(Math.abs(x) / .88, Math.abs(y) / .70), off = k > 1 || back; if (off && !edge) { el.style.opacity = 0; return; } if (off) { x /= Math.max(k, .001); y /= Math.max(k, .001); } if (+el.style.opacity !== 1) delete shy[el.id]; el.style.opacity = 1; x = (x + 1) * innerWidth / 2; y = (1 - y) * innerHeight / 2; if (edge) y = clear(el.id, x, y); else if (el.id === 'lock' && clear('lock', x, y)) el.style.opacity = .35; el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%)`; el.classList.toggle('off', off); };
   const goal = () => J.stage === 'lamp' ? lamp : J.stage === 'ship' ? (J.hearts ? foes.filter(f => f.heart && alive(f)).reduce((m, f) => !m || f.p.distanceToSquared(P.p) < m.p.distanceToSquared(P.p) ? f : m, null)?.p : ship.on ? ship.deck() : null) : J.stage === 'cages' || J.stage === 'boss' ? foes.filter(f => alive(f) && !f.side).reduce((m, f) => !m || f.p.distanceToSquared(P.p) < m.p.distanceToSquared(P.p) ? f : m, null)?.p : null;
-  function hud(target) {
+  // ---- what is about to hurt him from where the player is not looking
+  const warn = makeWarn({ cam, onNew: side => { Sound.play('near', side); if (!met.has('near') && J.cages > 0) { met.add('near'); fx.say('A pink spike points at danger you cannot see. When it turns white, move.', 4.5); } } }), risks = [];
+  const dangers = () => { risks.length = 0; if (J.cut > 0 || J.choosing) return risks; const me = b.copy(P.p).setY(P.p.y + 1);
+    for (const f of foes) if (alive(f) && !f.rival) { if (f.aim > 0) risks.push({ key: f, p: f.p, heat: f.aim < F.lock ? .8 : (1 - f.aim / F.aim) * .7 }); else if (f.dive > 0 && f.dir.dot(d.subVectors(me, f.p)) > 0) risks.push({ key: f, p: f.p, heat: 1 }); }
+    for (const q of bolts) { const l = d.subVectors(me, q.p).length(), v = q.v.length(), into = d.dot(q.v) / v; if (into > 0 && l / v < .9 && (l * l - into * into < 20 || q.bend > .5 && into > l * .7)) risks.push({ key: q, p: q.p, heat: Math.min(1, 1.15 - l / v) }); }   // only shots that will come close
+    const u = J.rival; if (u.foe && (u.state === 'aim' || u.state === 'strike')) risks.push({ key: u, p: u.mid, heat: u.state === 'strike' ? 1 : u.ready() }); return risks; };
+  function hud(target, dt) {
+    warn.show(dangers(), dt);
     life.balloon(J.cut > 0 || J.choosing || J.stage === 'ship' || J.stage === 'boss' || J.stage === 'fall' || !$('end').hidden, J.heat > .3 || !!target);
     const g = goal(); if (g && !J.cut && !(J.rival.foe && J.rival.mid.distanceTo(g) < 9)) { pin($('mark'), d.copy(g).setY(g.y + (J.stage === 'lamp' ? 11 : 3.6)), true); const m = `${Math.round(g.distanceTo(P.p))} m`; if ($('mark').lastElementChild.textContent !== m) $('mark').lastElementChild.textContent = m; } else $('mark').style.opacity = 0;
     J.chase.hud(pin); J.rival.hud(pin); { const spot = id => { const e = $(id); return +e.style.opacity ? (e.style.transform.match(/-?[\d.]+px/g) || []).map(parseFloat) : null; }, m = spot('mark'); for (const id of ['umbra', 'truck']) { const o = spot(id); if (m && o && Math.abs(m[0] - o[0]) < 120 && Math.abs(m[1] - o[1]) < 64) $('mark').style.opacity = 0; } }   /* two markers on one spot: the urgent one stays */
@@ -184,5 +192,5 @@ export function makeJob({ place, city, scene, W, P, C, T, U, cam, Sound, touch, 
   J.idle = (dt, t) => life.tick(dt, t, {}, { ...help, live: false });   // the neighbours are up before the game starts
   J.smash = smash; J.hurt = hurt; J.chase = makeChase({ scene, W, P, J, fx, Sound, city, pitch: PITCH, foe, foes, wasp, touch });
   J.rival = makeRival({ scene, W, P, J, fx, Sound, city, cam, top, foe, foes, sight, shatter, opened, place });
-  return Object.assign(J, { city, reset, close, street, tick, hud, pick, touch: touchAll, burn, blast, alive, lamp, foes, bolts, hurt });
+  return Object.assign(J, { city, reset, close, street, tick, hud, pick, touch: touchAll, warn, burn, blast, alive, lamp, foes, bolts, hurt });
 }

@@ -3,16 +3,17 @@
 <script type="importmap">{"imports":{"three":"../../../skyline/vendor/three.module.min.js"}}</script></head><body><button id="go">Start</button>
 <script type="module">
 // Not a game and not a look: a bare yard that proves the parts work together with no Vesper in them. Start a new game from its own idea.
-import * as THREE from 'three'; import { makeInput } from '../input.js'; import { makeCamera } from '../camera.js'; import { makeLoop } from '../loop.js'; import { makeSound } from '../sound.js';
+import * as THREE from 'three'; import { makeInput } from '../input.js'; import { makeCamera } from '../camera.js'; import { makeLoop } from '../loop.js'; import { makeSound } from '../sound.js'; import { makeWarn } from '../warn.js';
 const gl = new THREE.WebGLRenderer({ antialias: true }); document.body.prepend(gl.domElement); const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .1, 200); scene.background = new THREE.Color('#bfe3ea'); scene.add(new THREE.HemisphereLight('#fff', '#8a9', 3));
 const box = (x, z, w, h, d, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: c })); m.position.set(x, h / 2, z); scene.add(m); return m; }; const floor = box(0, 0, 60, .02, 60, '#7fae6a'), walls = [box(0, 9, 14, 5, 1, '#c98b5a'), box(-9, -4, 3, 3, 3, '#b5713f'), box(9, -8, 3, 6, 3, '#b5713f')];
 const ball = new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 16), new THREE.MeshLambertMaterial({ color: '#d4483b' })); scene.add(ball); const caster = new THREE.Raycaster(), ray = (a, d, far) => { caster.set(a, d); caster.far = far; const h = caster.intersectObjects([...walls, floor])[0]; return h ? h.distance : far; };
 const p = new THREE.Vector3(0, .5, 0), old = p.clone(), v = new THREE.Vector3(), show = new THREE.Vector3(); let jumps = 0;
 const eye = makeCamera(cam, { ray, up: 1 }), input = makeInput({ area: gl.domElement, keys: { Space: 'jump' }, buttons: [{ id: 'jump', label: 'JUMP' }], onLook: eye.turn }); input.on = false;
 const M = '../../../skyline/score/', sound = makeSound({ cues: { jump: s => s.tone(210 * s.vary(), .14, { to: 430, type: 'triangle', vol: .25 }), land: s => { s.tone(95, .13, { to: 45, vol: .4 }); s.hiss(1100, .1, { to: 600, vol: .6 }); } }, songs: { bars: 16, pad: .25, layers: { calm: M + 'calm.mp3', fight: M + 'fight.mp3' } } });
+const warn = makeWarn({ cam }), risk = { key: 'x', p: new THREE.Vector3(), heat: 0 }; let risky = false;
 const loop = makeLoop({ gl, size: (w, h) => { cam.aspect = w / h; cam.updateProjectionMatrix(); },
   step(dt) { old.copy(p); const m = eye.walk(input.move()); v.x += (m.x * 7 - v.x) * .15; v.z += (m.z * 7 - v.z) * .15; v.y -= 22 * dt; if (p.y <= .501 && input.take('jump')) { v.y = 9; jumps++; sound.play('jump'); } const was = v.y; p.addScaledVector(v, dt); if (p.y < .5) { if (was < -3) { sound.play('land'); sound.duck(); eye.shake(.4); loop.freeze(.05); } p.y = .5; v.y = 0; } },
-  draw(dt, part) { ball.position.copy(show.lerpVectors(old, p, part)); eye.follow(show, v, dt); gl.render(scene, cam); } });
+  draw(dt, part) { ball.position.copy(show.lerpVectors(old, p, part)); eye.follow(show, v, dt); cam.updateMatrixWorld(); warn.show(risky ? [risk] : [], dt); gl.render(scene, cam); } });
 await loop.start(); const go = document.getElementById('go'); go.onclick = () => { go.remove(); sound.start(); input.on = true; };
-window.game = { get now() { return { ready: true, x: p.x, y: p.y, z: p.z, jumps, yaw: eye.yaw, gap: cam.position.distanceTo(ball.position), sound: sound.now, ...loop.now }; }, eye, sound, put(x, z) { p.set(x, .5, z); old.copy(p); eye.cut(); } };
+window.game = { warn, risk(x, z, heat) { risk.p.set(x, 1, z); risk.heat = heat; risky = true; },  get now() { return { ready: true, x: p.x, y: p.y, z: p.z, jumps, yaw: eye.yaw, gap: cam.position.distanceTo(ball.position), sound: sound.now, ...loop.now }; }, eye, sound, put(x, z) { p.set(x, .5, z); old.copy(p); eye.cut(); } };
 </script></body></html>

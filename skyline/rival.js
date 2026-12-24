@@ -57,5 +57,5 @@ export function makeRival({ scene, W, P, J, fx, Sound, city, cam, top, foe, foes
     pump(dt);
   }
   function hud(pin) { const el = $('umbra'), f = T.foe; if (!f || J.cut > 0 || J.choosing) { el.style.opacity = 0; return; } pin(el, a.copy(T.mid).setY(T.mid.y + 2.4), true); const m = `${'◆'.repeat(f.hp)}${'◇'.repeat(B.hp - f.hp)}${T.held + city.owed ? ` holds ${T.held + city.owed}` : ''}`; if (el.lastElementChild.textContent !== m) el.lastElementChild.textContent = m; }
-  return Object.assign(T, { tick, hud, struck, start, hide, look, reset() { hide(); T.met = false; T.near = 0; T.took = 0; } });
+  return Object.assign(T, { tick, hud, ready: () => T.state === 'aim' ? Math.min(1, k / B.aim) : 0, struck, start, hide, look, reset() { hide(); T.met = false; T.near = 0; T.took = 0; } });
 }

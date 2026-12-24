@@ -35,7 +35,7 @@ The owner has already paid for the search. The useful skills, tools and movement
 
 | You need | Open |
 |---|---|
-| Controls, camera, main loop, sharpness, sound, a test player | `library/parts/` |
+| Controls, camera, main loop, sharpness, sound, a warning for danger out of sight, a test player | `library/parts/` |
 | Another part Vesper solved | `skyline/`, see *Borrowing code from Vesper* below |
 | A 3D game's structure, movement, shaders, worlds | `library/threejs-ops/SKILL.md` |
 | Water, glass, grass, weather, vehicles, a character camera | `library/threejs-skills/` |
@@ -154,7 +154,7 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 - [ ] No marker, message or button sits on the hero, and none sits on another.
 - [ ] A phone that is saving power still gets a sharp picture.
 - [ ] Every action answers in movement, light and sound at once.
-- [ ] Every attack that can hurt gives a warning you can see.
+- [ ] Every attack that can hurt gives a warning you can see, also when it comes from behind.
 - [ ] Peaks have rests between them.
 - [ ] Both sides of the choice tempt, and the world shows which one was taken.
 - [ ] Every place the player can reach has been photographed up close, and nothing in it looks borrowed.

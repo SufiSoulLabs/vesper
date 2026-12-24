@@ -4,7 +4,7 @@ The skills, tools and files that were worth keeping from the making of Vesper, s
 
 | Folder | Open it when you need | Start with | From | Licence |
 |---|---|---|---|---|
-| `parts` | **Every new 3D browser game starts here:** controls for keys and touch, camera, main loop, sharpness, sound, and a player that tests it | `README.md` | Made here, out of Vesper | Ours |
+| `parts` | **Every new 3D browser game starts here:** controls for keys and touch, camera, main loop, sharpness, sound, a warning for danger out of sight, and a player that tests it | `README.md` | Made here, out of Vesper | Ours |
 | `threejs-ops` | Any 3D game: structure, movement, cloth, shaders, worlds, fair fights, testing | `SKILL.md` | 0xDarkMatter/claude-mods `d15079f` | MIT |
 | `threejs-skills` | One particular thing in 3D: water, glass, metal, grass, sky, snow, city, character camera, driving | the folder's name | wolffe/three.js-skills `b4ad4ad` | MIT |
 | `game-designer` | Design, pacing, balance, genre rules, art direction, a review of a finished game | `game-design/SKILL.md` | bunhine0452/ai-game-designer `44eeda0` | MIT |

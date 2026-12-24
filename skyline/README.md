@@ -21,6 +21,7 @@ Meridian Power took the light out of Ninth Street. Run, climb, glide and ride ca
 - `playtest.js` plays it with real keys and touches: `node playtest.js SCENE FOLDER`, with the folder served on port 8124. Scenes: flight, glide, climb, drain, wall, rail, dash, roll, along, smash, hurt, give, keep, story, shutter, moth, burn, folk, phone, phoneside, phonejob, ship, shipdown, slips, garden, stacks, blackout, edge, neighbours, helpcat, helplend, helpparcel.
 - `PLAYTEST.md` is the sheet for watching a real person play.
 - `talk.js` what neighbours say. Every line names the facts it needs and is said once. To add a line, add a row.
+- `warn.js` the pink spike that points at danger you cannot see, and turns white when it is time to move.
 - `sharp.js` how sharp the picture is, and when to change it. `node sharp.mjs` tries it on ten pretend phones.
 - `finale.js` the last blow on a cage, the Collector, Umbra or the ship: a frame in ink, a comic panel, then the burst. Times in `T`, at the top.
 - `star.js` the caged star over every district, the stars he freed in the sky, and why flight matters. How much a relit street lends is `flight`, `reach` and `thirst` in `places.js`.
