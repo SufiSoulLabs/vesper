@@ -84,6 +84,7 @@ Every hut had the red energy: 234 of 284 buildings. Now only towers do, 55 of th
 
 ## Progress belongs in the world, not on top of it
 Nine small windows with shapes under them, in a corner, were meant to show the whole path. To the owner they looked "erratic and random". If it needs a legend, it does not belong. What replaced them (since removed as well, see *A handsome villain, and a night that moves* in `people.md`): one star for each building freed, in an arch with the top stone missing. Nobody has to be told that something is still to come, and at the end it is him.
+- **A counter needs a reason in the story.** Those nine stars were pretty and said nothing about people coming home, so they went too. The lit windows already count.
 - Leave a gap in the shape of the answer. Unfinished shapes ask to be finished.
 - Fill it from the outside in, so every new one points at the gap.
 - Give each step two quiet seconds of its own, looking up, and a note that climbs.

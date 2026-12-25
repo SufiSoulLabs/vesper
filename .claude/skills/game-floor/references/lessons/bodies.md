@@ -114,3 +114,11 @@ The great moment of `painting/`: the dark he took in takes him, and he breaks ou
 - **Small round things get an ink outline and turn into eggs.** Let them skip the depth buffer (`depthWrite: false`), and shrink them near the camera.
 - **Borrow the feeling, not the picture.** Rising hair and an aura belong to a whole kind of story. The colours, the ink, the drops from the lake and the hero are ours.
 - Hair can stand up without new models: push the vertices that are hair away from the skull, more at the tips, in locks (`uSurge` in `heroMaterial`).
+
+## The cape goes on his back, whichever way up he is
+"When he launches into the sky at the end, the cape is on the front." Up to three quarters of the cloth was on his chest side. The rule that keeps it behind him used the direction he faces, which is right for somebody standing. Head first, "behind him" is where his feet point, so nothing guarded his chest.
+
+- Take his back from his own bones: spine crossed with shoulders. Only in head-first flight. Used while he ran as well, it made the cape narrow.
+- Keep the cloth out by moving it, without giving it speed. Otherwise the push throws it over his head.
+- At the start he is still slow, so give the cloth its own wind for a second, or it hangs beside him.
+- The film had been looked at many times, from cameras where it seemed fine. `painting/cape-check.cjs` counts instead.

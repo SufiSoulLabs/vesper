@@ -51,9 +51,11 @@ How to understand the owner of this repository the first time. Learnt over three
 | "more aesthetic" (light, cloth) | Thick shapes with an outline, flat cloth | Thin veils, clear in the middle; pleats and satin | *The throw, the cape, the light and the last suit* |
 | "glitchy", "stuttering" | His clock and his place moved in different steps | Measure him, the camera and the thing; move all once per picture | *"A lot of postures still look off"* |
 | "stutters a little bit" | One heavy picture in every four | Cut heavy work in pieces, one in each picture | `speed.md` |
-| "the quality suffers sharply suddenly" | Sharpness fell in one jump to keep the pace | Small steps, a floor, a steady 30 first | `speed.md` |
+| "the quality suffers sharply suddenly", "still diminishes more than I'd want" | Sharpness fell in one jump to keep the pace; then the floor was too low | Small steps, a high floor, a steady 30 first | `speed.md` |
+| "the shadows glitch", "they hang" | The enemies, not the shade on the ground. Their arms and legs stood still while the body glided | A new pose in every picture | *An enemy must never hang* |
 | "it can be more visually delightful" | Right idea, muddy picture: dark on dark, gold on orange | One big simple shape, dark against bright | *A second of power* |
 | "it's technically the opposite" | The picture showed him gaining power while something took him | Say who does what to whom, turn every sign round | *A second of power* |
+| "the cape is on the front" | The code took "behind him" for "towards his feet" once he flew head first | His real back, from spine and shoulders | *The cape goes on his back* |
 | "lagging" | Too many pixels, and looks met for the first time | Sharpness that adapts, everything drawn once beforehand | *"The game is lagging. Why?"* |
 | "silhouettes repeat" | The same few figures side by side | A rule that keeps twins apart | *Repeats are seen at once* |
 | "aesthetic graffiti", "not related to the game" | Every wall explained the story | Some things are only there to be beautiful | *Not everything has to point at the story* |

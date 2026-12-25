@@ -7,7 +7,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `input.js` | Keys, mouse, and a phone's stick and buttons with both thumbs at once. Early presses count, and nothing sticks when the window loses focus |
 | `camera.js` | Follows from behind, never looks through a wall, shakes when told to, respects people who turn movement off |
 | `loop.js` | Equal steps for the rules, smooth pictures on any screen, freezing and slow motion |
-| `sharp.js` | Keeps pictures coming evenly: a little softer when one in eight is late two seconds running, in steps too small to see, and a steady 30 before it goes really soft. `loop.js` uses it. Ask `due(now)` before each picture. `painting/` uses this very file: `build.sh` copies it. Tried on seven pretend phones by `painting/sharp-check.mjs` |
+| `sharp.js` | Keeps pictures coming evenly: a little softer when one in eight is late two seconds running, in steps too small to see, never under 1.2 on a phone that can hold 60, and a steady 30 before it goes softer than that. `loop.js` uses it. Ask `due(now)` before each picture. `painting/` uses this very file: `build.sh` copies it. Tried on seven pretend phones by `painting/sharp-check.mjs` |
 | `sound.js` | Effects made by code, and music in layers that change on the bar. Works with no sound files |
 | `warn.js` | Points at danger the player cannot see, and says when to move. The same file as `skyline/warn.js` |
 | `keep.js` | Closing the page and coming back. Old or broken records are left alone |

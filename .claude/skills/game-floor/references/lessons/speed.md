@@ -28,7 +28,7 @@ Said on 25 December 2026, minutes after the painting went public: the first repo
 
 - **Never share heavy work out over every second picture.** On phones the reflection was drawn in every other picture to save time. Heavy and light pictures took turns, and that is what stutter is. Draw it small, every time.
 - **Even beats fast, and even beats sharp.** Our rule looked at the middle picture, so four late ones in ten counted as fine. Now one late in eight is too many (`library/parts/sharp.js`). If 60 cannot be held, show a steady 30.
-- **Start a phone low and climb.** It used to start at one and a half times and work its way down while somebody was forming an opinion. Now it starts at one.
+- **Start a phone low and climb.** It used to start at one and a half times and work its way down while somebody was forming an opinion. Now it starts at 1.25, just above its floor.
 - **If lowering does not help at once, keep going.** The old rule went back up to full sharpness, because a screen can only show whole beats and the first step often changes nothing.
 - **Test the rule on pretend phones** (`painting/sharp-check.mjs`): fast, slow, hot after three minutes, saving power. It takes a second and showed what no picture could.
 - **"It still stutters a little bit", said later that day. An average hides a rhythm.** Every fourth picture took nearly twice as long (48 48 48 83): the shadow map was drawn again in one go every 12 metres. Now it is drawn unseen in nine pieces, one in each picture, and then swapped, and squares of the city the sun's map cannot see are skipped. `painting/even.cjs` shows the rhythm. Look for it before looking for anything else.

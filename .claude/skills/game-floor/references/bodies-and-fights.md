@@ -47,6 +47,7 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 - **Film it from the side of the two of them.** From behind, his back hides his fist. Pull back while he swings somebody, or the man flies through the camera.
 - **Use the place.** *Sleeping Dogs*, the owner's reference, is remembered for three things: taking hold of people, using what stands around, and counters. We have the hold and throw, walls and other men to throw them into, and the counter. Not yet: objects such as railings, windows or a parked car. (Known from summaries of articles; the articles refused us.)
 - **A boss is what he does, not his size.** Umbra starts sooner, stops the blow, and hits further. A block must open something. Teach the way through on weaker men first.
+- **Nobody ever stands like a photograph.** Enemies get a new pose in every picture, and whoever waits for the next blow staggers. A freeze on a blow is counted in real time, or slow motion stretches it.
 - Fighters keep their fists up when somebody is near, do not turn their backs, and get up after a fall.
 - **Length of the fight with Umbra,** by pretend players: about 25 s when skilled, 50 s in the middle, 70 s when slow. The owner has not said yet whether that is right.
 
@@ -60,9 +61,11 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 | Do his hands meet the edge? | `painting/moves.cjs`, with `NTH=1` or `2` for another way over and `CAPE=1` |
 | Can he get stuck or into a wall? | `painting/roam.cjs` |
 | How long and how hard is a duel? | `painting/duel.cjs` |
+| Do the enemies hang, jump or spin? | `painting/shades-check.cjs` |
+| Is the cape on his back when he leaves? | `painting/cape-check.cjs` |
 | Power-up, cape, ending | `painting/moments.cjs` |
 
-Look at still pictures in a row. At full speed every one of these faults hid.
+Look at still pictures in a row. At full speed every one of these faults hid. Hanging is the other way round: no still picture shows it, only the count does.
 
 ## Over things and through the air
 

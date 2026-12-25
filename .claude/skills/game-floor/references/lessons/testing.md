@@ -42,6 +42,13 @@ The first photographs of the ending had no stars, because the shortcut to the en
 ## Test an ending from its own beginning
 A pretend player that must play everything first never reaches the end in a short run. Give it a way to start there, and one run for each ending, the bad one too.
 
+## A picture cannot show that something hangs
+Every still picture of the enemies looked right, and they had been hanging for days. Follow the thing through many pictures in a row and count the ones where it should have moved and did not (`painting/shades-check.cjs`).
+
+- **Measure the whole body.** The first count watched one wrist, which rests in many good poses, and still said 24% after the repair. Hands, feet and head together said 0 to 1%.
+- **Run the same count on the old version.** Only 48% before and 1% after shows that the repair did something.
+- **Before a change goes out:** `bash painting/check.sh OUT` runs the whole set in one go.
+
 ## Bugs worth remembering
 
 - **State that outlives a restart.** The light-off effect put the windows out again after they had been given back. Clear effects on restart, and test finishing, replaying and finishing again.

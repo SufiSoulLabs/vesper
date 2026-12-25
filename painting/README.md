@@ -34,7 +34,9 @@ It holds only the files that differ from `skyline/`. The main game is untouched.
 
     bash build.sh OUT_FOLDER       # lays these files over a copy of the rest
     cd OUT_FOLDER && python3 -m http.server 8171
+    bash check.sh OUT              # before a change goes out: builds it and runs the whole set, about two minutes
     node shades-check.cjs 8171     # do the enemies hang, jump, spin or flicker between poses? stuck, jumps and spins should be 0
+    node cape-check.cjs 8171       # does the cape stay on his back when he leaves for the sky?
     node play.cjs 60 300           # a pretend player with real keys; the first lines of the file explain the options
 
 - `hero.js` and `hero-lite.js` are him in his evening suit; `pack-hero.sh` makes both, with the poses in `poses.py`. `pose-sheet.cjs` shows any of them from several angles on one sheet, and `touch.py` names every limb that passes through another.

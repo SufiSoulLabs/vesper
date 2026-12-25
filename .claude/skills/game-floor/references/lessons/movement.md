@@ -42,7 +42,3 @@ The owner wants a hero who starts as an ordinary person. Take away everything fi
   - A gift that only just reaches is a gift that fails. Three seconds of flight worked for a perfect launch and failed one time in four otherwise. Four seconds, a wide catch and a gentle pull near the star made it six out of six.
   - Two choices, two kinds of growth. Giving back lends reach. Keeping makes him drink faster and dash more, and never gets him to a star. Neither can buy the other.
   - Test with the limits the player has. The first measurement tilted the view further than a mouse can.
-
-## Progress belongs in the world, not on top of it
-
-- **A counter needs a reason in the story.** Nine stars were pretty and said nothing about people coming home. Removed. The lit windows already count.
