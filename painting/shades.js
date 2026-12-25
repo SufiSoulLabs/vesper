@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { U, WET } from './look.js';
 import { Cape } from './cape.js';
 import { makeWarn } from './warn.js';
+import { makeBoats } from './boats.js';
 import { FRAG, loadHound, makeSwarm, makeHound } from './beasts.js';
 import { crowd } from './crowd.js';
 
@@ -44,13 +45,13 @@ export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
   const spot = (o, side = 0, near = S.near) => { let y = C.yaw + side, r = 0; me(a); for (const k of [0, -side * 2, .9, -.9, 1.6, -1.6, 3.1]) { const w = C.yaw + side + k, n = Math.min(near, fx.ray(a, d.set(-Math.sin(w), 0, -Math.cos(w)), near + 1.5) - 1.5); if (n > r + 1) { r = n; y = w; } if (r > near - 1) break; }   /* the clearest way out, nearest to where he looks */
     r = Math.max(2, r); o.set(P.p.x - Math.sin(y) * r, 0, P.p.z - Math.cos(y) * r); const f = floor(o.x, P.p.y + 3, o.z); o.y = P.mode !== 'air' && Math.abs(f - P.p.y) < 5 ? f : P.mode === 'air' ? Math.max(f, P.p.y - .5) : Math.max(f, P.p.y + 1); return o; };
 
-  J.reset = () => { Object.assign(J, { end: '', endT: 0, give: 0, dark: 0, close: 0, freed: [], cape: false, scene: null }); U.uCape.value = 1; U.uLost.value = U.uFree.value = U.uPeople.value = U.uWave.value = 0; U.uDawn.value.z = -1; Sound.mood(''); Object.assign(J, { gold: 0, clean: 0, white: 0, taken: 0, beaten: 0, lost: 0, hurts: 0, n: 0, foe: null, heat: 0, spread: 0 }); wait = 0; next = false; for (const F of all) { F.on = false; F.state = ''; F.look.show(false); F.line.visible = false; F.mid.y = -999; } fading.length = 0; for (const g of W.groups) { g.lit = g.h; g.on = 0; W.set(g); } Sound.boss(false); };
+  const boats = J.boats = makeBoats(scene); J.reset = () => { boats.reset(); Object.assign(J, { end: '', endT: 0, give: 0, dark: 0, close: 0, freed: [], cape: false, scene: null }); U.uCape.value = 1; U.uLost.value = U.uFree.value = U.uPeople.value = U.uWave.value = 0; U.uDawn.value.z = -1; Sound.mood(''); Object.assign(J, { gold: 0, clean: 0, white: 0, taken: 0, beaten: 0, lost: 0, hurts: 0, n: 0, foe: null, heat: 0, spread: 0 }); wait = 0; next = false; for (const F of all) { F.on = false; F.state = ''; F.look.show(false); F.line.visible = false; F.mid.y = -999; } fading.length = 0; for (const g of W.groups) { g.lit = g.h; g.on = 0; W.set(g); } Sound.boss(false); };
   J.entrance = () => J.n === S.boss && J.foe && all[0].on && all[0].state === 'drop' ? all[0] : null;
   J.can = g => g.chaos && g.lit > WET.H + 2; J.busy = () => J.foe || next ? J.taken >= S.lights ? 'He cannot hold any more.' : 'Not now. They are coming.' : J.taken >= S.lights ? 'He cannot hold any more.' : '';
   // how many of each rogue pack are down, for the row of windows
   J.down = k => k < J.beaten ? S.packs[k].length : J.foe && J.n === k + 1 ? S.packs[k].filter((_, i) => !all[i].on || all[i].state === 'home' || all[i].state === 'yield').length : 0;
   // one building, all of it: gold rises in him, and what he was before gets up
-  J.take = g => { g.lit = WET.H; fading.push(g); J.freed.push(g); if (J.lost > 0) J.lost = 0; if (J.foe || next || J.taken >= S.lights) return; J.taken++; next = true; red = g.red; wait = 3.4; if (J.taken === 1) fx.say('The lights come back on. The water remembered them.', 3.2); else fx.say(['', '', 'Two of nine. Look, somebody is at a window.', 'Three. More of them are coming home.', 'Four. The street has voices again.', 'Five. Somebody waved.', 'Six. They have started to wave.', 'Seven. He is getting heavy.', 'Eight. He can feel how full he is.', 'Nine. That is all he can hold.'][J.taken], 3.2); };
+  J.take = g => { g.lit = WET.H; fading.push(g); J.freed.push(g); boats.launch(g, P.p); if (J.lost > 0) J.lost = 0; if (J.foe || next || J.taken >= S.lights) return; J.taken++; next = true; red = g.red; wait = 3.4; if (J.taken === 1) fx.say('The lights come back on. The water remembered them.', 3.2); else fx.say(['', '', 'Two of nine. Look, somebody is at a window.', 'Three. More of them are coming home.', 'Four. The street has voices again.', 'Five. Somebody waved.', 'Six. They have started to wave.', 'Seven. He is getting heavy.', 'Eight. He can feel how full he is.', 'Nine. That is all he can hold.'][J.taken], 3.2); };
   J.has = k => S.has[k](J);
   J.umbra = () => { next = true; wait = 1; };   // for tests
   J.able = () => S.able(J.taken ? J.beaten : -1);   // on foot he is only a man until the first building
@@ -110,6 +111,7 @@ export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
     look.play(...(s === 'drop' ? F.t < 2.12 ? ['fall', 1.4] : F.t < 3.6 ? ['crouch', 1] : ['rest', 1] : s === 'strike' ? ['fly', 1] : s === 'aim' ? ['crouch', 1] : s === 'reel' || s === 'home' ? ['fall', 1.2] : s === 'yield' ? ['crouch', 1] : s === 'open' || s === 'slip' ? ['land', .5] : air ? v > 12 ? ['glide', 1] : ['air', 1] : v > 9 ? ['sprint', clamp(v / 11, .8, 2)] : v > 1.5 ? ['jog', 1] : ['rest', 1])); look.u.uAt.value.copy(F.mid); look.u.uHit.value = Math.max(0, look.u.uHit.value - dt * 7); look.tick(dt, s === 'rise' || s === 'drop' && F.t > 2.12 ? a.set(0, 0, 0) : s === 'drop' ? a.set(0, -40, 0) : F.v, air ? -60 : f, clock, F.quick);
   }
   J.tick = (dt, playing) => {
+    boats.tick(dt, U.uTime.value);
     if (J.end && playing) ending(dt); const seen_ = J.end ? 1 : S.seen[J.taken] || 0, wave_ = J.end ? 1 : S.wave[J.taken] || 0; U.uPeople.value += (seen_ - U.uPeople.value) * ease(.7, dt); U.uWave.value += (wave_ - U.uWave.value) * ease(.7, dt); U.uLost.value = J.end === 'lost' ? 1 : (J.dark || 0) * .97;
     clock += dt; J.safe = (J.safe || 0) - dt; for (let i = fading.length - 1; i >= 0; i--) { const g = fading[i]; g.lit -= dt * 22; if (g.lit < -9) { g.lit = -9; fading.splice(i, 1); } W.set(g); }
     if (next && playing && (wait -= dt) <= 0 && !P.drain && P.fly <= 0 && (P.v.length() < 42 || wait < -4)) rise(); pause -= dt; if (J.foe && dt > 0) { for (const F of all) if (F.on) { move(F, dt); if (F.on) pose(F, dt); }
