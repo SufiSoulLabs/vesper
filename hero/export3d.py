@@ -63,7 +63,7 @@ c.animate("idle", {0: k, 24: {**k, "hip": (0, .010, -.012), "curl": 3, "head": (
 MINE = {}
 if __import__("os").environ.get("POSES_FILE"):                        # another game may bring its own poses
     exec(open(__import__("os").environ["POSES_FILE"]).read(), MINE)
-    P = {n: k for n, k in P.items() if n not in MINE["P"]}
+    P = {n: k for n, k in P.items() if n not in MINE["P"] and n not in MINE.get("GONE", ())}
     for n in MINE["P"]:
         ks, long = MINE["keys"](n)
         c.animate(n, ks, long, True)
@@ -75,7 +75,7 @@ import math  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 LIBS = [Path(p) for p in sys.argv[3:5]]
 WANT = {"sprint": "Sprint_Loop", "jog": "Jog_Fwd_Loop", "rest": "Idle_Loop", "leap": "NinjaJump_Start", "air": "NinjaJump_Idle_Loop", "touch": "NinjaJump_Land", "roll": "Roll", "slide": "Slide_Loop"}
-WANT = {n: v for n, v in WANT.items() if n not in MINE.get("P", {})}
+WANT = {n: v for n, v in WANT.items() if n not in MINE.get("P", {}) and n not in MINE.get("GONE", ())}
 MORE = [m.split(":") for m in __import__("os").environ.get("MOVES", "").split()]   # further recorded moves, as "name:library:Clip", library 1 or 2
 WANT.update({n: clip for n, _, clip in MORE})
 OURS = ["Hip", "Spine1", "Spine2", "Neck", "Head"] + [f"{s}_{b}" for s in "LR" for b in ("Clavicle", "Upperarm", "Forearm", "Hand", "Thigh", "Calf", "Foot")]

@@ -9,9 +9,6 @@ P = {
     "drift": dict(hip=(0, 0, .03), lean=8, curl=-5, hips=(0, -6), chest=(0, 10), head=(-6, -4, 0), foot_r=F(.09, -.05, .19, -36), foot_l=F(-.17, .05, .08, -62), hand_r=(-.050, -.135, -.065), hand_l=(.070, .115, -.035), elbows=.5),
     # fast: head first, arms swept back
     "fall": dict(hip=(0, 0, .03), lean=34, curl=-8, hips=(0, 4), chest=(0, 6), head=(-30, 0, 0), foot_r=F(-.16, -.05, .10, -58), foot_l=F(-.26, .05, .24, -66), hand_r=(-.125, -.095, -.010), hand_l=(-.115, .110, .015), elbows=.3),
-    # low and wide: one leg swept out to the side, one hand down, the other arm thrown back and up, so that one line runs from foot to hand.
-    # Made to be seen from the FRONT. He looks up only after he has landed (HIT is the moment itself)
-    "land": dict(hip=(-.03, .04, -.29), lean=26, curl=30, hips=(4, 0), chest=(6, 20), head=(-34, -8, 0), foot_l=F(.04, .15, .08, -24), foot_r=F(-.06, -.40, .06, 0), hand_r=(.10, .085, -.17), hand_l=(-.12, .15, .08), shoulder_l=(-14, 14), shoulder_r=(8, -8), elbows=1, knees=3, knee_r=.2),
     # coming down for it: chest open, one knee up, arms wide and uneven
     "drop": dict(hip=(0, 0, .03), lean=18, curl=-14, hips=(0, -10), chest=(0, 18), head=(-10, -8, 0), foot_r=F(.05, -.05, .20, -52), foot_l=F(-.20, .045, .13, -70), hand_r=(.03, -.135, .06), hand_l=(-.13, .08, .06), elbows=.7),
     # standing: weight on one leg, hips one way and shoulders the other
@@ -35,15 +32,24 @@ P.update({
     "coil": dict(hip=(-.035, 0, -.115), lean=30, curl=34, hips=(-2, -8), chest=(2, 10), head=(20, 0, 0), foot_r=F(-.08, -.13, .06, 0), foot_l=F(.10, .12, .06, 0), hand_r=(.120, .070, -.030), hand_l=(.135, -.060, -.075), elbows=.8),
     "surge": dict(hip=(-.02, 0, -.085), lean=8, curl=-8, hips=(-4, -14), chest=(4, 16), head=(-20, 4, 0), foot_r=F(-.10, -.15, .06, 0), foot_l=F(.09, .14, .06, 0), hand_r=(.010, -.105, -.135), hand_l=(.085, .085, -.060), elbows=1, shoulder_l=(-4, 10), shoulder_r=(-8, 8)),
 })
+P.update({
+    # Umbra comes. Nothing falls: upright, chin down, looking at him all the way
+    "descend": dict(hip=(0, 0, .04), lean=-5, curl=-9, hips=(0, 8), chest=(0, -10), head=(16, 4, 0), foot_r=F(.02, -.035, .02, -62), foot_l=F(-.05, .045, .10, -70), hand_r=(-.045, -.100, -.135), hand_l=(-.070, .085, -.140), elbows=.6),
+    # an open hand held out, and then closed and drawn in. The other arm does nothing at all
+    "claim": dict(hip=(.01, .014, -.014), lean=0, curl=-6, hips=(4, 12), chest=(-3, 16), head=(10, -10, 2), foot_l=F(-.07, .070, .06, 0), foot_r=F(.09, -.075, .06, 0), hand_r=(.175, -.050, .010), hand_l=(-.045, .070, -.150), elbows=.5),
+    "seize": dict(hip=(-.01, .016, -.016), lean=-6, curl=-12, hips=(5, 6), chest=(-4, -10), head=(4, 0, 3), foot_l=F(-.07, .070, .06, 0), foot_r=F(.09, -.075, .06, 0), hand_r=(.120, -.020, -.055), hand_l=(-.075, .100, -.130), elbows=.6),
+    # his leap ends in a stamp: all of his weight on one bent leg, arms thrown back by it. On his feet, never on a hand
+    "stamp": dict(hip=(.03, 0, -.135), lean=20, curl=12, hips=(0, -10), chest=(4, 18), head=(-14, -4, 0), foot_r=F(.17, -.075, .06, 0), foot_l=F(-.20, .10, .09, -34), hand_r=(-.110, -.130, -.030), hand_l=(-.060, .150, .040), elbows=.8),
+    # on one knee, a forearm lying on the other
+    "vow": dict(hip=(-.03, 0, -.235), lean=10, curl=14, hips=(0, 4), chest=(0, 10), head=(28, 0, 0), foot_l=F(.15, .075, .06, 0), foot_r=F(-.27, -.06, .07, -62), hand_l=(.165, .020, -.105), hand_r=(.03, -.070, -.215), elbows=.5, knees=.6, knee_r=-.5),
+})
+GONE = ("land", "touch")                                                  # not wanted here, so not carried in hero.js
 FLUNG = {**P["surge"], "hip": (-.02, 0, -.040), "lean": -10, "curl": -20, "chest": (3, 14), "head": (-30, 0, 4), "hand_r": (-.050, -.165, -.050), "hand_l": (-.015, .170, -.020), "elbows": .8}
-HIT = {**P["land"], "hip": (-.03, .04, -.31), "lean": 32, "curl": 34, "head": (-4, -4, 0), "hand_l": (-.13, .12, .11)}
 AIR = ("leap", "drift", "drop", "fall", "fly", "glide", "float")               # these never hold still
 
 
 def keys(name):
     k = P[name]
-    if name == "land":
-        return {0: HIT, 9: HIT, 20: k, 96: k}, 96
     if name == "coil":                                                  # he goes on sinking into it: a hold that is alive
         return {0: k, 24: {**k, "hip": (-.045, 0, -.135), "curl": 40}, 48: {**k, "hip": (-.045, 0, -.135), "curl": 40}}, 48
     if name == "surge":                                                 # flung open, then planted, and shaking with it
