@@ -1,5 +1,17 @@
 # Lessons already paid for
 
+The dearest dozen are in `start.md`. This is the full record: do not read it through, open the part that fits the moment.
+
+| Now | Read |
+|---|---|
+| Choosing the idea | *About making*, *About the idea in the middle*, *About a look nobody has*, *Ask what a scene is for* |
+| Making a person | *About faces*, *Classy means fewer pieces*, *People without models*, *Repeats are seen at once* |
+| Making the world | *About worlds that never end*, *About the street*, *About big empty surfaces*, *Soft is not blurred*, *A mirror costs less* |
+| Fights | *About a rival*, *The last blow*, *Many enemies, one at a time*, *A boss must be seen* |
+| Story and staging | *A story moment is directed*, *The verb and the ending*, *A scene needs a near and a far*, *Words belong off the picture*, *Progress belongs in the world* |
+| Testing | *About judging*, *About testing with human hands*, *Test the picture the player gets*, *A test that skips*, *Bugs worth remembering* |
+| Slow, or before a merge | *About speed*, *Keep every finished version apart* |
+
 ## About making
 
 | What we did | What it cost | Do this instead |
@@ -229,6 +241,9 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
 - Not measured on a real phone or graphics card, and never heard by the one who wrote the music.
 - **Vesper against the highest bar, 24 December 2026, judged from its own pictures.** Holds up: the city, the comic look, one great verb. Falls short, worst first: (1) the opening was a nearly blank page and then a hero standing still under an instruction (rebuilt the same day, see below); (2) nothing grows, so the second evening plays like the first (built the same day, see below); (3) the player is alone, while four of the five best contest games are shared; (4) large plain roofs right under the camera; (5) distance markers cover the score labels.
+
+## What closing the old gaps taught
+
 - **An opening that shows everything** (`skyline/flight.js`). He is flying on the first frame, the player steers, and the loss of the power *is* the story: the street goes dark, and so does he. What it took:
   - Free flight would let a stranger crash or miss the view. A drawn path with room to steer around it feels free and always arrives.
   - A camera straight behind a climbing hero shows two boot soles and empty sky. Sit a little above, and lean towards the landmark.
@@ -258,7 +273,7 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 - **Let the player make something with the move they already have.** Painting needed no new screen and no brush tool: running paints, jumping changes the colour. Repeating every stroke round the middle makes a careless run look designed.
 - **Shapes that cross must merge.** Outlining every stroke gave scribbles. Keep the ink of one colour on a sheet under its paint, and crossing lines become one bold shape with one clean edge.
 - **Never wipe the old one until the new one exists.** Starting to repaint and walking off first erased the painting. The old one now stays until the new one has more than thirty steps in it.
-- **Label what you store.** After weeks of collecting, nobody could say which guides had helped. Each one now says proven, read or barely used, with the reason.
+- **Label what you store.** After a lot of collecting, nobody could say which guides had helped. Each one now says proven, read or barely used, with the reason.
 - **First find out how much luck there is in the measurement.** The same game, measured twice with six beginners, gave 44 hits and then 32. Any change would have looked like a success. Use about twenty games on each side, and count hits per minute in short games.
 - **Easing the attacks after two hits did nothing.** Longer warnings and fewer attacks for a while: 156 hits against 150 without, 24 games each. Taken out again.
 - **The first shot from out of sight goes wide.** The idea is from BioShock. Beginners were hit from out of sight 28 times instead of 45, twenty games each. All hits together stayed the same, 98 and 95. So it is probably fairer, and not easier.
@@ -361,8 +376,15 @@ The first wall paintings were a poem about the hero. The owner wanted "just aest
 ## Test the picture the player gets, at the speed they get it
 A jump in time during a test showed nine empty walls: the paint needs its five seconds. Check what a test skips before believing it.
 
-## No row of icons on top of a painting
-Nine small windows with shapes under them, in a corner, were meant to show the whole path. To the owner they looked "erratic and random". Progress should be something in the world: lit walls, his own colour, the sky. If it needs a legend, it does not belong. (How to show the nine is still open.)
+## Progress belongs in the world, not on top of it
+Nine small windows with shapes under them, in a corner, were meant to show the whole path. To the owner they looked "erratic and random". If it needs a legend, it does not belong. What replaced them (`painting/stars.js`): one star for each building freed, in an arch with the top stone missing. Nobody has to be told that something is still to come, and at the end it is him.
+- Leave a gap in the shape of the answer. Unfinished shapes ask to be finished.
+- Fill it from the outside in, so every new one points at the gap.
+- Give each step two quiet seconds of its own, looking up, and a note that climbs.
+- A thing in the sky needs a place to see it from. The first spot showed four of nine between two towers. Now the map is searched for open water with the whole arch clear, and no wire in front.
+
+## A test that skips ahead must arrive in the same state
+The first photographs of the ending had no stars, because the shortcut to the end jumped over the moments that light them. Set what a player would have by then, or make the ending set it itself.
 
 ## Classy means fewer pieces, better cut
 "More classy" was not answered with more detail. The old suit had a guard, pouches, a thigh strap, knee pads, stripes and laces. The new one has a coat, trousers, boots and one glove. The rule that worked: nothing on him that a tailor would not have a word for. Judge it from behind first, because that is what the player sees.

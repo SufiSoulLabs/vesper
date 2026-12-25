@@ -2,11 +2,13 @@
 
 Small browser games, each better than the last, and what was learned making them.
 
-**Making another one?** Start with [the game floor](.claude/skills/game-floor/SKILL.md): the process, the quality bar, the numbers, the free tools and the mistakes already paid for. The skills, tools and movement files it relies on are stored in [the library](library/README.md), so nothing has to be searched for again. Claude Code loads the playbook by itself. Just say what you want to make, for example: *"Use the game floor. I want a game about…"*
+**Starting something new, a game or not?** Read [this one page](.claude/skills/game-floor/references/start.md) first: what is ready to use, and the mistakes that cost the most.
+
+**A game?** Then [the game floor](.claude/skills/game-floor/SKILL.md): the process, the quality bar, the numbers, the free tools and the mistakes already paid for. The skills, tools and movement files it relies on are stored in [the library](library/README.md), so nothing has to be searched for again. Claude Code loads the playbook by itself. Just say what you want to make, for example: *"Use the game floor. I want a game about…"*
 
 | Folder | What it is |
 |---|---|
-| [`painting/`](painting/README.md) | **Vesper, the painting**, the newest game. The world is a painting, fights spread the comic. He begins as a man, cleanses nine buildings, faces nine packs of his own shadows and then Umbra, and has to let the darkness go. The last thing you see is a star |
+| [`painting/`](painting/README.md) | **Vesper, the painting**, the newest game. The world is a painting, fights spread the comic. He begins as a man, cleanses nine buildings, faces nine packs of his own shadows and then Umbra, and has to let the darkness go. Each building lights a star; the last one is him |
 | [`skyline/`](skyline/README.md) | **Vesper**, the original game. A 3D comic-book city: climb, glide, drink the light, choose who gets it back, in a city without an end |
 | [`city/`](city/README.md) | Vesper's first level, in 2D |
 | [`lakeside/`](lakeside/README.md) | A quiet 3D scene with a lantern-carrier |

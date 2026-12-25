@@ -1,5 +1,6 @@
 # For Claude
 
+- Starting anything new, a game or not? Read `.claude/skills/game-floor/references/start.md` first. The owner wants no search, solved problem or mistake paid for twice.
 - Making, restyling or judging a game here? Use the `game-floor` skill first. It holds what the owner already paid to learn.
 - Vesper is the floor: a new game starts from what is already solved here (`library/parts/`, `hero/`, `library/`), and the effort goes into what is new.
 - `skyline/` is the original game and stays as it is: `painting/` and `art/what-the-water-kept/` are built on top of it.

@@ -5,14 +5,18 @@ import { SUN } from './look.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), soft = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }, UP = V(0, 1, 0);
 export const CUT = { stage: .45, face: 3.5, kneel: 4.3, hand: 5.7, tear: 6.7, sky: 7.05, home: 9.75, land: 10.9, back: 12.7, leap: 14.3 };
 export const SKY = { gone: 5.4, blink: 6.2, title: 10.4, far: 880, tilt: .50 };   // after he has left the water: when he is too small to see, when the star lights, when his name comes, how far up he is by then and how steep we look
+// the arch of stars, from its left foot to its right one: how far to the side and how high. A little uneven, as if set by hand. The top one is his
+export const ARCH = [[-.470, .215], [-.418, .315], [-.318, .392], [-.212, .455], [-.108, .484], [0, SKY.tilt], [.122, .478], [.236, .440], [.352, .368], [.440, .262]], HIS = 5;
+export const across = (a, y) => { const s = V(SUN.x, 0, SUN.z).normalize(); return V(-s.z, 0, s.x).multiplyScalar(Math.sin(a)).addScaledVector(s, Math.cos(a)).multiplyScalar(Math.cos(y)).setY(Math.sin(y)); };
 const N = 9, M = 13;                                                     // the same threads as the cape he wears, so the flying one can become it
 // open water with nothing between him and the sun
 export function stage(near, H, ray, floor) {
-  const s = V(SUN.x, 0, SUN.z).normalize(), m = V(-s.z, 0, s.x), p = V(), d = V(); let best = null, top = -1e9;
+  const s = V(SUN.x, 0, SUN.z).normalize(), m = V(-s.z, 0, s.x), p = V(), d = V(), arch = ARCH.map(a => across(...a)); let best = null, top = -1e9;
   for (let x = -168; x <= 168; x += 8) for (let z = -168; z <= 168; z += 8) { p.set(near.x + x, H + 2, near.z + z); if (floor(p.x, H + 80, p.z) > H + .2) continue; let l = ray(p, s, 160); if (l < 45) continue;
     let tight = 0; for (const [a, b, r] of [[0, -1, 13], [1, 0, 11], [-1, 0, 11], [.7, .7, 16], [-.7, .7, 16], [.7, -.7, 11], [-.7, -.7, 11]]) { d.copy(m).multiplyScalar(a).addScaledVector(s, b).normalize(); tight += Math.max(0, r - ray(p, d, r)); }
     K.copy(p).addScaledVector(s, -9); for (const a of [-.42, -.28, .28, .42]) { d.copy(s).applyAxisAngle(UP, a); l += Math.min(90, ray(K, d, 90)) * .9; }
     for (const a of [-.16, .16]) { d.copy(s).applyAxisAngle(UP, a); l += ray(p, d, 160) * .6; } for (const a of [-.35, 0, .35]) { d.copy(s).negate().applyAxisAngle(UP, a); l += ray(p, d, 70) * .9; }   // and sky behind him when he turns to it
+    K.copy(p).addScaledVector(s, -6).addScaledVector(m, -2); for (const a of arch) l -= (420 - ray(K, a, 420)) * .36;   // and the whole arch over it at the end
     const v = l - tight * 14 - Math.hypot(x, z) * .2; if (v > top) { top = v; best = p.clone().setY(H); } }
   const o = best || near.clone(); return { o, s, m, him: o.clone().addScaledVector(m, -1.6), it: o.clone().addScaledVector(m, 1.6) };
 }

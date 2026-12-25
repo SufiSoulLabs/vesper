@@ -2,6 +2,7 @@
 // They come at him together but strike in turns, so a fight can always be read. The last pack is led by Umbra.
 // The gold is the only counter there is. Heat is how far the comic has spread through the painting: it starts at a blow and dies away.
 import { CUT, stage, path, wind } from './cape-scene.js';
+import { lookout } from './stars.js';
 import * as THREE from 'three';
 import { U, WET } from './look.js';
 import { Cape } from './cape.js';
@@ -46,7 +47,7 @@ export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
   const spot = (o, side = 0, near = S.near) => { let y = C.yaw + side, r = 0; me(a); for (const k of [0, -side * 2, .9, -.9, 1.6, -1.6, 3.1]) { const w = C.yaw + side + k, n = Math.min(near, fx.ray(a, d.set(-Math.sin(w), 0, -Math.cos(w)), near + 1.5) - 1.5); if (n > r + 1) { r = n; y = w; } if (r > near - 1) break; }   /* the clearest way out, nearest to where he looks */
     r = Math.max(2, r); o.set(P.p.x - Math.sin(y) * r, 0, P.p.z - Math.cos(y) * r); const f = floor(o.x, P.p.y + 3, o.z); o.y = P.mode !== 'air' && Math.abs(f - P.p.y) < 5 ? f : P.mode === 'air' ? Math.max(f, P.p.y - .5) : Math.max(f, P.p.y + 1); return o; };
 
-  const boats = J.boats = makeBoats(scene); J.reset = () => { boats.reset(); W.bare(); Object.assign(J, { end: '', endT: 0, give: 0, dark: 0, close: 0, freed: [], cape: false, scene: null, launch: null, over: false, verse: null, read: 0 }); U.uCape.value = 1; U.uLost.value = U.uFree.value = U.uPeople.value = U.uWave.value = 0; U.uDawn.value.z = -1; Sound.mood(''); Object.assign(J, { gold: 0, clean: 0, white: 0, taken: 0, beaten: 0, lost: 0, hurts: 0, n: 0, foe: null, heat: 0, spread: 0 }); wait = 0; next = false; for (const F of all) { F.on = false; F.state = ''; F.look.show(false); F.line.visible = false; F.mid.y = -999; } fading.length = 0; for (const g of W.groups) { g.lit = g.h; g.on = 0; W.set(g); } Sound.boss(false); };
+  const boats = J.boats = makeBoats(scene); J.reset = () => { boats.reset(); W.bare(); Object.assign(J, { end: '', endT: 0, give: 0, dark: 0, close: 0, freed: [], cape: false, scene: null, launch: null, over: false, verse: null, read: 0, stars: 0 }); U.uCape.value = 1; U.uLost.value = U.uFree.value = U.uPeople.value = U.uWave.value = 0; U.uDawn.value.z = -1; Sound.mood(''); Object.assign(J, { gold: 0, clean: 0, white: 0, taken: 0, beaten: 0, lost: 0, hurts: 0, n: 0, foe: null, heat: 0, spread: 0 }); wait = 0; next = false; for (const F of all) { F.on = false; F.state = ''; F.look.show(false); F.line.visible = false; F.mid.y = -999; } fading.length = 0; for (const g of W.groups) { g.lit = g.h; g.on = 0; W.set(g); } Sound.boss(false); };
   J.entrance = () => J.n === S.boss && J.foe && all[0].on && all[0].state === 'drop' ? all[0] : null;
   J.can = g => g.chaos && !g.on && g.lit > WET.H + 2; J.busy = () => J.verse || !J.end && J.read < Math.min(J.beaten, J.freed.length, 9) ? 'Wait. Look.' : J.foe || next ? J.taken >= S.lights ? 'He cannot hold any more.' : 'Not now. They are coming.' : J.taken >= S.lights ? 'He cannot hold any more.' : '';
   // how many of each rogue pack are down, for the row of windows
@@ -67,8 +68,9 @@ export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
     return best || { wall: 3, end: 1, eye: V(c.x, WET.H + 5, b.z1 + 20), r: 20, slide: V(1, 0, 0), at: V(c.x, WET.H + 4.4, b.z1), wide: 9.2 };
   }
   // after every fight, a few still seconds: the building he freed, somebody's paint arriving on its wall, and the boats going out. It says nothing about him. It is only beautiful
+  let outlook = null;                                                // one good place to look up from: open water, and the whole arch
   function verse() {
-    const g = J.freed[J.read++]; if (!g || !g.view) return; J.verse = { ...g.view, t: 0, end: 7.6, g }; fx.hush();
+    const g = J.freed[J.read++]; if (!g || !g.view) return; J.verse = { ...g.view, t: 0, turn: 7.4, star: 8.7, end: 12.2, g, sky: outlook ||= lookout(WET.H, fx.ray, floor, W.rails) || P.p.clone() }; fx.hush();
   }
   function rise() {
     next = false; J.n = J.beaten + 1; J.left = 0; const pack = S.packs[J.n - 1].map(([k, h], i) => [k, h + (red && !i && J.n < S.boss ? 1 : 0)]); if (J.n === S.boss) J.left = 4; total = pack.reduce((x, y) => x + y[1], 0) + J.left; pause = 1.2; let water = false;
@@ -135,7 +137,7 @@ export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
     boats.tick(dt, U.uTime.value);
     if (J.end && playing) ending(dt); const seen_ = J.end ? 1 : S.seen[J.taken] || 0, wave_ = J.end ? 1 : S.wave[J.taken] || 0; U.uPeople.value += (seen_ - U.uPeople.value) * ease(.7, dt); U.uWave.value += (wave_ - U.uWave.value) * ease(.7, dt); U.uLost.value = J.end === 'lost' ? 1 : (J.dark || 0) * .97;
     clock += dt; J.safe = (J.safe || 0) - dt; for (let i = fading.length - 1; i >= 0; i--) { const g = fading[i]; g.lit += dt * (g.h - WET.H) / S.light; if (g.lit > g.h + 2) { g.lit = -9; g.on = 0; fading.splice(i, 1); } W.set(g); }   // the lamps come on from the water upwards, as they were
-    if (!J.verse && J.read < Math.min(J.beaten, J.freed.length, 9) && playing && !J.foe && !J.scene && !J.end && !P.drain && !P.sink && J.spread < .16) verse(); if (J.verse) { const q = J.verse; q.t += dt; if (q.t > .45 && q.t - dt <= .45) { q.g.parts[0].mural[2] = U.uTime.value; W.ink(q.g); boats.launch(q.g, q.eye); } if (q.t > q.end) J.verse = null; }
+    if (!J.verse && J.read < Math.min(J.beaten, J.freed.length, 9) && playing && !J.foe && !J.scene && !J.end && !P.drain && !P.sink && J.spread < .16) verse(); if (J.verse) { const q = J.verse; q.t += dt; if (q.t > .45 && q.t - dt <= .45) { q.g.parts[0].mural[2] = U.uTime.value; W.ink(q.g); boats.launch(q.g, q.eye); } if (q.t > q.star && q.t - dt <= q.star) fx.star(Math.min(9, J.beaten)); if (q.t > q.end) J.verse = null; } J.stars = !J.end && J.read < Math.min(J.beaten, J.freed.length, 9) || J.verse && J.verse.t < J.verse.star ? J.stars : Math.min(9, J.beaten);   /* a new star waits until we are looking */
     if (next && playing && !J.verse && J.read >= Math.min(J.beaten, J.freed.length, 9) && (wait -= dt) <= 0 && !P.drain && !P.sink && P.fly <= 0 && (P.v.length() < 42 || wait < -4)) rise(); pause -= dt; if (J.foe && dt > 0) { for (const F of all) if (F.on) { move(F, dt); if (F.on) pose(F, dt); }
       const hot = all.find(q => q.on && (q.state === 'aim' || q.state === 'strike')); if (hot) J.F = hot; else if (!J.alive(J.F)) { let l = 1e9; for (const q of all) if (q.on && q.state !== 'home') { const n = q.mid.distanceTo(P.p); if (n < l) { l = n; J.F = q; } } } if (J.foe) J.foe = J.F; }   // the one to watch: whoever is about to strike, or else the nearest
     const F = J.F; if (J.foe && dt > 0) { if (P.mode === 'ground' && P.v.lengthSq() < 1 && !P.drain) P.lead.lerp(d.subVectors(F.p, P.p).setY(0).normalize(), ease(5, dt)).normalize(); }

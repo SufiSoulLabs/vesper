@@ -1,9 +1,11 @@
 ---
 name: game-floor
-description: The starting standard for any browser game - process, quality bar, proven numbers, tested parts (controls, camera, sound, test player), a free hero and music workshop, and mistakes already paid for, learned while making Vesper. Use it before planning, starting, restyling or judging a game, and when asked to make a game better.
+description: The starting point for the owner's next project of any kind (game, interactive picture, page, short film, character, music) and the full standard for a browser game - process, quality bar, proven numbers, tested parts (controls, camera, sound, test player), a free hero and music workshop, and mistakes already paid for, learned while making Vesper. Use it before planning or starting anything new, before restyling or judging a game, and when asked to make one better.
 ---
 
 # The game floor
+
+**Beginning something new, a game or not?** Read `references/start.md` first: one page with what is ready to use, the owner's eye, the first day and the mistakes that cost the most. This page is the full playbook for a game.
 
 **Where the files are.** Every path below, such as `library/parts/`, starts at `${CLAUDE_SKILL_DIR}/../../..`. That is the top of the Vesper repository, or of its installed copy when this came as a plugin. In an installed copy:
 
@@ -28,6 +30,7 @@ What it does not have, on purpose: an idea, a look, a hero or a world. Those are
 
 So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where a page here describes Vesper's choice, take the reason and not the choice. Read this page first, then the reference you need.
 
+- `references/start.md` the first hour of any project
 - `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
 - `references/comic-look.md` how the printed look works
 - `references/toolbox.md` where everything came from: what it was good for, what was skipped, what was refused, and the reading
@@ -66,6 +69,8 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | A look that changes with what happens: calm painting, comic when there is action | `chaos` in `painting/shades.js`, `heatNow` in `painting/look.js` |
 | A story scene that feels big | `painting/cape-scene.js`: one table of times, a search for the best place to film |
 | A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |
+| Progress with no counter on the screen | `painting/stars.js`: one star for each thing done, an arch with its keystone missing, and a finder for the spot where all of it can be seen |
+| The same hero in other clothes | `hero/evening.py`, then `painting/pack-hero.sh`. `painting/lite.mjs` makes the cheaper body without tearing the clothes |
 | Many figures from few drawings, with no twins side by side | the lattice rule in `lamplit`, `painting/look.js` |
 | Kinds of enemy in a climbing order, taking turns, and a boss with an entrance | `painting/shades.js`, `painting/beasts.js` |
 | Powers that arrive one at a time | `S.has` and `S.able` in `painting/shades.js` |
@@ -166,6 +171,8 @@ node soundlevels.mjs                              # every effect: loud enough, a
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 
+For `painting/`: `play.cjs` (its first lines explain it). For any page at all: `scripts/look.cjs`.
+
 - **Look at the pictures.** Most faults found in Vesper were in screenshots of tests that had passed.
 - **Look at them without colour as well:** `scripts/value.py OUT.png a.png b.png`. If you lose the hero in the grey or the tiny copy, the player will lose him in motion.
 - Play it with a clumsy bot too, and with every ending. After an ending, play again: reset bugs hide there.
@@ -174,7 +181,7 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 
 ## The bar
 
-- [ ] The first ten seconds are the most exciting thing the game can do, in the player's own hands. Not a title, a page to read or a hero standing still. Then take it away and let them win it back. `skyline/flight.js` is the example.
+- [ ] The first ten seconds are the most exciting thing the game can do, in the player's own hands. Then take it away and let them win it back: `skyline/flight.js`. A quieter game may open with a story film instead (`painting/why.js`), if the first page is as loud as its best moment, the film is under half a minute, and any key or tap skips it.
 - [ ] A stranger can start, understand, finish and replay it without help.
 - [ ] The hero reads from their shadow, and their face says who they are.
 - [ ] The hero is easy to find in a grey, thumbnail-sized picture, in every kind of place and at full speed.
