@@ -17,6 +17,12 @@ FACE = {**BOTH("eye-scale-incr", .95), **BOTH("eye-height1-incr", .30), **BOTH("
         "cheek/l-cheek-bones-incr": .55, "cheek/r-cheek-bones-incr": .55, "cheek/l-cheek-inner-incr": .2, "cheek/r-cheek-inner-incr": .2,
         "nose/nose-scale-horiz-decr": .10, "nose/nose-scale-vert-decr": .10, "nose/nose-point-up": .15, "nose/nose-volume-decr": .1, "eyebrows/eyebrows-trans-up": .35, "eyebrows/eyebrows-angle-down": .15,
         "mouth/mouth-angles-up": .45, "mouth/mouth-lowerlip-volume-incr": .20, "mouth/mouth-laugh-lines-out": .4}   # a grown man's jaw and brow around open, friendly eyes
+# BUILD=heroic: the V a comic hero is drawn with. Shoulders and back wide, hips and waist narrow, arms that could throw the blow. Read by the eye before the pose is.
+SIDES = lambda name, v: {f"{name.split('/')[0]}/{s}-{name.split('/')[1]}": v for s in "lr"}  # noqa: E731
+HEROIC = {"torso/torso-vshape-incr": .75, "torso/torso-muscle-dorsi-incr": .55, "torso/measure-shoulder-dist-incr": .55, "torso/torso-muscle-pectoral-incr": .15, "breast/nipple-size-decr": 1, "breast/nipple-point-decr": 1,
+          "hip/hip-scale-horiz-decr": .55, "buttocks/buttocks-volume-decr": .45, "neck/measure-neck-circ-incr": .30, "stomach/stomach-tone-incr": .5,
+          **SIDES("arms/upperarm-shoulder-muscle-incr", .55), **SIDES("arms/upperarm-muscle-incr", .45), **SIDES("arms/lowerarm-muscle-incr", .35), **SIDES("legs/upperleg-fat-decr", .4)}
+if __import__("os").environ.get("BUILD") == "heroic": MACRO, FACE = MACRO, {**FACE, **HEROIC}
 UNITS = {"blink": ["eyeBlinkLeft", "eyeBlinkRight"], "effort": ["browDownLeft", "browDownRight", "eyeSquintLeft", "eyeSquintRight", "noseSneerLeft", "noseSneerRight", "mouthStretchLeft", "mouthStretchRight", "mouthPressLeft", "mouthPressRight"],
          "smile": ["mouthSmileLeft", "mouthSmileRight", "cheekSquintLeft", "cheekSquintRight", "browInnerUp"], "awe": ["eyeWideLeft", "eyeWideRight", "browInnerUp", "jawOpen"]}
 

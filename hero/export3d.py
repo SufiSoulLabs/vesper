@@ -259,6 +259,10 @@ if FIGHTS:
                         o = f"{'LR'['RL'.index(s)] if flip else s}_{b}"
                         rel = (A["Hip"].transposed() @ A[o]).to_quaternion().slerp((B_["Hip"].transposed() @ B_[o]).to_quaternion(), w).to_matrix()
                         got[f"{s}_{b}"] = got["Hip"] @ (MIRROR @ rel @ MIRROR if flip else rel)
+            if "arms" in how:                                         # elbows out from the body, about the line his chest faces along
+                for side, o in (("L", 1), ("R", -1)):
+                    wide = Matrix.Rotation(math.radians(how["arms"] * o), 3, got["Spine2"] @ Vector((1, 0, 0)))
+                    for b in ("Upperarm", "Forearm", "Hand"): got[f"{side}_{b}"] = wide @ got[f"{side}_{b}"]
             if "lean" in how:                                         # tipped into it, all of him: most at the hit
                 tip = Matrix.Rotation(math.radians(how["lean"] * min(1, .45 + .55 * f / 3)), 3, "Y")
                 got = {b: tip @ v for b, v in got.items()}

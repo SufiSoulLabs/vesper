@@ -10,7 +10,7 @@ P = {
     # up: one knee, one fist, the rest of him a long line behind
     "leap": dict(hip=(0, 0, .03), lean=4, curl=-14, hips=(-5, -14), chest=(4, 20), head=(-18, -6, 0), foot_r=F(.11, -.04, .26, -46), foot_l=F(-.17, .03, .03, -70), hand_r=(-.070, -.050, -.140), hand_l=(.060, .015, .160), elbows=.3, grip_l=1, grip_r=.8, roll_l=20, roll_r=40),
     # at the top, and coming down slowly: one leg long, one folded behind it, the arms finding their balance low
-    "drift": dict(hip=(0, 0, .03), lean=8, curl=-9, hips=(-3, -8), chest=(3, 14), head=(-8, -6, 0), foot_r=F(.07, -.035, .13, -48), foot_l=F(-.20, .030, .13, -66), hand_r=(-.055, -.085, -.130), hand_l=(.075, .070, -.110), elbows=.5, grip_l=.35, grip_r=.45, roll_l=30, roll_r=30),
+    "drift": dict(hip=(0, 0, .04), lean=14, curl=-16, hips=(-6, -16), chest=(8, 26), head=(-14, -12, 0), foot_r=F(.05, -.030, .30, -58), foot_l=F(-.24, .035, .10, -74), hand_r=(-.090, -.110, -.085), hand_l=(.095, .095, -.050), elbows=.4, grip_l=.3, grip_r=.9, roll_l=20, roll_r=20),
     # fast: head first, arms swept back
     "fall": dict(hip=(0, 0, .03), lean=38, curl=-10, hips=(0, 5), chest=(0, 8), head=(-34, 0, 0), foot_r=F(-.18, -.03, .10, -60), foot_l=F(-.27, .035, .23, -68), hand_r=(-.140, -.055, -.055), hand_l=(-.125, .075, -.030), elbows=.25, grip_l=.9, grip_r=.9, roll_l=20, roll_r=20),
     # coming down for it: chest open, one knee up, one arm high behind him and one low before him
@@ -25,7 +25,7 @@ P = {
     "fly": dict(hip=(0, 0, .04), lean=76, curl=-14, hips=(0, 0), chest=(0, 14), head=(-52, -6, 0), foot_r=F(-.52, -.025, .50, -80), foot_l=F(-.42, .035, .36, -74), hand_r=(.205, .02, .045), hand_l=(-.165, .030, -.045), elbows=.3, grip_l=.9, grip_r=1, roll_l=10, roll_r=10),
     "glide": dict(hip=(0, 0, .04), lean=60, curl=-12, hips=(0, 4), chest=(0, 0), head=(-46, 0, 0), foot_r=F(-.45, -.025, .33, -70), foot_l=F(-.39, .035, .42, -64), hand_r=(-.065, -.155, .010), hand_l=(-.055, .160, .025), elbows=.3, grip_l=.25, grip_r=.25, roll_l=0, roll_r=0),
     # coming down on what he carries: upright, one leg behind the other, palms a little open
-    "float": dict(hip=(0, 0, .04), lean=-3, curl=-9, hips=(-4, 6), chest=(3, 2), head=(8, -4, 2), foot_r=F(.03, -.022, .02, -66), foot_l=F(-.08, .020, .11, -70), hand_r=(.030, -.060, -.155), hand_l=(-.010, .080, -.145), elbows=.45, grip_l=.3, grip_r=.24, roll_l=80, roll_r=95),
+    "float": dict(hip=(0, 0, .04), lean=-10, curl=-20, hips=(-6, 10), chest=(6, -8), head=(-12, -6, 4), foot_r=F(.09, -.020, .20, -62), foot_l=F(-.07, .022, .01, -78), hand_r=(.060, -.125, -.075), hand_l=(-.020, .135, -.085), elbows=.35, grip_l=.2, grip_r=.16, roll_l=95, roll_r=105),
     # it goes out of him: chest up, palms up, one hand higher than the other. Not a scarecrow: the arms are low and give way at the elbow
     "open": dict(hip=(-.004, -.016, -.002), lean=-8, curl=-15, hips=(-6, 6), chest=(4, -4), head=(-26, 6, 3), foot_r=F(-.02, -.034, .06, 0), foot_l=F(.055, .046, .06, 0), hand_r=(.050, -.120, -.095), hand_l=(.035, .135, -.045), elbows=.35, grip_l=.2, grip_r=.2, roll_l=125, roll_r=125),
     # the cleansing: all of it held between two hands, and then let out of them
@@ -48,15 +48,15 @@ P.update({
     # on one knee, a forearm lying on the other
     "vow": dict(hang=0, hip=(-.03, 0, -.235), lean=10, curl=14, hips=(0, 4), chest=(0, 10), head=(28, 0, 0), foot_l=F(.15, .060, .06, 0), foot_r=F(-.27, -.05, .07, -62), hand_l=(.160, .010, -.105), hand_r=(.012, -.034, -.225), elbows=.4, knees=.6, knee_r=-.5, grip_l=.5, grip_r=.8, roll_l=20, roll_r=50),
     # the flip, and not a frog: knees to the chest, arms round the shins, one a little lower
-    "air": dict(hip=(0, 0, .05), lean=34, curl=48, hips=(0, 6), chest=(0, -6), head=(26, 0, 0), foot_r=F(.02, -.035, .37, -40), foot_l=F(-.03, .035, .33, -46), hand_r=(.100, .000, -.125), hand_l=(.088, .000, -.135), elbows=.8, knees=.3, grip_l=.6, grip_r=.6, roll_l=30, roll_r=30),
+    "air": dict(hip=(0, 0, .05), lean=34, curl=48, hips=(0, 6), chest=(0, -6), head=(26, 0, 0), foot_r=F(.02, -.035, .37, -40), foot_l=F(-.03, .035, .33, -46), hand_r=(.085, -.050, -.135), hand_l=(.078, .050, -.142), elbows=1, knees=.45, grip_l=.85, grip_r=.85, roll_l=30, roll_r=30),
     # riding a cable: low, side on, one arm out before him and one trailing high
-    "grind": dict(hip=(-.02, 0, -.12), lean=12, curl=10, hips=(0, -34), chest=(3, -44), head=(-6, 34, 0), foot_r=F(-.13, -.02, .06, 0), foot_l=F(.13, .02, .06, 0), hand_l=(.120, .060, -.055), hand_r=(-.125, -.060, .035), elbows=.5, grip_l=.3, grip_r=.45, roll_l=10, roll_r=0),
+    "grind": dict(hip=(-.02, 0, -.12), lean=12, curl=10, hips=(0, -34), chest=(3, -44), head=(-6, 34, 0), foot_r=F(-.13, -.02, .06, 0), foot_l=F(.13, .02, .06, 0), hand_l=(.120, .060, -.055), hand_r=(-.140, -.070, -.060), elbows=.5, grip_l=.3, grip_r=.9, roll_l=10, roll_r=0),
     # drawing it out of a wall: one hand on it, the whole body leaning away from what comes
     "drain": dict(hip=(-.045, 0, -.045), lean=6, curl=-10, hips=(-6, 12), chest=(4, 30), head=(6, -26, 0), foot_r=F(.085, -.050, .06, 0), foot_l=F(-.135, .060, .06, 0), hand_r=(.160, .010, .045), hand_l=(-.070, .060, -.135), elbows=.35, grip_l=1, grip_r=.12, roll_l=30, roll_r=10),
     # spent: it hangs him from the shoulders, and one arm holds the other
     "slump": dict(hip=(-.012, -.018, -.028), lean=8, curl=26, hips=(-7, -6), chest=(-4, 6), head=(34, 8, 5), foot_r=F(-.03, -.040, .06, 0), foot_l=F(.050, .055, .06, 0), hand_r=(.030, -.012, -.170), hand_l=(.085, -.050, -.100), elbows=.4, grip_l=.55, grip_r=.3, roll_l=30, roll_r=55),
 })
-P["ascend"] = dict(hip=(0, 0, .04), lean=-4, curl=-15, hips=(-3, -6), chest=(3, 10), head=(4, -4, 0), foot_r=F(.03, -.020, .03, -66), foot_l=F(-.06, .022, .11, -72), hand_r=(-.028, -.052, -.162), hand_l=(-.046, .050, -.160), elbows=.4, roll_l=40, roll_r=40, **FIST)   # he stands on nothing. Chest out, fists low
+P["ascend"] = dict(hip=(0, 0, .04), lean=-7, curl=-20, hips=(-6, -14), chest=(7, 20), head=(6, -10, 0), foot_r=F(.10, -.024, .21, -64), foot_l=F(-.06, .022, .01, -78), hand_r=(-.050, -.095, -.135), hand_l=(-.030, .100, -.130), elbows=.7, shoulder_l=(-4, 6), shoulder_r=(-4, 6), roll_l=20, roll_r=20, **FIST)   # he stands on nothing: one knee up, chest out, fists low and away from him
 GONE = ("land", "touch", "run", "jump", "slide")                                                  # not wanted here, so not carried in hero.js
 FLUNG = {**P["surge"], "hip": (-.02, 0, -.040), "lean": -10, "curl": -20, "chest": (3, 14), "head": (-30, 0, 4), "hand_r": (-.050, -.165, -.050), "hand_l": (-.015, .170, -.020), "elbows": .8}
 
@@ -66,6 +66,7 @@ FLUNG = {**P["surge"], "hip": (-.02, 0, -.040), "lean": -10, "curl": -20, "chest
 RECORDED = {n: dict(grip=1, rise=.4) for n in ("cross", "hook", "upper", "kick", "heel", "scythe")}
 RECORDED["cross"].update(lean=24, legs=("kick", 0, 1, 1))              # fists come from boxers, who stand. Their legs come from a jump, and the whole of him is tipped into it
 RECORDED["hook"].update(lean=16, legs=("kick", 0, 1, 0))
+RECORDED["heel"].update(arms=22)                                          # he is broader than the one who was recorded: elbows a little out, or they go through him
 RECORDED["upper"].update(lean=-10, legs=("kick", 1, 0, 0))
 STRIKE_AT = 3
 STRIKES = {

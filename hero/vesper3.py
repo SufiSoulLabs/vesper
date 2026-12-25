@@ -154,11 +154,26 @@ def warp(p, J):
     return p
 
 
-def plain_chest(V, F):
-    """Clothes hide a body: the front of the chest becomes one plain curved surface."""
-    N = normals(V, F); on = (V[:, 0] > .012) & (N[:, 0] > .15) & (V[:, 2] > .775) & (V[:, 2] < .985) & (np.abs(V[:, 1]) < .125); y, z = V[:, 1] / .12, (V[:, 2] - .88) / .1
-    B = np.stack([np.ones_like(y), z, z * z, y * y, y * y * z, y ** 4], 1); k = np.linalg.lstsq(B[on], V[on, 0], rcond=None)[0]; edge = np.minimum(np.minimum((V[:, 2] - .775) / .03, (.985 - V[:, 2]) / .03), np.minimum((.125 - np.abs(V[:, 1])) / .03, (N[:, 0] - .15) / .25))
-    t = np.where(on, ease(edge), 0.); V = V.copy(); V[:, 0] += (B @ k - V[:, 0]) * t; return relax(V, F, 14, .5 * np.maximum(t, np.where(on, .5, 0)))
+SMOOTH = int(__import__('os').environ.get('SMOOTH', 14))             # above 14 the front of the chest is ironed: for a tailored coat on the heroic body
+
+
+def iron(V, F, low=.775, high=.985, wide=.150, size=.022):
+    """Smooths the front of the chest by distance, not from point to point: the mesh is far denser at the nipples, so relax() leaves them standing as two little points."""
+    N = normals(V, F); f = np.where((V[:, 0] > .02) & (V[:, 2] > low - .03) & (V[:, 2] < high + .03) & (np.abs(V[:, 1]) < wide + .02) & (N[:, 0] > -.1))[0]; P = V[f, 1:]
+    A = np.zeros(len(V)); a = np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1); [np.add.at(A, F[:, k], a) for k in range(3)]
+    D = ((P[:, None] - P[None]) ** 2).sum(2); G = np.exp(-D / (2 * size ** 2)) * A[f][None]; G /= G.sum(1, keepdims=True)
+    q = np.stack([G @ V[f, 0], G @ P[:, 0], G @ P[:, 1]], 1); slope = np.stack([(G * (P[None, :, k] - q[:, None, k + 1])).dot(V[f, 0]) / ((G * (P[None, :, k] - q[:, None, k + 1]) ** 2).sum(1) + 1e-9) for k in (0, 1)], 1)
+    x = q[:, 0] + (slope * (P - q[:, 1:])).sum(1)                     # the plane that fits what is around it
+    t = ease(np.minimum(np.minimum((P[:, 1] - low) / .03, (high - P[:, 1]) / .03), np.minimum((wide - np.abs(P[:, 0])) / .03, (N[f, 0] + .1) / .4)))
+    V = V.copy(); V[f, 0] += (x - V[f, 0]) * t; return V
+
+
+def plain_chest(V, F, wide=1.):
+    """Clothes hide a body: the front of the chest becomes one plain curved surface. wide: how much wider than the first Vesper he is."""
+    N = normals(V, F)
+    on = (V[:, 0] > .012) & (N[:, 0] > .15) & (V[:, 2] > .775) & (V[:, 2] < .985) & (np.abs(V[:, 1]) < .125 * wide); y, z = V[:, 1] / (.12 * wide), (V[:, 2] - .88) / .1
+    B = np.stack([np.ones_like(y), z, z * z, y * y, y * y * z, y ** 4], 1); k = np.linalg.lstsq(B[on], V[on, 0], rcond=None)[0]; edge = np.minimum(np.minimum((V[:, 2] - .775) / .03, (.985 - V[:, 2]) / .03), np.minimum((.125 * wide - np.abs(V[:, 1])) / .03, (N[:, 0] - .15) / .25))
+    t = np.where(on, ease(edge), 0.); V = V.copy(); V[:, 0] += (B @ k - V[:, 0]) * t; return iron(relax(V, F, 6, .5 * t), F) if SMOOTH > 14 else relax(V, F, 14, .5 * np.maximum(t, np.where(on, .5, 0)))
 
 
 FINGERS = None                                                       # a dict here gives him finger joints: human() fills it, export3d.py uses it
@@ -188,7 +203,7 @@ def human(path):
                         for j in (1, 2, 3):
                             o = J[f"{s}-finger-{f}-{j}"]; R, T = base[src.index(f"{name}_0{j}_{s}")]; o = R @ o + T; fingers[f"{s}{name}{j}"] = warp((o + (o - hand) * grow)[None], J)[0]
                     fingers[f"{s}on"] = {f"{name}{j}": W[:, src.index(f"{name}_0{j}_{s}")] for name in ("thumb", "index", "middle", "ring", "pinky") for j in (1, 2, 3)}; fingers[f"{s}all"] = big[:, 0]
-            V = plain_chest(V, d['body_f'])
+            V = plain_chest(V, d['body_f'], 1 if SMOOTH == 14 else 1.25)
         w = W @ M; w /= w.sum(1, keepdims=True) + 1e-9; Q = warp(V, J)
         if k == "body" and fingers is not None: fingers["at"] = Q
         shapes = np.concatenate([warp(V + d[f"{k}_{s}"], J) - Q for s in ("blink", "effort", "smile", "awe")], 1); parts[k] = Piece.make(Q, d[k + "_f"], w, SKIN, None, shapes)
