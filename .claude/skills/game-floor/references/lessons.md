@@ -422,10 +422,11 @@ Letting go was a bar filling up while people cheered. What made it a release, in
 4. **One quiet line after.** "There you are."
 - Promise it early. A few lanterns go up with every home, so hundreds at the end are an answer, not a surprise from nowhere.
 - Things that fly past must shrink near the camera. The first lantern filled the whole screen at the best moment.
+- Look at the big moment on a phone too. The buttons lay across it, and he stood half outside the picture. Now only one is left, and it says "Let go".
 - Something has to be behind the person. Our spot favoured the wall with the painting, which had no windows, so nobody was there.
 
 ## Rare is what makes a thing dangerous
-Every hut had the red energy: 234 of 284 buildings. Now only towers do, about 60, and only a few are in view. The same red means more, and there is somewhere calm to look.
+Every hut had the red energy: 234 of 284 buildings. Now only towers do, 55 of them, and only a few are in view. The same red means more, and there is somewhere calm to look.
 
 ## Go back to the shelf
 The handbook had been read for the first Vesper and hardly since, and the game had become something else. Going through it again with the new game in mind was quick. What it gave, December 2026:
