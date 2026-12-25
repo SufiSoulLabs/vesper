@@ -46,3 +46,13 @@ Coloured copies left standing after a dash end up behind a chase camera, where n
 - **A crowd fight stays fair when few may attack.** God of War gives out a limited number of turns, and only to enemies the player can see. Vesper already does both (`F.atOnce`, `seen`). Not done yet: knocking a beaten enemy towards the middle of the picture, and an arrow for a threat behind you.
 - **Easing the attacks after two hits did nothing.** Longer warnings and fewer attacks for a while: 156 hits against 150 without, 24 games each. Taken out again.
 - **The first shot from out of sight goes wide.** The idea is from BioShock. Beginners were hit from out of sight 28 times instead of 45, twenty games each. All hits together stayed the same, 98 and 95. So it is probably fairer, and not easier.
+
+## An enemy must never hang
+"The enemies I meant. They hang." Five causes, all found by following every enemy picture by picture (`painting/shades-check.cjs`):
+- **Poses 14 times a second on a body that glides 60 times a second.** In nearly half of all pictures the body moved and the arms and legs did not. Drawing on twos needs the body to step too. Now enemies are posed in every picture; it cost nothing we could measure.
+- **The freeze of a blow was slowed down by the slow motion.** .045 s became a sixth of a second, and the pose after it hung as well. Count a freeze in real time.
+- **A pose that ends before the next blow comes.** Whoever waits for a blow staggers.
+- **Two poses taking turns at a limit** (flying, floating, flying). While he only follows, keep a pose at least a quarter of a second.
+- **Pushed out of a wall in one picture.** Let the drawn body slide there, and limit how fast it can turn.
+
+Ask which shadows are meant when somebody says "the shadows": on the ground, or the enemies. We measured the wrong ones first.

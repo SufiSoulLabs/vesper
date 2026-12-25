@@ -3,7 +3,7 @@
 // part (0 to 1) is how far this picture is between two steps: draw moving things at old + (new - old) * part, or they stutter.
 import { makeSharp } from './sharp.js';
 export function makeLoop({ gl, step, draw, size = () => {}, seconds = 1 / 60, most = Math.min(devicePixelRatio || 1, 2) }) {
-  const touch = matchMedia('(pointer: coarse)').matches, sharp = makeSharp(touch ? Math.min(1.5, most) : most, touch ? { start: 1, cool: true } : {}); let past = 0, left = 0, stop = 0, speed = 1, frames = 0, time = 0;
+  const touch = matchMedia('(pointer: coarse)').matches, sharp = makeSharp(touch ? Math.min(1.5, most) : most, touch ? { start: 1.25, cool: true } : {}); let past = 0, left = 0, stop = 0, speed = 1, frames = 0, time = 0;
   const fit = () => { gl.setPixelRatio(sharp.now); gl.setSize(innerWidth, innerHeight); size(innerWidth, innerHeight, sharp.now); };
   function frame(now) {
     requestAnimationFrame(frame); if (!sharp.due(now)) return; const gap = Math.max(0, (now - past) / 1000), dt = Math.min(gap, .1); past = now; frames++;   // after a pause, carry on. Do not catch up

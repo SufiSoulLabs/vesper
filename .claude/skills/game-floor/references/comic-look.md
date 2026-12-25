@@ -10,7 +10,7 @@ How Vesper's printed look works, and how to push it further. These are general t
 | Soft shadows | Hard shapes filled with dots or hatching | `look.js` |
 | A soft glow | A flat bright disc whose dots shrink outward | sun, lamp |
 | A fading rim light | A hard band in one hot colour | Vesper's pink edge |
-| Smooth motion | Poses held for two frames, camera left smooth | `T.twos` |
+| Smooth motion | Poses held for two frames, camera left smooth. Only for the hero while he runs: enemies done this way looked as if they hang (`lessons/fights.md`) | `T.twos` |
 | Straight, aligned edges | Lines that overshoot, tilt and miss the fill a little | ink pass |
 | Realistic sparks | Jagged shapes, redrawn, with a dark edge and a pale core | `bolt.js` |
 
