@@ -36,8 +36,8 @@ export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
   const spot = (o, side = 0) => { let y = C.yaw + side, r = 0; me(a); for (const k of [0, -side * 2, .9, -.9, 1.6, -1.6, 3.1]) { const w = C.yaw + side + k, n = Math.min(S.near, fx.ray(a, d.set(-Math.sin(w), 0, -Math.cos(w)), S.near + 1.5) - 1.5); if (n > r + 1) { r = n; y = w; } if (r > S.near - 1) break; }   /* the clearest way out, nearest to where he looks */
     r = Math.max(2, r); o.set(P.p.x - Math.sin(y) * r, 0, P.p.z - Math.cos(y) * r); const f = floor(o.x, P.p.y + 3, o.z); o.y = P.mode !== 'air' && Math.abs(f - P.p.y) < 5 ? f : P.mode === 'air' ? Math.max(f, P.p.y - .5) : Math.max(f, P.p.y + 1); return o; };
 
-  J.reset = () => { Object.assign(J, { gold: 0, clean: 0, taken: 0, beaten: 0, lost: 0, hurts: 0, n: 0, foe: null, heat: 0, spread: 0 }); wait = 0; next = false; F.state = ''; look.show(false); line.visible = false; fading.length = 0; for (const g of W.groups) { g.lit = g.h; g.on = 0; W.set(g); } Sound.boss(false); };
-  J.can = g => g.h > WET.H + 4 && g.lit > WET.H + 2;
+  J.reset = () => { Object.assign(J, { gold: 0, clean: 0, white: 0, taken: 0, beaten: 0, lost: 0, hurts: 0, n: 0, foe: null, heat: 0, spread: 0 }); wait = 0; next = false; F.state = ''; look.show(false); line.visible = false; fading.length = 0; for (const g of W.groups) { g.lit = g.h; g.on = 0; W.set(g); } Sound.boss(false); };
+  J.can = g => g.chaos && g.lit > WET.H + 2;
   // one building, all of it: gold rises in him, and what he was before gets up
   J.take = g => { g.lit = WET.H; fading.push(g); if (J.lost > 0) J.lost = 0; if (J.foe || next || J.taken >= S.lights) return; J.taken++; next = true; wait = 3.4; if (J.taken === 1) fx.say('The water remembers who lived here.', 3); };
   function rise() {
@@ -83,7 +83,7 @@ export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
     warn.show(J.foe && playing && (F.state === 'aim' || F.state === 'strike') ? [{ key: F, p: F.mid, heat: F.state === 'strike' ? 1 : F.t }] : [], dt);
     // the comic runs out from the blow at once, and leaves slowly
     J.heat = Math.max(0, J.heat - dt * S.cool * (J.heat > 1 ? 2.2 : 1)); J.spread += (J.heat - J.spread) * ease(J.heat > J.spread ? 7 : 1.6, dt); if (J.foe && F.state !== 'aim') focus.lerp(F.mid, ease(1.5, dt)); d.subVectors(focus, cam.position); if (d.length() < 5) d.setLength(5); U.uHot.value.set(cam.position.x + d.x, cam.position.y + d.y, cam.position.z + d.z, J.spread > .02 ? J.spread : 0);
-    const want = Math.max(.001, J.taken * S.light + J.beaten * S.shade), own = Math.max(0, J.beaten * (S.light + S.shade) - J.lost * 3); J.clean = (J.clean || 0) + (own - (J.clean || 0)) * ease(1.6, dt); U.uClean.value = J.clean;   /* red rises when he takes it in, spreads down when he is hit, and turns to gold when he wins */ J.gold += (want - J.gold) * ease(1.3, dt); U.uGold.value = Math.max(.001, J.gold); Sound.heat(J.foe ? .85 : J.spread > .3 ? .7 : 0);
+    const want = Math.max(.001, J.taken * S.light + J.beaten * S.shade), own = Math.max(0, J.beaten * (S.light + S.shade) - J.lost * 3); J.clean = (J.clean || 0) + (own - (J.clean || 0)) * ease(1.6, dt); U.uClean.value = J.clean; { const n = J.beaten + (J.foe ? .85 * (1 - F.hp / S.hp(J.n)) : 0); J.white = Math.max(J.white || 0, Math.min(1, n / S.lights)); U.uWhite.value += (J.white - U.uWhite.value) * ease(1.2, dt); }   /* every blow he lands costs him colour: the white never goes back */   /* red rises when he takes it in, spreads down when he is hit, and turns to gold when he wins */ J.gold += (want - J.gold) * ease(1.3, dt); U.uGold.value = Math.max(.001, J.gold); Sound.heat(J.foe ? .85 : J.spread > .3 ? .7 : 0);
   };
   Object.assign(J, { F, look, S, warn }); return J;
 }
