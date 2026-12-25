@@ -4,30 +4,42 @@ Rules: one long line through the body, no two limbs doing the same, chest open, 
 F = lambda x, y, z, r=0: (x, y, z, r)  # noqa: E731
 P = {
     # up: one knee, one arm, the rest of him a long line behind
-    "leap": dict(hip=(0, 0, .03), lean=6, curl=-9, hips=(0, -8), chest=(0, -16), head=(-14, 6, 0), foot_r=F(.11, -.05, .25, -28), foot_l=F(-.15, .04, .02, -64), hand_l=(.075, .035, .150), hand_r=(-.085, -.075, -.120), elbows=.35),
+    "leap": dict(hip=(0, 0, .03), lean=2, curl=-14, hips=(-4, -12), chest=(3, 20), head=(-16, -6, 0), foot_r=F(.12, -.05, .29, -40), foot_l=F(-.17, .04, .03, -70), hand_r=(-.10, -.08, -.10), hand_l=(.07, .05, .155), elbows=.4),
     # at the top, and coming down slowly
     "drift": dict(hip=(0, 0, .03), lean=8, curl=-5, hips=(0, -6), chest=(0, 10), head=(-6, -4, 0), foot_r=F(.09, -.05, .19, -36), foot_l=F(-.17, .05, .08, -62), hand_r=(-.050, -.135, -.065), hand_l=(.070, .115, -.035), elbows=.5),
     # fast: head first, arms swept back
     "fall": dict(hip=(0, 0, .03), lean=34, curl=-8, hips=(0, 4), chest=(0, 6), head=(-30, 0, 0), foot_r=F(-.16, -.05, .10, -58), foot_l=F(-.26, .05, .24, -66), hand_r=(-.125, -.095, -.010), hand_l=(-.115, .110, .015), elbows=.3),
-    # one fist, one knee, eyes up
-    "land": dict(hip=(-.05, 0, -.265), lean=34, curl=12, hips=(0, 6), chest=(0, 16), head=(-32, -8, 0), foot_l=F(.13, .10, .06, 0), foot_r=F(-.20, -.08, .08, -52), hand_r=(.050, -.020, -.200), hand_l=(-.130, .105, .010), elbows=.25),
+    # low and wide: one leg swept out to the side, one hand down, the other arm thrown back and up, so that one line runs from foot to hand.
+    # Made to be seen from the FRONT. He looks up only after he has landed (HIT is the moment itself)
+    "land": dict(hip=(-.03, .04, -.29), lean=26, curl=30, hips=(4, 0), chest=(6, 20), head=(-34, -8, 0), foot_l=F(.04, .15, .08, -24), foot_r=F(-.06, -.40, .06, 0), hand_r=(.10, .085, -.17), hand_l=(-.12, .15, .08), shoulder_l=(-14, 14), shoulder_r=(8, -8), elbows=1, knees=3, knee_r=.2),
+    # coming down for it: chest open, one knee up, arms wide and uneven
+    "drop": dict(hip=(0, 0, .03), lean=18, curl=-14, hips=(0, -10), chest=(0, 18), head=(-10, -8, 0), foot_r=F(.05, -.05, .20, -52), foot_l=F(-.20, .045, .13, -70), hand_r=(.03, -.135, .06), hand_l=(-.13, .08, .06), elbows=.7),
+    # standing: weight on one leg, hips one way and shoulders the other
+    "rest": dict(hip=(0, -.020, -.008), lean=-3, curl=-6, hips=(-6, -14), chest=(5, 10), head=(-4, 12, -3), foot_r=F(-.02, -.040, .06, 0), foot_l=F(.08, .080, .06, 0), hand_r=(-.025, -.055, -.160), hand_l=(.035, .060, -.150), elbows=.55),
+    # Umbra owns the place he stands in
+    "loom": dict(hip=(0, .016, -.012), lean=-4, curl=-7, hips=(5, 10), chest=(-4, -12), head=(6, -8, 2), foot_l=F(-.04, .070, .06, 0), foot_r=F(.09, -.090, .06, 0), hand_r=(.02, -.085, -.140), hand_l=(-.03, .075, -.150), elbows=.75),
     "crouch": dict(hip=(-.03, 0, -.17), lean=22, curl=10, hips=(0, 4), chest=(0, 8), head=(-18, 0, 0), foot_r=F(.09, -.08, .06, 0), foot_l=F(-.12, .08, .08, -26), hand_r=(.040, -.085, -.130), hand_l=(-.090, .090, -.090), elbows=.55),
     # on a wall, like somebody who climbs: long arm, high knee
     "cling": dict(hip=(-.02, 0, .0), lean=2, curl=2, hips=(0, -4), chest=(0, -8), head=(-16, 10, 0), foot_r=F(.13, -.09, .27, -58), foot_l=F(.09, .06, .05, -66), hand_l=(.120, .035, .125), hand_r=(.135, -.075, -.010), elbows=.6),
-    "fly": dict(hip=(0, 0, .04), lean=74, curl=-8, hips=(0, 0), chest=(0, 6), head=(-54, 0, 0), foot_r=F(-.50, -.035, .52, -74), foot_l=F(-.42, .045, .42, -66), hand_r=(.200, .025, .035), hand_l=(-.165, .055, -.030), elbows=.2),
+    "fly": dict(hip=(0, 0, .04), lean=76, curl=-14, hips=(0, 0), chest=(0, 14), head=(-52, -6, 0), foot_r=F(-.52, -.03, .50, -80), foot_l=F(-.40, .045, .38, -74), hand_r=(.205, .03, .045), hand_l=(-.165, .040, -.035), elbows=.4),
     "glide": dict(hip=(0, 0, .04), lean=60, curl=-10, hips=(0, 0), chest=(0, 0), head=(-44, 0, 0), foot_r=F(-.44, -.035, .33, -68), foot_l=F(-.40, .045, .41, -62), hand_r=(-.055, -.165, .035), hand_l=(-.055, .165, .035), elbows=.35),
     # coming down on what he carries: upright, palms open
     "float": dict(hip=(0, 0, .04), lean=-3, curl=-7, hips=(0, 5), chest=(0, 4), head=(8, 0, 0), foot_r=F(.04, -.040, .04, -58), foot_l=F(-.07, .045, .13, -64), hand_r=(.045, -.095, -.130), hand_l=(.030, .105, -.125), elbows=.45),
     "open": dict(hip=(0, 0, .0), lean=-7, curl=-12, hips=(0, 4), chest=(0, 0), head=(-24, 0, 0), foot_r=F(.05, -.060, .06, 0), foot_l=F(-.06, .060, .06, 0), hand_r=(.025, -.155, .040), hand_l=(.025, .155, .040), elbows=.5),
     # the cleansing: all of it held between two hands, and then let out of them
-    "gather": dict(hip=(0, 0, -.01), lean=3, curl=8, hips=(0, 4), chest=(0, 0), head=(22, 0, 0), foot_r=F(.05, -.055, .06, 0), foot_l=F(-.06, .060, .06, 0), hand_r=(.120, .020, -.085), hand_l=(.120, -.020, -.075), elbows=.6),
-    "give": dict(hip=(.01, 0, .0), lean=-5, curl=-10, hips=(0, 4), chest=(0, 0), head=(-22, 0, 0), foot_r=F(.06, -.055, .06, 0), foot_l=F(-.07, .060, .07, -14), hand_r=(.115, -.060, .095), hand_l=(.115, .065, .110), elbows=.45),
+    "gather": dict(hip=(0, 0, -.012), lean=0, curl=12, hips=(-3, -8), chest=(2, 6), head=(24, 0, 0), foot_r=F(-.05, -.065, .06, 0), foot_l=F(.06, .07, .06, 0), hand_r=(.120, .040, -.070), hand_l=(.120, -.035, -.100), elbows=.55),
+    "give": dict(hip=(.01, 0, 0), lean=-8, curl=-14, hips=(3, 10), chest=(-3, -12), head=(-26, -8, 0), foot_l=F(-.06, .05, .08, -22), foot_r=F(.07, -.06, .06, 0), hand_l=(-.05, .11, -.10), hand_r=(.10, -.035, .145), elbows=.5),
 }
-AIR = ("leap", "drift", "fall", "fly", "glide", "float")               # these never hold still
+HIT = {**P["land"], "hip": (-.03, .04, -.31), "lean": 32, "curl": 34, "head": (-4, -4, 0), "hand_l": (-.13, .12, .11)}
+AIR = ("leap", "drift", "drop", "fall", "fly", "glide", "float")               # these never hold still
 
 
 def keys(name):
     k = P[name]
+    if name == "land":
+        return {0: HIT, 9: HIT, 20: k, 96: k}, 96
+    if name in ("rest", "loom"):                                        # breathing
+        return {0: k, 30: {**k, "curl": k["curl"] - 3, "shoulder_l": (0, 3), "shoulder_r": (0, 3), "head": (k["head"][0] + 2, *k["head"][1:])}, 72: k}, 72
     if name not in AIR:
         return {0: k, 24: {**k, "curl": k.get("curl", 0) + 2}, 48: k}, 48
     move = lambda v, *d: tuple(a + b for a, b in zip(v, d))  # noqa: E731

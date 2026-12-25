@@ -464,3 +464,16 @@ The owner asked for Umbra's face to be "more aesthetic. Handsome villain".
 - **How he deals with it needs cause and effect.** Taken in, carried, struck into the ground, gathered, let go, and the lamps light where it arrives. Each step causes the next, so nobody has to explain it.
 - **A big landing needs its own low camera.** From above it was a dot.
 - **Look at every pose on one sheet, front and side, on a plain ground,** before the owner finds the odd ones. What was wrong: flat on the ground, knees out like a frog in the air, both arms straight out, a twisted neck. What works: one long line, no two limbs doing the same, chest open, chin level. A game brings its own poses with `POSES_FILE`.
+
+## A hero landing that looked weird
+
+The owner said the superhero landing looked weird. It had the right parts (fist, knee, head up) and the wrong shape.
+
+- **Judge a pose by its outline, from the camera that will show it.** Render 3 or 4 versions from 4 angles, small, side by side, and pick. Changing numbers one at a time and looking at one angle cost four rounds; the sheet settled it in one.
+- **A hero landing is seen from the front, low.** From the side the raised arm hides behind the head and he looks like a runner at the start line.
+- **One long line.** Ours runs from the swept-out foot through the chest to the raised hand. One hand is down, the other is far from the body.
+- **Head down at the hit, then he looks up.** The look is the moment, not the hit.
+- **Never the same on both sides.** Standing: weight on one leg, hips turned one way and shoulders the other. Falling: one knee up, arms wide and uneven.
+- A head bent far back on a leaning body stretches the neck. Turn the chest up first, the head only a little.
+- `charkit.py` could only point knees up. It now takes `knee_l` and `knee_r` (under 0 points to the ground), so kneeling is possible.
+- There is no ready skill or repo for hero poses that we found (December 2026); free recorded landings were not under a clear free licence. The checks that helped are in `character-animation/references/principles.md`: outline, line of action, no twinning.

@@ -457,6 +457,7 @@ class Character:
         grip=.3,                  # fingers, when the model has them: 0 flat and open, .3 relaxed, 1 a fist
         hips=(0, 0), chest=(0, 0),                                  # degrees: left side up, turn left. They are independent
         under=0,                  # 1: foot x = 0 is below the hip joint, for gaits. 0: it is where the ankle stands, often a little behind
+        knee_l=.55, knee_r=.55,                                     # which way that knee points: up when over 0, down to the ground when under 0 (added here, for kneeling)
         knees=1,                  # 1: knees slightly apart, 0: parallel, negative: together
     )
 
@@ -672,7 +673,7 @@ class Character:
                 target = foot0 + (Vector((x, y, z)) - stand) * self.leg_scale
                 target.x += pose["under"] * (self.joint(n).x - foot0.x)
                 knee, ankle = self._ik(pos, target, (knee0 - self.joint(n)).length,
-                                       (foot0 - knee0).length, Vector((1, sign * .12 * pose["knees"], .55)))
+                                       (foot0 - knee0).length, Vector((1, sign * .12 * pose["knees"], pose[f"knee_{s.lower()}"])))
                 side = Vector((0, 1, 0))
                 r1 = basis(knee - pos, side) @ basis(knee0 - self.joint(n), side).transposed()
                 r2 = basis(ankle - knee, side) @ basis(foot0 - knee0, side).transposed()
