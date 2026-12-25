@@ -30,6 +30,12 @@ P = {
     "gather": dict(hip=(0, 0, -.012), lean=0, curl=12, hips=(-3, -8), chest=(2, 6), head=(24, 0, 0), foot_r=F(-.05, -.065, .06, 0), foot_l=F(.06, .07, .06, 0), hand_r=(.120, .040, -.070), hand_l=(.120, -.035, -.100), elbows=.55),
     "give": dict(hip=(.01, 0, 0), lean=-8, curl=-14, hips=(3, 10), chest=(-3, -12), head=(-26, -8, 0), foot_l=F(-.06, .05, .08, -22), foot_r=F(.07, -.06, .06, 0), hand_l=(-.05, .11, -.10), hand_r=(.10, -.035, .145), elbows=.5),
 }
+P.update({
+    # the surge: everything drawn in tight, then flung open, then held. Each outline is the opposite of the one before it
+    "coil": dict(hip=(-.035, 0, -.115), lean=30, curl=34, hips=(-2, -8), chest=(2, 10), head=(20, 0, 0), foot_r=F(-.08, -.13, .06, 0), foot_l=F(.10, .12, .06, 0), hand_r=(.120, .070, -.030), hand_l=(.135, -.060, -.075), elbows=.8),
+    "surge": dict(hip=(-.02, 0, -.085), lean=8, curl=-8, hips=(-4, -14), chest=(4, 16), head=(-20, 4, 0), foot_r=F(-.10, -.15, .06, 0), foot_l=F(.09, .14, .06, 0), hand_r=(.010, -.105, -.135), hand_l=(.085, .085, -.060), elbows=1, shoulder_l=(-4, 10), shoulder_r=(-8, 8)),
+})
+FLUNG = {**P["surge"], "hip": (-.02, 0, -.040), "lean": -10, "curl": -20, "chest": (3, 14), "head": (-30, 0, 4), "hand_r": (-.050, -.165, -.050), "hand_l": (-.015, .170, -.020), "elbows": .8}
 HIT = {**P["land"], "hip": (-.03, .04, -.31), "lean": 32, "curl": 34, "head": (-4, -4, 0), "hand_l": (-.13, .12, .11)}
 AIR = ("leap", "drift", "drop", "fall", "fly", "glide", "float")               # these never hold still
 
@@ -38,6 +44,11 @@ def keys(name):
     k = P[name]
     if name == "land":
         return {0: HIT, 9: HIT, 20: k, 96: k}, 96
+    if name == "coil":                                                  # he goes on sinking into it: a hold that is alive
+        return {0: k, 24: {**k, "hip": (-.045, 0, -.135), "curl": 40}, 48: {**k, "hip": (-.045, 0, -.135), "curl": 40}}, 48
+    if name == "surge":                                                 # flung open, then planted, and shaking with it
+        t = {**k, "hip": (-.02, 0, -.079), "chest": (4, 14), "hand_r": (.004, -.112, -.128), "hand_l": (.079, .092, -.053)}
+        return {0: FLUNG, 5: FLUNG, 12: k, **{f: (t if i % 2 == 0 else k) for i, f in enumerate(range(15, 72, 3))}, 72: k}, 72
     if name in ("rest", "loom"):                                        # breathing
         return {0: k, 30: {**k, "curl": k["curl"] - 3, "shoulder_l": (0, 3), "shoulder_r": (0, 3), "head": (k["head"][0] + 2, *k["head"][1:])}, 72: k}, 72
     if name not in AIR:

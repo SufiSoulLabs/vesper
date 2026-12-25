@@ -31,9 +31,9 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 |---|---|---|
 | Thrown into the sky after each building | "Looks beautiful but doesn't match the theme", and it spent the ending nine times | He rises once, at the end |
 | Falling back and sinking into the water | "Isn't visually delightful". It looked like defeat | Kneeling |
-| Kneeling, a palm on the water, gold cracks running out (`crack()` is still in `painting/look.js`) | Better, but it could "still be bettered" | The landing, and light that leaves as birds |
-| The landing on one fist and one knee, seen from the side | "Looks weird": a runner at the start line | Low and wide, seen from the front |
-| A violet flame round him | A new effect for a word that meant one we had | The comic world spreading from him. The flame: `0fb5705:painting/chaos.js` |
+| Kneeling, a palm on the water, gold cracks running out (`crack()` is still in `painting/look.js`) | Better, but it could "still be bettered" | The surge, and light that leaves as birds |
+| The superhero landing: first one fist and one knee from the side, then low and wide from the front | "Looks weird", twice. It was somebody else's famous pose, and it was about the ground, not about what he carries. (Umbra still arrives with it) | The surge: he closes round it, and it bursts open (`painting/surge.js`) |
+| A violet flame round him | A new effect for a word that meant one we had | The comic world spreading from him. The flame: `0fb5705:painting/chaos.js`. **It lives again,** in gold, for one second at a time: `painting/surge.js` |
 | The cape taken halfway through | It spent the best moment early | It comes at the end, and he leaves with it |
 | An opening flight for the painting | A misunderstanding: the owner meant the title page | The loud title page and a short film |
 
@@ -59,4 +59,5 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 1. **Most were beautiful and meant the wrong thing.** Ask what a gesture says before polishing it.
 2. **The replacement was often already in the game.** Look there before inventing.
 3. **Nearly every one was visible in the first picture.** Show one early.
-4. **An idea may need to die twice.** Icons became stars, and stars became windows. Each time it moved further into the world and off the screen.
+4. **A dead idea may only have been in the wrong place.** The flame was wrong as something he always wears and right as one second of power. Look here for parts.
+5. **An idea may need to die twice.** Icons became stars, and stars became windows. Each time it moved further into the world and off the screen.

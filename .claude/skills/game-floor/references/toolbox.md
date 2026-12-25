@@ -105,7 +105,7 @@ Ten GitHub searches and seven web searches, then seven projects downloaded and p
 
 We never read these properly, so this says nothing about their quality. Do not fetch them another way.
 
-`Xyloforge/claude-game-skills`, `michaelheina/threejs-cinematic-skill-for-agents` (both refused twice), `kirbycope/godot-3d-player-controller-v2`. The rest of the old list was allowed on 24 December 2026: see "Doors that opened".
+`Xyloforge/claude-game-skills`, `michaelheina/threejs-cinematic-skill-for-agents` (both refused three times). The rest of the old list was allowed on 24 December 2026: see "Doors that opened".
 
 ## Paid, not used
 
@@ -289,20 +289,26 @@ The largest hunt so far has its own page: [hunt.md](hunt.md). What it taught, wh
 Five searches on GitHub and four on the web. **No ready skill for hero poses was found.**
 
 - **Used:** `character-animation/references/principles.md`, already here: a readable outline, one line through the body, no twinning. [Three-Point Landing](https://tvtropes.org/pmwiki/pmwiki.php/Main/ThreePointLanding) on TV Tropes, seen only as a search summary: one hand down, feet wide, the other arm out and up.
-- **Seen by name, not opened** (the permission check refused, so do without or ask the owner): `motouchi6124-ship-it/pose-contact-skill` (MIT, poses that touch the ground naturally) and `2MeterScale/pixel-motion` (MIT, key poses and weight for pixel art). Try the first one if a pose seems to float.
+- **Opened later, with the owner's permission:** [pixel-motion](https://github.com/2MeterScale/pixel-motion) `1dabcfe`, MIT. Nine short skills for pixel art, and the best rules on posing we have met. What we use: every key states its line, one limb clear of the body, and how it differs from the pose before; no two sides alike; the drawing before a blow is held 100 ms or more, the blow 33 to 67, and the longest hold comes after; hips move first, the head last; four different hold lengths at least.
+- **Read later:** a teaching sheet on the [golden pose](https://wendywang.myblog.arts.ac.uk/files/2025/10/Week-1-Golden-Pose.pdf) (clear as an outline; an S or C through the body; beware of twins, both arms or legs doing the same; the last test is a pose that works from all sides) and AnimSchool on the [line of action](https://blog.animschool.edu/tag/line-of-action/) (find the force and its direction first, then the pose; energy is a change of shape; push past the reference).
+- **Still refused by the permission check:** `motouchi6124-ship-it/pose-contact-skill`.
 - **Recordings, not used:** [Rokoko's 15 free superhero moves](https://rokoko.com/resources/rokoko-mocap-15-free-superhero-animations), licence not clear; [RancidMilk's library](https://rancidmilk.itch.io/free-character-animations) from the CMU recordings, free to use and change but not to sell as animations; other landings cost money.
-- **Pages this machine could not open:** AnimSchool on line of action, Animation Mentor on poses, the University of Washington page on posing.
+- **Pages that turn machines away,** even when allowed: Animation Mentor, Adobe on dynamic poses. The University of Washington page on posing no longer gives the document.
+
+## Read at last, 25 December 2026
+
+These had been blocked, and the owner opened the way.
+
+- [Bowls of oatmeal](https://emshort.blog/2016/09/21/bowls-of-oatmeal-and-text-generation/), Emily Short. Ten thousand bowls can all be different and nobody cares. A generated thing matters only when it is tied to what the player does or did. So: not more variety, but variety that remembers.
+- [Three parts of action games: the enemy](https://game-wisdom.com/series/three-components-of-great-action-game-design-enemy), Josh Bycer. Four kinds: many weak, few with a trick, one strong, a boss. Never an enemy that can be beaten in only one way, or one that takes a power away from the player. Harder means new behaviour, not more health.
+- [Spider-Man 2 and fast travel](https://gamerant.com/marvels-spider-man-2-fast-travel-almost-cut-development/). They nearly cut it because players might skip the city. If people want to skip the way there, mend the way there.
+- [SynthCity](https://discourse.threejs.org/t/synthcity-an-infinite-procedural-cyberpunk-city/59887), an endless city in Three.js; the thread leads to its code. Only the thread was read.
+- [Recursive Game Creator](https://arxiv.org/abs/2610.08621), only the summary. A designer, a builder, a player and a reviewer take turns, and a new version is kept only when it is better than the last. "Program correctness does not ensure an enjoyable experience." That is our own way of working, measured.
+- [godot-3d-player-controller-v2](https://github.com/kirbycope/godot-3d-player-controller-v2) `1339336`: its own author has retired it for a newer one. For Godot only. It carries Mixamo recordings, which may not be passed on as files. Nothing taken.
 
 ## Looked for and never seen
 
-Found by searching, but the network of our machine did not let these pages open. Nothing here was learned from them. If one matters, ask the owner to allow that site first.
+Nothing here was learned from these. Do not try to get round the refusal.
 
-- How somebody builds photoreal worlds with Claude: `levelup.gitconnected.com/how-i-get-claude-to-build-photoreal-3d-worlds-in-the-browser-bfcea51b7b38`
-- What went wrong in a first game directed through AI: *The Hunting Experiment*, a devlog on `ccynzfgm.itch.io`
-- Why endless generated worlds feel the same: Emily Short, *Bowls of oatmeal*, `emshort.blog/2016/09/21/bowls-of-oatmeal-and-text-generation`
-- SynthCity, an endless city in Three.js: `discourse.threejs.org/t/synthcity-an-infinite-procedural-cyberpunk-city/59887`
-- Three parts of good enemy design: `game-wisdom.com/series/three-components-of-great-action-game-design-enemy`
-- Fast travel in Spider-Man 2: `gamerant.com/marvels-spider-man-2-fast-travel-almost-cut-development`
-- A paper: `arxiv.org/pdf/2610.08621`
-
-Also refused by the permission check: `hamppi/web-starter-kit`.
+- Pages that turn machines away: *How I get Claude to build photoreal 3D worlds in the browser* (`levelup.gitconnected.com`), and the devlog of *The Hunting Experiment*, a first game directed through AI (`ccynzfgm.itch.io`). A person can open both in a normal browser and paste what matters.
+- Refused by the permission check, twice or more: `hamppi/web-starter-kit`, `Xyloforge/claude-game-skills`, `michaelheina/threejs-cinematic-skill-for-agents`.

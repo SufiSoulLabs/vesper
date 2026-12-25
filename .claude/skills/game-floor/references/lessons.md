@@ -477,3 +477,16 @@ The owner said the superhero landing looked weird. It had the right parts (fist,
 - A head bent far back on a leaning body stretches the neck. Turn the chest up first, the head only a little.
 - `charkit.py` could only point knees up. It now takes `knee_l` and `knee_r` (under 0 points to the ground), so kneeling is possible.
 - We found no ready skill or repo for hero poses (December 2026). What was found is listed in `toolbox.md`, under *Hero poses*. The checks that helped are in `character-animation/references/principles.md`: outline, line of action, no twinning.
+
+## A second of power
+
+The landing was corrected twice and still "weird". The owner asked for something else: "a brief super Saiyan powerful look before returning to normal". `painting/surge.js`, and `coil` and `surge` in `painting/poses.py`.
+
+- **After two corrections of the same pose, change the idea, not the pose.**
+- **Power needs its opposite first.** Half a second closed tight, then flung open in one drawing, then planted and shaking. The longest hold comes after the snap, never before it.
+- **Brief is what makes it powerful,** and the quiet after it makes the birds more beautiful. It grows with every building he frees.
+- **Bright behind him, not on him.** The first version was all light, and his face and coat were gone. A flame with a dark, hollow middle makes him the clearest thing in the picture.
+- **Glow is written in alpha.** Anything blended over the picture with its own alpha also writes glow, and burns out. Use `blendSrcAlpha: ConstantAlphaFactor` with a small `blendAlpha`.
+- **Small round things get an ink outline and turn into eggs.** Let them skip the depth buffer (`depthWrite: false`), and shrink them near the camera.
+- **Borrow the feeling, not the picture.** Rising hair and an aura belong to a whole kind of story. The colours, the ink, the drops from the lake and the hero are ours.
+- Hair can stand up without new models: push the vertices that are hair away from the skull, more at the tips, in locks (`uSurge` in `heroMaterial`).
