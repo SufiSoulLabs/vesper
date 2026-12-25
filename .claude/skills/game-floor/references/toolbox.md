@@ -283,3 +283,13 @@ Tip: a web search limited to `media.gdcvault.com` finds studio slides directly.
 ## 155 more, 24 December 2026
 
 The largest hunt so far has its own page: [hunt.md](hunt.md). What it taught, what to open first for a different game, and every project opened, so nobody searches for them twice.
+
+## Hero poses, 25 December 2026
+
+Five searches on GitHub and four on the web. **No ready skill for hero poses was found.**
+
+- **Used:** `character-animation/references/principles.md`, already here: a readable outline, one line through the body, no twinning. [Three-Point Landing](https://tvtropes.org/pmwiki/pmwiki.php/Main/ThreePointLanding) on TV Tropes, seen only as a search summary: one hand down, feet wide, the other arm out and up.
+- **Seen by name, not opened** (the permission check refused, so do without or ask the owner): `motouchi6124-ship-it/pose-contact-skill` (MIT, poses that touch the ground naturally) and `2MeterScale/pixel-motion` (MIT, key poses and weight for pixel art). Try the first one if a pose seems to float.
+- **Recordings, not used:** [Rokoko's 15 free superhero moves](https://rokoko.com/resources/rokoko-mocap-15-free-superhero-animations), licence not clear; [RancidMilk's library](https://rancidmilk.itch.io/free-character-animations) from the CMU recordings, free to use and change but not to sell as animations; other landings cost money.
+- **Pages this machine could not open:** AnimSchool on line of action, Animation Mentor on poses, the University of Washington page on posing.
+

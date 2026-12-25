@@ -69,7 +69,10 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | A look that changes with what happens: calm painting, comic when there is action | `chaos` in `painting/shades.js`, `heatNow` in `painting/look.js` |
 | A story scene that feels big | `painting/cape-scene.js`: one table of times, a search for the best place to film |
 | A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |
-| Progress with no counter on the screen | `painting/stars.js`: one star for each thing done, an arch with its keystone missing, and a finder for the spot where all of it can be seen |
+| Progress with no counter on the screen | The world itself: lit windows count the homes (`lamplit` in `painting/look.js`), and the light moves from dusk through rain to the hour before dawn (`painting/hours.js`) |
+| Poses that read as a hero | `painting/poses.py` (our own, loaded with `POSES_FILE`), `painting/pose-sheet.cjs` to compare them from four angles, and *A hero landing that looked weird* in `references/lessons.md` |
+| A villain made from the hero | `DARK` in `painting/look.js`: the hero's material with its own numbers. `painting/umbra_face.py`: a handsome face, and a scar that spreads with every blow |
+| A flock, or light that travels home | `painting/swallows.js`: 150 birds in one drawing call, each with a window to reach |
 | The same hero in other clothes | `hero/evening.py`, then `painting/pack-hero.sh`. `painting/lite.mjs` makes the cheaper body without tearing the clothes |
 | Many figures from few drawings, with no twins side by side | the lattice rule in `lamplit`, `painting/look.js` |
 | Kinds of enemy in a climbing order, taking turns, and a boss with an entrance | `painting/shades.js`, `painting/beasts.js` |
@@ -171,7 +174,9 @@ node soundlevels.mjs                              # every effect: loud enough, a
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 
-For `painting/`: `play.cjs` (its first lines explain it). For any page at all: `scripts/look.cjs`.
+For `painting/`: `play.cjs` (its first lines explain it) and `pose-sheet.cjs`. For any page at all: `scripts/look.cjs`.
+
+The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault.
 
 - **Look at the pictures.** Most faults found in Vesper were in screenshots of tests that had passed.
 - **Look at them without colour as well:** `scripts/value.py OUT.png a.png b.png`. If you lose the hero in the grey or the tiny copy, the player will lose him in motion.
@@ -184,6 +189,7 @@ For `painting/`: `play.cjs` (its first lines explain it). For any page at all: `
 - [ ] The first ten seconds are the most exciting thing the game can do, in the player's own hands. Then take it away and let them win it back: `skyline/flight.js`. A quieter game may open with a story film instead (`painting/why.js`), if the first page is as loud as its best moment, the film is under half a minute, and any key or tap skips it.
 - [ ] A stranger can start, understand, finish and replay it without help.
 - [ ] The hero reads from their shadow, and their face says who they are.
+- [ ] Every pose has been seen on one sheet, small, from four angles. None is the same on both sides, and each has one long line.
 - [ ] The hero is easy to find in a grey, thumbnail-sized picture, in every kind of place and at full speed.
 - [ ] No marker, message or button sits on the hero, and none sits on another.
 - [ ] A phone that is saving power still gets a sharp picture.

@@ -30,7 +30,7 @@ It holds only the files that differ from `skyline/`. The main game is untouched.
     cd OUT_FOLDER && python3 -m http.server 8171
     node play.cjs 60 300           # a pretend player with real keys; the first lines of the file explain the options
 
-- `hero.js` and `hero-lite.js` are him in his evening suit; `pack-hero.sh` makes both, with the poses in `poses.py`.
+- `hero.js` and `hero-lite.js` are him in his evening suit; `pack-hero.sh` makes both, with the poses in `poses.py`. `pose-sheet.cjs` shows any of them from several angles on one sheet.
 - `world.js` the flooded district, `look.js` painting, water, gold and spreading comic, `shades.js` the packs of shadows, the order his powers come in, and every number that sets how hard they are, `game.js` movement and camera.
 - `calm.jpg` and `heat.jpg` are from Halcyon (MIT, `paintings-LICENSE.txt`). The lettering is Cormorant Garamond (OFL, `calm-font-LICENSE.txt`).
 

@@ -27,7 +27,8 @@ Write the rules down and let them decide arguments. Vesper's:
 - Brows, eyes and mouth decide who someone is. Mismatched eyes, low brows and a smirk made Vesper a villain; matching amber eyes, level brows and a real smile fixed it.
 - One asymmetric thing people remember: one arm of light, one gold streak.
 - Blink, strain, smile and awe as shape keys, driven by what is happening.
-- Recorded human motion (Quaternius, CC0) beats hand-made poses. Add your own only for what nobody recorded.
+- Recorded human motion (Quaternius, CC0) beats hand-made poses for walking, running and fighting. The big held moments (landing, leap, flight, giving) were better made by us: recordings are natural, and a hero moment is a drawing.
+- A hero pose: one long line from foot to hand, no two limbs doing the same, chest open, a camera low and in front. If it does not read as a small black shape, change it.
 - Something must drag behind: cloth, hair or a tail.
 - Use a light copy of the model for outlines, trails and phones. Vesper's went from 101,000 to 28,000 triangles.
 

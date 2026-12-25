@@ -13,7 +13,8 @@ One page for the first hour of any new project: a game, a picture, a page, a sho
 | Many people, no models | Real bodies posed, dressed, kept as outlines: `painting/shadows.py` | `painting/shadows.png` |
 | Wall paintings, prints, posters | `painting/graffiti.py`; `library/comic-cover/` for print | `painting/murals.webp` |
 | A film inside a page | One table of times, one idea in each shot, a search for the best place: `painting/cape-scene.js`, `painting/why.js` | the ending of `painting/` |
-| Light let go into the sky; ink flames round a figure; gold cracks on water | `painting/lanterns.js`, `painting/chaos.js`, `crack()` in `painting/look.js` | the ending and the cleansing of `painting/` |
+| Light let go into the sky; light that flies home as birds | `painting/lanterns.js`, `painting/swallows.js` | the ending and the cleansing of `painting/` |
+| A pose that looks heroic | `painting/poses.py` and `painting/pose-sheet.cjs`: several versions, four angles, pick by the outline | the landing in `painting/` |
 | Music and sound | `library/cozy-tracker/` to write it, `library/sound-effects/` and `library/game-audio/` to shape and judge it | `skyline/score/` |
 | Story pages, a storyboard | `library/storyboarding/`, `skyline/comic.js` | `skyline/` |
 | A website or an app screen | `library/aesthetic/` before, `library/anti-slop/` after. Nothing of this kind has been built here yet, so expect to learn | none |
@@ -24,7 +25,7 @@ Anything else: say which part is missing, look in `toolbox.md` and `hunt.md`, an
 
 - **Beauty decides.** If it does not make the picture more beautiful, it stays out, however useful it is.
 - **Character first**, then world. A face is judged close up and tiny.
-- **What the owner says when it fails:** "messy", "unclear", "vague", "blocky", "erratic and random", "boring", "villain", "too cute". Each has a cure in `lessons.md`; search for the word.
+- **What the owner says when it fails:** "messy", "unclear", "vague", "blocky", "erratic and random", "boring", "villain", "too cute", "weird". Each has a cure in `lessons.md`; search for the word.
 - **What was loved:** painted evening skies, one warm light in a large dark, still water, gold in the seams, print and comic ink when something happens, figures behind lit glass.
 - **Soft is not blurred.** Painterly means chosen edges and few tones, never a filter.
 - **Meaning is felt, not explained.** No legends, no icons, no lecture. Yet not everything must mean something: some things are only there to be beautiful.
@@ -59,7 +60,9 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 | Several rounds | Beautiful, but wrong for the theme | The verb, the biggest moment and the ending must say the same thing. Save the biggest picture for last |
 | Several rounds | Trusted tests that passed | Tests prove that it works. Only pictures and people say whether it is good |
 | Nearly the original | Changed a finished work in place | Every new version in its own folder, and compare before merging |
-| A villain nobody remembered | A mask, a silhouette and the hero's borrowed moves | A face, and moves chosen for that body |
+| A villain nobody remembered, and three rounds after that | A mask, a silhouette, then an ink shape with a face | A hero who went wrong: the same body and care, and the evil as something that happens to him |
+| Several rounds | Corrected a pose number by number, from one angle | Four versions, four angles, one sheet. Pick, then refine |
+| An effect thrown away | Invented a new effect for a word the owner used | Ask which effect the work already has that they could mean |
 | Trust | Said "fixed" after a few lucky runs | Repeat with other luck, and say what was not checked |
 
 ## Before showing it

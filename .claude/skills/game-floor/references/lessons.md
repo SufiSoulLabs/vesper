@@ -378,7 +378,7 @@ The first wall paintings were a poem about the hero. The owner wanted "just aest
 A jump in time during a test showed nine empty walls: the paint needs its five seconds. Check what a test skips before believing it.
 
 ## Progress belongs in the world, not on top of it
-Nine small windows with shapes under them, in a corner, were meant to show the whole path. To the owner they looked "erratic and random". If it needs a legend, it does not belong. What replaced them (`painting/stars.js`): one star for each building freed, in an arch with the top stone missing. Nobody has to be told that something is still to come, and at the end it is him.
+Nine small windows with shapes under them, in a corner, were meant to show the whole path. To the owner they looked "erratic and random". If it needs a legend, it does not belong. What replaced them (since removed as well, see *Five corrections in one evening*): one star for each building freed, in an arch with the top stone missing. Nobody has to be told that something is still to come, and at the end it is him.
 - Leave a gap in the shape of the answer. Unfinished shapes ask to be finished.
 - Fill it from the outside in, so every new one points at the gap.
 - Give each step two quiet seconds of its own, looking up, and a note that climbs.
@@ -403,7 +403,7 @@ Captions over lit windows were hard to read. In every moment the player only wat
 A red comic stain stayed around him in the calmest shot of the game, because it faded at its normal rate. When a scene turns quiet, end the effect; do not wait for it.
 
 ## A pretty picture can still be the wrong gesture
-Falling backwards into still water looked fine in a photograph. In play, the ninth time, it was a man being beaten. The owner: "isn't visually delightful". The gesture must say what he is doing, and he is mending. So he kneels, lays a palm on the water, and gold cracks run out from it. The hand causes it, the eye follows it outward, and the lights answer.
+Falling backwards into still water looked fine in a photograph. In play, the ninth time, it was a man being beaten. The owner: "isn't visually delightful". The gesture must say what he is doing, and he is mending. So he knelt, laid a palm on the water, and gold cracks ran out from it. (Later replaced by the landing and the birds; the rule stayed.) The hand causes it, the eye follows it outward, and the lights answer.
 - For any move that repeats, ask: what does it say, where does the eye go, and is the last time as good as the first?
 - Something should grow each time. Here the chaos coming off him does.
 
@@ -469,11 +469,11 @@ The owner asked for Umbra's face to be "more aesthetic. Handsome villain".
 
 The owner said the superhero landing looked weird. It had the right parts (fist, knee, head up) and the wrong shape.
 
-- **Judge a pose by its outline, from the camera that will show it.** Render 3 or 4 versions from 4 angles, small, side by side, and pick. Changing numbers one at a time and looking at one angle cost four rounds; the sheet settled it in one.
+- **Judge a pose by its outline, from the camera that will show it.** `painting/pose-sheet.cjs` does it. Render 3 or 4 versions from 4 angles, small, side by side, and pick. Changing numbers one at a time and looking at one angle cost four rounds; the sheet settled it in one.
 - **A hero landing is seen from the front, low.** From the side the raised arm hides behind the head and he looks like a runner at the start line.
 - **One long line.** Ours runs from the swept-out foot through the chest to the raised hand. One hand is down, the other is far from the body.
 - **Head down at the hit, then he looks up.** The look is the moment, not the hit.
 - **Never the same on both sides.** Standing: weight on one leg, hips turned one way and shoulders the other. Falling: one knee up, arms wide and uneven.
 - A head bent far back on a leaning body stretches the neck. Turn the chest up first, the head only a little.
 - `charkit.py` could only point knees up. It now takes `knee_l` and `knee_r` (under 0 points to the ground), so kneeling is possible.
-- There is no ready skill or repo for hero poses that we found (December 2026); free recorded landings were not under a clear free licence. The checks that helped are in `character-animation/references/principles.md`: outline, line of action, no twinning.
+- We found no ready skill or repo for hero poses (December 2026). What was found is listed in `toolbox.md`, under *Hero poses*. The checks that helped are in `character-animation/references/principles.md`: outline, line of action, no twinning.

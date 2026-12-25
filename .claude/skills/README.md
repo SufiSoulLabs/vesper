@@ -11,6 +11,6 @@ What the trust labels mean is in `../../library/README.md`. Copied from public p
 | create-game-assets, game-feel, web-game-playtest | Art direction, feel and testing | github.com/gamedev-skills/awesome-gamedev-agent-skills at 2edd54a | Apache-2.0 | **Proven**: approving the hero at real size, freezes and shake on a hit, and how every scene is tested |
 | pixijs | The light 2D engine | npm package pixi.js 8.24.0 | MIT | **Proven** in `city/`, not in Vesper |
 
-Changes: the character-animation-pipeline tests and its Star Girl example were left out, because that character belongs to its artist.
+Changes: `charkit.py` in character-animation-pipeline takes `knee_l` and `knee_r`, so a figure can kneel. The character-animation-pipeline tests and its Star Girl example were left out, because that character belongs to its artist.
 
 This project uses free tools only. The character-animation-pipeline skill asks for Tripo and ElevenLabs, which spend credits. Use a free, rigged model instead unless the owner agrees to pay.
