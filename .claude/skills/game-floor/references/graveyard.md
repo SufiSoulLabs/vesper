@@ -1,0 +1,62 @@
+# The graveyard
+
+Everything that was built, or nearly built, and then buried. Read it before proposing an idea: it may already lie here. A dead idea is not a bad one. Most died because they were in the wrong game, so each line says when it could live again.
+
+To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git worktree add ../old COMMIT`.
+
+## Whole games and worlds
+
+| Buried | Why it died | What it left behind | Where it lies |
+|---|---|---|---|
+| *The valley before morning*, the first game: choices that show somebody's strengths | Quiet and written, when the owner wanted awe. "It's not good enough. The aesthetics specifically" | Learning about a person through play, without telling them | `index.html` |
+| *The lakeside*, the same valley in 3D | Borrowed small figures; "the character is just shapes" | Shaping a scene in Blender from Python | `lakeside/` |
+| The wanderer, the hero before Vesper | Ordinary next to what the owner loves | The first use of real body data | `wanderer/` |
+| Vesper in 2D | Pretty and flat. Polishing did not help; a third dimension did | The 2D parts still work | `city/` |
+| The first 3D street, from a free model kit | Did not match the hero. "Some things like the car aren't rendering well" | One hand must draw everything | `95364cc:skyline/props.py` |
+
+## Looks
+
+| Buried | Why it died | It could live again if |
+|---|---|---|
+| Every light draws: each home redraws the city in its own drawing style | "Messy", "unclear". Bold on paper, noise in a picture | Only one style is ever on screen at a time. `63dd0cc:skyline/hands.js` |
+| A brush filter to make the city soft | "You've just made it vague" | Never. Paint the picture; do not blur it |
+| Eyes in two colours, a low brow, a smirk | The hero looked like a villain | It is the villain |
+| The gentle round face | "Too cute" | The hero is a child |
+| The suit with a guard, pouches, straps and laces | Busy. The owner asked for "more classy" | Never for this hero |
+| Umbra as an outline with glowing eyes, then as an ink shape with a painted face | Nobody to remember; then "looks weird" | Many nameless enemies, never the main one |
+
+## Moves and moments
+
+| Buried | Why it died | What replaced it |
+|---|---|---|
+| Thrown into the sky after each building | "Looks beautiful but doesn't match the theme", and it spent the ending nine times | He rises once, at the end |
+| Falling back and sinking into the water | "Isn't visually delightful". It looked like defeat | Kneeling |
+| Kneeling, a palm on the water, gold cracks running out (`crack()` is still in `painting/look.js`) | Better, but it could "still be bettered" | The landing, and light that leaves as birds |
+| The landing on one fist and one knee, seen from the side | "Looks weird": a runner at the start line | Low and wide, seen from the front |
+| A violet flame round him | A new effect for a word that meant one we had | The comic world spreading from him. The flame: `0fb5705:painting/chaos.js` |
+| The cape taken halfway through | It spent the best moment early | It comes at the end, and he leaves with it |
+| An opening flight for the painting | A misunderstanding: the owner meant the title page | The loud title page and a short film |
+
+## Signs, words and extras
+
+| Buried | Why it died | What replaced it |
+|---|---|---|
+| Nine small pictures of the buildings on the screen | "Erratic and random" | Nine stars |
+| Nine stars in an arch with a gap | "Doesn't seem relevant": they counted, and meant nothing | The lit windows, and the night moving on. `0fb5705:painting/stars.js` |
+| A poem about the hero, painted on nine walls | The owner wanted walls that are only beautiful | Graffiti about nothing in the game. `78bfc47:painting/murals_nine.py` |
+| "Take", for what he does | The wrong verb for a man who heals | "Cleanse" |
+| The dark energy in every hut, 234 buildings | It meant nothing, being everywhere | 55 towers, a few in view |
+| Goodness without a price | The kind run was the fastest, so there was no choice | Both ways cost something |
+
+## Turned down before being built
+
+- **A city shared by many players.** The owner said no: "A new way of doing something" was the wish.
+- **A sequel, a reskin or a starter game.** The floor is knowledge, not a template.
+- **Paid makers of models, music and voices.** Free only, unless the owner agrees. The list is in `toolbox.md`.
+
+## What the graves have in common
+
+1. **Most were beautiful and meant the wrong thing.** Ask what a gesture says before polishing it.
+2. **The replacement was often already in the game.** Look there before inventing.
+3. **Nearly every one was visible in the first picture.** Show one early.
+4. **An idea may need to die twice.** Icons became stars, and stars became windows. Each time it moved further into the world and off the screen.

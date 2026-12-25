@@ -293,3 +293,16 @@ Five searches on GitHub and four on the web. **No ready skill for hero poses was
 - **Recordings, not used:** [Rokoko's 15 free superhero moves](https://rokoko.com/resources/rokoko-mocap-15-free-superhero-animations), licence not clear; [RancidMilk's library](https://rancidmilk.itch.io/free-character-animations) from the CMU recordings, free to use and change but not to sell as animations; other landings cost money.
 - **Pages this machine could not open:** AnimSchool on line of action, Animation Mentor on poses, the University of Washington page on posing.
 
+## Looked for and never seen
+
+Found by searching, but the network of our machine did not let these pages open. Nothing here was learned from them. If one matters, ask the owner to allow that site first.
+
+- How somebody builds photoreal worlds with Claude: `levelup.gitconnected.com/how-i-get-claude-to-build-photoreal-3d-worlds-in-the-browser-bfcea51b7b38`
+- What went wrong in a first game directed through AI: *The Hunting Experiment*, a devlog on `ccynzfgm.itch.io`
+- Why endless generated worlds feel the same: Emily Short, *Bowls of oatmeal*, `emshort.blog/2016/09/21/bowls-of-oatmeal-and-text-generation`
+- SynthCity, an endless city in Three.js: `discourse.threejs.org/t/synthcity-an-infinite-procedural-cyberpunk-city/59887`
+- Three parts of good enemy design: `game-wisdom.com/series/three-components-of-great-action-game-design-enemy`
+- Fast travel in Spider-Man 2: `gamerant.com/marvels-spider-man-2-fast-travel-almost-cut-development`
+- A paper: `arxiv.org/pdf/2610.08621`
+
+Also refused by the permission check: `hamppi/web-starter-kit`.

@@ -36,6 +36,7 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 - `references/toolbox.md` where everything came from: what it was good for, what was skipped, what was refused, and the reading
 - `references/hunt.md` 155 more game projects and skills, opened on 24 December 2026, one line each. Look here before searching again
 - `references/lessons.md` mistakes and bugs, so nobody pays for them twice
+- `references/graveyard.md` every idea that was built and buried, why, and where it lies. Read it before proposing one
 - `references/critic.md` how to judge the pictures before the owner has to
 - `references/learning.md` how an agent gets better at this, and what keeps it out of loops
 

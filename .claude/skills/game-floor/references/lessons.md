@@ -237,7 +237,7 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 
 ## Not solved yet
 
-- The painting, 25 December 2026: every fight and both endings were run by a pretend player, but never all in one sitting. No person has played it, it has not been on a real phone, and its sounds have not been judged by ear.
+- The painting, 25 December 2026: every fight and both endings were run by a pretend player, and since then from start to end in one sitting, several times. No person has played it, it has not been on a real phone, and its sounds have not been judged by ear.
 
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
 - Not measured on a real phone or graphics card, and never heard by the one who wrote the music.

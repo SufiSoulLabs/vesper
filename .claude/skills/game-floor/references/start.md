@@ -36,6 +36,7 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 
 ## The first day
 
+0. **Walk through `graveyard.md`.** Five minutes. The idea may already lie there, with the reason.
 1. **One sentence:** what will somebody feel, and what will they tell a friend? If any other hero, brand or title could stand in it, the idea is not there yet.
 2. **Ask three things, once:** the feeling, who it is about, a few works the owner loves.
 3. **Take from the table above.** An hour of reading here replaces the days it took.
