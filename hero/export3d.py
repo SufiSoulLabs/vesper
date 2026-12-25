@@ -16,6 +16,10 @@ from svgpng import svg2png
 from poses import POSES
 V = __import__(__import__("os").environ.get("SUIT", "vesper3"))                 # which clothes: vesper3 (the first game) or evening (the painting)
 
+KNOW = None
+if __import__("os").environ.get("FINGERS"):                                      # joints in his fingers: index, middle and ring together, little finger, and thumb, three each and two in the thumb. The first game has none
+    import vesper3
+    KNOW = vesper3.FINGERS = {}
 source, out = sys.argv[1], Path(sys.argv[2]).resolve()
 F = lambda x, y, z, r=0: (x, y, z, r)  # noqa: E731
 P = {
@@ -52,7 +56,70 @@ charkit.CENTER_BONES[:] = [("Root", None, (0, 0, 0), (.1, 0, 0)), ("Hip", "Root"
                            ("Neck", "Spine2", at("neck"), (.012, 0, 1.040)), ("Head", "Neck", (.012, 0, 1.040), (.012, 0, 1.19))]
 charkit.LEFT_BONES[:] = [(n, p, at(a), at(b)) for n, p, a, b in (("Thigh", "Hip", "l-upper-leg", "l-knee"), ("Calf", "L_Thigh", "l-knee", "l-ankle"), ("Foot", "L_Calf", "l-ankle", "l-foot-1"), ("Clavicle", "Spine2", "l-clavicle", "l-shoulder"),
                          ("Upperarm", "L_Clavicle", "l-shoulder", "l-elbow"), ("Forearm", "L_Upperarm", "l-elbow", "l-hand"), ("Hand", "L_Forearm", "l-hand", "l-finger-3-1"))]
-c = charkit.Character()
+DIGITS = {"Index": ["index"], "Grip": ["middle", "ring"], "Pinky": ["pinky"], "Thumb": ["thumb"]}
+extra, SPLIT, AXIS, TUCK = [], {}, {}, {}
+from mathutils import Matrix as Mx, Vector as Vx  # noqa: E402
+if KNOW is not None:
+    mid = lambda s, names, j: np.mean([KNOW[f"{s}{n}{j}"] for n in names], 0)  # noqa: E731
+    for S, s, sign in (("L", "l", 1), ("R", "r", -1)):
+        along, across = mid(s, ["middle"], 1) - J[f"{s}-hand"], KNOW[f"{s}index1"] - KNOW[f"{s}pinky1"]
+        palm = np.cross(along, across)
+        palm *= np.sign(palm @ np.array([0, -sign, -.7]))             # in an A-pose the palm looks down and to the body
+        bend = np.cross(along / np.linalg.norm(along), palm / np.linalg.norm(palm))
+        for d, names in DIGITS.items():
+            a, b, z = (mid(s, names, j) for j in (1, 2, 3))
+            at3 = [tuple(map(float, x)) for x in (a, b, z, z + (z - b) * .8)]
+            extra += [(f"{S}_{d}{k + 1}", f"{S}_{d}{k}" if k else f"{S}_Hand", at3[k], at3[k + 1]) for k in range(2 if d == "Thumb" else 3)]
+            ax = bend if d != "Thumb" else np.cross(z - a, palm / np.linalg.norm(palm) + across / np.linalg.norm(across) * -.9)
+            AXIS.update({f"{S}_{d}{k}": ax / np.linalg.norm(ax) for k in ((1, 2) if d == "Thumb" else (1, 2, 3))})
+        A, X_, N_ = (v / np.linalg.norm(v) for v in (along, across, palm))     # along the hand, from the little finger to the index, out of the palm
+        t1, t2 = mid(s, ["thumb"], 2) - mid(s, ["thumb"], 1), mid(s, ["thumb"], 3) - mid(s, ["thumb"], 2)
+        for d in ("index", "pinky"):                                   # closed fingers lie side by side: these two swing in to the middle one
+            v = mid(s, [d], 3) - mid(s, [d], 1)
+            TUCK[f"{S}_{d.title()}1"] = Vx(v).rotation_difference(Vx(A))
+        TUCK[f"{S}_Thumb1"] = (t1, A * .86 + X_ * .34 + N_ * .38, A * .78 + X_ * .16 + N_ * .62)   # the thumb: how it lies in the body, at rest along the hand, and in a fist across the fingers
+        TUCK[f"{S}_Thumb2"] = (t2, A * .94 + X_ * .10 + N_ * .32, A * .22 - X_ * .90 + N_ * .22)
+        SPLIT[S] = {f"{S}_{d}{k}": sum(KNOW[f"{s}on"][f"{n}{j}"] for n in names for j in js) for d, names in DIGITS.items() for k, js in (((1, (1,)), (2, (2, 3))) if d == "Thumb" else ((1, (1,)), (2, (2,)), (3, (3,))))}
+c = charkit.Character(extra)
+c.extra = []                                                          # they are posed, not swinging
+if extra:
+    c._curl = {}
+    c.REST_POSE = {**c.REST_POSE, "grip": 0, "grip_l": .42, "grip_r": .36, "point_l": 0, "point_r": 0, "roll_l": 55, "roll_r": 55}   # a hand at rest is half closed. point: how far the index stays straight. roll: degrees the palm turns about the forearm
+    MOST = {"Index1": 84, "Index2": 90, "Index3": 8, "Grip1": 88, "Grip2": 90, "Grip3": 8, "Pinky1": 92, "Pinky2": 86, "Pinky3": 8}   # together 180: more, and the tips come out of the back of the hand
+
+    def fingers(out, grip, point):
+        for n, ax in AXIS.items():
+            S, d = n.split("_")
+            hold = grip[S] * (1 - point[S]) if d.startswith("Index") else grip[S]
+            if d == "Index1":
+                hold -= .06                                           # the first finger is always a little straighter than the others: that is what makes a hand look alive
+            p = c.parent[n]
+            base = out[p] @ c.rest[p].inverted() @ c.rest[n]
+            at = base.translation.copy()
+            now = out[p].to_3x3() @ c.rest[p].to_3x3().inverted() @ Vx(ax)
+            if d.startswith("Thumb"):
+                was, easy, shut = (Vx(v).normalized() for v in TUCK[n])
+                to = easy.lerp(shut, float(np.clip((grip[S] - .35) / .5, 0, 1))).normalized()
+                h = out[f"{S}_Hand"].to_3x3() @ c.rest[f"{S}_Hand"].to_3x3().inverted()
+                out[n] = Mx.Translation(at) @ (h @ was.rotation_difference(to).to_matrix() @ c.rest[n].to_3x3()).to_4x4()
+                continue
+            if n in TUCK:
+                h = out[p].to_3x3() @ c.rest[p].to_3x3().inverted()
+                inward = h @ Mx.Identity(3).to_quaternion().slerp(TUCK[n], float(np.clip(grip[S], 0, 1)) * .9).to_matrix() @ h.inverted()
+                base = Mx.Translation(at) @ inward.to_4x4() @ Mx.Translation(-at) @ base
+            out[n] = Mx.Translation(at) @ Mx.Rotation(np.radians(MOST[d] * hold), 4, now) @ Mx.Translation(-at) @ base
+        return out
+    plain_solve = c._solve
+
+    def solve(pose):
+        out = plain_solve(pose)
+        for S, s, sign in (("L", "l", 1), ("R", "r", -1)):
+            if pose[f"roll_{s}"]:
+                e, h = out[f"{S}_Forearm"].translation.copy(), out[f"{S}_Hand"].translation.copy()
+                turn = lambda k, at: Mx.Translation(at) @ Mx.Rotation(np.radians(sign * k * pose[f"roll_{s}"]), 4, (h - e).normalized()) @ Mx.Translation(-at)  # noqa: E731
+                out[f"{S}_Forearm"], out[f"{S}_Hand"] = turn(.4, e) @ out[f"{S}_Forearm"], turn(1, h) @ out[f"{S}_Hand"]
+        return fingers(out, {"L": pose["grip_l"], "R": pose["grip_r"]}, {"L": pose["point_l"], "R": pose["point_r"]})
+    c._solve = solve
 c.leg_scale = (c.joint("L_Thigh").z - c.joint("L_Foot").z) / .36
 c.arm_scale = ((c.joint("L_Forearm") - c.joint("L_Upperarm")).length + (c.joint("L_Hand") - c.joint("L_Forearm")).length) / .178
 run = make_gait(24, .165, .34, lift=.115, knee=30, lean=17, push=62, bounce=.030, sway=.004, roll=2, twist=7, chest=11, tilt=1,
@@ -77,6 +144,8 @@ LIBS = [Path(p) for p in sys.argv[3:5]]
 WANT = {"sprint": "Sprint_Loop", "jog": "Jog_Fwd_Loop", "rest": "Idle_Loop", "leap": "NinjaJump_Start", "air": "NinjaJump_Idle_Loop", "touch": "NinjaJump_Land", "roll": "Roll", "slide": "Slide_Loop"}
 WANT = {n: v for n, v in WANT.items() if n not in MINE.get("P", {}) and n not in MINE.get("GONE", ())}
 MORE = [m.split(":") for m in __import__("os").environ.get("MOVES", "").split()]   # further recorded moves, as "name:library:Clip", library 1 or 2
+GRIP = {m[0]: float(m[3]) for m in MORE if len(m) > 3}                # how closed the hands are in it: name:library:Clip:1 is fists
+MORE = [m[:3] for m in MORE]
 WANT.update({n: clip for n, _, clip in MORE})
 OURS = ["Hip", "Spine1", "Spine2", "Neck", "Head"] + [f"{s}_{b}" for s in "LR" for b in ("Clavicle", "Upperarm", "Forearm", "Hand", "Thigh", "Calf", "Foot")]
 MAPS = [dict(zip(OURS, ["DEF-hips", "DEF-spine.001", "DEF-spine.003", "DEF-neck", "DEF-head"] + [f"DEF-{b}.{s}" for s in "LR" for b in ("shoulder", "upper_arm", "forearm", "hand", "thigh", "shin", "foot")])),
@@ -138,6 +207,9 @@ def record(lib, names):
                     m[b] = Matrix.Translation(where) @ turn
                 else:
                     m[b] = at
+            if extra:
+                hold = GRIP.get(ours_name, .4)
+                fingers(m, {"L": hold, "R": hold}, {"L": 0, "R": 0})
             frames.append(m)
         made = bpy.data.actions.new(ours_name)
         made.use_fake_user = True
@@ -198,6 +270,26 @@ def skin(name, p, uv=None, shapes=False):
         g = o.vertex_groups.new(name=b)
         for i in np.flatnonzero(w[:, k] > .01):
             g.add([int(i)], float(w[i, k]), "REPLACE")
+        S = b[0]
+        if b.endswith("_Hand") and SPLIT:                             # whose finger is it? Ask the bare hand under the glove
+            on = np.flatnonzero(w[:, k] > .01)
+            ours = np.flatnonzero(KNOW[f"{S.lower()}all"] > .3)
+            left = np.ones(len(on))
+            if len(on):
+                far = np.linalg.norm(p.v[on][:, None] - KNOW["at"][ours][None], axis=2)
+                close = np.argsort(far, 1)[:, :3]
+                near = 1 / (np.take_along_axis(far, close, 1) + 1e-4)
+                near /= near.sum(1, keepdims=True)
+            for n, share in SPLIT[S].items():
+                f = o.vertex_groups.new(name=n)
+                if len(on):
+                    mine = (share[ours][close] * near).sum(1)
+                    left -= mine
+                    for i, x in zip(on, mine):
+                        if x > .01:
+                            f.add([int(i)], float(x * w[i, k]), "REPLACE")
+            for i, x in zip(on, left):
+                g.add([int(i)], float(max(0, x) * w[i, k]), "REPLACE")
     if shapes:
         o.shape_key_add(name="Basis")
         for k, n in enumerate(("blink", "effort", "smile", "awe")):

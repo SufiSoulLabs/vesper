@@ -161,7 +161,11 @@ def plain_chest(V, F):
     t = np.where(on, ease(edge), 0.); V = V.copy(); V[:, 0] += (B @ k - V[:, 0]) * t; return relax(V, F, 14, .5 * np.maximum(t, np.where(on, .5, 0)))
 
 
+FINGERS = None                                                       # a dict here gives him finger joints: human() fills it, export3d.py uses it
+
+
 def human(path):
+    fingers = FINGERS
     d = {k: x * .99 if k == "joint_at" or k.endswith(("_v", "_blink", "_effort", "_smile", "_awe")) else x for k, x in np.load(path).items()}; J = dict(zip([str(x) for x in d["joints"]], d["joint_at"])); src = [str(b) for b in d["bones"]]; M = np.zeros((len(src), len(BONES)))
     for i, b in enumerate(src):
         for k, w in MAP.get(b, {}).items(): M[i, BONES.index(k)] = w
@@ -169,7 +173,7 @@ def human(path):
     for k in ("body", "lash"):
         V, W = d[k + "_v"].astype(float), d[k + "_w"].astype(float); W /= W.sum(1, keepdims=True) + 1e-9
         if k == "body":                                              # hands: their left closes, their right stays open
-            for s, much in (("l", 46), ("r", 13)):
+            for s, much in (("l", 46), ("r", 13)) if fingers is None else (("l", 6), ("r", 6)):   # with joints of their own they start open, and a pose closes them
                 hand = J[f"{s}-hand"]; sg = 1 if s == "l" else -1; along = unit(J[f"{s}-finger-3-1"] - hand); across = unit(J[f"{s}-finger-2-1"] - J[f"{s}-finger-5-1"]); palm = unit(np.cross(along, across)) * sg; axis = unit(np.cross(along, palm)); base = {}
                 for f, name in enumerate(("thumb", "index", "middle", "ring", "pinky"), 1):
                     R, T = np.eye(3), np.zeros(3)
@@ -179,8 +183,15 @@ def human(path):
                 w = W; out = V * (1 - w[:, list(base)].sum(1, keepdims=True))
                 for b, (R, T) in base.items(): out += (V @ R.T + T) * w[:, b:b + 1]
                 V = out; big = w[:, [i for i, b in enumerate(src) if b.endswith('_' + s) and b.split('_')[0] in ('hand', 'thumb', 'index', 'middle', 'ring', 'pinky')]].sum(1, keepdims=True); V = V + (V - hand) * .17 * big
+                if fingers is not None:                              # where the knuckles are after all that, and whose finger each point is
+                    for f, name in enumerate(("thumb", "index", "middle", "ring", "pinky"), 1):
+                        for j in (1, 2, 3):
+                            o = J[f"{s}-finger-{f}-{j}"]; R, T = base[src.index(f"{name}_0{j}_{s}")]; o = R @ o + T; fingers[f"{s}{name}{j}"] = warp((o + (o - hand) * .17)[None], J)[0]
+                    fingers[f"{s}on"] = {f"{name}{j}": W[:, src.index(f"{name}_0{j}_{s}")] for name in ("thumb", "index", "middle", "ring", "pinky") for j in (1, 2, 3)}; fingers[f"{s}all"] = big[:, 0]
             V = plain_chest(V, d['body_f'])
-        w = W @ M; w /= w.sum(1, keepdims=True) + 1e-9; Q = warp(V, J); shapes = np.concatenate([warp(V + d[f"{k}_{s}"], J) - Q for s in ("blink", "effort", "smile", "awe")], 1); parts[k] = Piece.make(Q, d[k + "_f"], w, SKIN, None, shapes)
+        w = W @ M; w /= w.sum(1, keepdims=True) + 1e-9; Q = warp(V, J)
+        if k == "body" and fingers is not None: fingers["at"] = Q
+        shapes = np.concatenate([warp(V + d[f"{k}_{s}"], J) - Q for s in ("blink", "effort", "smile", "awe")], 1); parts[k] = Piece.make(Q, d[k + "_f"], w, SKIN, None, shapes)
     parts["ball"] = np.linalg.norm(d["eyeL_v"] - d["eyeL_v"].mean(0), axis=1).max(); parts["eye0"] = d["eyeL_v"].mean(0)
     return parts, J
 
