@@ -314,3 +314,6 @@ Black on black at twice the size was no boss. What worked: an edge and embers th
 
 ## Length comes from kinds, not repeats
 To make it longer the owner asked for new kinds of enemy in a climbing order, not more of the same. Let the last fight of each kind bring in the next, and show the whole path from the start.
+
+## Beauty decides what comes in
+The owner's rule for anything ported or added: it must make the picture more beautiful, or it stays out. "I don't want people if they're just blocks." Look at the old part up close, in the new world, before offering it. Figures built from balls and tubes do not pass.
