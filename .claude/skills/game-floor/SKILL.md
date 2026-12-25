@@ -74,7 +74,10 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |
 | Progress with no counter on the screen | The world itself: lit windows count the homes (`lamplit` in `painting/look.js`), and the light moves from dusk through rain to the hour before dawn (`painting/hours.js`) |
 | Poses that read as a hero | `painting/poses.py` (our own, loaded with `POSES_FILE`), `painting/pose-sheet.cjs` to compare them from four angles, `painting/pose-wall.cjs` for all of them at once, `painting/hits.cjs` for blows in the real game, `painting/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons.md` |
-| One second of power: a flame in ink, hair that rises, drops that hang | `painting/surge.js`, and *A second of power* in `references/lessons.md` |
+| One second of power: veils of light with flame tips, winding threads, hair that rises, drops that hang | `painting/surge.js`, and *A second of power* in `references/lessons.md` |
+| A cape that falls like cloth | `painting/cape.js` with `CLOTH` and `capeMaterial` in `painting/look.js`: a cheap net, and a fine pleated sheet drawn through it |
+| A throw, or anything where two people hold each other | `PAIR` in `library/motion/recordings.py`, `swing` in `painting/game.js`, `hold` in `painting/shades.js` |
+| A body with the night sky inside it | `SPACE` in `painting/look.js` |
 | A villain made from the hero | `DARK` in `painting/look.js`: the hero's material with its own numbers. `painting/umbra_face.py`: a handsome face, and a scar that spreads with every blow |
 | A flock, or light that travels home | `painting/swallows.js`: 150 birds in one drawing call, each with a window to reach |
 | The same hero in other clothes | `hero/evening.py`, then `painting/pack-hero.sh`. `painting/lite.mjs` makes the cheaper body without tearing the clothes |
@@ -152,7 +155,7 @@ Optional. Start the new game in its own empty folder. For controls, camera, loop
 | `chase.js` | something that runs away through traffic, and stops when beaten | the truck, its route, the reward |
 | `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
 | `paint.js` | paint that follows the feet, the repeat round the middle, clean merged shapes, the short save | the colours and what is painted on |
-| `cape.js`, `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
+| `cape.js` (take the newer one in `painting/`), `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
 | `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
 | `playtest.js`, `tour.js`, `bot.js`, `soundcheck.js` | how every scene is driven and photographed | scenes and names |
 
@@ -178,7 +181,7 @@ node soundlevels.mjs                              # every effect: loud enough, a
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 
-For `painting/`: `play.cjs` (its first lines explain it) and `pose-sheet.cjs`. For any page at all: `scripts/look.cjs`.
+For `painting/`: `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, and `moments.cjs` for the power-up, the cape and the ending from close by. For any page at all: `scripts/look.cjs`.
 
 The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault.
 

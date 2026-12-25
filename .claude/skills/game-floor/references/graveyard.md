@@ -36,6 +36,11 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 | A violet flame round him | A new effect for a word that meant one we had | The comic world spreading from him. The flame: `0fb5705:painting/chaos.js`. **It lives again,** in gold, for one second at a time: `painting/surge.js` |
 | The cape taken halfway through | It spent the best moment early | It comes straight after the last fight, and he keeps it to the end |
 | The cape given only after he has let everything go | The owner: it should come "immediately after the fight and not later". That is when he becomes a superhero, and the reward had come two scenes late | Umbra falls, the cape, and the player flies with it before the story goes on |
+| The cape as a flat sheet torn into two tails | Pink, stiff, a board on his back. The owner: "His cape can be better" | One pleated piece in crimson satin with a gold hem |
+| A gold lining for the cape | Fine in the street, mud brown in front of the moon | Deep red inside as well, gold only at the edge |
+| The cape fastened in front, at the collarbones | It cut through his chest like a splinter | Its edge ends on top of the shoulders |
+| The power-up as a thick arch of fire in ink | A campfire he stood under. The owner: it "can look more aesthetic" | Three thin veils of light, clear in the middle |
+| His old coat coming back when he lets go | The biggest moment ended in the clothes he started with | The gold leaves the universe behind it, and his boots stay gold |
 | A way up through lanterns hung at random | They went through him and through the camera: "a bit glitchy" | Two threads of lanterns wound round his path, and the shader pushes every one aside as he passes (`uPart` in `lanterns.js`) |
 | An opening flight for the painting | A misunderstanding: the owner meant the title page | The loud title page and a short film |
 
