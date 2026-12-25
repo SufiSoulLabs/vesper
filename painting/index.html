@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Vesper, the painting</title>
+<meta name="claude:search" content="A small playable 3D game in the browser. Glide a caped comic hero over a flooded city painted at dusk, drain the light from five buildings and fight the shadow that rises after each one. The world is a soft painting until a fight, when comic ink and fire spread around the blow, and he slowly turns to solid gold. Superhero, action, painterly, cel shaded.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:Display;src:url(display.woff2)}@font-face{font-family:Calm;src:url(calm.woff2)}
+:root{--deep:#1d1a38;--light:#fff1dc;--gold:#ffd08a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--deep);color:var(--light);font:600 20px/1.35 Calm,Georgia,serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;display:block}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}[hidden]{display:none!important}
+#say{position:fixed;left:50%;bottom:max(9vh,44px);transform:translate(-50%,8px);width:max-content;max-width:min(640px,86vw);text-align:center;text-wrap:balance;font-size:clamp(23px,2.5vw,31px);line-height:1.2;text-shadow:0 0 18px #1d1a38,0 0 5px #1d1a38d0,0 1px 2px #1d1a38;opacity:0;transition:opacity .7s,transform .7s;pointer-events:none}#say.on{opacity:1;transform:translate(-50%,0)}
+#lock{position:fixed;left:0;top:0;width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;opacity:0;pointer-events:none;will-change:transform}
+#mute{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));min-width:44px;height:44px;padding:0 10px;font-size:18px;text-shadow:0 0 8px #1d1a38}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:20px max(28px,7vw) max(9vh,34px)}
+h1{font:600 clamp(76px,15vw,190px)/.86 Calm,Georgia,serif;letter-spacing:-.03em;margin-left:-.04em;text-shadow:0 0 60px #1d1a3866}#keys{font-size:20px;margin-top:16px;text-shadow:0 0 10px #1d1a38}
+#go{margin-top:20px;min-height:52px;padding:8px 34px 11px;font-size:27px;color:var(--deep);background:var(--light);border-radius:99px}#go:hover{background:var(--gold)}#go:disabled{opacity:.6}
+#turn{position:fixed;inset:0;display:grid;place-items:center;background:var(--deep);font-size:28px}
+#pad button{position:fixed;touch-action:none;border-radius:50%;background:#1d1a3880;border:1.5px solid #fff1dc80;font-size:19px}#pad button.on{background:var(--light);color:var(--deep)}
+#J{right:max(16px,env(safe-area-inset-right));bottom:26px;width:92px;height:92px}#E{right:calc(max(16px,env(safe-area-inset-right)) + 104px);bottom:30px;width:80px;height:80px}#X{right:max(24px,env(safe-area-inset-right));bottom:130px;width:78px;height:78px}
+#stick{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:28px;width:124px;height:124px;border-radius:50%;background:#1d1a3860;border:1.5px solid #fff1dc66;pointer-events:none}#knob{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#fff1dcc0}
+@media(pointer:coarse){#say{bottom:auto;top:max(9vh,40px);max-width:min(560px,70vw)}#intro{padding-bottom:max(5vh,20px)}h1{font-size:min(15vw,34vh)}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="lock"></div><div id="say" role="status"></div><button id="mute" hidden>Sound on</button>
+<div id="pad" hidden><div id="stick"><div id="knob"></div></div><button id="E">Light</button><button id="X">Dash</button><button id="J">Jump</button></div>
+<section id="intro"><h1>Vesper</h1><p id="keys"></p><button id="go" disabled>Loading</button></section><div id="turn" hidden><b></b></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script src="sound.js"></script><script type="module" src="game.js"></script>
+</body></html>

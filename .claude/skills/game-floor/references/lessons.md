@@ -275,3 +275,9 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 
 ## Soft is not blurred
 The owner asked for the city to feel soft, like a painting. A brush filter over the old picture came back as "you've just made it vague". When a reference is named, open it, run it and read how it is made before changing anything. Halcyon turned out to be sharp paintings, mist, few colours and still water. The direction that followed, and what made it work, is in `library/next-look/README.md`.
+
+## A mirror costs less than it seems
+A still-water mirror looked too expensive to keep, but most of its cost was the detailed hero, small trims and a second sky being drawn into it. Hide small things, use the lighter hero and draw the water first, and the flooded city runs about 5% slower than the dry one. Switch parts off one at a time to find the cost before lowering quality.
+
+## Look at the fight from the player's view
+A chase camera puts the hero exactly in front of whoever he fights. Turn the view a little to one side while an enemy is out.
