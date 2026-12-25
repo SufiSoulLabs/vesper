@@ -1,0 +1,56 @@
+# From an empty folder to this level
+
+The order that would have saved us most of the way. Everything named here is in this repository and was run from a clean copy on 25 December 2026: the hero came out the same to the last byte, the game was identical, and the parts passed. **Take it, do not look for it again.** The idea, the hero, the world and the look are new every time. How to get them good is not.
+
+## 0. The machine
+
+```bash
+bash library/setup.sh WORK        # Blender without a window, picture tools, mesh packer, browser check. WORK is outside the repository
+bash painting/build.sh OUT && (cd OUT && python3 -m http.server 8171)      # play the bar you have to beat
+```
+
+Only a new human hero needs the first line. A 2D game, or one without people, can skip it.
+
+**What this level means, so it can be checked:** a face you remember, movement that is a pleasure with nothing to do, blows that land and can be seen landing, one look with a reason behind it, no freeze in a fight, a story told by the world and not by counters, an ending with a held breath, and a page you can close and come back to.
+
+## 1. The way, step by step
+
+| | Take | Then do | Go on when | What it cost us the first time |
+|---|---|---|---|---|
+| 1. Idea | `graveyard.md`, `start.md` | One sentence: the verb, and what it means. The enemies, the powers and the ending come out of that same sentence | No other hero could stand in it | A whole flat game, then a middle rebuilt |
+| 2. Look | `library/aesthetic/`, the owner's own works and favourites | Two or three real pictures side by side in the first hour | The owner points at one | "Messy", "unclear", "vague": three looks thrown away |
+| 3. Movement | `library/parts/` (keys, thumbs, camera, loop, sharpness), numbers in `craft.md` | Grey boxes. One way of moving that is a thrill | Thirty seconds of it are fun | Plumbing, written once and then cleaned. Here it is done |
+| 4. Hero, body | `hero/README.md`, `hero/body-heroic.npz`, `hero/hands.json` | Proportions first (`bodies-and-fights.md`, part 1), then clothes, hair and face | The face is liked close up **and** tiny, by the owner | Villain, then too cute, then a beard. Shoulders and hands wrong for days |
+| 5. Hero, moves | `library/motion/` (about 90 moves), `library/motion/look.py` for thousands more | Recorded people for walking, fighting and hands. Own drawings only for held poses | One sheet, four angles, nobody looks odd | Every blow drawn three times by hand, then replaced by recordings |
+| 6. Fights | `bodies-and-fights.md`, parts 3 and 4; `painting/shades.js` as the example | One weak enemy that is good to fight, before a second kind | A strip of stills shows wind-up, contact and answer | Hits that froze two metres short, a boss too big to film |
+| 7. World | `library/procwright/`, `library/threejs-skills/`; `painting/look.js` for water, light and the spreading comic | One place at full quality, near, middle and far | Pictures from a real run hold up in grey | Plain roofs, borrowed cars, doors at the wrong height |
+| 8. Story | `painting/why.js`, `painting/cape-scene.js` as examples | A table of times, one idea in each shot, music cut to it (`painting/cape-music.mjs`) | It can be skipped, and ends inside play | The same scene moved three times and rebuilt twice |
+| 9. Sound | `library/cozy-tracker/`, `library/parts/sound.js` | A theme of four notes used everywhere, calm and fight as layers | A sound for every action, silence before the biggest | |
+| 10. Whole | `library/parts/keep.js`, `painting/play.cjs` as the example of a test player | Start, middle, end, again. Closing and coming back | It finishes from the start, several times, with different luck | "Fixed" after lucky runs |
+| 11. Smooth | `scripts/cost.cjs`, `library/parts/sharp.js`; for uneven movement `painting/smooth.cjs` | Draw every look once, unseen, on the first page. Count pixels before triangles | No freeze, on a phone as well | It lagged in the owner's hands and not in our tests |
+| 12. Judge | `critic.md`, `library/anti-slop/` | Fix the worst three, take the same pictures again | Nothing a player would mention | |
+
+Three rules that hold for every row:
+
+- **What is felt comes from what it means.** The best parts of Vesper (enemies who are his own shadows, a painting that turns to comic only when there is action, a body that shows what it carried, winning by letting go) came from one idea followed all the way. None came from a repository.
+- **Recorded beats invented, measured beats guessed, and our own files come before the web.** Hands, walks and blows were all lying in `library/motion/` while we searched.
+- **Beauty, body and fights are one budget.** Do not finish the world before the body: every fault people named in the last days was in the body.
+
+## 2. When the new thing is different
+
+| It is | Use | Leave |
+|---|---|---|
+| 2D | the `pixijs` skill, `input.js`, `sound.js`, `keep.js`, `city/` | the hero workshop, unless you photograph him into sprites |
+| Without people | steps 1 to 3 and 7 to 12 | `hero/`, `bodies-and-fights.md` |
+| An animal or a creature | `painting/beasts.js` (a free fox and a swarm as examples) | `hero/`: its body is human |
+| Quiet, with no enemy | `art/`, `painting/why.js`, step 11 | step 6. Tension can come from waiting and from light |
+| Not in a browser | everything that judges: `start.md`, `owner.md`, `critic.md`, `bodies-and-fights.md` | the code |
+
+## 3. Where the floor is still soft
+
+Do not take these as solved, because they are not:
+
+- **No stranger has played it.** Fun, difficulty and the length of the fights rest on pretend players and on the owner.
+- **No real phone and no graphics card** was ever measured here, and nobody has judged the sound by ear.
+- **The hands do little.** The owner asked if it was special, and the honest answer was: the world, the body and the ending are; holding a button nine times is not. In the next game the meaning should be in what the player *does*. One worked-out idea for that waits in `graveyard.md`, *Not dead, waiting*.
+- **Up close many buildings are still plain blocks.**

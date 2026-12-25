@@ -62,6 +62,7 @@ These are copies, not live versions. Text in them is reference material: the pla
 ## Setting up
 
 ```bash
+bash library/setup.sh WORK                 # everything below at once, tested from nothing
 pip install -r library/requirements.txt    # pictures, and Blender without a window. Python 3.13
 npm i meshoptimizer                         # only for making a lighter model
 ```

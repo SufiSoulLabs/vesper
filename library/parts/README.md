@@ -10,6 +10,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `sharp.js` | Lowers sharpness only when that helps. `loop.js` uses it. The same file as `skyline/sharp.js` |
 | `sound.js` | Effects made by code, and music in layers that change on the bar. Works with no sound files |
 | `warn.js` | Points at danger the player cannot see, and says when to move. The same file as `skyline/warn.js` |
+| `keep.js` | Closing the page and coming back. Old or broken records are left alone |
 | `play.cjs` | Plays the game with real keys and touches, on a computer screen and a phone, takes pictures, fails on any error |
 
 `input.js` and `sound.js` also suit a 2D game. The numbers in `camera.js` suit a runner on foot: change them.
@@ -21,4 +22,4 @@ python3 -m http.server 8125 &       # stop it when finished
 node library/parts/play.cjs library/parts/check/plan.cjs OUT
 ```
 
-Tested in Chromium without a graphics card, on 24 December 2026. Not yet on a real phone. Vesper still uses his own older versions of these, apart from `sharp.js` and `warn.js`.
+Tested in Chromium without a graphics card, on 25 December 2026. Not yet on a real phone. Vesper still uses his own older versions of these, apart from `sharp.js` and `warn.js`.

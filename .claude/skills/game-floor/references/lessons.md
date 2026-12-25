@@ -7,11 +7,13 @@ The dearest dozen are in `start.md`. This is the full record: do not read it thr
 | Choosing the idea | *About making*, *About the idea in the middle*, *About a look nobody has*, *Ask what a scene is for* |
 | Making a person | *About faces*, *A villain needs a face, and his own way to stand*, *Classy means fewer pieces*, *People without models*, *Repeats are seen at once* |
 | Making the world | *About worlds that never end*, *About the street*, *About big empty surfaces*, *Soft is not blurred*, *A mirror costs less* |
-| Fights | *About a rival*, *The last blow*, *Many enemies, one at a time*, *A boss must be seen* |
+| Fights | `bodies-and-fights.md` first. Then *About a rival*, *The last blow*, *Many enemies, one at a time*, *A boss must be seen*, *"Umbra can be the same size…"* |
+| Bodies, poses, hands, cloth | `bodies-and-fights.md` first. Then *A hero landing that looked weird*, *"A lot of postures still look off"*, *"Why are the hands being so weird?"*, *"Why does he have slightly feminine poses."*, *The throw, the cape, the light and the last suit* |
+| The owner used a word you want to understand | the table in `owner.md` |
 | Story and staging | *Release needs a build, a held breath and a view*, *A pretty picture can still be the wrong gesture*, *A story moment is directed*, *The verb and the ending*, *A scene needs a near and a far*, *Words belong off the picture*, *Progress belongs in the world* |
 | Testing | *About judging*, *About testing with human hands*, *Test the picture the player gets*, *A test that skips*, *Bugs worth remembering* |
 | The work has changed shape | *Go back to the shelf* |
-| Slow, or before a merge | *About speed*, *Keep every finished version apart* |
+| Slow, or before a merge | *"The game is lagging. Why?"*, *About speed*, *Keep every finished version apart* |
 
 ## About making
 
@@ -441,7 +443,7 @@ The handbook had been read for the first Vesper and hardly since, and the game h
 | `library/aesthetic/` | One subject; near, middle and far | The view from behind him over the city |
 
 Looked at and left alone: hit markers, killcams, wave controllers, heads-up displays, auto exposure, light pools. They are for shooters or for realistic light, and this is a painting.
-Still open from the same reading: progress is not remembered after a reload, and nobody has listened to the sound on real speakers.
+Still open from the same reading: nobody has listened to the sound on real speakers.
 - Ask of each shelf: does this serve the feeling the game has *now*? Take three things, not thirty.
 
 ## A handsome villain, and a night that moves
@@ -598,3 +600,11 @@ Said on 25 December 2026, while I was still trying to film a man beside a giant.
 - **Power is a shape he stands in, not a fire he stands under.** Owner: the power-up "can look more aesthetic". A thick arch with an ink outline looked like a campfire. Three thin veils, bright at the edge and clear in the middle, with leaning flame tips. No thread of light crosses his face.
 - **A saw-tooth needs a lean to become a flame.** Straight across, the jump in the wave is a cut; leaning outward it is a pointed tip.
 - **What the gold leaves is the universe.** Owner: when he lets go it leaves "universe like black" down to his trousers, and his boots stay gold. Mostly black, little violet, round stars that move less than he does, a thin edge of light so the night does not swallow him, the gold seams kept.
+
+## "I don't want to figure out the things we have already figured out"
+
+Said on 25 December 2026, about this handbook, for at least the fifth time.
+
+- **We had written down what we found and what went wrong, but not the way.** Every repository was in here, and still a newcomer had no order to follow, no script for an empty machine, and numbers from the older game. Now: `from-zero.md`, `library/setup.sh`, and *The numbers of the painting*.
+- **Several tools were not saved at all.** The ones that measured lag and stutter, played on a phone and looked through recordings lived on a machine that gets wiped. A tool used twice goes into the repository the same day.
+- **Test a handbook like a game: from a clean copy, with nothing else.** Take a fresh copy, follow only what is written, and compare the result. It takes minutes. Reading it over again proves nothing, because the reader already knows the answers.

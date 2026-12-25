@@ -1,6 +1,6 @@
 # Craft, with numbers
 
-These are examples from one game, a fast 3D superhero game in a comic style. Use the reasons everywhere and the numbers only where the new game is similar.
+These are examples from one game in two versions. Most of the page is the first, a fast superhero game in a comic style; *The numbers of the painting* is the second and better one. Use the reasons everywhere and the numbers only where the new game is similar.
 
 The numbers are where Vesper ended up, tuned by tests and reading, not yet by many players. Treat them as starting points. Live values: `T` in `skyline/game.js`, `F` in `skyline/job.js`. When tuning, double or halve a value first; ten per cent teaches nothing.
 
@@ -48,6 +48,19 @@ Write the rules down and let them decide arguments. Vesper's:
 - Enemies lead their aim, so standing still or running straight is punished, and turning is rewarded.
 - Attacking is movement: dashing *through* a drone is both the strike and the escape.
 - The boss changes after every hit, using questions already taught.
+
+## The numbers of the painting
+
+From `S` in `painting/shades.js`, where every one is live. Pretend players finish with these; no stranger has tried yet.
+
+- **The climb:** nine fights and a boss. 2 bats, 3 bats, a man with 2 bats; 2 hounds, 3 hounds, a man with 2 hounds; then 3, 4 and 4 men. New kinds, not more of the same. One strikes at a time until the eighth fight, then two, 0.55 s apart.
+- **Warning before a blow:** about 1.05 s at first, 0.8 s at the end, the aim locked for the last 0.28 s. Rest between attacks: 2.5 s down to 1.3 s.
+- **Mercy:** 1.4 s of safety after being hit. A hit costs a little of the gold, never the game.
+- **Powers, one at a time:** dash after the first building, walls after the first fight, a second dash after two, glide after three, riding the water after five, a landing that hits after seven. He begins at half his strength.
+- **What he carries:** black climbs fast (a quarter after one building, all of him after eight), gold slowly (under half before the boss).
+- **A blow of his:** contact 0.125 s after it starts, time stands still for 0.05 to 0.11 s, longer for heavier blows. Chains of two or three.
+- **The boss:** nine blows. Starts sooner, hits 1.6 times further, up from the ground in 0.8 s, others 1.1. New powers after three and after six blows.
+- **The film of the cape:** 96 beats a minute, so a bar is 2.5 s and every cut can fall on one.
 
 ## Temptation and choice
 

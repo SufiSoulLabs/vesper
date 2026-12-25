@@ -4,7 +4,7 @@ Small browser games, each better than the last, and what was learned making them
 
 **Starting something new, a game or not?** Read [this one page](.claude/skills/game-floor/references/start.md) first: what is ready to use, and the mistakes that cost the most.
 
-**A game?** Then [the game floor](.claude/skills/game-floor/SKILL.md): the process, the quality bar, the numbers, the free tools and the mistakes already paid for. The skills, tools and movement files it relies on are stored in [the library](library/README.md), so nothing has to be searched for again. Claude Code loads the playbook by itself. Just say what you want to make, for example: *"Use the game floor. I want a game about…"*
+**A game?** Then [the way from an empty folder to this level](.claude/skills/game-floor/references/from-zero.md), and [the game floor](.claude/skills/game-floor/SKILL.md): the process, the quality bar, the numbers, the free tools and the mistakes already paid for. The skills, tools and movement files it relies on are stored in [the library](library/README.md), so nothing has to be searched for again. Claude Code loads the playbook by itself. Just say what you want to make, for example: *"Use the game floor. I want a game about…"*
 
 | Folder | What it is |
 |---|---|

@@ -5,7 +5,7 @@ description: The starting point for the owner's next project of any kind (game, 
 
 # The game floor
 
-**Beginning something new, a game or not?** Read `references/start.md` first: one page with what is ready to use, the owner's eye, the first day and the mistakes that cost the most. This page is the full playbook for a game.
+**Beginning something new, a game or not?** Read `references/start.md` first: one page with what is ready to use, the owner's eye, the first day and the mistakes that cost the most. For a game, `references/from-zero.md` is next: the whole way in order. This page is the full playbook.
 
 **Where the files are.** Every path below, such as `library/parts/`, starts at `${CLAUDE_SKILL_DIR}/../../..`. That is the top of the Vesper repository, or of its installed copy when this came as a plugin. In an installed copy:
 
@@ -31,6 +31,8 @@ What it does not have, on purpose: an idea, a look, a hero or a world. Those are
 So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where a page here describes Vesper's choice, take the reason and not the choice. Read this page first, then the reference you need.
 
 - `references/start.md` the first hour of any project
+- `references/from-zero.md` **the way from an empty folder to this level**, step by step: what to take, when to go on, what it cost us
+- `references/owner.md` how the owner works, and what their words have meant
 - `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
 - `references/comic-look.md` how the printed look works
 - `references/toolbox.md` where everything came from: what it was good for, what was skipped, what was refused, and the reading
@@ -43,13 +45,15 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 
 ## Do not search again
 
+A wiped machine: `bash library/setup.sh WORK`, once.
+
 The owner has already paid for the search. The useful skills, tools and movement files are stored in `library/` at the top of this repository.
 
 Not all of it is equally tested. `library/README.md` and `.claude/skills/README.md` say for each one whether it is proven in Vesper, only read, or barely used. Reach for the proven ones first.
 
 | You need | Open |
 |---|---|
-| Controls, camera, main loop, sharpness, sound, a warning for danger out of sight, a test player | `library/parts/` |
+| Controls, camera, main loop, sharpness, sound, a warning for danger out of sight, saving the player's progress, a test player | `library/parts/` |
 | Another part Vesper solved | `skyline/`, see *Borrowing code from Vesper* below |
 | A 3D game's structure, movement, shaders, worlds | `library/threejs-ops/SKILL.md` |
 | Water, glass, grass, weather, vehicles, a character camera | `library/threejs-skills/` |
@@ -94,6 +98,8 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Neighbours, small jobs and a place that remembers | `skyline/life.js`, and `skyline/talk.js` for what they say |
 | Wind that moves everything loose, and air that follows the hero | `AIR` and `loosen` in `skyline/look.js` |
 | Something the player makes, remembered in a few letters | `skyline/paint.js` |
+| Recorded people for any move, seen as stick figures before choosing | `library/motion/look.py`, then `library/motion/recordings.py` to cut it |
+| Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/smooth.cjs` for uneven movement, then *"The game is lagging. Why?"* in `references/lessons.md` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
 | A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
@@ -183,7 +189,7 @@ node soundlevels.mjs                              # every effect: loud enough, a
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 
-For `painting/`: `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, and `moments.cjs` for the power-up, the cape and the ending from close by. For any page at all: `scripts/look.cjs`.
+For `painting/`: `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the power-up, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, and `smooth.cjs` for stutter. For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
 
 The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault.
 

@@ -2,19 +2,24 @@
 
 One page for the first hour of any new project: a game, a picture, a page, a short film, a character, a piece of music. It holds what cost the most to learn and is true beyond Vesper. The rest of the handbook is detail.
 
+**A game?** Read this page, then [from-zero.md](from-zero.md): the way from an empty folder to where Vesper stands, step by step. **Working with the owner of this repository?** [owner.md](owner.md) says how they work and what their words have meant.
+
 ## What is already here
 
 | Making | Begin with | Seen working in |
 |---|---|---|
-| A game | `../SKILL.md`, then `library/parts/` | `skyline/`, `painting/` |
+| A game | `from-zero.md`, `../SKILL.md`, then `library/parts/` | `skyline/`, `painting/` |
 | A still picture with light that moves | One render for each lamp, added together on the page. Blender runs from Python, no window or graphics card needed | `art/one-window/` |
 | A quiet page to look at | A painted sky, a mirror of water, one thing that answers a touch | `art/what-the-water-kept/`, `painting/look.js` |
-| A person: body, face, clothes, moves | `hero/README.md`. New clothes for the same body: `hero/evening.py`, the short example | `painting/hero.js` |
+| A person: body, face, clothes, moves | `library/setup.sh`, then `hero/README.md`. New clothes for the same body: `hero/evening.py`, the short example | `painting/hero.js` |
 | Many people, no models | Real bodies posed, dressed, kept as outlines: `painting/shadows.py` | `painting/shadows.png` |
 | Wall paintings, prints, posters | `painting/graffiti.py`; `library/comic-cover/` for print | `painting/murals.webp` |
 | A film inside a page | One table of times, one idea in each shot, a search for the best place: `painting/cape-scene.js`, `painting/why.js` | the ending of `painting/` |
 | Light let go into the sky; light that flies home as birds | `painting/lanterns.js`, `painting/swallows.js` | the ending and the cleansing of `painting/` |
 | A pose that looks heroic | `painting/poses.py` and `painting/pose-sheet.cjs`: several versions, four angles, pick by the outline | the landing in `painting/` |
+| A fight, a throw, a counter | `bodies-and-fights.md`; `library/motion/look.py` to look through thousands of recorded people | `painting/` |
+| Cloth, a cape | `painting/cape.js`: a cheap net, a fine pleated sheet drawn through it | `painting/` |
+| Closing the page and coming back | `library/parts/keep.js` | `painting/keep.js` |
 | Music and sound | `library/cozy-tracker/` to write it, `library/sound-effects/` and `library/game-audio/` to shape and judge it | `skyline/score/` |
 | Story pages, a storyboard | `library/storyboarding/`, `skyline/comic.js` | `skyline/` |
 | A website or an app screen | `library/aesthetic/` before, `library/anti-slop/` after. Nothing of this kind has been built here yet, so expect to learn | none |
@@ -25,7 +30,7 @@ Anything else: say which part is missing, look in `toolbox.md` and `hunt.md`, an
 
 - **Beauty decides.** If it does not make the picture more beautiful, it stays out, however useful it is.
 - **Character first**, then world. A face is judged close up and tiny.
-- **What the owner says when it fails:** "messy", "unclear", "vague", "blocky", "erratic and random", "boring", "villain", "too cute", "weird". Each has a cure in `lessons.md`; search for the word.
+- **What the owner says when it fails:** "messy", "unclear", "vague", "blocky", "erratic and random", "boring", "villain", "too cute", "weird". The table at the end of `owner.md` says what each one meant and what cured it.
 - **What was loved:** painted evening skies, one warm light in a large dark, still water, gold in the seams, print and comic ink when something happens, figures behind lit glass.
 - **Soft is not blurred.** Painterly means chosen edges and few tones, never a filter.
 - **Meaning is felt, not explained.** No legends, no icons, no lecture. Yet not everything must mean something: some things are only there to be beautiful.
@@ -65,6 +70,11 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 | Several rounds | Corrected a pose number by number, from one angle | Four versions, four angles, one sheet. Pick, then refine |
 | An effect thrown away | Invented a new effect for a word the owner used | Ask which effect the work already has that they could mean |
 | Trust | Said "fixed" after a few lucky runs | Repeat with other luck, and say what was not checked |
+| Trust | Said "everything is in the handbook" when it was not | Compare with the whole list of what was asked before saying it |
+| Days of "something is off" | Polished poses on a body with narrow shoulders, big stiff hands and no punch | List what the body cannot do, and measure it, before posing it |
+| Every blow, three times | Invented moves and fingers | Recorded people. They were in our own files |
+| Two rounds of camera work | Filmed round a problem, a boss twice the hero's size | At the third repair, ask what makes it hard, and remove that |
+| Tools rebuilt or nearly lost | Left them on the machine that gets wiped | A tool used twice goes into the repository the same day |
 
 ## Before showing it
 
@@ -77,7 +87,12 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 
 A cloud machine without a graphics card, wiped between visits. So:
 
-- Save to GitHub the same day. Whatever is only on the machine is lost.
+- `bash library/setup.sh WORK` puts Blender, the picture tools and the mesh packer on it (tested from nothing).
+- Save to GitHub the same day. Whatever is only on the machine is lost, your own test scripts as well.
+- **Showing it:** a private Claude page takes the whole built folder, many files at once, and keeps its address. Afterwards send only the files that changed. Say so when the page is newer than the main version, and compare the two after merging (`diff -rq`).
+- **Blocked websites:** many game sites do not open from here, and some turn machines away even when allowed. `toolbox.md` lists them. GitHub and Hugging Face files mostly open. Ask the owner once, for all of them together.
+- After an interruption your local servers are gone. Look there first when every test fails at once.
+- Long checks: split them and run three or four side by side. A whole playthrough can start from any fight (`painting/play.cjs`).
 - Three or four browsers at once is the limit. 3D runs at a third to half of real speed: wait for a state, never for seconds.
 - `node scripts/look.cjs` photographs any page, at any size, after any steps. `scripts/sheet.py` puts the pictures on one sheet, so one look judges them all.
 - When a test moves the camera by itself, the shaders must be told as well, or colours go wrong in the picture and not in the game.
