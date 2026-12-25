@@ -8,18 +8,18 @@ F = lambda x, y, z, r=0: (x, y, z, r)  # noqa: E731
 FIST = dict(grip_l=1, grip_r=1)
 P = {
     # up: one knee, one fist, the rest of him a long line behind
-    "leap": dict(hip=(0, 0, .03), lean=4, curl=-14, hips=(-5, -14), chest=(4, 20), head=(-18, -6, 0), foot_r=F(.11, -.04, .26, -46), foot_l=F(-.17, .03, .03, -70), hand_r=(-.070, -.050, -.140), hand_l=(.060, .015, .160), elbows=.3, grip_l=1, grip_r=.8, roll_l=20, roll_r=40),
+    "leap": dict(hip=(0, 0, .03), lean=4, curl=-14, hips=(-5, -14), chest=(4, 20), head=(-18, -6, 0), foot_r=F(.11, -.04, .26, -46), foot_l=F(-.17, .03, .03, -70), hand_r=(-.085, -.070, -.125), hand_l=(.050, .035, .166), elbows=.3, grip_l=1, grip_r=.8, roll_l=20, roll_r=40),
     # at the top, and coming down slowly: one leg long, one folded behind it, the arms finding their balance low
     "drift": dict(hip=(0, 0, .04), lean=14, curl=-16, hips=(-6, -16), chest=(8, 26), head=(-14, -12, 0), foot_r=F(.05, -.030, .30, -58), foot_l=F(-.24, .035, .10, -74), hand_r=(-.090, -.110, -.085), hand_l=(.095, .095, -.050), elbows=.4, grip_l=.3, grip_r=.9, roll_l=20, roll_r=20),
     # fast: head first, arms swept back
-    "fall": dict(hip=(0, 0, .03), lean=38, curl=-10, hips=(0, 5), chest=(0, 8), head=(-34, 0, 0), foot_r=F(-.18, -.03, .10, -60), foot_l=F(-.27, .035, .23, -68), hand_r=(-.140, -.055, -.055), hand_l=(-.125, .075, -.030), elbows=.25, grip_l=.9, grip_r=.9, roll_l=20, roll_r=20),
+    "fall": dict(hip=(0, 0, .03), lean=38, curl=-10, hips=(0, 5), chest=(0, 8), head=(-34, 0, 0), foot_r=F(-.18, -.03, .10, -60), foot_l=F(-.27, .035, .23, -68), hand_r=(-.130, -.085, -.060), hand_l=(-.105, .110, -.050), elbows=.25, grip_l=1, grip_r=1, roll_l=20, roll_r=20),
     # coming down for it: chest open, one knee up, one arm high behind him and one low before him
     "drop": dict(hip=(0, 0, .03), lean=16, curl=-14, hips=(-4, -12), chest=(5, 22), head=(-10, -8, 0), foot_r=F(.07, -.04, .22, -50), foot_l=F(-.20, .035, .11, -70), hand_r=(.075, -.060, -.125), hand_l=(-.100, .090, .075), elbows=.6, grip_l=1, grip_r=.5, roll_l=0, roll_r=30),
     # standing: weight on one leg, hips one way and shoulders the other. One arm just hangs, the other hand is by his belt
     "rest": dict(hip=(-.004, -.026, -.004), lean=-3, curl=-7, hips=(-8, -14), chest=(6, 10), head=(-2, 12, -4), foot_r=F(-.02, -.034, .06, 0), foot_l=F(.075, .052, .06, 0), hand_r=(-.004, -.030, -.172), hand_l=(.030, .052, -.152), elbows=.45, grip_r=.31, grip_l=.28, roll_l=66, roll_r=62),
     # Umbra owns the place he stands in: both hands behind his back, and all the time in the world
     "loom": dict(hang=0, hip=(-.004, .020, -.004), lean=-4, curl=-8, hips=(6, 9), chest=(-4, -9), head=(8, -8, 2), foot_l=F(-.02, .036, .06, 0), foot_r=F(.055, -.062, .06, 0), hand_r=(-.072, .046, -.132), hand_l=(-.066, -.030, -.138), elbows=1, grip_l=.9, grip_r=.5, roll_l=-70, roll_r=-70),
-    "crouch": dict(hang=0, hip=(-.03, 0, -.17), lean=26, curl=12, hips=(-3, 6), chest=(4, 14), head=(-24, -4, 0), foot_r=F(.10, -.070, .06, 0), foot_l=F(-.12, .065, .08, -28), hand_r=(.090, -.062, -.115), hand_l=(-.085, .060, -.115), elbows=.6, grip_l=.9, grip_r=.5, roll_l=30, roll_r=40),
+    "crouch": dict(hang=0, hip=(-.02, 0, -.185), lean=32, curl=12, hips=(-3, 6), chest=(4, 14), head=(-24, -4, 0), foot_r=F(.10, -.070, .06, 0), foot_l=F(-.12, .065, .08, -28), hand_r=(.095, -.075, -.095), hand_l=(-.120, .085, -.070), elbows=0.35, grip_l=1, grip_r=1, roll_l=10, roll_r=10),
     # on a wall, like somebody who climbs: long arm, high knee
     "cling": dict(hip=(-.02, 0, .0), lean=2, curl=2, hips=(4, -4), chest=(-6, -8), head=(-16, 10, 0), foot_r=F(.13, -.08, .26, -58), foot_l=F(.09, .05, .04, -66), hand_l=(.115, .025, .130), hand_r=(.135, -.055, -.010), elbows=.5, grip_l=.55, grip_r=.55, roll_l=0, roll_r=0),
     "fly": dict(hip=(0, 0, .04), lean=76, curl=-14, hips=(0, 0), chest=(0, 14), head=(-52, -6, 0), foot_r=F(-.52, -.025, .50, -80), foot_l=F(-.42, .035, .36, -74), hand_r=(.205, .02, .045), hand_l=(-.165, .030, -.045), elbows=.3, grip_l=.9, grip_r=1, roll_l=10, roll_r=10),
@@ -44,7 +44,7 @@ P.update({
     "claim": dict(hip=(.008, .020, -.006), lean=0, curl=-7, hips=(6, 12), chest=(-4, 16), head=(10, -10, 2), foot_l=F(-.03, .040, .06, 0), foot_r=F(.075, -.056, .06, 0), hand_r=(.165, -.040, -.005), hand_l=(-.020, .036, -.168), elbows=.4, grip_r=.12, grip_l=.5, roll_r=120, roll_l=60),
     "seize": dict(hip=(-.006, .022, -.008), lean=-6, curl=-12, hips=(6, 6), chest=(-4, -8), head=(4, 0, 3), foot_l=F(-.03, .040, .06, 0), foot_r=F(.075, -.056, .06, 0), hand_r=(.105, -.015, -.040), hand_l=(-.045, .060, -.150), elbows=.45, grip_r=1, grip_l=1, roll_r=110, roll_l=50),
     # his leap ends in a stamp: all of his weight on one bent leg, arms thrown back by it. On his feet, never on a hand
-    "stamp": dict(hip=(.03, 0, -.135), lean=24, curl=14, hips=(-4, -10), chest=(6, 18), head=(-18, -4, 0), foot_r=F(.17, -.060, .06, 0), foot_l=F(-.20, .070, .09, -36), hand_r=(-.105, -.090, -.080), hand_l=(-.075, .115, .020), elbows=.6, roll_l=10, roll_r=10, **FIST),
+    "stamp": dict(hip=(.03, 0, -.170), lean=34, curl=14, hips=(-4, -10), chest=(6, 18), head=(-18, -4, 0), foot_r=F(.17, -.060, .06, 0), foot_l=F(-.20, .070, .09, -36), hand_r=(.090, -.070, -.128), hand_l=(-.125, .105, .050), elbows=0.3, roll_l=10, roll_r=10, **FIST),
     # on one knee, a forearm lying on the other
     "vow": dict(hang=0, hip=(-.03, 0, -.235), lean=10, curl=14, hips=(0, 4), chest=(0, 10), head=(28, 0, 0), foot_l=F(.15, .060, .06, 0), foot_r=F(-.27, -.05, .07, -62), hand_l=(.160, .010, -.105), hand_r=(.012, -.034, -.225), elbows=.4, knees=.6, knee_r=-.5, grip_l=.5, grip_r=.8, roll_l=20, roll_r=50),
     # the flip, and not a frog: knees to the chest, arms round the shins, one a little lower
@@ -68,6 +68,11 @@ RECORDED["cross"].update(lean=24, legs=("kick", 0, 1, 1))              # fists c
 RECORDED["hook"].update(lean=16, legs=("kick", 0, 1, 0))
 RECORDED["heel"].update(arms=22)                                          # he is broader than the one who was recorded: elbows a little out, or they go through him
 RECORDED["upper"].update(lean=-10, legs=("kick", 1, 0, 0))
+RECORDED["round"] = dict(grip=1, rise=.3, legs=("kick", 0, 1, 0), which="L", arms=8)
+RECORDED["side"] = dict(grip=1, rise=.3, legs=("kick", 0, 1, 0), which="L")
+RECORDED["block"] = dict(grip=1, rise=.3, lean=8, arms=14, legs=("kick", 0, 1, 0))      # he turns the blow away, and what follows is his
+RECORDED["guard"] = dict(grip=1, rise=1, stand=1, bend=20, apart=6)                         # how he stands when somebody may come for him
+RECORDED["getup"] = dict(grip=.6, rise=1)
 STRIKE_AT = 3
 STRIKES = {
     # from above, and at the end of a fight: both fists over his head, and down

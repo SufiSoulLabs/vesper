@@ -259,7 +259,7 @@ if FIGHTS:
                 src, a, z, flip = how["legs"]
                 q = a + (z - a) * min(1, f / 8)
                 A, B_, w = told(src, int(q)), told(src, min(int(q) + 1, 20)), q % 1
-                for s in "LR":
+                for s in how.get("which", "LR"):                      # both legs, or only the one that does not kick
                     for b in LEGS:
                         o = f"{'LR'['RL'.index(s)] if flip else s}_{b}"
                         rel = (A["Hip"].transposed() @ A[o]).to_quaternion().slerp((B_["Hip"].transposed() @ B_[o]).to_quaternion(), w).to_matrix()
@@ -268,10 +268,18 @@ if FIGHTS:
                 for side, o in (("L", 1), ("R", -1)):
                     wide = Matrix.Rotation(math.radians(how["arms"] * o), 3, got["Spine2"] @ Vector((1, 0, 0)))
                     for b in ("Upperarm", "Forearm", "Hand"): got[f"{side}_{b}"] = wide @ got[f"{side}_{b}"]
+            if "bend" in how:                                         # knees bent and feet apart: ready, not waiting
+                for side, o in (("L", 1), ("R", -1)):
+                    apart = Matrix.Rotation(math.radians(how.get("apart", 0) * o), 3, "X")
+                    for b, k in (("Thigh", -1), ("Calf", 1)): got[f"{side}_{b}"] = apart @ Matrix.Rotation(math.radians(how["bend"] * k), 3, "Y") @ got[f"{side}_{b}"]
             if "lean" in how:                                         # tipped into it, all of him: most at the hit
                 tip = Matrix.Rotation(math.radians(how["lean"] * min(1, .45 + .55 * f / 3)), 3, "Y")
                 got = {b: tip @ v for b, v in got.items()}
-            frames.append(lay(got, fit_, up * legs_ * how.get("rise", .5), how.get("grip", 1)))
+            m = lay(got, fit_, up * legs_ * how.get("rise", .5), how.get("grip", 1))
+            if how.get("stand"):                                      # his lowest foot is on the floor, whatever the length of his legs
+                low = min(m[f"{s}_Foot"].translation.z - c.rest[f"{s}_Foot"].translation.z for s in "LR")
+                m = lay(got, fit_, up * legs_ * how.get("rise", .5) - low, how.get("grip", 1))
+            frames.append(m)
         keep(n, frames)
 OWN |= set(FIGHTS)
 if LIBS:

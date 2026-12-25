@@ -45,6 +45,13 @@ CUTS={   # name: recording, frame of the hit, what hits, seconds of the recordin
     "cross":("13_17-boxing",117,"hand_r",.20),
     "hook":("14_01-boxing",1459,"hand_l",.22),
     "upper":("15_13-boxing",3296,"hand_l",.25),
+    "round":("135_07-mawashigeri",386,"foot_r",.24),                    # karate: the kick that comes round
+    "side":("135_11-yokogeri",304,"foot_r",.24),                        # karate: the edge of the foot, straight out
+    "block":("135_01-bassai",839,"hand_l",.16),                         # karate: the forearm that turns a blow away
+}
+WHOLE={  # not a blow but a stretch of time: recording, first frame, last frame, seconds it should take, 1 if it must join up with its own beginning
+    "guard":("15_13-boxing",660,748,1.5,1),
+    "getup":("140_08-get-up-from-ground-laying-on-back",84,350,1.25,0),
 }
 HIT,LONG=3,20                                                     # frames at 24: the hit is on 3, the cut ends on 20
 def cut(m,rest,at,limb,before):
@@ -61,11 +68,21 @@ def cut(m,rest,at,limb,before):
         out["turn"].append(np.round(D.reshape(len(B),9),4).tolist())
         y=m[a,0,1,3]*(1-w)+m[n,0,1,3]*w; out["up"].append(round(float(y-m[at,0,1,3]),4))
     return out
+def whole(m,rest,a,z,secs,loop):
+    I={b:i for i,b in enumerate(B)}; n=round(secs*24); R=lambda x:(lambda u:u[0]@u[2])(np.linalg.svd(x[...,:3,:3]))
+    h=m[z,I["thigh_l"],:3,3]-m[z,I["thigh_r"],:3,3]; d=np.cross(h,[0,1,0]) if not loop else (m[a:z,I["hand_l"],:3,3]+m[a:z,I["hand_r"],:3,3]-2*m[a:z,0,:3,3]).mean(0)   # which way he faces: his hips, or for a guard his fists
+    yaw=np.arctan2(d[0],d[2]); c,s=np.cos(-yaw),np.sin(-yaw); Y=np.array([[c,0,s],[0,1,0],[-s,0,c]]); out={"turn":[],"up":[]}
+    def at(q): i=int(q); w=q-i; j=min(i+1,len(m)-1); return m[i]*(1-w)+m[j]*w
+    for f in range(n+1):
+        k=f/n; M=at(a+(z-a)*k)
+        if loop: w=max(0,k-.6)/.4; w=w*w*(3-2*w); M=M*(1-w)+at(a+(z-a)*(k-1) if a+(z-a)*(k-1)>=0 else a)*w      # the end slides into what came just before the beginning
+        out["turn"].append(np.round((Y@R(M)@np.swapaxes(R(rest),1,2)).reshape(len(B),9),4).tolist()); out["up"].append(round(float(M[0,1,3]-rest[0,1,3]),4))
+    return out
 if __name__=='__main__':
     here=os.path.dirname(os.path.abspath(__file__)); w=sys.argv[1]; made={"bones":B,"moves":{}}
-    for name,(c,at,limb,before) in CUTS.items():
+    for name,(c,*how) in {**CUTS,**WHOLE}.items():
         o=f'{w}/{c}.npz'
         if not os.path.exists(o):
             g=f'{w}/{c}.glb'; subprocess.run(['curl','-sSLf','-m','80','-o',g,f'https://huggingface.co/datasets/codepawl/cmu-mocap-glb/resolve/main/engine/{c}/{c}.glb'],check=True); load(g,o); os.remove(g)
-        z=np.load(o); made["rest"]=np.round(z["rest"][:,:3,3],4).tolist(); made["moves"][name]=cut(z["m"],z["rest"],at,limb,before)
+        z=np.load(o); made["rest"]=np.round(z["rest"][:,:3,3],4).tolist(); made["moves"][name]=(cut if name in CUTS else whole)(z["m"],z["rest"],*how)
     json.dump(made,open(f'{here}/fights.json','w'),separators=(',',':'))

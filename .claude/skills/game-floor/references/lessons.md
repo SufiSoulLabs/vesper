@@ -573,3 +573,16 @@ Said on 25 December 2026, right after all the poses had been redrawn once more. 
 - **Never the same on both sides still holds**, but get it from one foot forward, turned shoulders and different arms, not from the hip.
 - **The walk counts most, he does it all day.** `Walk_Formal_Loop` is a catwalk walk. Now `Walk_Loop`, with each leg set 5 degrees outward (`APART`).
 - **Look at a new wall of poses and ask "who stands like this?"** before asking whether it is beautiful.
+
+## "Umbra can be the same size. Just quicker, more powerful and better defense abilities"
+
+Said on 25 December 2026, while I was still trying to film a man beside a giant.
+
+- **I was fixing the wrong thing.** Two rounds of camera work went into hiding that Umbra was 2.3 times his size. Every blow landed on his belt, and his own shadow did not look like him. Same size solved the blows, the camera and the story in one change. When a shot needs a third repair, ask what makes it hard.
+- **Strong is what somebody does, not how big he is.** A boss needs three things you can see: he starts sooner, he stops your blow, and his own blow throws you further.
+- **A block must open something.** He blocks, both step back, he points, and that is the moment to go into him. A block that only says no is a wall.
+- **The way through is taught one step earlier.** The counter works on the rogues first (`met` in `shades.js`), then Umbra demands it.
+- **A block has to be seen from the side,** like a blow (`fx.duel`). From behind, his own back hides it.
+- **Fighters stand like fighters.** With a shadow near he keeps his fists up and his knees bent (`guard`), and he does not turn his back when he steps away.
+- **Whoever is thrown has to get up.** Before, a man who hit the ground was simply standing again.
+- **Where they wait and where the view turns must agree.** The shadow went to one side of the view while the view turned to the other, so it never came to rest and Vesper stood in front of him.
