@@ -299,3 +299,12 @@ Coloured copies left standing after a dash end up behind a chase camera, where n
 
 ## Test the power with the real key
 The hero could always glide, but from the ground he never got high enough to do it. Try each ability from where a player first stands, with the key they will press.
+
+## Let powers be earned, and let one be seen
+The owner wants a hero who starts as an ordinary person. Take away everything first, clothes and cape included, then give one thing back at a time. A power that can be worn is better than one that is announced: he takes the cape from the enemy who had it.
+
+## The last act turns the first one round
+If the whole game is taking, the end is letting go, with the same key. The meaning is in what the hand does, so it needs few words.
+
+## Test an ending from its own beginning
+A pretend player that must play everything first never reaches the end in a short run. Give it a way to start there, and one run for each ending, the bad one too.
