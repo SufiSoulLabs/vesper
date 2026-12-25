@@ -539,3 +539,9 @@ Measured part by part before changing anything. Our machine draws without a grap
 - **When the same glitch is reported again, measure him, the camera and the thing.** For the lanterns we had only moved the lanterns. The real cause: his clock moved once per picture while his place moved in fixed steps. Now both move once per picture (`soar`). Worst jump in speed between two pictures: 6.3 to 1.8 m/s at 60 Hz, 73.6 to 0.8 at 144 Hz.
 - **Look at a fight as a strip of still pictures** (`painting/hits.cjs`). At full speed every one of these faults hid.
 - **Draw him where the blow lands, at once.** The picture runs one step behind his real place. In two hits out of three the freeze showed him metres short, until `land` moved the drawn place too.
+
+## "Why are the hands being so weird?"
+
+- **Look at hands close up before calling them done.** From far away a bad hand only feels "off". `painting/pose-wall.cjs` with `R_Hand` or `L_Hand` and a close view shows it.
+- **A loose hand is not a half-made fist.** It hardly bends at the knuckles, more at the middle joint, and curls more towards the little finger. One number for all joints gives a sharp L.
+- **All four fingers bend about the hand's own hinge.** Taken from each finger, the hinge tips over with it, and the first and little finger poke out of the fist.

@@ -16,7 +16,7 @@ P = {
     # coming down for it: chest open, one knee up, one arm high behind him and one low before him
     "drop": dict(hip=(0, 0, .03), lean=16, curl=-14, hips=(-4, -12), chest=(5, 22), head=(-10, -8, 0), foot_r=F(.07, -.04, .22, -50), foot_l=F(-.20, .035, .11, -70), hand_r=(.075, -.060, -.125), hand_l=(-.100, .090, .075), elbows=.6, grip_l=1, grip_r=.5, roll_l=0, roll_r=30),
     # standing: weight on one leg, hips one way and shoulders the other. One arm just hangs, the other hand is by his belt
-    "rest": dict(hip=(-.004, -.026, -.004), lean=-3, curl=-7, hips=(-8, -14), chest=(6, 10), head=(-2, 12, -4), foot_r=F(-.02, -.034, .06, 0), foot_l=F(.075, .052, .06, 0), hand_r=(-.004, -.030, -.172), hand_l=(.030, .052, -.152), elbows=.45, roll_l=66, roll_r=62),
+    "rest": dict(hip=(-.004, -.026, -.004), lean=-3, curl=-7, hips=(-8, -14), chest=(6, 10), head=(-2, 12, -4), foot_r=F(-.02, -.034, .06, 0), foot_l=F(.075, .052, .06, 0), hand_r=(-.004, -.030, -.172), hand_l=(.030, .052, -.152), elbows=.45, grip_r=.31, grip_l=.28, roll_l=66, roll_r=62),
     # Umbra owns the place he stands in: both hands behind his back, and all the time in the world
     "loom": dict(hip=(-.004, .020, -.004), lean=-4, curl=-8, hips=(6, 9), chest=(-4, -9), head=(8, -8, 2), foot_l=F(-.02, .036, .06, 0), foot_r=F(.055, -.062, .06, 0), hand_r=(-.072, .046, -.132), hand_l=(-.066, -.030, -.138), elbows=1, grip_l=.9, grip_r=.5, roll_l=-70, roll_r=-70),
     "crouch": dict(hip=(-.03, 0, -.17), lean=26, curl=12, hips=(-3, 6), chest=(4, 14), head=(-24, -4, 0), foot_r=F(.10, -.070, .06, 0), foot_l=F(-.12, .065, .08, -28), hand_r=(.090, -.062, -.115), hand_l=(-.085, .060, -.115), elbows=.6, grip_l=.9, grip_r=.5, roll_l=30, roll_r=40),

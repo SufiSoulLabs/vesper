@@ -85,18 +85,18 @@ c.extra = []                                                          # they are
 if extra:
     c._curl = {}
     c.REST_POSE = {**c.REST_POSE, "grip": 0, "grip_l": .42, "grip_r": .36, "point_l": 0, "point_r": 0, "roll_l": 55, "roll_r": 55}   # a hand at rest is half closed. point: how far the index stays straight. roll: degrees the palm turns about the forearm
-    MOST = {"Index1": 84, "Index2": 90, "Index3": 8, "Grip1": 88, "Grip2": 90, "Grip3": 8, "Pinky1": 92, "Pinky2": 86, "Pinky3": 8}   # together 180: more, and the tips come out of the back of the hand
+    MOST = {"Index1": 90, "Index2": 98, "Index3": 8, "Grip1": 88, "Grip2": 90, "Grip3": 8, "Pinky1": 92, "Pinky2": 86, "Pinky3": 8}   # together 180: more, and the tips come out of the back of the hand
 
     def fingers(out, grip, point):
         for n, ax in AXIS.items():
             S, d = n.split("_")
             hold = grip[S] * (1 - point[S]) if d.startswith("Index") else grip[S]
             if d == "Index1":
-                hold -= .06                                           # the first finger is always a little straighter than the others: that is what makes a hand look alive
+                hold -= .06 * (hold < .6)                                           # the first finger is always a little straighter than the others: that is what makes a hand look alive
             p = c.parent[n]
             base = out[p] @ c.rest[p].inverted() @ c.rest[n]
             at = base.translation.copy()
-            now = out[p].to_3x3() @ c.rest[p].to_3x3().inverted() @ Vx(ax)
+            now = out[f"{S}_Hand"].to_3x3() @ c.rest[f"{S}_Hand"].to_3x3().inverted() @ Vx(ax)      # the hand's own hinge for every joint: taken from the finger, it tips over with the finger, and the end curls out sideways
             if d.startswith("Thumb"):
                 was, easy, shut = (Vx(v).normalized() for v in TUCK[n])
                 to = easy.lerp(shut, float(np.clip((grip[S] - .35) / .5, 0, 1))).normalized()
@@ -107,7 +107,12 @@ if extra:
                 h = out[p].to_3x3() @ c.rest[p].to_3x3().inverted()
                 inward = h @ Mx.Identity(3).to_quaternion().slerp(TUCK[n], float(np.clip(grip[S], 0, 1)) * .9).to_matrix() @ h.inverted()
                 base = Mx.Translation(at) @ inward.to_4x4() @ Mx.Translation(-at) @ base
-            out[n] = Mx.Translation(at) @ Mx.Rotation(np.radians(MOST[d] * hold), 4, now) @ Mx.Translation(-at) @ base
+            # a loose hand is not a half-made fist: it hardly bends at the knuckles, more at the middle joint, and more towards the little finger
+            shut = min(1., max(0., (hold - .55) / .3)); hold += (1 - hold) * shut if hold > .55 else 0    # and a fist is a whole fist: a first finger left behind points
+            loose = max(0., 1 - hold) if hold > .06 else 0.
+            hold = min(1., hold * (1 + loose * {"I": -.18, "G": .04, "P": .30}[d[0]]))
+            turn = {"1": MOST[d] * hold ** 1.9, "2": MOST[d] * hold ** 1.05, "3": MOST[d] * hold + 22 * hold * loose}[d[-1]]
+            out[n] = Mx.Translation(at) @ Mx.Rotation(np.radians(turn), 4, now) @ Mx.Translation(-at) @ base
         return out
     plain_solve = c._solve
 
