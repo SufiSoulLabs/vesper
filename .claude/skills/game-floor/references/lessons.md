@@ -174,7 +174,21 @@ The owner said the superhero landing looked weird. It had the right parts (fist,
 
 ## A second of power
 
-The landing was corrected twice and still "weird". The owner asked for something else: "a brief super Saiyan powerful look before returning to normal". `painting/surge.js`, and `coil` and `surge` in `painting/poses.py`.
+The landing was corrected twice and still "weird". The owner asked for something else: "a brief super Saiyan powerful look before returning to normal". `painting/surge.js`, and `coil` and `surge` in `painting/poses.py`. That was right as energy and wrong as meaning, and was replaced later:
+
+**"It's technically the opposite right. He's being taken over by dark energy."** Before drawing a big moment, say in one sentence who does what to whom. If the hero is the one it happens to, turn every sign of power round:
+
+| Power is his | It takes him |
+|---|---|
+| Light bursts out of him | The light goes out, and the glow is behind him, so he is an outline |
+| Chest out, fists, feet planted | Lifted by the chest, head and arms falling back, feet hanging |
+| Shapes point up and away | Shapes close in over him: five fingers of ink |
+| All at once | It climbs, from the feet, the face last. A little higher every time |
+| It fades | He tears it, and the way out is his own colour: gold in the cracks |
+
+Poses `taken` and `torn`, the times in `takeover()` in `painting/surge.js`. Two mistakes on the way: a mound of many outlined arms looked like a neon tent (few big shapes, thin dull lines), and a dark finger straight behind a dark hero swallowed him (fade it into the glow).
+
+**Words age too.** *"Rework the text also because you wrote it initially and not as per the latest version."* When the story, a picture or a power changes, read all the lines again in one go, as one list. What had gone wrong: one enemy with three names (something dark, chaos, what he took in), Umbra as "it" and "he", and no word about what the picture now shows. One name for one thing; the count of nine tells how far the dark came; the last line answers the first.
 
 - **After two corrections of the same pose, change the idea, not the pose.**
 - **Power needs its opposite first.** Half a second closed tight, then flung open in one drawing, then planted and shaking. The longest hold comes after the snap, never before it.
