@@ -317,3 +317,12 @@ To make it longer the owner asked for new kinds of enemy in a climbing order, no
 
 ## Beauty decides what comes in
 The owner's rule for anything ported or added: it must make the picture more beautiful, or it stays out. "I don't want people if they're just blocks." Look at the old part up close, in the new world, before offering it. Figures built from balls and tubes do not pass.
+
+## People without models: pose a real body, keep the outline
+Free body data (MakeHuman, CC0) posed by the bones, dressed, and reduced to a black shape behind lamplight gave warmth no small 3D figure did. `painting/shadows.py`. Lit in three tones, the same bodies make street stencils: `painting/murals.py`. Trousers and sleeves must be drawn as cloth, or everybody looks undressed.
+
+## A beautiful thing nobody sees is not in the game
+The owner wants a game that is also an aesthetic, poetic micro experience. The first murals were perfect in posed pictures and invisible in play: he was thrown clear and the next fight came. Look at pictures from a real run, not staged ones. Then give beauty its own few still seconds, with no hints, no icons, and a key to skip.
+
+## Anything pinned to a building goes on the building, not on its number
+`world.js` sorts the buildings nearest first as he moves. Marks kept by slot number end up on somebody else's wall.

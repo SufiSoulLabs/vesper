@@ -151,8 +151,9 @@ def field(im):                               # signed distance to the outline, b
     return (res[1] - res[0]) * TALL / n       # metres, positive inside
 
 
-only = [int(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else range(16); atlas = Image.new("L", (CELL * 4, CELL * 4)); sheet = Image.new("RGB", (1600, 1600), (255, 196, 120))
-for i in only:
-    c = Page(); WHO[i](c); d = field(c.im); a = Image.fromarray((np.clip(d / .24 + .5, 0, 1) * 255).astype(np.uint8)).resize((CELL, CELL), Image.BOX); atlas.paste(a, (i % 4 * CELL, i // 4 * CELL))
-    sheet.paste((58, 26, 58), (i % 4 * 400, i // 4 * 400), c.im.resize((400, 400), Image.LANCZOS))
-atlas.save(sys.argv[2], optimize=True); len(sys.argv) > 3 and sheet.save(sys.argv[3])
+if __name__ == "__main__":
+    only = [int(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else range(16); atlas = Image.new("L", (CELL * 4, CELL * 4)); sheet = Image.new("RGB", (1600, 1600), (255, 196, 120))
+    for i in only:
+        c = Page(); WHO[i](c); d = field(c.im); a = Image.fromarray((np.clip(d / .24 + .5, 0, 1) * 255).astype(np.uint8)).resize((CELL, CELL), Image.BOX); atlas.paste(a, (i % 4 * CELL, i // 4 * CELL))
+        sheet.paste((58, 26, 58), (i % 4 * 400, i // 4 * 400), c.im.resize((400, 400), Image.LANCZOS))
+    atlas.save(sys.argv[2], optimize=True); len(sys.argv) > 3 and sheet.save(sys.argv[3])

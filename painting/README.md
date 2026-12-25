@@ -12,6 +12,10 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **How it ends.** With every building, more people come back to their windows. When he is full, the black starts to close over him. Somebody he freed calls out. If he goes to them and lets go, with the same key he always took with, they cheer it out of him, every light in the city comes on, and his real colours show for the first time: now he is a superhero. If he keeps it, he becomes one of the shadows, until somebody remembers who turned the lights on. The cheering is made in `crowd.js`, without recordings; the two pieces of music were already in the main game's score.
 
+**The poem.** After each of the nine fights the game goes still for a few seconds: paint arrives on the wall of the building he freed, and candle boats go out over the water. Nine walls, nine lines, one poem. The first is painted upside down, because only the water can read it. Any key moves on. `murals.py` and `murals_nine.py` make the paintings, `seat` in `shades.js` picks the wall you can best stand back from.
+
+**The people** are shadows on lamplit glass, never models: `shadows.py` poses real bodies, dresses them and keeps the outline; `shadows_who.py` says who they are. A room can be empty while the water still shows who lived there.
+
 It holds only the files that differ from `skyline/`. The main game is untouched.
 
     bash build.sh OUT_FOLDER       # lays these files over a copy of the rest
@@ -20,6 +24,7 @@ It holds only the files that differ from `skyline/`. The main game is untouched.
 
 - `world.js` the flooded district, `look.js` painting, water, gold and spreading comic, `shades.js` the packs of shadows, the order his powers come in, and every number that sets how hard they are, `game.js` movement and camera.
 - `calm.jpg` and `heat.jpg` are from Halcyon (MIT, `paintings-LICENSE.txt`). The lettering is Cormorant Garamond (OFL, `calm-font-LICENSE.txt`).
-- It ends at his peak. There is no ending yet.
 
 The hound's body and moves: "Fox" from the Khronos glTF sample assets. Model by PixelMannen, CC0 1.0. Rigging and animation by @tomkranis, CC BY 4.0. Conversion to glTF by @AsoboStudio and @scurest, CC BY 4.0. Changed here: picture removed, points merged, drawn as a shadow.
+
+The people and the painted figures start from [MakeHuman](https://www.makehumancommunity.org) body data (CC0). The lettering on the walls is Sedgwick Ave Display (OFL, `mural-font-LICENSE.txt`).
