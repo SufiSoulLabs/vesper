@@ -36,10 +36,10 @@ P.update({
     # he closes round it, it takes him, he fights it. Each outline is the opposite of the one before it. "surge" is the power that is his: only where he wins the cape
     "coil": dict(hip=(-.035, 0, -.115), lean=30, curl=36, hips=(-2, -8), chest=(2, 10), head=(20, 0, 0), foot_r=F(-.08, -.09, .06, 0), foot_l=F(.10, .085, .06, 0), hand_r=(.105, .070, -.035), hand_l=(.120, -.055, -.080), elbows=.7, **FIST),
     "surge": dict(hip=(-.02, 0, -.075), lean=8, curl=-10, hips=(-4, -14), chest=(4, 16), head=(-20, 4, 0), foot_r=F(-.10, -.115, .06, 0), foot_l=F(.09, .105, .06, 0), hand_r=(.020, -.090, -.140), hand_l=(.085, .070, -.085), elbows=.9, shoulder_l=(-4, 8), shoulder_r=(-8, 6), roll_l=10, roll_r=10, **FIST),
-    # held up by the chest, from outside: nothing he does himself. Head and arms fall back behind it, and the feet hang
-    "taken": dict(hip=(.030, 0, .02), lean=-20, curl=-34, hips=(-3, -8), chest=(4, 8), head=(-34, 6, 8), foot_r=F(-.06, -.030, .05, -66), foot_l=F(-.16, .035, .12, -74), hand_r=(-.105, -.085, -.110), hand_l=(-.125, .070, -.085), elbows=.5, shoulder_l=(-6, 4), shoulder_r=(-6, 4), grip_l=.55, grip_r=.7, roll_l=40, roll_r=40),
-    # back on his own feet, with his head in his hands: he throws it out
-    "torn": dict(hip=(-.030, -.012, -.105), lean=24, curl=26, hips=(-5, 10), chest=(5, -14), head=(24, -10, 6), foot_r=F(-.09, -.085, .06, 0), foot_l=F(.10, .080, .06, 0), hand_r=(.085, .010, .085), hand_l=(.095, -.005, .060), elbows=.9, grip_l=.6, grip_r=.6, roll_l=0, roll_r=0),
+    # strung up by the wrists, from outside: one arm high, one wide, the chest pulled open, the feet hanging. Nothing he does himself
+    "taken": dict(hip=(.020, 0, .02), lean=-6, curl=-30, hips=(-3, -8), chest=(8, 8), head=(20, 8, 8), foot_r=F(-.02, -.022, .03, -66), foot_l=F(-.10, .024, .10, -74), hand_r=(-.045, -.158, .010), hand_l=(-.020, .105, .128), elbows=.5, shoulder_l=(-10, 4), shoulder_r=(-4, 4), grip_l=.55, grip_r=.7, roll_l=20, roll_r=20),
+    # back on his own feet, hauling it in: one fist at his chest, the other arm still dragged out behind him. Never his hands on his head: that is a headache, not a fight
+    "torn": dict(hip=(.030, 0, -.110), lean=30, curl=4, hips=(0, -16), chest=(4, 34), head=(-12, -16, 0), foot_r=F(-.17, -.100, .08, -28), foot_l=F(.125, .100, .06, 0), hand_r=(.112, .055, -.035), hand_l=(-.085, .138, .045), elbows=.8, shoulder_l=(-6, -6), shoulder_r=(-2, 4), roll_l=10, roll_r=0, **FIST),
 })
 P.update({
     # Umbra comes. Nothing falls: upright, chin down, looking at him all the way
@@ -117,7 +117,7 @@ def carried(n, k):
     """How he carries himself, in every pose: hips level and under him, feet as wide as his shoulders, back straight, hands half closed.
     The poses came from fashion figures (hip out, feet on one line, arched back, pointed toes, soft fingers), and he read as feminine."""
     up, k = n in AIR, dict(k)
-    wide, toe = (.052, -48) if up else (.078, -90)
+    wide, toe = (.052, -48) if up else (.022, -90) if n == "taken" else (.078, -90)   # hanging, his legs fall together
     k["hip"] = (k["hip"][0], k["hip"][1] * .3, k["hip"][2])
     k["hips"], k["chest"] = (k["hips"][0] * .25, k["hips"][1] * .7), (k["chest"][0] * .3, k["chest"][1] * .8)
     k["head"] = (*k["head"][:2], k["head"][2] * .3)
@@ -150,11 +150,11 @@ def keys(name):
         t = {**k, "hip": (-.02, 0, -.079), "chest": (4, 14), "hand_r": (.004, -.112, -.128), "hand_l": (.079, .092, -.053)}
         return {0: FLUNG, 5: FLUNG, 12: k, **{f: (t if i % 2 == 0 else k) for i, f in enumerate(range(15, 72, 3))}, 72: k}, 72
     if name == "taken":                                                 # jerked up by it, then hanging, and pulled at: never at rest
-        a = {**k, "lean": 6, "curl": 8, "head": (6, 0, 0)}; p = {**k, "curl": -40, "chest": (8, 14), "head": (-40, -8, -6)}; s = {**k, "chest": (-3, -4), "head": (-26, 12, 12)}
-        return {0: a, 5: p, 12: k, 19: s, 24: p, 30: k, 37: s, 42: p, 48: k}, 48
-    if name == "torn":                                                  # it throws his head from side to side, and then he has it
-        s = {**k, "chest": (-4, 12), "head": (10, 14, -8), "lean": 18}
-        return {0: k, 5: s, 10: k, 14: s, 19: {**k, "lean": 30, "curl": 32, "head": (32, 0, 0)}, 30: {**k, "lean": 30, "curl": 32, "head": (32, 0, 0)}}, 30
+        a = {**k, "lean": 6, "curl": 8, "head": (6, 0, 0)}; p = {**k, "curl": -44, "chest": (10, 14), "head": (-40, -8, -6)}; s = {**k, "chest": (4, -2), "head": (24, -10, -10), "hand_r": (-.040, -.150, .045)}
+        return {0: a, 5: p, 13: k, 21: s, 26: p, 34: k, 42: s, 48: k}, 48
+    if name == "torn":                                                  # his feet find the ground, it drags him back once, and then he goes through it
+        b = {**k, "hip": (.005, 0, -.070), "lean": 14, "chest": (4, 0), "head": (24, 4, 0), "hand_r": (-.080, -.135, .040)}; e = {**k, "hip": (.020, 0, -.165), "lean": 36, "curl": 20, "chest": (2, 0), "head": (-26, 0, 0), "hand_r": (.120, .075, -.030), "hand_l": (.128, -.070, -.055)}
+        return {0: b, 7: k, 11: {**k, "chest": (4, 24), "hand_r": (.095, .015, -.030)}, 18: e, 21: {**e, "hip": (.020, 0, -.172)}, 24: e, 27: {**e, "hip": (.020, 0, -.174)}, 30: e}, 30
     if name in ("rest", "loom"):                                        # breathing
         return {0: k, 30: {**k, "curl": k["curl"] - 3, "shoulder_l": (0, 3), "shoulder_r": (0, 3), "head": (k["head"][0] + 2, *k["head"][1:])}, 72: k}, 72
     if name not in AIR:

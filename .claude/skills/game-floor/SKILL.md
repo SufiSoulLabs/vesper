@@ -80,7 +80,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Progress with no counter on the screen | The world itself: lit windows count the homes (`lamplit` in `painting/look.js`), and the light moves from dusk through rain to the hour before dawn (`painting/hours.js`) |
 | A hero's body, a pose, a blow or a whole fight | `references/bodies-and-fights.md` first |
 | Poses that read as a hero | `painting/poses.py` (our own, loaded with `POSES_FILE`), `painting/pose-sheet.cjs` to compare them from four angles, `painting/pose-wall.cjs` for all of them at once, `painting/hits.cjs` for blows in the real game, `painting/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons.md` |
-| Taken over: a hand of ink closes round him, cords wind tight, the dark climbs his body, and gold cracks tear it open | `painting/surge.js`, `uLost` and `uTear` in `painting/look.js`, and *A second of power* in `references/lessons.md` |
+| Taken over: a hand of ink closes round him, its cords string him up by the wrists, the dark climbs his body, and he hauls them in until they burn gold and snap | `painting/surge.js`, `uLost` and `uTear` in `painting/look.js`, and *A second of power* in `references/lessons.md` |
 | A cape that falls like cloth | `painting/cape.js` with `CLOTH` and `capeMaterial` in `painting/look.js`: a cheap net, and a fine pleated sheet drawn through it |
 | A throw, or anything where two people hold each other | `PAIR` in `library/motion/recordings.py`, `swing` in `painting/game.js`, `hold` in `painting/shades.js` |
 | A body with the night sky inside it | `SPACE` in `painting/look.js` |
@@ -100,7 +100,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Something the player makes, remembered in a few letters | `skyline/paint.js` |
 | Vaults, wall flips, dives into a roll | `PARK` in `library/motion/recordings.py`, `TRICKS`, `vault` and `grab` in `painting/game.js` |
 | Recorded people for any move, seen as stick figures before choosing | `library/motion/look.py`, then `library/motion/recordings.py` to cut it |
-| Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/smooth.cjs` for uneven movement, then *"The game is lagging. Why?"* in `references/lessons.md` |
+| Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/even.cjs` for a heavy picture every so often, `painting/smooth.cjs` for uneven movement, then *"The game is lagging. Why?"* in `references/lessons.md` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
 | A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
@@ -190,7 +190,7 @@ node soundlevels.mjs                              # every effect: loud enough, a
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 
-For `painting/`: `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the power-up, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, and `smooth.cjs` for stutter. For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
+For `painting/`: `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the power-up, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
 
 The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault.
 

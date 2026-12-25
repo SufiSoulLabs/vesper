@@ -181,12 +181,20 @@ The landing was corrected twice and still "weird". The owner asked for something
 | Power is his | It takes him |
 |---|---|
 | Light bursts out of him | The light goes out, and the glow is behind him, so he is an outline |
-| Chest out, fists, feet planted | Lifted by the chest, head and arms falling back, feet hanging |
+| Chest out, fists, feet planted | Strung up by the wrists, one arm high and one wide, feet hanging |
 | Shapes point up and away | Shapes close in over him: five fingers of ink |
 | All at once | It climbs, from the feet, the face last. A little higher every time |
-| It fades | He tears it, and the way out is his own colour: gold in the cracks |
+| It fades | He hauls the cords in, fists crossed at his chest, and bursts them. The way out is his own colour: gold, from his hands outward |
 
 Poses `taken` and `torn`, the times in `takeover()` in `painting/surge.js`. Two mistakes on the way: a mound of many outlined arms looked like a neon tent (few big shapes, thin dull lines), and a dark finger straight behind a dark hero swallowed him (fade it into the glow).
+
+**Then, the same day:** *"It doesn't look aesthetic specially because of his holding his head like a headache."*
+
+- **Hands on the head read as pain, not as a fight.** To show a struggle, give him something to pull against: cords from its fingers to his wrists. Then every pose has a direction, and the snap has a reason.
+- **Read the outline as a stranger would.** Asked "what is this man doing?", the old one answered "migraine". The new ones answer: hung up, hauling, bursting.
+- **Let one side win first:** one fist already at his chest, the other arm still dragged out. Both arms wide looked like a bow on a stage.
+- Cords that wind round the body looked like tangled wire. Straight, tight and tapering ones look like force. Their ends must sit on the finger, or they float.
+- In a pure black outline, look between the legs: a coat tail there looks wrong. Hanging legs fall together.
 
 **Words age too.** *"Rework the text also because you wrote it initially and not as per the latest version."* When the story, a picture or a power changes, read all the lines again in one go, as one list. What had gone wrong: one enemy with three names (something dark, chaos, what he took in), Umbra as "it" and "he", and no word about what the picture now shows. One name for one thing; the count of nine tells how far the dark came; the last line answers the first.
 
@@ -541,6 +549,10 @@ Said on 25 December 2026, minutes after the painting went public: the first repo
 - **Start a phone low and climb.** It used to start at one and a half times and work its way down while somebody was forming an opinion. Now it starts at one.
 - **If lowering does not help at once, keep going.** The old rule went back up to full sharpness, because a screen can only show whole beats and the first step often changes nothing.
 - **Test the rule on pretend phones** (`painting/sharp-check.mjs`): fast, slow, hot after three minutes, saving power. It takes a second and showed what no picture could.
+- **"It still stutters a little bit", said later that day. An average hides a rhythm.** Every fourth picture took nearly twice as long (48 48 48 83): the shadow map was drawn again in one go every 12 metres. Now it is drawn unseen in nine pieces, one in each picture, and then swapped, and squares of the city the sun's map cannot see are skipped. `painting/even.cjs` shows the rhythm. Look for it before looking for anything else.
+- **Everything done "every so often" is a hiccup.** The list of buildings was measured, sorted, filled in and sent in one picture in 24. Now each step has its own picture.
+- **A screen changes its own pace.** Many phones show 60 on a quiet page and 120 when touched. We learned the pace once, on the quiet page, so pictures came unevenly in play. `sharp.js` now keeps learning it.
+- **No small arrays in inner loops.** The camera's question "what is in the way?" got three times quicker and the cape a third quicker, with the same answers to the last digit (compare old and new by numbers).
 - **Buttons for thumbs: 108 to 126 points across,** in an arc round the right thumb, words at 24 or more, and a stick of 130 to 158. Ours were 78 to 92 and passed every test, because a pretend finger never misses.
 
 ## About speed
