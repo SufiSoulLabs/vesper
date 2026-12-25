@@ -9,6 +9,11 @@
 html,body{height:100%;overflow:hidden;background:var(--deep);color:var(--light);font:600 20px/1.35 Calm,Georgia,serif;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{position:fixed;inset:0;display:block}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}[hidden]{display:none!important}
 #say{position:fixed;left:50%;bottom:max(9vh,44px);transform:translate(-50%,8px);width:max-content;max-width:min(640px,86vw);text-align:center;text-wrap:balance;font-size:clamp(23px,2.5vw,31px);line-height:1.2;text-shadow:0 0 18px #1d1a38,0 0 5px #1d1a38d0,0 1px 2px #1d1a38;opacity:0;transition:opacity .7s,transform .7s;pointer-events:none}#say.on{opacity:1;transform:translate(-50%,0)}
+#path i:nth-child(3n+1){margin-left:9px}#path i:first-child{margin-left:0}#path u.bat{width:6px;height:4px;border-radius:0 0 4px 4px}#path u.dog{width:6px;height:5px;border-radius:3px 1px 0 0}@media(max-width:560px){#path{gap:5px!important;top:58px!important}}
+#path{position:fixed;left:max(22px,env(safe-area-inset-left));top:20px;display:flex;gap:11px;align-items:flex-start;opacity:0;transition:opacity .6s;pointer-events:none;filter:drop-shadow(0 1px 3px #1d1a38b0)}#path.on{opacity:1}
+#path i{display:grid;justify-items:center;gap:5px;width:19px}#path b{position:relative;width:15px;height:19px;background:#1d1a38c0;box-shadow:0 0 0 1.5px #f6e6d099;transition:background .8s,box-shadow .8s}#path b:before,#path b:after{content:"";position:absolute;background:#f6e6d066}#path b:before{left:50%;top:0;bottom:0;width:1.5px;margin-left:-.75px}#path b:after{top:42%;left:0;right:0;height:1.5px}
+#path .lit b{background:#ffc26b;box-shadow:0 0 0 1.5px #fff0d0,0 0 14px #ffb04a}#path .lit b:before,#path .lit b:after{background:#7a4a3acc}#path span{display:flex;align-items:flex-end;height:7px;gap:3px}#path u{width:4px;height:7px;border-radius:2px 2px 0 0;background:#1d1a38;box-shadow:0 0 0 1px #f6e6d070;transition:background .5s}#path u.won{background:#ffcf6a;box-shadow:0 0 0 1px #ffe6ac}
+#path .umbra{width:24px;margin-left:3px}#path .umbra b{width:17px;height:17px;margin-top:1px;transform:rotate(45deg);background:#120e24}#path .umbra b:before,#path .umbra b:after{display:none}#path .here b{box-shadow:0 0 0 1.5px #ff7a66,0 0 14px #ff5b4a}#path .umbra.won b{background:#ffcf6a;box-shadow:0 0 0 1.5px #fff0d0,0 0 14px #ffb04a}
 .wide #say{bottom:auto;top:max(9vh,40px)}
 #lock{position:fixed;left:0;top:0;width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;opacity:0;pointer-events:none;will-change:transform}
 #mute{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));min-width:44px;height:44px;padding:0 10px;font-size:18px;text-shadow:0 0 8px #1d1a38}
@@ -21,7 +26,7 @@ h1{font:600 clamp(76px,15vw,190px)/.86 Calm,Georgia,serif;letter-spacing:-.03em;
 #stick{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:28px;width:124px;height:124px;border-radius:50%;background:#1d1a3860;border:1.5px solid #fff1dc66;pointer-events:none}#knob{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#fff1dcc0}
 @media(pointer:coarse){#say{bottom:auto;top:max(9vh,40px);max-width:min(560px,70vw)}#intro{padding-bottom:max(5vh,20px)}h1{font-size:min(15vw,34vh)}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div id="lock"></div><div id="say" role="status"></div><button id="mute" hidden>Sound on</button>
+<div id="lock"></div><div id="path" role="img"></div><div id="say" role="status"></div><button id="mute" hidden>Sound on</button>
 <div id="pad" hidden><div id="stick"><div id="knob"></div></div><button id="E">Take</button><button id="X">Dash</button><button id="J">Jump</button></div>
 <section id="intro"><h1>Vesper</h1><p id="keys"></p><button id="go" disabled>Loading</button></section><div id="turn" hidden><b></b></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>

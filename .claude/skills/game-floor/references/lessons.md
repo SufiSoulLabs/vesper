@@ -308,3 +308,9 @@ If the whole game is taking, the end is letting go, with the same key. The meani
 
 ## Test an ending from its own beginning
 A pretend player that must play everything first never reaches the end in a short run. Give it a way to start there, and one run for each ending, the bad one too.
+
+## A boss must be seen, sized and announced
+Black on black at twice the size was no boss. What worked: an edge and embers that glow, more than twice his height, an arrival of its own (quiet, a fall, one knee, the water thrown back), and a cut to a camera at its feet.
+
+## Length comes from kinds, not repeats
+To make it longer the owner asked for new kinds of enemy in a climbing order, not more of the same. Let the last fight of each kind bring in the next, and show the whole path from the start.
