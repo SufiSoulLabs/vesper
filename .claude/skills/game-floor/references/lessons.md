@@ -526,3 +526,15 @@ Measured part by part before changing anything. Our machine draws without a grap
 - **Let the picture adapt from the first page, not from the first step.** Sharpness is now settled about 3 seconds into play instead of 12 or more. A struggling machine also draws the reflection every second picture and smooths edges more lightly.
 - **Drawing the depth of the city first gave nothing here.** Tried, measured, taken out.
 - Compare at a fixed sharpness. The first comparison was wrong because the game had chosen a different sharpness in each run.
+
+## "A lot of postures still look off", and "he's still glitching"
+
+- **He had no fingers and no punch.** Each hand was one stiff piece, and every hit in the game was the flying pose. The owner felt it for days as "off". Before polishing poses, list what the body *cannot do*. `FINGERS=1` in `hero/export3d.py` now gives every pose a grip, from open to fist.
+- **Redraw the whole book, not the one pose that was named.** Rules that fixed nearly all of them: weight on one leg; shoulders tilt against hips; one line through the body; no twinned limbs; palms face the thighs; a fist only when he means it; the hand continues the forearm.
+- **A closed fist**: the three joints bend about 180 degrees together. More, and the fingertips come out through the back of the hand. The thumb lies across the fingers.
+- **A blow is three pictures**: wind-up, contact 0.125 s later, follow-through. Start the wind-up early enough that contact falls exactly on the hit (`blow`, `land` in `painting/game.js`). Bring the fist to the body: he used to stop two metres short.
+- **Whoever is hit must already be folded in the picture where time stands still** (`snap` in `painting/shades.js`). A blend that starts after the freeze throws the best picture away.
+- **No somersault on the way in.** The dash began with a flip, so he punched curled up like a ball.
+- **An arm that reaches must take its hand from a pose made for reaching.** A resting hand held out hangs like a claw. Seen only in the close-up.
+- **When the same glitch is reported again, measure him, the camera and the thing.** For the lanterns we had only moved the lanterns. The real cause: his clock moved once per picture while his place moved in fixed steps. Now both move once per picture (`soar`). Worst jump in speed between two pictures: 6.3 to 1.8 m/s at 60 Hz, 73.6 to 0.8 at 144 Hz.
+- **Look at a fight as a strip of still pictures** (`painting/hits.cjs`). At full speed every one of these faults hid.

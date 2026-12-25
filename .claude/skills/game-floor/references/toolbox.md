@@ -312,3 +312,15 @@ Nothing here was learned from these. Do not try to get round the refusal.
 
 - Pages that turn machines away: *How I get Claude to build photoreal 3D worlds in the browser* (`levelup.gitconnected.com`), and the devlog of *The Hunting Experiment*, a first game directed through AI (`ccynzfgm.itch.io`). A person can open both in a normal browser and paste what matters.
 - Refused by the permission check, twice or more: `hamppi/web-starter-kit`, `Xyloforge/claude-game-skills`, `michaelheina/threejs-cinematic-skill-for-agents`.
+
+## Bodies in action, 25 December 2026
+
+Read for anatomy, blows and fights. No ready skill does this for us, but two are worth opening.
+
+- **[MengTo/skills](https://github.com/MengTo/skills)** `e822e1e`, MIT. The combat-animation skill has the limits we use: elbow 10 to 152 degrees and never locked in a blow, wrist under 50, hips lead, then chest, then arm.
+- **[Jason de Heras on combat animation](https://jasondeheras.com)**: readable poses first, the wind-up stores the energy, the victim changes shape at once.
+- **[Batman: Arkham Shadow, GDC 2026 slides](https://media.gdcvault.com/gdc2026/Slides/Darcey_Ryan_Punching+Across+the+Room+in+Batman_+Arkham+Shadow.pdf)**: contact about 0.1 s after the lunge begins. He does not walk across the room, he punches across it.
+- **[A study of punches](https://pmc.ncbi.nlm.nih.gov/articles/PMC7739747/)**: a cross comes mostly from the elbow, a hook and an uppercut from the turn of the trunk.
+- **Copied but not yet read:** [claude-animation-skill](https://github.com/buildwithhanif/claude-animation-skill), licence not checked.
+- **Turned us away:** gamedesignskills.com, dglatour.blogspot, the Lancashire university library.
+- **Our own:** `painting/pose-wall.cjs` (every pose from every side in one picture, seconds), `painting/hits.cjs` (blows in the real game), `FINGERS=1`.

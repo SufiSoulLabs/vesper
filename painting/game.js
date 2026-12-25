@@ -228,9 +228,12 @@ function step(dt) {
 // ---------------------------------------------------------------- Vesper
 const basis = new THREE.Matrix4(), want = new THREE.Quaternion(), X = V(), Y = V(), Z = V(), qv = V(), last = V(0, 0, -1), hand = V();
 // his open hand, held out to the shadow and then up to the sky. The arm is turned after the recorded move, so the rest of him keeps breathing
+const tmpQ = new THREE.Quaternion();
 function reach(q) {
   const k = clamp((q.t - CUT.hand - .1) / .7, 0, 1), up = clamp((q.t - CUT.tear) / .5, 0, 1), off = clamp((q.t - CUT.land) / .5, 0, 1), e = k * k * (3 - 2 * k) * (1 - off * off * (3 - 2 * off)); if (e <= 0) return; hero.updateWorldMatrix(true, true);
   const to = new THREE.Vector3().copy(q.face).addScaledVector(UP, mix(.05, 1.5, up)).normalize();
+  for (const t of acts.claim.getClip().tracks) if (/^R_.*quaternion$/.test(t.name)) { const B = bones[t.name.split('.')[0]]; if (B) B.quaternion.slerp(tmpQ.fromArray(t.values), e); }   /* the open hand of the drawn pose: a resting hand held out hangs like a claw */
+  hero.updateWorldMatrix(true, true);
   for (const [b, c, bend] of [['R_Upperarm', 'R_Forearm', -.12], ['R_Forearm', 'R_Hand', .1]]) { const B = bones[b], from = B.getWorldPosition(new THREE.Vector3()), dir = bones[c].getWorldPosition(new THREE.Vector3()).sub(from).normalize(), want = to.clone().addScaledVector(UP, bend).normalize(); if (!q[b]) q[b] = dir.clone(); want.lerpVectors(q[b], want, e).normalize();
     const w = new THREE.Quaternion().setFromUnitVectors(dir, want), h = B.parent.getWorldQuaternion(new THREE.Quaternion()); B.quaternion.premultiply(h.clone().invert().multiply(w).multiply(h)); B.updateWorldMatrix(false, true); }
 }
