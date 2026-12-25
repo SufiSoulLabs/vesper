@@ -515,3 +515,14 @@ The owner asked for it after the game was finished: "make the game continuable i
 - Name things by where they stand, not by their number in a list, and give the record a version. If it does not fit any more, start from the beginning without an error.
 - Test by really closing the page, in every stage of the story, and once with storage blocked and once with a broken record.
 - It lives in one browser on one device.
+
+## "The game is lagging. Why?"
+
+Measured part by part before changing anything. Our machine draws without a graphics card, so only the ratios count.
+
+- **The game's own thinking was under a tenth of the time. The rest was painting pixels**: the main picture, then the water's reflection at about half of that again, both multiplied by how sharp the screen is. Look there first, not at the number of triangles.
+- **There were two different lags.** Slow all the time (pixels), and sudden freezes (something met for the first time). They need different cures. Umbra's arrival stopped the game for 0.9 s.
+- **Loading a look is not enough. Draw it once, unseen, on the first page** (`ready` and `J.warm` in `painting/`). A driver finishes its work only at the first drawing. After that, no freeze was left in any fight we measured.
+- **Let the picture adapt from the first page, not from the first step.** Sharpness is now settled about 3 seconds into play instead of 12 or more. A struggling machine also draws the reflection every second picture and smooths edges more lightly.
+- **Drawing the depth of the city first gave nothing here.** Tried, measured, taken out.
+- Compare at a fixed sharpness. The first comparison was wrong because the game had chosen a different sharpness in each run.

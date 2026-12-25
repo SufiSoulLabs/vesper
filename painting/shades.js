@@ -48,7 +48,7 @@ function makeBody(scene, { root, skins, lite, clips }) {
 export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
   const J = { end: '', endT: 0, give: 0, dark: 0, close: 0, freed: [], gold: 0, taken: 0, beaten: 0, lost: 0, hurts: 0, n: 0, foe: null, heat: 0, spread: 0, met: {} }, a = V(), b = V(), d = V(), X = V(), Y = V(), Z = V(), M = new THREE.Matrix4(), Q = new THREE.Quaternion();
   const warn = makeWarn({ cam, colour: '#e8705a', ready: '#fff4e0', onNew: s => Sound.play('near', s) }), focus = V(0, -999, 0), fading = [];
-  let den = null; loadHound().then(d => { den = d; }).catch(e => console.warn('hound', e));
+  let den = null; loadHound().then(d => { den = d; J.warm(); }).catch(e => console.warn('hound', e));
   const all = Array.from({ length: S.most }, (_, i) => { const look = makeBody(scene, fx.body); look.kind = 'man'; look.show(false); const line = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0, .5), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false })); line.visible = false; line.frustumCulled = false; scene.add(line); WET.under.push(line);
     return { i, look, looks: { man: look }, line, on: false, p: V(), v: V(), face: V(0, 0, 1), mid: V(0, -999, 0), dir: V(), wall: V(), theft: null, act: 0, slam: false, from: V(), to: V(), state: '', t: 0, hp: 0, rest: 0, guard: 0, turn: 0, left: 0, quick: false }; });
   let total = 1, pause = 0; J.F = all[0]; J.all = all;
@@ -66,6 +66,8 @@ export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
   // one building, all of it: gold rises in him, and what he was before gets up
   J.take = g => { g.lit = WET.H; g.on = 2; W.set(g); g.wait_ = 1.2; fading.push(g); J.freed.push(g); if (J.freed.length <= 9) { g.view = seat(g); W.mural(g, J.freed.length - 1, g.view.wall, g.view.end, 1e9); } if (J.lost > 0) J.lost = 0; if (J.foe || next || J.taken >= S.lights) return; J.taken++; next = true; red = g.red; wait = 4.2; if (J.taken === 1) fx.say('The lights come back on. They flew home.', 3.2); else fx.say(['', '', 'Two of nine. Look, somebody is at a window.', 'Three. More of them are coming home.', 'Four. The street has voices again.', 'Five. Somebody waved.', 'Six. They have started to wave.', 'Seven. He is getting heavy.', 'Eight. He can feel how full he is.', 'Nine. That is all he can hold.'][J.taken], 3.2); };
   J.has = k => S.has[k](J);
+  // everybody who will come is made and prepared while the first page is up. Made when they were needed, Umbra stopped the game for most of a second
+  J.warm = () => { for (const F of all) for (const k of ['bat', 'dog']) if (!F.looks[k] && (k !== 'dog' || den)) { F.looks[k] = k === 'bat' ? makeSwarm(scene) : makeHound(scene, den); F.looks[k].show(false); } const u = all[0].looks.man, on = !!u.body.userData.noble; u.noble(true); fx.ready([mask, more]); u.noble(on); };
   J.umbra = () => { next = true; wait = 1; };   // for tests
   // what is worth keeping when the page is closed, and how he wakes up from it. A fight that was going on begins again; so does a film. The end is kept in two steps: the cape is his, and he has let it go
   const spot_ = g => [Math.round(g.parts[0].x * 10), Math.round(g.parts[0].z * 10)].join(), list = v => v.toArray().map(q => +q.toFixed(2));
