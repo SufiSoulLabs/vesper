@@ -27,7 +27,7 @@ Measured part by part before changing anything. Our machine draws without a grap
 Said on 25 December 2026, minutes after the painting went public: the first report from outside our own tests.
 
 - **Never share heavy work out over every second picture.** On phones the reflection was drawn in every other picture to save time. Heavy and light pictures took turns, and that is what stutter is. Draw it small, every time.
-- **Even beats fast, and even beats sharp.** Our rule looked at the middle picture, so four late ones in ten counted as fine. Now one late in eight is too many (`painting/sharp.js`). If 60 cannot be held, show a steady 30.
+- **Even beats fast, and even beats sharp.** Our rule looked at the middle picture, so four late ones in ten counted as fine. Now one late in eight is too many (`library/parts/sharp.js`). If 60 cannot be held, show a steady 30.
 - **Start a phone low and climb.** It used to start at one and a half times and work its way down while somebody was forming an opinion. Now it starts at one.
 - **If lowering does not help at once, keep going.** The old rule went back up to full sharpness, because a screen can only show whole beats and the first step often changes nothing.
 - **Test the rule on pretend phones** (`painting/sharp-check.mjs`): fast, slow, hot after three minutes, saving power. It takes a second and showed what no picture could.
