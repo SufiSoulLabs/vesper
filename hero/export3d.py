@@ -242,6 +242,7 @@ OWN = set(a.name for a in bpy.data.actions)
 FIGHTS = MINE.get("RECORDED", {})                                     # blows by real athletes, see library/motion/recordings.py: name -> what to change in them
 if FIGHTS:
     book = __import__("json").loads((HERE.parent / "library/motion/fights.json").read_text())
+    book["moves"].update(__import__("json").loads((HERE.parent / "library/motion/parkour.json").read_text())["moves"])     # the same skeleton at rest
     TURN = FACE.to_3x3() @ Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))   # glTF to ours: y up and facing z, to z up and facing x
     theirs = {b: book["bones"].index(MAPS[1][b]) for b in OURS}
     rest_ = {b: TURN @ Vector(book["rest"][i]) for b, i in theirs.items()}
@@ -254,6 +255,7 @@ if FIGHTS:
     for n, how in FIGHTS.items():
         src_ = how.get("of", n); mv, frames = book["moves"][src_], []
         for f, up in enumerate(mv["up"]):
+            if how.get("sink"): up = min(up, 0)                       # the game throws him up. Only his going down is his own
             got = told(src_, f)
             if "legs" in how:                                         # a boxer stands on a floor and he does not: legs from somebody who is in the air, (move, frame at the start, at the end, 1 for the other side)
                 src, a, z, flip = how["legs"]

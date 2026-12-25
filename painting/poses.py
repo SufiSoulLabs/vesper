@@ -82,6 +82,10 @@ RECORDED["sideG"] = dict(of="side", grip=1, rise=1, stand=1)
 RECORDED["blockG"] = dict(of="block", grip=1, rise=1, stand=1, bend=12, apart=5, arms=14)
 RECORDED["swing"] = dict(grip=1, rise=1, stand=1, bend=6, apart=9)                          # two real people: one has the other by the wrist and swings him round
 RECORDED["swung"] = dict(grip=.4, rise=1)
+# over things and through the air. The game carries him, so nothing here rises. A hand that meets an edge is open
+for n_, g_ in dict(kong=.12, hand=.12, legs=.12, front=.7, turn=.6, back=.6, off=.55, bound=.7, boundR=.7).items():
+    RECORDED[n_] = dict(grip=g_, rise=0)
+RECORDED["dive"] = dict(grip=.2, rise=1, sink=1)
 STRIKE_AT = 3
 STRIKES = {
     # from above, and at the end of a fight: both fists over his head, and down

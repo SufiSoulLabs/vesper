@@ -608,3 +608,12 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 - **We had written down what we found and what went wrong, but not the way.** Every repository was in here, and still a newcomer had no order to follow, no script for an empty machine, and numbers from the older game. Now: `from-zero.md`, `library/setup.sh`, and *The numbers of the painting*.
 - **Several tools were not saved at all.** The ones that measured lag and stutter, played on a phone and looked through recordings lived on a machine that gets wiped. A tool used twice goes into the repository the same day.
 - **Test a handbook like a game: from a clean copy, with nothing else.** Take a fresh copy, follow only what is written, and compare the result. It takes minutes. Reading it over again proves nothing, because the reader already knows the answers.
+
+## "Superhero poses, anatomy, parkour. First look for best material"
+
+Said on 25 December 2026. The aim: no browser game with better fights, bodies, poses and action.
+
+- **He had one flip for everything.** Dashes, vents, rails, wall jumps and hops all spun the same curled pose. It passed every fight review because we only ever filmed the blows. Film how he moves about, too (`painting/moves.cjs`).
+- **The best material used the skeleton we already had.** Nine new moves went from a downloaded file to his body in under an hour, because the cutter, the exporter and the picture sheets were already here.
+- **A random runner finds what a player test does not.** The scripted player goes from house to house. Somebody just roaming found that 26 of 175 cables ran straight through buildings, and he rode them through the walls. It had been so since the first version.
+- **Never change his proportions unasked.** His head is about a sixth of his height. Real is a seventh or more, heroic an eighth. Shown to the owner as three pictures side by side.

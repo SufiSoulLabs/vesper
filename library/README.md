@@ -38,6 +38,8 @@ More skills are in `../.claude/skills/`, which Claude Code loads by itself: game
 
 ## Moves in `motion`
 
+`parkour.json` holds three vaults, a dive into a roll, a front, side and back flip, a backflip off a wall and a running leap, by real people (Apache-2.0, credit in `LICENSE.txt`).
+
 `fights.json` holds eight blows by real athletes (cross, hook, uppercut, flying kick, spinning kick, jump kick, roundhouse, side kick), a forearm block, a boxer's guard that loops, getting up off the floor, and one throw recorded with two people together (`swing` is the thrower, `swung` the thrown), cut by `recordings.py` from the Carnegie Mellon recordings. The hit is always on frame 3. Credit in `LICENSE.txt` is required.
 
 

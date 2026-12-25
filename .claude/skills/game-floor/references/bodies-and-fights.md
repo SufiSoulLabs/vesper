@@ -56,8 +56,24 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 |---|---|
 | Is the pose good? | `painting/pose-wall.cjs` (all, plain light), then `painting/pose-sheet.cjs` (the game's own paint, last word) |
 | Do limbs pass through each other? | `painting/touch.py` |
-| Does the blow land and read? | `painting/hits.cjs`, with `THROW=1`, `COUNTER=1` or `PARRY=1` |
+| Does the blow land and read? | `painting/hits.cjs`, with `THROW=1`, `KICK=1`, `COUNTER=1`, `PARRY=1` or `DODGE=1` |
+| Do his hands meet the edge? | `painting/moves.cjs`, with `NTH=1` or `2` for another way over and `CAPE=1` |
+| Can he get stuck or into a wall? | `painting/roam.cjs` |
 | How long and how hard is a duel? | `painting/duel.cjs` |
 | Power-up, cape, ending | `painting/moments.cjs` |
 
 Look at still pictures in a row. At full speed every one of these faults hid.
+
+## Over things and through the air
+
+- **A flip is not a pose that spins.** One curled pose turned by code looks like a toy. In a recording the arms throw first, the head looks for the ground, and the body opens before the feet come down.
+- **The game carries him, the recording only turns him.** Take the travel and the rise out of the clip. Keep its going down only for a roll.
+- **Line up one moment with the world:** the hand on the edge, the foot on the wall, the hands on the floor. Work out how long until he gets there and start the clip that much before it (`TRICKS` and `vault` in `painting/game.js`).
+- **Then lay the palm on the edge** by raising or lowering all of him by what is missing, in over the last fifth of a second and out over the next third (`grab`). Under a metre at this speed nobody sees it. A hand beside the edge everybody sees.
+- **Never the same way over twice in a row.** One hand, both hands, legs first.
+- **He goes over what he runs into.** Anything up to about two men high, without a button, but only if he is running at it.
+- **Somebody who falls while running falls head first,** stretched out, the steeper the faster. The roll then follows by itself. Falling straight down he comes feet first, for the landing.
+- **Off a wall he goes backwards,** and turns round in the second half. Flipping forwards away from a wall has no push in it.
+- **A kick may end with him kicking himself off.** His foot is on the enemy anyway: he goes backwards over from it and lands facing him. Only after a foot. After a throw there is nothing to push against.
+- **Whoever dodges goes over sideways,** not sliding.
+- **End the clip facing the way he goes.** A side flip ends a quarter turn round. Take that out little by little over the whole clip.

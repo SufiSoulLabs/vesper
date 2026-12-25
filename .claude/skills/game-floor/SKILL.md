@@ -98,6 +98,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Neighbours, small jobs and a place that remembers | `skyline/life.js`, and `skyline/talk.js` for what they say |
 | Wind that moves everything loose, and air that follows the hero | `AIR` and `loosen` in `skyline/look.js` |
 | Something the player makes, remembered in a few letters | `skyline/paint.js` |
+| Vaults, wall flips, dives into a roll | `PARK` in `library/motion/recordings.py`, `TRICKS`, `vault` and `grab` in `painting/game.js` |
 | Recorded people for any move, seen as stick figures before choosing | `library/motion/look.py`, then `library/motion/recordings.py` to cut it |
 | Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/smooth.cjs` for uneven movement, then *"The game is lagging. Why?"* in `references/lessons.md` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |

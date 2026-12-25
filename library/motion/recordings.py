@@ -1,5 +1,6 @@
-"""Real recorded moves, cut to the second that matters: python recordings.py WORK_FOLDER > writes fights.json beside this file.
+"""Real recorded moves, cut to the second that matters: python recordings.py WORK_FOLDER > writes fights.json and parkour.json beside this file.
 From the Carnegie Mellon motion capture database (mocap.cs.cmu.edu), as repacked on the same skeleton as our universal-2.glb: huggingface.co/datasets/codepawl/cmu-mocap-glb
+Parkour and flips (PARK) from the hhtools Parkour Mocap by YaojieShen (Roboparty), Apache-2.0: huggingface.co/datasets/codepawl/parkour-mocap-glb
 Each cut is (recording, the frame of the hit at 60 a second, limb that hits). The hit lies on frame HIT of the cut, which is 24 a second, and points along x."""
 import json,struct,sys,urllib.request,subprocess,os
 import numpy as np
@@ -57,6 +58,19 @@ PAIR={   # two people recorded together: whose move, the other one, first frame,
     "swing":("21_10-360-degree-two-person-whip-2-subjects-subject-b","20_10-360-degree-two-person-whip-2-subjects-subject-a",137,241,1.0),     # has him by the wrist and swings him round
     "swung":("20_10-360-degree-two-person-whip-2-subjects-subject-a","21_10-360-degree-two-person-whip-2-subjects-subject-b",137,241,1.0),    # is swung, and at the end his feet leave the floor
 }
+PARK={   # getting over things and through the air, from people who do it for a living: recording, first frame, last frame, the frame that has to meet the world (a hand on the edge, a foot on the wall, hands on the floor), 1 to swap left and right
+    # Written to parkour.json. The game carries him along, so only his turning is kept, and his going down where he rolls. "at" in the file is the second of that frame
+    "kong":("box-vault-high-038",366,441,400,0),                        # both hands, legs through between the arms
+    "hand":("box-vault-high-028",284,350,310,0),                        # one hand, legs past the side
+    "legs":("box-vault-high-034",286,346,318,0),                        # legs first, a hand behind him
+    "dive":("box-vault-high-042",330,428,373,0),                        # stretched out, down onto the hands, over the shoulder, up on his feet
+    "front":("front-flip-148",256,308,256,0),
+    "turn":("side-flip-144",288,336,288,0),                             # a side flip: the shoulder goes first
+    "back":("back-flip-146",243,292,243,0),
+    "off":("incline-flip-044",352,408,361,0),                           # a foot against the wall, and backwards over
+    "bound":("49_05-run-leap",24,60,26,0),                              # a running leap, one leg out in front
+    "boundR":("49_05-run-leap",24,60,26,1),
+}
 HIT,LONG=3,20                                                     # frames at 24: the hit is on 3, the cut ends on 20
 def cut(m,rest,at,limb,before):
     I={b:i for i,b in enumerate(B)}; t=[]
@@ -89,15 +103,30 @@ def pair(m,rest,other,a,z,secs):
         d=O[0,:3,3]-M[0,:3,3]; yaw=np.arctan2(d[0],d[2]); c,s=np.cos(-yaw),np.sin(-yaw); Y=np.array([[c,0,s],[0,1,0],[-s,0,c]])
         out["turn"].append(np.round((Y@R(M)@np.swapaxes(R(rest),1,2)).reshape(len(B),9),4).tolist()); out["up"].append(round(float(M[0,1,3]-rest[0,1,3]),4))
     return out
+def park(m,rest,a,z,at,flip):
+    I={b:i for i,b in enumerate(B)}; R=lambda x:(lambda u:u[0]@u[2])(np.linalg.svd(x[...,:3,:3])); n=round((z-a)/60*24); out={"turn":[],"up":[],"at":round((at-a)/60,3)}
+    z=min(z,len(m)-1); d=m[a,0,:3,3]-m[max(0,a-24),0,:3,3]                                                       # the way he runs up is the way he faces
+    if np.hypot(d[0],d[2])<.25: d=np.cross(m[a,I["thigh_l"],:3,3]-m[a,I["thigh_r"],:3,3],[0,1,0])                  # somebody who starts on the spot: his hips
+    yaw=np.arctan2(d[0],d[2]); c,s=np.cos(-yaw),np.sin(-yaw); Y=np.array([[c,0,s],[0,1,0],[-s,0,c]]); side=[I[b[:-2]+("_r" if b.endswith("_l") else "_l")] if b[-2:] in ("_l","_r") else i for i,b in enumerate(B)]; F=np.diag([-1.,1,1])
+    h=Y@np.cross(m[z,I["thigh_l"],:3,3]-m[z,I["thigh_r"],:3,3],[0,1,0]); over=np.arctan2(h[0],h[2])               # a flip may end facing somewhere else. He goes on the way he was going
+    for f in range(n+1):
+        q=a+(z-a)*f/n; i=int(q); w=q-i; j=min(i+1,len(m)-1); M=m[i]*(1-w)+m[j]*w; k=f/n; k=-over*k*k*(3-2*k); c,s=np.cos(k),np.sin(k); D=np.array([[c,0,s],[0,1,0],[-s,0,c]])@Y@R(M)@np.swapaxes(R(rest),1,2)
+        if flip: D=F@D[side]@F
+        out["turn"].append(np.round(D.reshape(len(B),9),4).tolist()); out["up"].append(round(float(M[0,1,3]-rest[0,1,3]),4))
+    return out
 if __name__=='__main__':
     here=os.path.dirname(os.path.abspath(__file__)); w=sys.argv[1]; made={"bones":B,"moves":{}}
     def got(c):
         o=f'{w}/{c}.npz'
         if not os.path.exists(o):
-            g=f'{w}/{c}.glb'; subprocess.run(['curl','-sSLf','-m','80','-o',g,f'https://huggingface.co/datasets/codepawl/cmu-mocap-glb/resolve/main/engine/{c}/{c}.glb'],check=True); load(g,o); os.remove(g)
+            g=f'{w}/{c}.glb'; src=f'cmu-mocap-glb/resolve/main/engine/{c}/{c}.glb' if c[0].isdigit() else f'parkour-mocap-glb/resolve/main/motion/{c}/{c}_motion.glb'
+            subprocess.run(['curl','-sSLf','-m','80','-o',g,f'https://huggingface.co/datasets/codepawl/{src}'],check=True); load(g,o); os.remove(g)
         return np.load(o)
     for name,(c,*how) in {**CUTS,**WHOLE,**PAIR}.items():
         z=got(c); made["rest"]=np.round(z["rest"][:,:3,3],4).tolist()
         if name in PAIR: how[0]=got(how[0])["m"]
         made["moves"][name]=(cut if name in CUTS else whole if name in WHOLE else pair)(z["m"],z["rest"],*how)
     json.dump(made,open(f'{here}/fights.json','w'),separators=(',',':'))
+    runs={"bones":B,"moves":{}}
+    for name,(c,*how) in PARK.items(): z=got(c); runs["rest"]=np.round(z["rest"][:,:3,3],4).tolist(); runs["moves"][name]=park(z["m"],z["rest"],*how)
+    json.dump(runs,open(f'{here}/parkour.json','w'),separators=(',',':'))
