@@ -182,11 +182,11 @@ def human(path):
                         o = J[f"{s}-finger-{f}-{j}"]; T = R @ (o - r @ o) + T; R = R @ r; base[src.index(f"{name}_0{j}_{s}")] = (R.copy(), T.copy())
                 w = W; out = V * (1 - w[:, list(base)].sum(1, keepdims=True))
                 for b, (R, T) in base.items(): out += (V @ R.T + T) * w[:, b:b + 1]
-                V = out; big = w[:, [i for i, b in enumerate(src) if b.endswith('_' + s) and b.split('_')[0] in ('hand', 'thumb', 'index', 'middle', 'ring', 'pinky')]].sum(1, keepdims=True); V = V + (V - hand) * .17 * big
+                V = out; big = w[:, [i for i, b in enumerate(src) if b.endswith('_' + s) and b.split('_')[0] in ('hand', 'thumb', 'index', 'middle', 'ring', 'pinky')]].sum(1, keepdims=True); grow = .17 if fingers is None else -.02; V = V + (V - hand) * grow * big   # with real fingers the hand has its real size: a ninth of his height
                 if fingers is not None:                              # where the knuckles are after all that, and whose finger each point is
                     for f, name in enumerate(("thumb", "index", "middle", "ring", "pinky"), 1):
                         for j in (1, 2, 3):
-                            o = J[f"{s}-finger-{f}-{j}"]; R, T = base[src.index(f"{name}_0{j}_{s}")]; o = R @ o + T; fingers[f"{s}{name}{j}"] = warp((o + (o - hand) * .17)[None], J)[0]
+                            o = J[f"{s}-finger-{f}-{j}"]; R, T = base[src.index(f"{name}_0{j}_{s}")]; o = R @ o + T; fingers[f"{s}{name}{j}"] = warp((o + (o - hand) * grow)[None], J)[0]
                     fingers[f"{s}on"] = {f"{name}{j}": W[:, src.index(f"{name}_0{j}_{s}")] for name in ("thumb", "index", "middle", "ring", "pinky") for j in (1, 2, 3)}; fingers[f"{s}all"] = big[:, 0]
             V = plain_chest(V, d['body_f'])
         w = W @ M; w /= w.sum(1, keepdims=True) + 1e-9; Q = warp(V, J)

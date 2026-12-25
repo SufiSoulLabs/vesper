@@ -18,8 +18,8 @@ P = {
     # standing: weight on one leg, hips one way and shoulders the other. One arm just hangs, the other hand is by his belt
     "rest": dict(hip=(-.004, -.026, -.004), lean=-3, curl=-7, hips=(-8, -14), chest=(6, 10), head=(-2, 12, -4), foot_r=F(-.02, -.034, .06, 0), foot_l=F(.075, .052, .06, 0), hand_r=(-.004, -.030, -.172), hand_l=(.030, .052, -.152), elbows=.45, grip_r=.31, grip_l=.28, roll_l=66, roll_r=62),
     # Umbra owns the place he stands in: both hands behind his back, and all the time in the world
-    "loom": dict(hip=(-.004, .020, -.004), lean=-4, curl=-8, hips=(6, 9), chest=(-4, -9), head=(8, -8, 2), foot_l=F(-.02, .036, .06, 0), foot_r=F(.055, -.062, .06, 0), hand_r=(-.072, .046, -.132), hand_l=(-.066, -.030, -.138), elbows=1, grip_l=.9, grip_r=.5, roll_l=-70, roll_r=-70),
-    "crouch": dict(hip=(-.03, 0, -.17), lean=26, curl=12, hips=(-3, 6), chest=(4, 14), head=(-24, -4, 0), foot_r=F(.10, -.070, .06, 0), foot_l=F(-.12, .065, .08, -28), hand_r=(.090, -.062, -.115), hand_l=(-.085, .060, -.115), elbows=.6, grip_l=.9, grip_r=.5, roll_l=30, roll_r=40),
+    "loom": dict(hang=0, hip=(-.004, .020, -.004), lean=-4, curl=-8, hips=(6, 9), chest=(-4, -9), head=(8, -8, 2), foot_l=F(-.02, .036, .06, 0), foot_r=F(.055, -.062, .06, 0), hand_r=(-.072, .046, -.132), hand_l=(-.066, -.030, -.138), elbows=1, grip_l=.9, grip_r=.5, roll_l=-70, roll_r=-70),
+    "crouch": dict(hang=0, hip=(-.03, 0, -.17), lean=26, curl=12, hips=(-3, 6), chest=(4, 14), head=(-24, -4, 0), foot_r=F(.10, -.070, .06, 0), foot_l=F(-.12, .065, .08, -28), hand_r=(.090, -.062, -.115), hand_l=(-.085, .060, -.115), elbows=.6, grip_l=.9, grip_r=.5, roll_l=30, roll_r=40),
     # on a wall, like somebody who climbs: long arm, high knee
     "cling": dict(hip=(-.02, 0, .0), lean=2, curl=2, hips=(4, -4), chest=(-6, -8), head=(-16, 10, 0), foot_r=F(.13, -.08, .26, -58), foot_l=F(.09, .05, .04, -66), hand_l=(.115, .025, .130), hand_r=(.135, -.055, -.010), elbows=.5, grip_l=.55, grip_r=.55, roll_l=0, roll_r=0),
     "fly": dict(hip=(0, 0, .04), lean=76, curl=-14, hips=(0, 0), chest=(0, 14), head=(-52, -6, 0), foot_r=F(-.52, -.025, .50, -80), foot_l=F(-.42, .035, .36, -74), hand_r=(.205, .02, .045), hand_l=(-.165, .030, -.045), elbows=.3, grip_l=.9, grip_r=1, roll_l=10, roll_r=10),
@@ -46,7 +46,7 @@ P.update({
     # his leap ends in a stamp: all of his weight on one bent leg, arms thrown back by it. On his feet, never on a hand
     "stamp": dict(hip=(.03, 0, -.135), lean=24, curl=14, hips=(-4, -10), chest=(6, 18), head=(-18, -4, 0), foot_r=F(.17, -.060, .06, 0), foot_l=F(-.20, .070, .09, -36), hand_r=(-.105, -.090, -.080), hand_l=(-.075, .115, .020), elbows=.6, roll_l=10, roll_r=10, **FIST),
     # on one knee, a forearm lying on the other
-    "vow": dict(hip=(-.03, 0, -.235), lean=10, curl=14, hips=(0, 4), chest=(0, 10), head=(28, 0, 0), foot_l=F(.15, .060, .06, 0), foot_r=F(-.27, -.05, .07, -62), hand_l=(.160, .010, -.105), hand_r=(.012, -.034, -.225), elbows=.4, knees=.6, knee_r=-.5, grip_l=.5, grip_r=.8, roll_l=20, roll_r=50),
+    "vow": dict(hang=0, hip=(-.03, 0, -.235), lean=10, curl=14, hips=(0, 4), chest=(0, 10), head=(28, 0, 0), foot_l=F(.15, .060, .06, 0), foot_r=F(-.27, -.05, .07, -62), hand_l=(.160, .010, -.105), hand_r=(.012, -.034, -.225), elbows=.4, knees=.6, knee_r=-.5, grip_l=.5, grip_r=.8, roll_l=20, roll_r=50),
     # the flip, and not a frog: knees to the chest, arms round the shins, one a little lower
     "air": dict(hip=(0, 0, .05), lean=34, curl=48, hips=(0, 6), chest=(0, -6), head=(26, 0, 0), foot_r=F(.02, -.035, .37, -40), foot_l=F(-.03, .035, .33, -46), hand_r=(.100, .000, -.125), hand_l=(.088, .000, -.135), elbows=.8, knees=.3, grip_l=.6, grip_r=.6, roll_l=30, roll_r=30),
     # riding a cable: low, side on, one arm out before him and one trailing high
