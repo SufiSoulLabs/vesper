@@ -1,0 +1,63 @@
+# Bodies, poses and fights
+
+Everything learnt about fight scenes, superhero poses, anatomy and proportions, in the order to use it. One page to open before making or judging a hero or a fight. The stories behind the rules are in `lessons.md`; the searches, with what was turned down, are in `toolbox.md`.
+
+## 1. The body first
+
+A pose cannot rescue a body. Check these before posing anything.
+
+| | A real man | Drawn heroes | Vesper, measured 25 December 2026 |
+|---|---|---|---|
+| Height, in heads | about 7.5 | 8 is the ideal figure, 8.5 the heroic one | **about 6.4**, without his hair |
+| Shoulders | about 2 heads (by height) wide | about 3 head-widths, sometimes more | 2.5 head-heights, a bit over 3 head-widths |
+| Hip joint, share of height | about half | the extra length goes into chest and legs | 54% |
+| Hand, share of height | near 11% | the same | 10.4% |
+
+- **His head is large for a hero.** That keeps his face readable from far away, and it is also part of what once made him "too cute". It was never decided on purpose. **Open question for the owner:** try 7 to 7.5 heads side by side with today's and let them choose from the picture.
+- How it was measured: chin and eye line from his own mesh; the eyes sit half way up a head, which gives the skull under the hair. So it can be off by about 0.3 of a head.
+- Shoulders 12% wider and hips 11% narrower improved every pose at once.
+- Hands: 17% too big was enough to look weird. Palms face the thighs, thumbs forward. Take fingers from recorded hands (`hero/hands.json`), never invent them.
+- After changing a body, check its clothes for bumps, and limbs for passing through each other (`painting/touch.py`).
+
+Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [ImagineFX on heroic figures](https://www.pressreader.com/australia/imagine-fx/20160422/282368333813293).
+
+## 2. The pose
+
+- **Look at the outline first,** from the camera that will show it, small, from four angles.
+- **Vesper and Umbra stand like men:** hips level, feet as wide as the shoulders, back straight, toes not pointed, hands half closed. This beats the older rule of tilting hips against shoulders, which made them look feminine.
+- **No twins.** Get the difference from one foot forward, turned shoulders and different arms, not from the hip.
+- One long line through the body. Two poses that look alike are one pose.
+- Limits: elbow 10 to 152 degrees and never locked in a blow, wrist under 50. Chest turns before the head does.
+- A fist only when he means it.
+- Two corrections of the same pose: change the idea, not the pose.
+
+## 3. The blow
+
+- **Real athletes beat invented moves.** Cut from recordings (`library/motion/recordings.py`). Trained people hold the end of a kick, which is why those are the best poses in the game.
+- **Three pictures:** wind-up, contact 0.125 s after the blow starts, follow-through. Hips lead, then chest, then arm.
+- Bring him to where the blow lands, and draw him there at once.
+- **The one who is hit sells it,** and must already be bent in the picture where time stands still. Straight blow: folds. From the side: the head goes first. From below: stretched off his feet.
+- Nothing on top of the contact: no word, no afterimage.
+- **On the ground, both feet stay on the ground.** In the air, take the legs from a jump and the fists from the boxer.
+- **Two people who touch must be recorded together,** and their hands locked while it plays.
+
+## 4. The fight
+
+- **Blows come in chains of two or three,** each landing before the body has recovered from the last.
+- **Film it from the side of the two of them.** From behind, his back hides his fist. Pull back while he swings somebody, or the man flies through the camera.
+- **Use the place.** *Sleeping Dogs*, the owner's reference, is remembered for three things: taking hold of people, using what stands around, and counters. We have the hold and throw, walls and other men to throw them into, and the counter. Not yet: objects such as railings, windows or a parked car. (Known from summaries of articles; the articles refused us.)
+- **A boss is what he does, not his size.** Umbra starts sooner, stops the blow, and hits further. A block must open something. Teach the way through on weaker men first.
+- Fighters keep their fists up when somebody is near, do not turn their backs, and get up after a fall.
+- **Length of the fight with Umbra,** by pretend players: about 25 s when skilled, 50 s in the middle, 70 s when slow. The owner has not said yet whether that is right.
+
+## 5. How to check it
+
+| Question | Tool |
+|---|---|
+| Is the pose good? | `painting/pose-wall.cjs` (all, plain light), then `painting/pose-sheet.cjs` (the game's own paint, last word) |
+| Do limbs pass through each other? | `painting/touch.py` |
+| Does the blow land and read? | `painting/hits.cjs`, with `THROW=1`, `COUNTER=1` or `PARRY=1` |
+| How long and how hard is a duel? | `painting/duel.cjs` |
+| Power-up, cape, ending | `painting/moments.cjs` |
+
+Look at still pictures in a row. At full speed every one of these faults hid.

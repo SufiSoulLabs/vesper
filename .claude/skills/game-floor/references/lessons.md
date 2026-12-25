@@ -473,7 +473,7 @@ The owner said the superhero landing looked weird. It had the right parts (fist,
 - **A hero landing is seen from the front, low.** From the side the raised arm hides behind the head and he looks like a runner at the start line.
 - **One long line.** Ours runs from the swept-out foot through the chest to the raised hand. One hand is down, the other is far from the body.
 - **Head down at the hit, then he looks up.** The look is the moment, not the hit.
-- **Never the same on both sides.** Standing: weight on one leg, hips turned one way and shoulders the other. Falling: one knee up, arms wide and uneven.
+- **Never the same on both sides.** Standing: one foot forward, shoulders turned, arms different, hips level (tilted hips were corrected later, see *slightly feminine poses*). Falling: one knee up, arms wide and uneven.
 - A head bent far back on a leaning body stretches the neck. Turn the chest up first, the head only a little.
 - `charkit.py` could only point knees up. It now takes `knee_l` and `knee_r` (under 0 points to the ground), so kneeling is possible.
 - We found no ready skill or repo for hero poses (December 2026). What was found is listed in `toolbox.md`, under *Hero poses*. The checks that helped are in `character-animation/references/principles.md`: outline, line of action, no twinning.
@@ -530,7 +530,7 @@ Measured part by part before changing anything. Our machine draws without a grap
 ## "A lot of postures still look off", and "he's still glitching"
 
 - **He had no fingers and no punch.** Each hand was one stiff piece, and every hit in the game was the flying pose. The owner felt it for days as "off". Before polishing poses, list what the body *cannot do*. `FINGERS=1` in `hero/export3d.py` now gives every pose a grip, from open to fist.
-- **Redraw the whole book, not the one pose that was named.** Rules that fixed nearly all of them: weight on one leg; shoulders tilt against hips; one line through the body; no twinned limbs; palms face the thighs; a fist only when he means it; the hand continues the forearm.
+- **Redraw the whole book, not the one pose that was named.** Rules that fixed nearly all of them: one foot forward and shoulders turned, with level hips; one line through the body; no twinned limbs; palms face the thighs; a fist only when he means it; the hand continues the forearm.
 - **A closed fist**: the three joints bend about 180 degrees together. More, and the fingertips come out through the back of the hand. The thumb lies across the fingers.
 - **A blow is three pictures**: wind-up, contact 0.125 s later, follow-through. Start the wind-up early enough that contact falls exactly on the hit (`blow`, `land` in `painting/game.js`). Bring the fist to the body: he used to stop two metres short.
 - **Whoever is hit must already be folded in the picture where time stands still** (`snap` in `painting/shades.js`). A blend that starts after the freeze throws the best picture away.

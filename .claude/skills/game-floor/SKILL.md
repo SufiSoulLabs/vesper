@@ -37,6 +37,7 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 - `references/hunt.md` 155 more game projects and skills, opened on 24 December 2026, one line each. Look here before searching again
 - `references/lessons.md` mistakes and bugs, so nobody pays for them twice
 - `references/graveyard.md` every idea that was built and buried, why, and where it lies. Read it before proposing one
+- `references/bodies-and-fights.md` proportions, poses, blows and fights on one page
 - `references/critic.md` how to judge the pictures before the owner has to
 - `references/learning.md` how an agent gets better at this, and what keeps it out of loops
 
@@ -73,6 +74,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Music that lands on the picture | `painting/cape-music.mjs`: the piece is written to the film's table of times, and both share one tempo |
 | A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |
 | Progress with no counter on the screen | The world itself: lit windows count the homes (`lamplit` in `painting/look.js`), and the light moves from dusk through rain to the hour before dawn (`painting/hours.js`) |
+| A hero's body, a pose, a blow or a whole fight | `references/bodies-and-fights.md` first |
 | Poses that read as a hero | `painting/poses.py` (our own, loaded with `POSES_FILE`), `painting/pose-sheet.cjs` to compare them from four angles, `painting/pose-wall.cjs` for all of them at once, `painting/hits.cjs` for blows in the real game, `painting/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons.md` |
 | One second of power: veils of light with flame tips, winding threads, hair that rises, drops that hang | `painting/surge.js`, and *A second of power* in `references/lessons.md` |
 | A cape that falls like cloth | `painting/cape.js` with `CLOTH` and `capeMaterial` in `painting/look.js`: a cheap net, and a fine pleated sheet drawn through it |
