@@ -22,6 +22,8 @@ python hero/export3d.py hero/body.npz OUT/hero.glb library/motion/universal-1.gl
 `../skyline/pack.sh` does that and then packs the result for the game. 
 ## His evening suit
 
+`body-heroic.npz` is the body the painting uses: wider shoulders and back, narrower hips, stronger arms. `BUILD=heroic` before the `human.py` command makes it, and `SMOOTH=60` before the export irons the coat over it. `pack-hero.sh` sets that itself. `body.npz` is the first Vesper and stays.
+
 `evening.py` is the same body, face, hair and golden arm in other clothes: an ivory tailcoat, dark trousers, tall boots. `SUIT=evening` before the command above chooses it. `../painting/pack-hero.sh` packs it for the painting. It is also the shortest example of dressing him again.
 
 ## A different hero

@@ -146,6 +146,7 @@ WANT = {"sprint": "Sprint_Loop", "jog": "Jog_Fwd_Loop", "rest": "Idle_Loop", "le
 WANT = {n: v for n, v in WANT.items() if n not in MINE.get("P", {}) and n not in MINE.get("GONE", ())}
 MORE = [m.split(":") for m in __import__("os").environ.get("MOVES", "").split()]   # further recorded moves, as "name:library:Clip", library 1 or 2
 GRIP = {"sprint": .74, "jog": .64, "roll": .8, "stagger": .5, **{m[0]: float(m[3]) for m in MORE if len(m) > 3}}                # how closed the hands are in it: name:library:Clip:1 is fists
+APART = MINE.get("APART", {})                                         # degrees each leg is set outward in a recorded move, so his feet do not fall on one line
 SINK = {m[0]: float(m[4]) for m in MORE if len(m) > 4}                 # and a fifth: how much of its going down is kept, 0 for somebody thrown through the air
 MORE = [m[:3] for m in MORE]
 WANT.update({n: clip for n, _, clip in MORE})
@@ -224,7 +225,11 @@ def record(lib, names):
         frames = []
         for i in range(count + 1):
             now = use(act, a + (z - a) * i / count)
-            frames.append(lay({b: now[b].to_3x3() @ ref[b].to_3x3().inverted() for b in OURS}, fit, (now["Hip"].translation - ref["Hip"].translation).z * legs * SINK.get(ours_name, 1), GRIP.get(ours_name, .4)))
+            got = {b: now[b].to_3x3() @ ref[b].to_3x3().inverted() for b in OURS}
+            for side, o in (("L", 1), ("R", -1)) if ours_name in APART else ():
+                wide = Matrix.Rotation(math.radians(APART[ours_name] * o), 3, "X")
+                for b in ("Thigh", "Calf"): got[f"{side}_{b}"] = wide @ got[f"{side}_{b}"]
+            frames.append(lay(got, fit, (now["Hip"].translation - ref["Hip"].translation).z * legs * SINK.get(ours_name, 1), GRIP.get(ours_name, .4)))
         keep(ours_name, frames)
     for o in set(bpy.data.objects) - kept:
         bpy.data.objects.remove(o, do_unlink=True)

@@ -325,6 +325,14 @@ Read for anatomy, blows and fights. No ready skill does this for us, but two are
 - **Turned us away:** gamedesignskills.com, dglatour.blogspot, the Lancashire university library.
 - **Our own:** `painting/pose-wall.cjs` (every pose from every side in one picture, seconds), `painting/hits.cjs` (blows in the real game), `FINGERS=1`.
 
+### Recorded movement, searched 25 December 2026
+
+- **Used: [Carnegie Mellon recordings as GLB](https://huggingface.co/datasets/codepawl/cmu-mocap-glb)**, free also in products, credit required. The skeleton is the one we already use. `library/motion/recordings.py` cuts blows out of it. It has boxing, kicks, flips, a running leap.
+- **Next, if vaults are needed: [parkour recordings](https://huggingface.co/datasets/codepawl/parkour-mocap-glb)**, Apache-2.0. Not used yet.
+- **Not tried: [Kimodo](https://huggingface.co/spaces/hugging-apps/kimodo-motion)** by NVIDIA, a move from a written sentence. The owner's Hugging Face connection has Spaces switched off (`gradio=none`). Only they can change that.
+- **Could not be reached:** [KinemIQ](https://kinemiq.app/free-motion-capture-data/), 285 clips, CC BY. Blocked by this workspace's network.
+- **Do not use, wrong licence:** Bandai Namco and LAFAN1 (not for products), SFU (research only), HY-Motion (excludes the EU, UK and Korea). Bones SEED asks for contact details.
+
 ### Hands
 
 - **[google/xrblocks](https://github.com/google/xrblocks)** `0248b1f`, Apache-2.0. Open `src/simulator/handPoses/`: joint angles for a relaxed hand, a fist, pinching and more, and the limits of every finger joint. We compared our angles with it and copied no code. Needed again for any hero with fingers.

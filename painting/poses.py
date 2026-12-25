@@ -91,6 +91,29 @@ for n_, w_ in TAKEN.items():
 AIR = ("ascend", "leap", "drift", "drop", "fall", "fly", "glide", "float")               # these never hold still
 
 
+def carried(n, k):
+    """How he carries himself, in every pose: hips level and under him, feet as wide as his shoulders, back straight, hands half closed.
+    The poses came from fashion figures (hip out, feet on one line, arched back, pointed toes, soft fingers), and he read as feminine."""
+    up, k = n in AIR, dict(k)
+    wide, toe = (.052, -48) if up else (.078, -90)
+    k["hip"] = (k["hip"][0], k["hip"][1] * .3, k["hip"][2])
+    k["hips"], k["chest"] = (k["hips"][0] * .25, k["hips"][1] * .7), (k["chest"][0] * .3, k["chest"][1] * .8)
+    k["head"] = (*k["head"][:2], k["head"][2] * .3)
+    if k["curl"] < 0: k["curl"] *= .45
+    for f, o in (("foot_r", -1), ("foot_l", 1)):
+        x, y, z, turn = k[f]
+        k[f] = (x, o * max(abs(y), wide), z, max(turn, toe) if up else turn)
+    for h in ("grip_l", "grip_r"):
+        if h in k and n not in OPEN: k[h] = max(k[h], .55)
+    return k
+
+
+APART = {"walk": 5, "jog": 3.5, "sprint": 2.5}                         # recorded walks fall on one line, like a catwalk
+OPEN = ("open", "give", "claim", "drain", "glide", "gather")           # here an open hand is the meaning
+for n_ in set(P) - set(STRIKES) - set(TAKEN) - {"grind", "vow", "cling"}:
+    P[n_] = carried(n_, P[n_])
+
+
 def keys(name):
     k = P[name]
     if name in STRIKES:                                                 # wound up at 0, on it at 3, held for 2, through it at 10, and the fists back before him at 18

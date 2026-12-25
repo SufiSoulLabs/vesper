@@ -548,3 +548,28 @@ Measured part by part before changing anything. Our machine draws without a grap
 - **"Still weird" after two repairs: stop bending joints and look at the whole hand in the game's own paint.** Three other things were wrong. The hands were enlarged by 17% on purpose, long ago (13% of his height, a real hand is near 11%). Hanging hands showed their backs to the front, like a gorilla: palms belong to the thighs, thumbs forward (`hang` in `hero/export3d.py` does it for every pose). And middle and ring finger shared their bones.
 - **Take hands from animators, do not invent them.** The answer was in our own `library/motion` all along: every clip has thirty finger joints, and we had thrown them away. `hero/hands.json` now holds an open hand, a loose one and a fist, read from those clips. Before building anything, ask what our own files already contain.
 - **What their hands do:** a loose hand is a cascade, first finger nearly straight, little finger most closed. A fist bends 78, 77 and 77 degrees, so the tips tuck in.
+
+## "Atleast in browser games no one can have better fight scenes, human anatomy, and superhero poses better than us"
+
+The owner named *Sleeping Dogs* as the fights to learn from. What we took: blows come in chains, the body answers the blow it got, and you see it from the side.
+
+- **Recorded athletes beat blows we invent.** Every cross, hook, uppercut and kick now comes from a real person. We had redrawn ours three times and they still looked made up.
+- **A boxer's legs stand on a floor.** Put him in the air and they look parked. Take the legs from a jump, the fists from the boxer, and tip the whole body into it.
+- **The one who is hit sells the blow.** Straight blow: folds. From the side: the head goes first and drags the shoulders. From below: stretched off his feet.
+- **Two or three blows, not one.** Each lands before the body has recovered from the last.
+- **Move the camera to the side of the two of them.** From behind his back he hides his own fist. Not when reduced motion is asked for.
+- **Nothing on top of the contact.** The word KRAK! and the afterimages covered the very moment they were for.
+- **Fix the body before the pose.** His shoulders were too narrow and his hips too wide for a hero, so every pose looked weak. Shoulders 12% wider and hips 11% narrower improved all of them at once, and took half the depth off two of the overlaps.
+- **A new body needs its clothes checked.** Muscle showed through the coat as two little points. Smoothing from point to point leaves them, because the mesh is densest there. Smooth by distance (`iron` in `hero/vesper3.py`).
+- **Same numbers after a change means the change did not run.** A setting was lost between two commands and I judged the same picture twice. Settings belong in the build script.
+- **Two poses that look alike are one pose.** Rising and floating were twins, both straight. One knee up, and fists for one, open hands for the other.
+
+## "Why does he have slightly feminine poses."
+
+Said on 25 December 2026, right after all the poses had been redrawn once more. The owner was right.
+
+- **Cause:** poses taken from fashion figures. Hip pushed out, feet on one line, back arched, toes pointed, fingers soft and open. Our own rule of tilting shoulders against hips, taken too far, makes exactly that.
+- **For Vesper and Umbra:** hips level and under him, feet as wide as his shoulders, back straight, feet not pointed, hands half closed. Open hands only where opening the hand is the meaning. `carried` in `painting/poses.py` applies this to the standing and flying poses.
+- **Never the same on both sides still holds**, but get it from one foot forward, turned shoulders and different arms, not from the hip.
+- **The walk counts most, he does it all day.** `Walk_Formal_Loop` is a catwalk walk. Now `Walk_Loop`, with each leg set 5 degrees outward (`APART`).
+- **Look at a new wall of poses and ask "who stands like this?"** before asking whether it is beautiful.

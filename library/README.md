@@ -38,6 +38,9 @@ More skills are in `../.claude/skills/`, which Claude Code loads by itself: game
 
 ## Moves in `motion`
 
+`fights.json` holds six blows by real athletes (cross, hook, uppercut, flying kick, spinning kick, jump kick), cut by `recordings.py` from the Carnegie Mellon recordings. The hit is always on frame 3. Credit in `LICENSE.txt` is required.
+
+
 - **universal-1**: walk, jog, sprint, crouch, jump, roll, swim, push, sit, talk, dance, drive, fix, pick up, interact, idle with a torch, hits, death, punches, pistol, sword, spells
 - **universal-2**: climb a ledge, ninja jump, slide, throw, hook punch, knockback, sword combos, shield, carry, farm, chop wood, eat, open a chest, lantern idle, rail idle, phone, folded arms, zombie
 
