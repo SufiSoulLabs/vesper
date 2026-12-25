@@ -455,3 +455,12 @@ The owner asked for Umbra's face to be "more aesthetic. Handsome villain".
 - The same city can be three places. Grade the light by how far the story has gone (one number in the shared shader), before building more city.
 - When the camera flies ahead of something that leaves sparks, the sparks burn out the picture. Start them behind it, smaller.
 - In a wide night shot, the one star that matters must be about twice the size of the others.
+
+## Five corrections in one evening
+
+- **A villain worth looking at is a hero who went wrong.** Umbra was an ink shape with a painted face, and the owner called him weird. Give him the hero's own body, skin and tailoring in other colours, and let the evil be something that happens *to* him: black climbing from hands and feet. Reuse the hero's material with its own numbers.
+- **Use the effect the game already has.** "Chaos energy" meant the comic world spreading from him, as in the fights. I had made a new violet flame. Before inventing an effect, ask which existing one the words could mean.
+- **A counter needs a reason in the story.** Nine stars were pretty and said nothing about people coming home. Removed. The lit windows already count.
+- **How he deals with it needs cause and effect.** Taken in, carried, struck into the ground, gathered, let go, and the lamps light where it arrives. Each step causes the next, so nobody has to explain it.
+- **A big landing needs its own low camera.** From above it was a dot.
+- **Look at every pose on one sheet, front and side, on a plain ground,** before the owner finds the odd ones. What was wrong: flat on the ground, knees out like a frog in the air, both arms straight out, a twisted neck. What works: one long line, no two limbs doing the same, chest open, chin level. A game brings its own poses with `POSES_FILE`.
