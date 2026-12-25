@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One window</title>
+<meta name="claude:search" content="A quiet interactive scene. At dusk a caped figure stands on still water before a house with one lit window. Press and hold and the window's light crosses to him; the window goes dark, but the water keeps it lit and it can be seen glowing through a crack in his back. Tap and he gives it back. A switch shows the same moment painted or as a printed comic.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#141a2c;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;outline:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+p{position:fixed;left:0;right:0;bottom:max(30px,env(safe-area-inset-bottom));margin:0;text-align:center;font:italic 19px/1.4 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#f4dfc4;text-shadow:0 1px 14px #0a1020,0 0 4px #0a1020;opacity:0;transition:opacity 1.6s;pointer-events:none}
+p.on{opacity:.92}
+nav{position:fixed;top:max(14px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:4px}
+button{font:italic 17px/1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#f4dfc4;background:none;border:0;min-width:84px;min-height:44px;opacity:.55;text-shadow:0 1px 12px #0a1020,0 0 4px #0a1020;cursor:pointer}button[aria-pressed=true]{opacity:1;text-decoration:none}button[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffb45e;box-shadow:0 0 10px #ff9a3c;margin-right:9px;vertical-align:2px}button:focus-visible{outline:2px solid #ffb45e;outline-offset:-4px;border-radius:8px}
+</style></head><body>
+<canvas id="c" tabindex="0" role="button" aria-label="A lit window at dusk. Press and hold, or hold Space, to take its light. Tap to give it back."></canvas><nav aria-label="How it is drawn"><button id="real" aria-pressed="true">Painted</button><button id="comic" aria-pressed="false">Comic</button></nav><p id="hint" aria-live="polite">Lighting the lamp</p>
+<script type="module">
+// Nothing here is drawn live except the light. The scene was rendered once per light (dusk, lamp, hand), so each can be turned up and down on its own.
+const c = document.getElementById('c'), hint = document.getElementById('hint'), say = t => { if (t) hint.textContent = t; hint.classList.toggle('on', !!t); };
+const gl = c.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAMES = ['A_dusk', 'A_lamp', 'A_heart', 'B_dusk', 'B_lamp', 'sky', 'Ac_dusk', 'Ac_lamp', 'Ac_heart', 'Ac_crack', 'Aw', 'A_ink', 'Ac_ink'];
+const FS = `precision highp float; uniform vec2 res, mid; uniform float high, t, lamp, heart, crack, near, thread, comic, dots; ${NAMES.map((n, i) => `uniform sampler2D ${n};`).join('')}
+const float CH = 1.45;
+vec2 wide(vec2 p) { return vec2((p.x - .72) / 15.225 + .5, (p.y + 3.55) / 8.7); }
+vec2 under(vec2 p) { return vec2((p.x - .72) / 15.225 + .5, 1. - (p.y + 3.55) / 8.7); }      // seen from below the water, so it lines up when turned over
+vec2 tight(vec2 p) { return vec2((p.x + .12) / 2.4 + .5, (p.y - 1.33) / 1.92 + .5); }
+vec3 un(vec3 v) { return v * v; }
+float h(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); }
+float n(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); }
+void main() {
+  vec2 p = mid + (gl_FragCoord.xy / res - .5) * vec2(high * res.x / res.y, high); vec2 q = tight(p), e = smoothstep(vec2(0.), vec2(.05), q) * smoothstep(vec2(0.), vec2(.05), 1. - q); float k = near * e.x * e.y; vec2 w = wide(p);
+  vec4 d = texture2D(A_dusk, w); vec3 la = un(texture2D(A_lamp, w).rgb) * 4., he = un(texture2D(A_heart, w).rgb) * 2.;
+  if (k > 0.) { d = mix(d, texture2D(Ac_dusk, q), k); la = mix(la, un(texture2D(Ac_lamp, q).rgb) * 4., k); he = mix(he, un(texture2D(Ac_heart, q).rgb) * 2., k); }
+  vec3 solid = un(d.rgb) + la * lamp + he * heart, back;
+  if (p.y > CH) back = un(texture2D(sky, w).rgb);
+  else {                                                                              // the water: a little movement, more of it near us
+    float z = 1. / max(CH - p.y, .02), far = clamp((CH - p.y) / 5., 0., 1.); vec2 g = vec2(p.x * z * .9, z * 5.);
+    float a = n(g * vec2(1.1, 2.) + vec2(t * .10, t * .22)) - .5, b = n(g * vec2(2.7, 5.) - vec2(t * .16, -t * .30)) - .5; vec2 u = under(p + vec2(a * .10 + b * .05, a * .22 + b * .10) * (.10 + far * 1.15));
+    vec4 m = texture2D(B_dusk, u); vec3 s;
+    s = un(texture2D(sky, vec2(u.x, clamp((2. * CH - p.y + (a * .22 + b * .10) * (.1 + far) + 3.55) / 8.7, .58, .995))).rgb);
+    back = mix(s, un(m.rgb), m.a) * mix(.92, .60, far) + un(texture2D(B_lamp, u).rgb) * 4. * .86;                 // the lamp here is never turned down
+    back += vec3(.10, .085, .10) * exp(-(CH - p.y) * 9.) * .5;
+  }
+  vec3 col = mix(back, solid, d.a);
+  for (int i = 0; i < 26; i++) {                                                     // the light on its way across
+    float f = float(i), s = fract(t * .115 + h(vec2(f, 3.))), y = h(vec2(f, 7.)); vec2 A = vec2(1.55 + y * 1.0, 1.6 + h(vec2(f, 9.)) * 1.3), B = vec2(.30, 1.42), o = mix(A, B, s * s * (3. - 2. * s)) + vec2(0., .34 * sin(s * 3.14) * (y - .25)) + .03 * vec2(sin(t * 1.3 + f), cos(t * 1.1 + f * 2.));
+    vec2 v = p - o; col += vec3(1., .56, .22) * thread * sin(s * 3.14) * (.000055 / (dot(v, v) + .000045)) * (.4 + .6 * y);
+  }
+  if (crack > 0.) {                                                                   // and through him, the room
+    vec2 cr = k > 0. ? mix(vec2(0.), texture2D(Ac_crack, q).rg, e.x * e.y) : (q.x > 0. && q.x < 1. && q.y > 0. && q.y < 1. ? texture2D(Ac_crack, q).rg : vec2(0.));
+    float on = cr.r * smoothstep(cr.g - .12, cr.g + .02, crack * 1.3); vec2 r = vec2((p.x + .352) / .40 + .5, (p.y - 1.338) / .50 + .5) + vec2(sin(t * .4) * .015, cos(t * .31) * .01);
+    vec3 room = un(texture2D(Aw, clamp(r, .01, .99)).rgb) * 4.; col = mix(col, room * .62 + vec3(.05, .016, .004), on * smoothstep(1.02, 1.10, p.y + .04 * n(p * 30.)));
+    float g = length((p - vec2(-.352, 1.338)) * vec2(1., .85)); col += vec3(.30, .12, .035) * crack * d.a * exp(-g * g * 22.) * .42;
+  }
+  col = max(col, 0.) * 1.25; col = col * (2.51 * col + .03) / (col * (2.43 * col + .59) + .14); col = pow(clamp(col, 0., 1.), vec3(.4545));
+  if (comic > 0.) {                                                                   // the same light, printed: flat steps, dots where one step turns into the next, ink where a shape ends
+    float l = max(dot(col, vec3(.3, .59, .11)), .004), s = pow(l, .75) * 8., b = floor(s), f = s - b, cell = res.y / 620. * 5.; vec2 g = mat2(.819, .574, -.574, .819) * gl_FragCoord.xy / cell; float r0 = length(fract(g) - .5), dot_ = 1. - smoothstep(-.12, .12, r0 - f * .74), L = pow((b + mix(smoothstep(.42, .58, f), dot_, dots * (1. - .75 * d.a)) + .35) / 8., 1.3333);
+    vec3 pr = col * (L / l); float m = dot(pr, vec3(.3, .59, .11)); pr = clamp(mix(vec3(m), pr, 1.32) * 1.10, 0., 1.); float ink = mix(texture2D(A_ink, w).r, texture2D(Ac_ink, q).r, k) * step(CH - 9., p.y); col = mix(col, mix(pr, vec3(.030, .032, .075), ink * .94 * d.a), comic);
+  }
+  gl_FragColor = vec4(col + (h(gl_FragCoord.xy + fract(t)) - .5) * .012, 1.);
+}`;
+const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(pr, n), at = Object.fromEntries(['res', 'mid', 'high', 't', 'lamp', 'heart', 'crack', 'near', 'thread', 'comic', 'dots'].map(n => [n, U(n)]));
+gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+await Promise.all(NAMES.map(async (n, i) => { const im = new Image(); im.src = `img/${n}.webp`; await im.decode(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.uniform1i(U(n), i); }));
+
+// ---- sound: a hush of water, and a chord like voices that gathers with the light
+let ac, chord, hush, form; const sound = () => { if (ac) { ac.resume(); return; } try { ac = new AudioContext(); } catch { return; }
+  const out = ac.createGain(), wet = ac.createDelay(1), back = ac.createGain(); out.gain.value = .5; wet.delayTime.value = .41; back.gain.value = .45; wet.connect(back).connect(wet); wet.connect(out); out.connect(ac.destination);
+  chord = ac.createGain(); chord.gain.value = 0; form = [[480, 6, 1], [860, 7, .5], [2300, 9, .10]].map(([f, q, v]) => { const b = ac.createBiquadFilter(), g = ac.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.value = v; b.connect(g).connect(chord); return b; }); chord.connect(out); chord.connect(wet);
+  for (const f of [110, 164.8, 220, 277.2, 329.6]) for (const d of [-5, 6]) { const o = ac.createOscillator(), g = ac.createGain(), v = ac.createOscillator(), vg = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = d; g.gain.value = .16; v.frequency.value = 4.3 + d * .06; vg.gain.value = 5; v.connect(vg).connect(o.detune); o.connect(g); form.forEach(b => g.connect(b)); o.start(); v.start(); }
+  const buf = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate), D = buf.getChannelData(0); let l = 0; for (let i = 0; i < D.length; i++) { l += (Math.random() * 2 - 1 - l) * .03; D[i] = l * Math.min(1, i / 9000, (D.length - i) / 9000); } const s = ac.createBufferSource(); s.buffer = buf; s.loop = true; hush = ac.createGain(); hush.gain.value = 0; s.connect(hush).connect(out); s.start(); };
+const bell = (f, v) => { if (!ac) return; for (const [m, a] of [[1, 1], [2.76, .22], [5.4, .06]]) { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 5 / m); o.connect(g).connect(ac.destination); o.start(); o.stop(t + 5); } };
+
+// ---- the story: p is how much of the light he holds. Nine seconds to take; let go early and it goes home. After that it is his until he gives it back.
+const TAKE = 9, ease = x => x * x * (3 - 2 * x), lim = x => Math.max(0, Math.min(1, x)); let p = 0, st = 'lit', kept = 0, down = false, t = 0, last = 0, told = 0; const S = { get p() { return p; }, get st() { return st; }, get kept() { return kept; } }; window.one = S;
+const press = e => { if (e.type === 'keydown' && (e.repeat || e.target.tagName === 'BUTTON' || !['Space', 'Enter'].includes(e.code))) return; if (e.cancelable) e.preventDefault(); sound(); if (st === 'kept' && kept > 8) { st = 'giving'; say(''); bell(329.6, .10); } else if (st === 'lit') { down = true; say(''); } };
+let look = 0, ink = 0; for (const [i, id] of ['real', 'comic'].entries()) document.getElementById(id).addEventListener('click', () => { look = i; for (const [j, o] of ['real', 'comic'].entries()) document.getElementById(o).setAttribute('aria-pressed', i === j); c.focus({ preventScroll: true }); });
+c.addEventListener('pointerdown', press); addEventListener('keydown', press); for (const n of ['pointerup', 'pointercancel', 'blur', 'keyup']) addEventListener(n, () => { down = false; }); addEventListener('contextmenu', e => e.preventDefault()); document.addEventListener('visibilitychange', () => ac && (document.hidden ? ac.suspend() : ac.resume()));
+let scale = Math.min(devicePixelRatio || 1, 2), slow = 0;
+const frame = now => {
+  const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; t += dt * (calm ? .3 : 1);
+  if (st === 'lit') { p = lim(p + (down ? dt / TAKE : -dt / 3)); if (p === 1) { st = 'kept'; kept = 0; down = false; bell(220, .14); } if (!down && p === 0) { told += dt; if (told > 1.5) say('Press and hold'); } }
+  else if (st === 'kept') { kept += dt; if (kept > 12) say('Tap to give it back'); }
+  else { kept = Math.min(kept, 8) - dt * 1.15; if (kept <= 0) { kept = 0; p = lim(p - dt / 5); if (p === 0) { st = 'lit'; told = -3; } } }
+  const crack = ease(lim((kept - 1.2) / 4)), zoom = ease(lim((kept - 1.8) / 6)), take = ease(p), W = Math.round(innerWidth * scale), H = Math.round(innerHeight * scale); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; gl.viewport(0, 0, W, H); }
+  const asp = W / H, high0 = Math.min(8.6, 15 / asp), wide0 = high0 * asp, x0 = wide0 < 7 ? .96 : .72 + Math.min(.5, (15.2 - wide0) / 2), y0 = lim((8.7 - high0) / 3) * -.25 + .8, high1 = Math.min(1.9, 2.3 / asp), high = high0 * Math.pow(high1 / high0, zoom), f = (high0 - high) / (high0 - high1), x1 = -.24, y1 = 1.36;
+  gl.uniform2f(at.res, W, H); gl.uniform2f(at.mid, x0 + (x1 - x0) * f, y0 + (y1 - y0) * f); gl.uniform1f(at.high, high); gl.uniform1f(at.t, t); const flick = 1 + (calm ? 0 : .035 * Math.sin(t * 7.1) * Math.sin(t * 2.3) + .02 * Math.sin(t * 13.7)); gl.uniform1f(at.lamp, (1 - take) * flick); gl.uniform1f(at.heart, (st === 'kept' || st === 'giving' && kept > 0 ? 1 - ease(lim(kept / 2.6)) * .93 : take) * flick); gl.uniform1f(at.crack, crack); gl.uniform1f(at.near, lim((3.4 - high) / 1.2)); gl.uniform1f(at.thread, Math.min(1, p * 6) * lim((1 - p) * 7) * (down || st === 'giving' ? 1 : .6)); ink = lim(ink + (look ? dt : -dt) / .5); gl.uniform1f(at.comic, ease(ink)); gl.uniform1f(at.dots, 1 - .85 * crack); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (chord) { const a = ac.currentTime, quiet = p > .9 && st === 'lit' ? lim((1 - p) * 10) : 1; chord.gain.setTargetAtTime((st === 'kept' ? .42 * lim(kept / 5) : .75 * take * quiet), a, .25); hush.gain.setTargetAtTime(.9 * (1 - take * .6) * quiet, a, .3); form[1].frequency.setTargetAtTime(700 + 420 * take, a, .4); }
+  slow = slow * .95 + (dt > .034 ? .05 : 0); if (slow > .7 && scale > .75) { scale *= .8; slow = 0; }                // draw fewer dots rather than stutter
+  requestAnimationFrame(frame);
+};
+say(''); requestAnimationFrame(n => { last = n; frame(n); });
+</script></body></html>

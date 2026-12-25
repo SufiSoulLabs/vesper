@@ -6,9 +6,11 @@ Small browser games, each better than the last, and what was learned making them
 
 | Folder | What it is |
 |---|---|
-| [`skyline/`](skyline/README.md) | **Vesper**, the current game. A 3D comic-book city: climb, glide, drink the light, choose who gets it back, in a city without an end |
+| [`painting/`](painting/README.md) | **Vesper, the painting**, the newest game. The world is a painting, fights spread the comic. He begins as a man, frees nine buildings, faces nine packs of his own shadows and then Umbra, and has to let the darkness go |
+| [`skyline/`](skyline/README.md) | **Vesper**, the original game. A 3D comic-book city: climb, glide, drink the light, choose who gets it back, in a city without an end |
 | [`city/`](city/README.md) | Vesper's first level, in 2D |
 | [`lakeside/`](lakeside/README.md) | A quiet 3D scene with a lantern-carrier |
+| [`art/`](art/README.md) | Two quiet pieces: *One window* and *What the water kept* |
 | `index.html` | The valley before morning, the first game |
 | [`library/`](library/README.md) | Skills, tools and recorded movement for the next game, with licences |
 | [`hero/`](hero/README.md) | How Vesper is modelled, from code |
@@ -32,4 +34,12 @@ Then say what you want to make: *"Use the game floor. I want a game about…"* I
 cd skyline && python3 -m http.server 8124
 ```
 
-Open http://localhost:8124. Everything was made with free tools; credits are in [`skyline/vendor/credits.txt`](skyline/vendor/credits.txt).
+Open http://localhost:8124.
+
+The painting and *What the water kept* are laid over the original game, so build them first:
+
+```bash
+bash painting/build.sh /tmp/painting && cd /tmp/painting && python3 -m http.server 8171
+```
+
+Because they borrow from it, `skyline/` is kept as it is. New work goes in a folder of its own. Everything was made with free tools; credits are in [`skyline/vendor/credits.txt`](skyline/vendor/credits.txt).

@@ -1,0 +1,2 @@
+cd "$(dirname "$0")"; mkdir -p lay
+for j in "A sky 800 4" "Aw lamp 640 96" "Aw dusk 640 24" "Ac lamp 1300 40" "Ac dusk 1300 32" "Ac heart 1300 32" "A dusk 2000 32" "A lamp 2000 48" "A heart 2000 20" "B dusk 1500 20" "B lamp 1500 40"; do set -- $j; s=$SECONDS; [ "$1 $2" != "A sky" ] && [ -s lay/$1_$2.exr ] && continue; python3 set.py $1 $2 $3 $4 $PWD/lay/$1_$2.exr 2>&1 | grep -E "Error:|Traceback"; echo "$j $((SECONDS-s))s"; done

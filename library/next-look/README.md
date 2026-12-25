@@ -1,6 +1,6 @@
 # The next look: the painting, the gold and the shadows
 
-The owner's direction for Vesper, in pictures so far. Nothing here is wired into the game in `skyline/`.
+The owner's direction for Vesper, in pictures so far. This was the prototype. The finished version is `painting/`: start there.
 
 ## The idea
 - The world is a Halcyon painting that is still a comic, and so is he.

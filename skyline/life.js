@@ -115,7 +115,7 @@ export function makeLife({ place, city, scene, W, P, fx, Sound, touch, ray, cam,
 
   // ---- small talk. Stop beside anybody and they say what they know about you
   const cooler = () => city.count('keep') > city.count('give');
-  function facts(q, ctx) { const j = jobs.find(o => o.who === q), d = city.done[place.key]; return { ...ctx.facts(), ours: !!q.h.g.owed, back: !!q.h.g.paid, who: q.name || 'other', place: place.kind, lit: d === 'give', dark: d === 'keep', gives: city.count('give'), keeps: city.count('keep'), stars: city.starCount(), freed: !!city.stars[place.key], trucks: city.trucks, umbra: city.umbra, art: !!city.art[place.key], roofs: city.painted(), helped: j && before.has(j.kind) ? j.kind : '', cold: cooler() && !(j && j.state === 'done') }; }
+  function facts(q, ctx) { const j = jobs.find(o => o.who === q), d = city.done[place.key]; return { ...ctx.facts(), who: q.name || 'other', place: place.kind, lit: d === 'give', dark: d === 'keep', gives: city.count('give'), keeps: city.count('keep'), stars: city.starCount(), freed: !!city.stars[place.key], trucks: city.trucks, umbra: city.umbra, art: !!city.art[place.key], roofs: city.painted(), helped: j && before.has(j.kind) ? j.kind : '', cold: cooler() && !(j && j.state === 'done') }; }
   function speak(q, l) { talk = { q, words: l.words, then: l.then, t: 1.9 + l.words.length * .055 }; q.told = true; talk.id = l.id; talk.half = talk.t / 2; }
   function chat(dt, ctx) {
     for (const q of people) if (q.told && q.p.distanceTo(P.p) > 26) q.told = false; if (!ctx.live || !ctx.calm || jobs.some(j => j.state === 'on')) { talk = null; return; }

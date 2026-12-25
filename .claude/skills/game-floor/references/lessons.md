@@ -224,6 +224,8 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 
 ## Not solved yet
 
+- The painting, 25 December 2026: every fight and both endings were run by a pretend player, but never all in one sitting. No person has played it, it has not been on a real phone, and its sounds have not been judged by ear.
+
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
 - Not measured on a real phone or graphics card, and never heard by the one who wrote the music.
 - **Vesper against the highest bar, 24 December 2026, judged from its own pictures.** Holds up: the city, the comic look, one great verb. Falls short, worst first: (1) the opening was a nearly blank page and then a hero standing still under an instruction (rebuilt the same day, see below); (2) nothing grows, so the second evening plays like the first (built the same day, see below); (3) the player is alone, while four of the five best contest games are shared; (4) large plain roofs right under the camera; (5) distance markers cover the score labels.
@@ -334,3 +336,9 @@ The owner's words about the first cape scene: "needs to be more legendary and we
 - Hold back, then let go: music out, wind only, no smile, until the one instant it lands. Then sound, comic colour and a frozen frame together.
 - The object is an actor. The cape flies its own path, changes colour as it crosses the sun, and is bigger than real for its one shot.
 - End inside play: the last shot is him leaving the ground, and the player already has the new power in the air.
+
+## Light a still picture in layers
+Judged by the owner as beautiful: *One window* (`art/one-window/`). Render the same view once for each light, save them apart, and add them in the page. Lamps can then flicker, dim and go out live, at the quality of a slow render, on any phone. Blender runs from Python with no window and no graphics card.
+
+## Keep every finished version apart
+While trying ideas, the original game's own folder was changed, fifteen files of it. A plain merge would have replaced the owner's original without a word. A new version goes in its own folder from the first line. Before any merge, compare the folders that were meant to stay the same.

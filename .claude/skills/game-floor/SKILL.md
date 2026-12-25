@@ -24,7 +24,7 @@ description: The starting standard for any browser game - process, quality bar, 
 
 What it does not have, on purpose: an idea, a look, a hero or a world. Those are the new effort.
 
-**The next game is a new game, not another Vesper.** The owner wants to keep the learning, not the hero, the city, the story, the comic look or the genre. What carries over is knowledge: which skills and tools help, what works, and which mistakes to skip. Vesper (`skyline/`) is only the worked example it came from.
+**The next game is a new game, not another Vesper.** The owner wants to keep the learning, not the hero, the city, the story, the comic look or the genre. What carries over is knowledge: which skills and tools help, what works, and which mistakes to skip. Vesper is only the worked example it came from, twice over: `skyline/` is the original game, `painting/` is the newer one and the higher bar for beauty, story and staging. Both stay as they are.
 
 So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where a page here describes Vesper's choice, take the reason and not the choice. Read this page first, then the reference you need.
 
@@ -61,6 +61,16 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
 | Deciding what a view is about, before you build it | `library/aesthetic/` (taste-skill): the one aesthetic reference |
 | Finding what looks machine-made, once it is built | `library/anti-slop/` (Hallmark): the one anti-slop reference |
+| A world that looks painted, without blur | `painting/look.js`, and *Soft is not blurred* in `references/lessons.md` |
+| Still water that mirrors the city, or shows it as it used to be | `painting/look.js` (`uMem`), `painting/world.js` |
+| A look that changes with what happens: calm painting, comic when there is action | `chaos` in `painting/shades.js`, `heatNow` in `painting/look.js` |
+| A story scene that feels big | `painting/cape-scene.js`: six shots, one table of times, a search for the best place to film |
+| Kinds of enemy in a climbing order, taking turns, and a boss with an entrance | `painting/shades.js`, `painting/beasts.js` |
+| Powers that arrive one at a time | `S.has` and `S.able` in `painting/shades.js` |
+| People, with no small 3D people | `painting/shadows.py`: posed bodies turned into outlines behind lit glass |
+| Street paintings and words on walls | `painting/murals.py`, `mural` in `painting/world.js` |
+| A crowd that cheers, with no recordings | `painting/crowd.js` |
+| A still picture whose lights can change live | `art/one-window/`: one render for each light, added together on the page |
 | A last blow worth waiting for | `skyline/finale.js`, and the `fin` part of the last shader in `skyline/look.js` |
 | Neighbours, small jobs and a place that remembers | `skyline/life.js`, and `skyline/talk.js` for what they say |
 | Wind that moves everything loose, and air that follows the hero | `AIR` and `loosen` in `skyline/look.js` |
@@ -71,6 +81,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | A world made by rules, or one without an end | `library/procwright/`, with `skyline/places.js` as the example |
 | Story pages | `skyline/comic.js`, `library/storyboarding/` |
 | Impact and polish | the `game-feel` skill |
+| A test player that knows the story | `painting/play.cjs`: starts from any fight or straight at an ending, and takes pictures as it goes |
 | Testing | `playtest.js`, `bot.js`, `fair.mjs`, `soundcheck.js`, `soundlevels.mjs`, and the `web-game-playtest` skill |
 
 Search only when the new game needs something none of these cover. Name the gap first, look for that one thing, and store what you use in `library/` with its licence.
@@ -103,6 +114,8 @@ Each step ends with something the owner can play or see. Do not start the next w
 8. **Test, look, fix.** See below. Repeat until the pictures and the numbers are both right.
 9. **Watch one stranger play**, in silence, before more polish. Ask what hooked, bored and confused them.
 10. **Hand over.** Say what was not checked, and ask one precise question about how it felt.
+
+**Before anything is added, one question: does it make the picture more beautiful?** The owner's own rule. If it does not, it stays out, however useful it is. A game can be an aesthetic, poetic micro experience as well, so give its best sights a few still seconds of their own.
 
 When the owner says "better", name the weakest part of the game out loud and rebuild that. Do not add a little to everything.
 
@@ -167,6 +180,8 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 - [ ] A phone that is saving power still gets a sharp picture.
 - [ ] Every action answers in movement, light and sound at once.
 - [ ] Every attack that can hurt gives a warning you can see, also when it comes from behind.
+- [ ] Pictures from a real run, not staged ones, show every beautiful thing that was made.
+- [ ] Every story scene has a chosen place, one idea in each shot, and ends inside play.
 - [ ] Peaks have rests between them.
 - [ ] Both sides of the choice tempt, and the world shows which one was taken.
 - [ ] Every place the player can reach has been photographed up close, and nothing in it looks borrowed.
