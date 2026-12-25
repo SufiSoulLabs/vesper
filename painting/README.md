@@ -1,6 +1,8 @@
 # Vesper, the painting
 
-One small part of the city, playable. The world is a painting while he moves; a fight makes the comic spread from the blow, then the painting returns. Buildings lose their light, the water still shows them lit. The enemies are his own shadows, and each one makes him more solid gold.
+A concept, not a finished game: one small part of a city, playable. The world is a painting while he moves; a fight makes the comic spread from the blow, then the painting returns.
+
+**The story it tells.** Chaos got into the city. That is why it is flooded and nobody is home. The walls show the chaos, red and breathing. The water shows the city as it was: lamplight, and the people who lived there. He draws the chaos out of a building and keeps it in himself. It strengthens him and tries to corrupt him, so each time a shadow of himself stands up. What he has just taken burns red in him. When he beats the shadow it becomes gold, and he is faster and stronger. A hit lets the red spread through the gold.
 
 It holds only the files that differ from `skyline/`. The main game is untouched.
 

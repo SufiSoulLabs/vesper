@@ -281,3 +281,12 @@ A still-water mirror looked too expensive to keep, but most of its cost was the 
 
 ## Look at the fight from the player's view
 A chase camera puts the hero exactly in front of whoever he fights. Turn the view a little to one side while an enemy is out.
+
+## Do not call a concept a game
+The owner corrected this: the painting is a concept. Judge a concept by whether the idea lands, not by how much there is to do. Leave out everything that is only there because games have it.
+
+## One idea, one colour, everywhere
+The story became clear when a single thing (chaos) explained the flood, the empty rooms, the enemies and the hero's power, and had one colour in the walls, the fights and his body. When a story feels thin, look for the one cause behind what is already on the screen before adding anything.
+
+## Step back for the big moment
+A close camera made the most important act look like a blank wall. Seen from far down the water, level, with the waterline in the frame, the same act became the best picture in the piece.
