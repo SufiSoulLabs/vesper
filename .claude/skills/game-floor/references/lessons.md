@@ -199,6 +199,8 @@ Poses `taken` and `torn`, the times in `takeover()` in `painting/surge.js`. Two 
 **The takeover, third round**, 25 December 2026: *"It's the right direction but it can be more visually delightful."*
 
 - **One big simple shape beats many effects.** He was black on muddy red, and the gold burst was gold on orange. Now a red sun comes up out of the lake behind him and the sky goes dark: a black figure needs something bright behind him, a bright moment needs something dark around it. Less was added than taken away (the fifth finger, the haze, half the size of the sparks).
+- **He has to lose before he wins.** The owner's idea: *"Let the tendrils snap at him from all directions till he vanishes in it."* Sixteen strike one after another, each sooner than the last; the dark climbs him from the feet, so his face goes last; then stillness, one black shape and nothing moving in. The break is strong because of that quiet second.
+- **A tendril is a whip, not a pipe:** thick at the root, thin at the tip, two bends, uneven edge. Even tubes look like plumbing, and wound round him, like a mummy.
 - **Let the shape carry the story.** The same sun turns to dawn when he tears free, then shrinks into his hands: that is what he gives back.
 - **Red sun and straight even rays make a war flag.** Uneven leaning flames instead. Flat rings of yellow made it a child's sticker: soft paint and bars of cloud.
 
