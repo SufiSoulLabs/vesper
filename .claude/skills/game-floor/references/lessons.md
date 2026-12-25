@@ -443,3 +443,15 @@ The handbook had been read for the first Vesper and hardly since, and the game h
 Looked at and left alone: hit markers, killcams, wave controllers, heads-up displays, auto exposure, light pools. They are for shooters or for realistic light, and this is a painting.
 Still open from the same reading: progress is not remembered after a reload, and nobody has listened to the sound on real speakers.
 - Ask of each shelf: does this serve the feeling the game has *now*? Take three things, not thirty.
+
+## A handsome villain, and a night that moves
+
+The owner asked for Umbra's face to be "more aesthetic. Handsome villain".
+- A net of cracks reads as damage, not as beauty. One fine scar, and the rest of the face left whole.
+- What made him handsome: heavy lids (the blink shape held at .4), dark-lined eyes, strong brows, cheekbones as planes of shade, half a smile. Round open eyes made him look startled; a hard highlight on the cheek looked like war paint.
+- Beauty first gives the fight something to break. Draw the later cracks in a second picture, one channel for where and one for when, and let each blow uncover the next.
+- A last boss with the hero's own powers needs no new teaching: the player already knows what a dash, a jump and a cleansing are. Bring them in one at a time.
+- Whatever he does must be in view. Hovering at window height he was above the picture; put him a man's height over the player.
+- The same city can be three places. Grade the light by how far the story has gone (one number in the shared shader), before building more city.
+- When the camera flies ahead of something that leaves sparks, the sparks burn out the picture. Start them behind it, smaller.
+- In a wide night shot, the one star that matters must be about twice the size of the others.
