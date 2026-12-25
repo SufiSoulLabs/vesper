@@ -11,7 +11,7 @@ The dearest dozen are in `start.md`. This is the full record, grouped by subject
 | Making the world | *The world* | *Soft is not blurred*, *Repeats are seen at once* |
 | How he moves, and what he can do | *Movement and powers* | *About flying low*, and invisible help in *What closing the old gaps taught* |
 | Story and staging | *Story and staging* | *A story moment is directed*, *Release needs a build, a held breath and a view* |
-| Testing, slowness, or before a merge | *Testing and speed* | *About judging*, *"The game is lagging. Why?"* |
+| Testing, slowness, or before a merge | *Testing and speed* | *About judging*, *"The game is lagging. Why?"*, *"It's not moving smoothly…"* |
 | Stuck, or the work has changed shape | *How we work* | *Go back to the shelf*, *Five corrections in one evening* |
 | The owner used a word you want to understand | the table in `owner.md` | |
 
@@ -514,9 +514,20 @@ Measured part by part before changing anything. Our machine draws without a grap
 - **The game's own thinking was under a tenth of the time. The rest was painting pixels**: the main picture, then the water's reflection at about half of that again, both multiplied by how sharp the screen is. Look there first, not at the number of triangles.
 - **There were two different lags.** Slow all the time (pixels), and sudden freezes (something met for the first time). They need different cures. Umbra's arrival stopped the game for 0.9 s.
 - **Loading a look is not enough. Draw it once, unseen, on the first page** (`ready` and `J.warm` in `painting/`). A driver finishes its work only at the first drawing. After that, no freeze was left in any fight we measured.
-- **Let the picture adapt from the first page, not from the first step.** Sharpness is now settled about 3 seconds into play instead of 12 or more. A struggling machine also draws the reflection every second picture and smooths edges more lightly.
+- **Let the picture adapt from the first page, not from the first step.** Sharpness is now settled about 3 seconds into play instead of 12 or more. A struggling machine also smooths edges more lightly. (It also drew the reflection every second picture. That was a mistake: see *"It's not moving smoothly"*.)
 - **Drawing the depth of the city first gave nothing here.** Tried, measured, taken out.
 - Compare at a fixed sharpness. The first comparison was wrong because the game had chosen a different sharpness in each run.
+
+## "It's not moving smoothly. And the buttons could be bigger"
+
+Said on 25 December 2026, minutes after the painting went public: the first report from outside our own tests.
+
+- **Never share heavy work out over every second picture.** On phones the reflection was drawn in every other picture to save time. Heavy and light pictures took turns, and that is what stutter is. Draw it small, every time.
+- **Even beats fast, and even beats sharp.** Our rule looked at the middle picture, so four late ones in ten counted as fine. Now one late in eight is too many (`painting/sharp.js`). If 60 cannot be held, show a steady 30.
+- **Start a phone low and climb.** It used to start at one and a half times and work its way down while somebody was forming an opinion. Now it starts at one.
+- **If lowering does not help at once, keep going.** The old rule went back up to full sharpness, because a screen can only show whole beats and the first step often changes nothing.
+- **Test the rule on pretend phones** (`painting/sharp-check.mjs`): fast, slow, hot after three minutes, saving power. It takes a second and showed what no picture could.
+- **Buttons for thumbs: 108 to 126 points across,** in an arc round the right thumb, words at 24 or more, and a stick of 130 to 158. Ours were 78 to 92 and passed every test, because a pretend finger never misses.
 
 ## About speed
 
@@ -524,7 +535,7 @@ Measured part by part before changing anything. Our machine draws without a grap
 - The hero was drawn twice in full detail, once for himself and once for his outline. The outline never needed it, and in play neither does he. Keep full detail for close-ups.
 - Anything repeated across a city needs a distance limit.
 
-- **Slow is not the same as struggling.** Some phones draw 30 pictures a second on purpose to save power. `game.js` read that as trouble, blurred the picture in three steps within about seven seconds, and never sharpened it again. Found by calculation, not on a phone. Fixed in `sharp.js`, tried on pretend phones only. Lower quality only if it makes pictures come faster, put it back if it does not, and change it rarely.
+- **Slow is not the same as struggling.** Some phones draw 30 pictures a second on purpose to save power. `game.js` read that as trouble, blurred the picture in three steps within about seven seconds, and never sharpened it again. Found by calculation, not on a phone. Fixed in `sharp.js`, tried on pretend phones only. Lower quality only if it makes pictures come faster, put it back if it does not, and change it rarely. (Later replaced for phones: see *"It's not moving smoothly"*.)
 
 ## Bugs worth remembering
 

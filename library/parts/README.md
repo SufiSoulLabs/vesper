@@ -7,7 +7,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `input.js` | Keys, mouse, and a phone's stick and buttons with both thumbs at once. Early presses count, and nothing sticks when the window loses focus |
 | `camera.js` | Follows from behind, never looks through a wall, shakes when told to, respects people who turn movement off |
 | `loop.js` | Equal steps for the rules, smooth pictures on any screen, freezing and slow motion |
-| `sharp.js` | Lowers sharpness only when that helps. `loop.js` uses it. The same file as `skyline/sharp.js` |
+| `sharp.js` | Keeps pictures coming evenly: softer as soon as one in eight is late, and a steady 30 when 60 is out of reach. `loop.js` uses it. Ask `due(now)` before each picture. The same file as `painting/sharp.js`, tried on seven pretend phones by `painting/sharp-check.mjs` |
 | `sound.js` | Effects made by code, and music in layers that change on the bar. Works with no sound files |
 | `warn.js` | Points at danger the player cannot see, and says when to move. The same file as `skyline/warn.js` |
 | `keep.js` | Closing the page and coming back. Old or broken records are left alone |
@@ -22,4 +22,4 @@ python3 -m http.server 8125 &       # stop it when finished
 node library/parts/play.cjs library/parts/check/plan.cjs OUT
 ```
 
-Tested in Chromium without a graphics card, on 25 December 2026. Not yet on a real phone. Vesper still uses his own older versions of these, apart from `sharp.js` and `warn.js`.
+Tested in Chromium without a graphics card, on 25 December 2026. Not yet on a real phone. Vesper still uses his own older versions of these, apart from `warn.js`, and `sharp.js` in the painting.
