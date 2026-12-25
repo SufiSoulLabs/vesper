@@ -2,7 +2,7 @@
 import sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent / "hero"), str(HERE.parent / ".claude/skills/character-animation-pipeline/scripts")]
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "hero"), str(HERE.parents[1] / ".claude/skills/character-animation-pipeline/scripts")]
 import wanderer as W
 from draw import draw
 c = W.build(W.make_faces(Path(tempfile.mkdtemp())))

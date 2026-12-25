@@ -40,7 +40,7 @@ Three rules that hold for every row:
 
 | It is | Use | Leave |
 |---|---|---|
-| 2D | the `pixijs` skill, `input.js`, `sound.js`, `keep.js`, `city/` | the hero workshop, unless you photograph him into sprites |
+| 2D | the `pixijs` skill, `input.js`, `sound.js`, `keep.js`, `earlier/city/` | the hero workshop, unless you photograph him into sprites |
 | Without people | steps 1 to 3 and 7 to 12 | `hero/`, `bodies-and-fights.md` |
 | An animal or a creature | `painting/beasts.js` (a free fox and a swarm as examples) | `hero/`: its body is human |
 | Quiet, with no enemy | `art/`, `painting/why.js`, step 11 | step 6. Tension can come from waiting and from light |

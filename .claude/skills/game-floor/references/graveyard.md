@@ -8,10 +8,10 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 
 | Buried | Why it died | What it left behind | Where it lies |
 |---|---|---|---|
-| *The valley before morning*, the first game: choices that show somebody's strengths | Quiet and written, when the owner wanted awe. "It's not good enough. The aesthetics specifically" | Learning about a person through play, without telling them | `index.html` |
-| *The lakeside*, the same valley in 3D | Borrowed small figures; "the character is just shapes" | Shaping a scene in Blender from Python | `lakeside/` |
-| The wanderer, the hero before Vesper | Ordinary next to what the owner loves | The first use of real body data | `wanderer/` |
-| Vesper in 2D | Pretty and flat. Polishing did not help; a third dimension did | The 2D parts still work | `city/` |
+| *The valley before morning*, the first game: choices that show somebody's strengths | Quiet and written, when the owner wanted awe. "It's not good enough. The aesthetics specifically" | Learning about a person through play, without telling them | `earlier/valley/` |
+| *The lakeside*, the same valley in 3D | Borrowed small figures; "the character is just shapes" | Shaping a scene in Blender from Python | `earlier/lakeside/` |
+| The wanderer, the hero before Vesper | Ordinary next to what the owner loves | The first use of real body data | `earlier/wanderer/` |
+| Vesper in 2D | Pretty and flat. Polishing did not help; a third dimension did | The 2D parts still work | `earlier/city/` |
 | The first 3D street, from a free model kit | Did not match the hero. "Some things like the car aren't rendering well" | One hand must draw everything | `95364cc:skyline/props.py` |
 
 ## Looks

@@ -10,7 +10,7 @@ Serve this folder and open `index.html`. Arrows or WASD to run, Space to jump (h
 
 ## Files
 
-- `game.js` rules, camera, Wardens, endings. `town.js` the level and the city art. `sound.js` music and sound, all generated. `moves.js` and the `.webp` files are Vesper, rendered by `../hero/frames.py`.
+- `game.js` rules, camera, Wardens, endings. `town.js` the level and the city art. `sound.js` music and sound, all generated. `moves.js` and the `.webp` files are Vesper, rendered by `../../hero/frames.py`.
 
 ## Checks
 

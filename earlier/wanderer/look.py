@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent / ".claude/skills/character-animation-pipeline/scripts")]
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / ".claude/skills/character-animation-pipeline/scripts")]
 import tempfile
 import wanderer as W
 from PIL import Image

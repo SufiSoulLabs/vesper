@@ -8,7 +8,7 @@ An original hero for a small superhero game, made for free from code. `vesper-sh
 
 Needs Python 3.13 with a few packages: `bash library/setup.sh WORK` makes it, and prints the command that packs the hero.
 The page's fonts are Big Shoulders Display and Barlow (npm: @fontsource/big-shoulders-display, @fontsource/barlow), unpacked in `FOLDER/f/`.
-`../wanderer` is an earlier character, kept as someone to meet in the city.
+`../earlier/wanderer` is an earlier character, kept as someone to meet in the city.
 
 ## The live 3D Vesper
 

@@ -35,9 +35,9 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 - `references/owner.md` how the owner works, and what their words have meant
 - `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
 - `references/comic-look.md` how the printed look works
-- `references/toolbox.md` where everything came from: what it was good for, what was skipped, what was refused, and the reading
+- `references/toolbox.md` where everything came from, grouped by what you need: what it was good for, what was skipped, what was refused, and the reading
 - `references/hunt.md` 155 more game projects and skills, opened on 24 December 2026, one line each. Look here before searching again
-- `references/lessons.md` mistakes and bugs, so nobody pays for them twice
+- `references/lessons.md` mistakes and bugs, grouped by subject, so nobody pays for them twice
 - `references/graveyard.md` every idea that was built and buried, why, and where it lies. Read it before proposing one
 - `references/bodies-and-fights.md` proportions, poses, blows and fights on one page
 - `references/critic.md` how to judge the pictures before the owner has to
@@ -57,7 +57,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Another part Vesper solved | `skyline/`, see *Borrowing code from Vesper* below |
 | A 3D game's structure, movement, shaders, worlds | `library/threejs-ops/SKILL.md` |
 | Water, glass, grass, weather, vehicles, a character camera | `library/threejs-skills/` |
-| A 2D game | the `pixijs` skill, and `city/` as an example |
+| A 2D game | the `pixijs` skill, and `earlier/city/` as an example |
 | Design, genre rules, pacing, balance | `library/game-designer/` |
 | Difficulty tuned for real people, sound judged without hearing it, layered effects, phone limits | `library/code-only-games/` |
 | The highest standard, and how to judge against it without fooling yourself | `library/highest-bar/` |
