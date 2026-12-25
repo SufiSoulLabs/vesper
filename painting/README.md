@@ -14,6 +14,8 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **The poem.** After each of the nine fights the game goes still for a few seconds: paint arrives on the wall of the building he freed, and candle boats go out over the water. Nine walls, nine lines, one poem. The first is painted upside down, because only the water can read it. Any key moves on. `murals.py` and `murals_nine.py` make the paintings, `seat` in `shades.js` picks the wall you can best stand back from.
 
+**The cape** is one short film in six shots, `cape-scene.js`: two of him in front of a low sun, its face, his open hand, the cape crossing the sky, the cape landing, and the take-off, which hands straight back to the player. `CUT` holds every time in it. Any key after the first shot jumps to the landing.
+
 **The people** are shadows on lamplit glass, never models: `shadows.py` poses real bodies, dresses them and keeps the outline; `shadows_who.py` says who they are. A room can be empty while the water still shows who lived there.
 
 It holds only the files that differ from `skyline/`. The main game is untouched.

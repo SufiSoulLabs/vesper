@@ -326,3 +326,11 @@ The owner wants a game that is also an aesthetic, poetic micro experience. The f
 
 ## Anything pinned to a building goes on the building, not on its number
 `world.js` sorts the buildings nearest first as he moves. Marks kept by slot number end up on somebody else's wall.
+
+## A story moment is directed, not just shown
+The owner's words about the first cape scene: "needs to be more legendary and well made". It had been two figures where the fight happened to end, one camera, five seconds. What fixed it (`painting/cape-scene.js`):
+- Choose the place. Search the map for open ground with the light behind and clear sky on every side, cut there under a short veil.
+- One idea per shot, six shots, each with its own lens. Wide for who, close for the face, low for the power.
+- Hold back, then let go: music out, wind only, no smile, until the one instant it lands. Then sound, comic colour and a frozen frame together.
+- The object is an actor. The cape flies its own path, changes colour as it crosses the sun, and is bigger than real for its one shot.
+- End inside play: the last shot is him leaving the ground, and the player already has the new power in the air.
