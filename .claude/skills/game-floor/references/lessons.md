@@ -538,3 +538,4 @@ Measured part by part before changing anything. Our machine draws without a grap
 - **An arm that reaches must take its hand from a pose made for reaching.** A resting hand held out hangs like a claw. Seen only in the close-up.
 - **When the same glitch is reported again, measure him, the camera and the thing.** For the lanterns we had only moved the lanterns. The real cause: his clock moved once per picture while his place moved in fixed steps. Now both move once per picture (`soar`). Worst jump in speed between two pictures: 6.3 to 1.8 m/s at 60 Hz, 73.6 to 0.8 at 144 Hz.
 - **Look at a fight as a strip of still pictures** (`painting/hits.cjs`). At full speed every one of these faults hid.
+- **Draw him where the blow lands, at once.** The picture runs one step behind his real place. In two hits out of three the freeze showed him metres short, until `land` moved the drawn place too.
