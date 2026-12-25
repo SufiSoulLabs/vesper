@@ -164,7 +164,7 @@ export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
       if (J.dark >= 1) { J.end = 'lost'; J.endT = 0; P.give = null; Sound.mood('keep'); Sound.play('dark'); }
     } else if (J.end === 'lost') { focus.copy(me(a)); J.heat = Math.max(J.heat, 1.1); line(.4, 9, 'He kept it too long. Now he is one of the shadows.', 5); line(6.6, 11, 'But somebody remembers who turned the lights on.', 4.5);
       if (J.endT > 11) { J.end = 'full'; J.endT = 4.4; J.dark = .55; J.met.near = J.met.held = 0; Sound.mood(''); const s = J.stand(J.freed[J.freed.length - 1], P.p); fx.put(s.at); } }
-    else { J.heat = Math.max(0, J.heat - dt * .35); U.uDawn.value.z = Math.min(1400, 6 + J.endT * J.endT * 22); if (J.endT > 24 && !J.met.over) { J.met.over = 1; Sound.mood(''); } line(1.2, 9, 'He let it go. What is left is him.', 5); if (J.endT > 8.6 && !J.scene && !J.launch) gift(); }
+    else { if (J.endT > .7) { J.heat = 0; J.spread *= 1 - ease(2.4, dt); } /* the comic leaves with it: what is left is quiet */ U.uDawn.value.z = Math.min(1400, 6 + J.endT * J.endT * 22); if (J.endT > 24 && !J.met.over) { J.met.over = 1; Sound.mood(''); } line(1.2, 9, 'He let it go. What is left is him.', 5); if (J.endT > 8.6 && !J.scene && !J.launch) gift(); }
     J.close += ((J.end === 'free' ? Math.max(0, 1 - J.endT / 30) : J.end === 'full' && near ? .45 + .55 * J.give : J.end === 'full' ? .12 : 0) - J.close) * ease(1.5, dt); crowd(Sound, dt, J.close);
   }
   Object.assign(J, { S, warn }); return J;

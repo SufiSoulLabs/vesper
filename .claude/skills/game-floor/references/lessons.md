@@ -363,3 +363,18 @@ A jump in time during a test showed nine empty walls: the paint needs its five s
 
 ## No row of icons on top of a painting
 Nine small windows with shapes under them, in a corner, were meant to show the whole path. To the owner they looked "erratic and random". Progress should be something in the world: lit walls, his own colour, the sky. If it needs a legend, it does not belong. (How to show the nine is still open.)
+
+## Classy means fewer pieces, better cut
+"More classy" was not answered with more detail. The old suit had a guard, pouches, a thigh strap, knee pads, stripes and laces. The new one has a coat, trousers, boots and one glove. The rule that worked: nothing on him that a tailor would not have a word for. Judge it from behind first, because that is what the player sees.
+- Gold edges are a thin cord sewn on (`piping` in `hero/evening.py`). Painted edges bleed across large triangles.
+- The cheaper body used at normal distance had been cutting across colour edges, so clothes looked torn in play and perfect in close-up. `painting/lite.mjs` keeps the seams. Always judge the version the player gets.
+- When he turns black, the seams stay gold. Without them a fine coat becomes a catsuit.
+
+## A scene needs a near and a far
+In the cleansing the building was beautiful and he was a dot. Now the camera is close while it goes into him and while he falls, and steps back only when the lights return. Near for the person, far for what he did.
+
+## Words belong off the picture when nobody is playing
+Captions over lit windows were hard to read. In every moment the player only watches, they sit in the dark bar below the picture. Anything that is always on the screen ("Sound on") goes away while playing.
+
+## The loud style has to leave when the feeling changes
+A red comic stain stayed around him in the calmest shot of the game, because it faded at its normal rate. When a scene turns quiet, end the effect; do not wait for it.

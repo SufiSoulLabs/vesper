@@ -8,7 +8,7 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **Cleansing.** He holds his hand on a building until all of it is in him. It is heavy: he goes over backwards into the water, and where he sinks the lamps come back on, floor by floor, from the water up. Then he gets up, a little darker, and what he took climbs out after him. He goes down nine times. Only once, at the very end, does he go up. `sink` in `game.js`.
 
-**What it does to him.** At the start he is only a man: he walks, runs and jumps, in dull clothes, with no cape. The chaos he draws in strengthens him and tries to corrupt him. The black climbs him fast; the gold, which is what he has mastered, follows slowly from his feet, and takes all of him only when Umbra falls. Every blow he lands turns more of his hair white, and that never goes back.
+**What it does to him.** At the start he is only a man: he walks, runs and jumps, in an ivory tailcoat (`hero/evening.py`), with no cape. The chaos he draws in strengthens him and tries to corrupt him. The black climbs him fast; the gold, which is what he has mastered, follows slowly from his feet, and takes all of him only when Umbra falls. The seams of the coat stay gold in the black. Every blow he lands turns more of his hair white, and that never goes back.
 
 **His powers come slowly.** The first chaos gives him the dash. Then running up walls, and a second dash in the air. After the first three he can glide, on what he carries; there is no cape yet. Later come riding low over the water, and a landing that hits. `S.has` and `S.able` are the lists.
 
@@ -26,6 +26,7 @@ It holds only the files that differ from `skyline/`. The main game is untouched.
     cd OUT_FOLDER && python3 -m http.server 8171
     node play.cjs 60 300           # a pretend player with real keys; the first lines of the file explain the options
 
+- `hero.js` and `hero-lite.js` are him in his evening suit; `pack-hero.sh` makes both.
 - `world.js` the flooded district, `look.js` painting, water, gold and spreading comic, `shades.js` the packs of shadows, the order his powers come in, and every number that sets how hard they are, `game.js` movement and camera.
 - `calm.jpg` and `heat.jpg` are from Halcyon (MIT, `paintings-LICENSE.txt`). The lettering is Cormorant Garamond (OFL, `calm-font-LICENSE.txt`).
 
