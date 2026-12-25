@@ -196,6 +196,12 @@ Poses `taken` and `torn`, the times in `takeover()` in `painting/surge.js`. Two 
 - Cords that wind round the body looked like tangled wire. Straight, tight and tapering ones look like force. Their ends must sit on the finger, or they float.
 - In a pure black outline, look between the legs: a coat tail there looks wrong. Hanging legs fall together.
 
+**The takeover, third round**, 25 December 2026: *"It's the right direction but it can be more visually delightful."*
+
+- **One big simple shape beats many effects.** He was black on muddy red, and the gold burst was gold on orange. Now a red sun comes up out of the lake behind him and the sky goes dark: a black figure needs something bright behind him, a bright moment needs something dark around it. Less was added than taken away (the fifth finger, the haze, half the size of the sparks).
+- **Let the shape carry the story.** The same sun turns to dawn when he tears free, then shrinks into his hands: that is what he gives back.
+- **Red sun and straight even rays make a war flag.** Uneven leaning flames instead. Flat rings of yellow made it a child's sticker: soft paint and bars of cloud.
+
 **Better looks for no speed**, 25 December 2026: *"Are there ways we can enhance the quality without impacting the performance?"* Yes: a pose, a camera and light cost nothing, more things do. Lay the big moments side by side, and repair only the weakest.
 
 - **Standing legs in the air look nailed to a floor that is not there.** The whole ending had them. In the air he hangs from his chest: one leg long, the other knee a little up, toes down (`hover`, `open`, `slump` in `painting/poses.py`).
