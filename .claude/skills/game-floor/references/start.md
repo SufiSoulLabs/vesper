@@ -13,6 +13,7 @@ One page for the first hour of any new project: a game, a picture, a page, a sho
 | Many people, no models | Real bodies posed, dressed, kept as outlines: `painting/shadows.py` | `painting/shadows.png` |
 | Wall paintings, prints, posters | `painting/graffiti.py`; `library/comic-cover/` for print | `painting/murals.webp` |
 | A film inside a page | One table of times, one idea in each shot, a search for the best place: `painting/cape-scene.js`, `painting/why.js` | the ending of `painting/` |
+| Light let go into the sky; ink flames round a figure; gold cracks on water | `painting/lanterns.js`, `painting/chaos.js`, `crack()` in `painting/look.js` | the ending and the cleansing of `painting/` |
 | Music and sound | `library/cozy-tracker/` to write it, `library/sound-effects/` and `library/game-audio/` to shape and judge it | `skyline/score/` |
 | Story pages, a storyboard | `library/storyboarding/`, `skyline/comic.js` | `skyline/` |
 | A website or an app screen | `library/aesthetic/` before, `library/anti-slop/` after. Nothing of this kind has been built here yet, so expect to learn | none |
@@ -40,7 +41,8 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 4. **Two or three real pictures of the look, side by side,** made in the medium itself. The owner points. Nothing is built around a look or a face before that.
 5. **The smallest whole thing.** Beginning, middle and end, a minute or two, all at final quality. Then more.
 6. **Look at it as a stranger would,** at their size and their speed. Fix the weakest part, not a little of everything.
-7. **Show, ask one precise question, and write down the answer as a rule** in `lessons.md` the same day.
+7. **When the work has changed shape, go through the shelf again.** What was read for the last version was read with other questions. Three ideas at most: *Go back to the shelf* in `lessons.md`.
+8. **Show, ask one precise question, and write down the answer as a rule** in `lessons.md` the same day.
 
 ## The mistakes that cost the most
 
@@ -57,6 +59,7 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 | Several rounds | Beautiful, but wrong for the theme | The verb, the biggest moment and the ending must say the same thing. Save the biggest picture for last |
 | Several rounds | Trusted tests that passed | Tests prove that it works. Only pictures and people say whether it is good |
 | Nearly the original | Changed a finished work in place | Every new version in its own folder, and compare before merging |
+| A villain nobody remembered | A mask, a silhouette and the hero's borrowed moves | A face, and moves chosen for that body |
 | Trust | Said "fixed" after a few lucky runs | Repeat with other luck, and say what was not checked |
 
 ## Before showing it

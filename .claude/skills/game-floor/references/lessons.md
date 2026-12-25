@@ -5,11 +5,12 @@ The dearest dozen are in `start.md`. This is the full record: do not read it thr
 | Now | Read |
 |---|---|
 | Choosing the idea | *About making*, *About the idea in the middle*, *About a look nobody has*, *Ask what a scene is for* |
-| Making a person | *About faces*, *Classy means fewer pieces*, *People without models*, *Repeats are seen at once* |
+| Making a person | *About faces*, *A villain needs a face, and his own way to stand*, *Classy means fewer pieces*, *People without models*, *Repeats are seen at once* |
 | Making the world | *About worlds that never end*, *About the street*, *About big empty surfaces*, *Soft is not blurred*, *A mirror costs less* |
 | Fights | *About a rival*, *The last blow*, *Many enemies, one at a time*, *A boss must be seen* |
-| Story and staging | *A story moment is directed*, *The verb and the ending*, *A scene needs a near and a far*, *Words belong off the picture*, *Progress belongs in the world* |
+| Story and staging | *Release needs a build, a held breath and a view*, *A pretty picture can still be the wrong gesture*, *A story moment is directed*, *The verb and the ending*, *A scene needs a near and a far*, *Words belong off the picture*, *Progress belongs in the world* |
 | Testing | *About judging*, *About testing with human hands*, *Test the picture the player gets*, *A test that skips*, *Bugs worth remembering* |
+| The work has changed shape | *Go back to the shelf* |
 | Slow, or before a merge | *About speed*, *Keep every finished version apart* |
 
 ## About making
@@ -400,3 +401,44 @@ Captions over lit windows were hard to read. In every moment the player only wat
 
 ## The loud style has to leave when the feeling changes
 A red comic stain stayed around him in the calmest shot of the game, because it faded at its normal rate. When a scene turns quiet, end the effect; do not wait for it.
+
+## A pretty picture can still be the wrong gesture
+Falling backwards into still water looked fine in a photograph. In play, the ninth time, it was a man being beaten. The owner: "isn't visually delightful". The gesture must say what he is doing, and he is mending. So he kneels, lays a palm on the water, and gold cracks run out from it. The hand causes it, the eye follows it outward, and the lights answer.
+- For any move that repeats, ask: what does it say, where does the eye go, and is the last time as good as the first?
+- Something should grow each time. Here the chaos coming off him does.
+
+## A villain needs a face, and his own way to stand
+Umbra was an outline with glowing eyes who used the hero's moves. On a body twice the size they looked "very weird". A walk made for a courier is comic on a giant.
+- Choose moves for each character: how does he stand when nothing happens, warn, strike, tire, give up? Five answers, then look at all five side by side in the game's own light. Two of ours were poses we made, because nobody had recorded them.
+- Try poses in an empty place. Umbra once seemed to have lost his legs. He was standing in a wall.
+- The strongest face for a shadow is the hero's own, broken. One picture laid over the same head did it.
+- Show the face close, once, in silence, when he arrives. After that people see it from far away too.
+
+## Release needs a build, a held breath and a view
+Letting go was a bar filling up while people cheered. What made it a release, in order:
+1. **Build.** Voices, one at a time, each more personal. The last one is for him: "Now put it down. We've got you." His body opens with them: bent, floating, arms wide.
+2. **A held breath.** Just over a second with no music and nothing moving but him.
+3. **Then everything at once,** and the view turns round: we see from behind him what he did.
+4. **One quiet line after.** "There you are."
+- Promise it early. A few lanterns go up with every home, so hundreds at the end are an answer, not a surprise from nowhere.
+- Things that fly past must shrink near the camera. The first lantern filled the whole screen at the best moment.
+- Something has to be behind the person. Our spot favoured the wall with the painting, which had no windows, so nobody was there.
+
+## Rare is what makes a thing dangerous
+Every hut had the red energy: 234 of 284 buildings. Now only towers do, about 60, and only a few are in view. The same red means more, and there is somewhere calm to look.
+
+## Go back to the shelf
+The handbook had been read for the first Vesper and hardly since, and the game had become something else. Going through it again with the new game in mind was quick. What it gave, December 2026:
+
+| From | It says | Became |
+|---|---|---|
+| `library/game-audio/` | "Silence is a sound"; silence or a sparse bed when a boss is shown | The music stops while Umbra lifts his head, and before the city answers |
+| `library/highest-bar/enemies/` | No character is a black silhouette; a boss is alive on every screen | His face, the light in its cracks, his own idle |
+| `library/highest-bar/game-feel/` | Effects near the lens are capped; the big moment is rare | Lanterns shrink near the camera; only the ending gets everything |
+| `library/highest-bar/quality-bar/` | When polishing stalls, change the method | A new gesture for the cleansing, not a better fall |
+| `library/motion/` | Recorded moves we had never opened | The kneel, his walk, his stagger |
+| `library/aesthetic/` | One subject; near, middle and far | The view from behind him over the city |
+
+Looked at and left alone: hit markers, killcams, wave controllers, heads-up displays, auto exposure, light pools. They are for shooters or for realistic light, and this is a painting.
+Still open from the same reading: progress is not remembered after a reload, and nobody has listened to the sound on real speakers.
+- Ask of each shelf: does this serve the feeling the game has *now*? Take three things, not thirty.

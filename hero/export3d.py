@@ -34,6 +34,16 @@ P = {
     "crouch": dict(hip=(-.03, 0, -.28), lean=38, curl=10, hips=(0, 0), chest=(0, -10), head=(-40, 4, 0), foot_r=F(.12, -.09, .06, 0), foot_l=F(-.20, .08, .09, -40),
                    hand_l=(-.12, .09, -.02), hand_r=(-.14, -.09, -.01), elbows=.6),
     "land": POSES["land"][0],
+    "vow": dict(hip=(-.03, 0, -.27), lean=10, curl=10, hips=(0, 4), chest=(0, 8), head=(26, 0, 0), foot_l=F(.15, .08, .06, 0), foot_r=F(-.22, -.07, .07, -55),
+                hand_l=(.150, -.010, -.170), hand_r=(-.01, -.050, -.230), elbows=.4),
+    "slump": dict(hip=(0, 0, .03), lean=26, curl=20, hips=(0, 4), chest=(0, 10), head=(26, 6, 0), foot_r=F(-.05, -.05, .15, -45), foot_l=F(-.15, .05, .20, -55),
+                  hand_r=(.050, -.030, -.215), hand_l=(.02, .070, -.205), elbows=.3),
+    "float": dict(hip=(0, 0, .04), lean=2, curl=-3, hips=(0, 4), chest=(0, 6), head=(10, 0, 0), foot_r=F(.05, -.05, .12, -40), foot_l=F(-.08, .05, .19, -50),
+                  hand_r=(-.01, -.120, -.130), hand_l=(-.03, .125, -.120), elbows=.3),
+    "open": dict(hip=(0, 0, .0), lean=-9, curl=-11, hips=(0, 0), chest=(0, 0), head=(-20, 0, 0), foot_r=F(.05, -.075, .06, 0), foot_l=F(-.06, .075, .06, 0),
+                 hand_r=(-.04, -.170, -.045), hand_l=(-.04, .170, -.045), elbows=.3),
+    "loom": dict(hip=(-.01, 0, -.03), lean=6, curl=6, hips=(0, 0), chest=(0, 0), head=(2, 0, 0), foot_r=F(.07, -.070, .06, 0), foot_l=F(-.08, .075, .06, 0),
+                 hand_r=(.035, -.095, -.165), hand_l=(-.02, .100, -.165), elbows=.35),
 }
 parts, J = V.pieces(source)
 at = lambda n, **k: tuple(float(x) for x in np.array(J[n]) * [1, k.get("side", 1), 1])  # noqa: E731
@@ -58,6 +68,8 @@ import math  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 LIBS = [Path(p) for p in sys.argv[3:5]]
 WANT = {"sprint": "Sprint_Loop", "jog": "Jog_Fwd_Loop", "rest": "Idle_Loop", "leap": "NinjaJump_Start", "air": "NinjaJump_Idle_Loop", "touch": "NinjaJump_Land", "roll": "Roll", "slide": "Slide_Loop"}
+MORE = [m.split(":") for m in __import__("os").environ.get("MOVES", "").split()]   # further recorded moves, as "name:library:Clip", library 1 or 2
+WANT.update({n: clip for n, _, clip in MORE})
 OURS = ["Hip", "Spine1", "Spine2", "Neck", "Head"] + [f"{s}_{b}" for s in "LR" for b in ("Clavicle", "Upperarm", "Forearm", "Hand", "Thigh", "Calf", "Foot")]
 MAPS = [dict(zip(OURS, ["DEF-hips", "DEF-spine.001", "DEF-spine.003", "DEF-neck", "DEF-head"] + [f"DEF-{b}.{s}" for s in "LR" for b in ("shoulder", "upper_arm", "forearm", "hand", "thigh", "shin", "foot")])),
         dict(zip(OURS, ["pelvis", "spine_01", "spine_03", "neck_01", "Head"] + [f"{b}_{s}" for s in "lr" for b in ("clavicle", "upperarm", "lowerarm", "hand", "thigh", "calf", "foot")]))]
@@ -144,8 +156,8 @@ def record(lib, names):
 
 OWN = set(a.name for a in bpy.data.actions)
 if LIBS:
-    record(0, {k: v for k, v in WANT.items() if v in ("Sprint_Loop", "Jog_Fwd_Loop", "Idle_Loop", "Roll")})
-    record(1, {k: v for k, v in WANT.items() if v.startswith(("Ninja", "Slide"))})
+    record(0, {k: v for k, v in WANT.items() if v in ("Sprint_Loop", "Jog_Fwd_Loop", "Idle_Loop", "Roll")} | {n: q for n, l, q in MORE if l == "1"})
+    record(1, {k: v for k, v in WANT.items() if v in ("NinjaJump_Start", "NinjaJump_Idle_Loop", "NinjaJump_Land", "Slide_Loop")} | {n: q for n, l, q in MORE if l == "2"})
 
 def plain(name, image=None):
     m = bpy.data.materials.new(name)

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><!-- Umbra: Vesper's own face, the same drawing in black glass, broken and never mended -->
+<rect width="1024" height="1024" fill="#332748"/>
+<path d="M0 60L150 250L250 470L330 640L300 800L0 1000Z M1024 60L874 250L774 470L694 640L724 800L1024 1000Z" fill="#1d1531"/>
+<path d="M280 372L455 392L440 470L300 480Z M744 372L569 392L584 470L724 480Z" fill="#150e24"/>
+<path d="M255 338L318 312L462 372L452 402L320 356Z M769 338L706 312L562 372L572 402L704 356Z" fill="#07040f"/>
+<path d="M500 400L524 400L528 545L556 600L512 612L468 600L496 545Z" fill="#4d3d68"/><path d="M524 400L528 545L556 600L512 612Z" fill="#241a39"/>
+<path d="M452 622Q470 636 492 626M572 622Q554 636 532 626" stroke="#07040f" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M412 706Q470 684 512 692Q554 684 612 706Q560 744 512 744Q464 744 412 706Z" fill="#4a2c50"/><path d="M396 716Q460 700 512 706Q564 700 628 716" stroke="#07040f" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M240 560L330 590L350 680M784 560L694 590L674 680" stroke="#4d3d68" stroke-width="6" fill="none"/>
+<g transform="translate(1024) scale(-1 1)"><g fill="none" stroke="#ff6a33" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="13" d="M610 0L590 120L648 214L620 300L668 372L640 470L700 560L664 660L712 780L690 900"/><path stroke-width="8" d="M648 214L742 190L800 250M700 560L800 530L880 590M664 660L590 700M620 300L560 330L520 280M590 120L500 150L450 110L380 170M712 780L620 830L560 900M380 170L350 260"/><path stroke-width="6" d="M330 760L380 830L350 920M250 520L180 560"/></g>
+<g fill="none" stroke="#ffe0a0" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"><path d="M610 0L590 120L648 214L620 300L668 372L640 470L700 560L664 660L712 780"/></g></g>
+<rect width="42" height="38" fill="#07040f"/><rect x="42" width="6" height="38" fill="#07040f"/><rect x="48" width="42" height="38" fill="#120b20"/></svg>

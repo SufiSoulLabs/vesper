@@ -37,7 +37,7 @@ Copy this folder to a new one beside it (the scripts look for `.claude/` and `li
 
    The shapes to choose from are the file names in `mpfb2/targets/`. Unchanged, this makes exactly the `body.npz` kept here (checked 24 December 2026).
 2. **Clothes and hair:** a copy of `vesper3.py`. **Face:** a copy of `face3.py`.
-3. **Moves:** `export3d.py` lists the recorded ones it keeps, and adds poses nobody recorded.
+3. **Moves:** `export3d.py` lists the recorded ones it keeps, and adds poses nobody recorded. `MOVES="kneel:1:Fixing_Kneeling walk:1:Walk_Formal_Loop"` before the command adds more for one game only (name, library 1 or 2, clip); `../painting/pack-hero.sh` is the example.
 4. **Look at the face** close up and tiny before anything else. What went wrong with Vesper's is in the game floor: `craft.md`, *Hero*, and `lessons.md`.
 
 Tried with an older, heavier woman's body: bones, moves and clothes followed with no change to the code, but Vesper's shoulder guard no longer fitted. Most of the difference people see is clothes, hair and face, so expect the work to be in step 2.
