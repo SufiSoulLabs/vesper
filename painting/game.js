@@ -299,7 +299,8 @@ function dress(dt) {
 }
 
 // ---------------------------------------------------------------- camera
-function rayBox(o, d, max) { let best = max; for (const b of W.all) { if (o.x < b.x0 - max || o.x > b.x1 + max || o.z < b.z0 - max || o.z > b.z1 + max) continue; let t0 = 0, t1 = best; for (const [a, v, lo, hi] of [[o.x, d.x, b.x0, b.x1], [o.y, d.y, b.y0, b.y1], [o.z, d.z, b.z0, b.z1]]) { if (Math.abs(v) < 1e-6) { if (a < lo || a > hi) { t1 = -1; break; } continue; } let p = (lo - a) / v, q = (hi - a) / v; if (p > q) [p, q] = [q, p]; t0 = Math.max(t0, p); t1 = Math.min(t1, q); } if (t1 > t0 && t0 > .01) best = Math.min(best, t0); } return best; }
+const hitX = (o, d, lo, hi, s) => { if (d < 1e-6 && d > -1e-6) return o >= lo && o <= hi; const p = (lo - o) / d, q = (hi - o) / d; if (p < q) { if (p > s[0]) s[0] = p; if (q < s[1]) s[1] = q; } else { if (q > s[0]) s[0] = q; if (p < s[1]) s[1] = p; } return s[0] < s[1]; }, slab = new Float64Array(2);
+function rayBox(o, d, max) { let best = max; const all = W.all, n = all.length; for (let i = 0; i < n; i++) { const b = all[i]; if (o.x < b.x0 - max || o.x > b.x1 + max || o.z < b.z0 - max || o.z > b.z1 + max) continue; slab[0] = 0; slab[1] = best; if (hitX(o.x, d.x, b.x0, b.x1, slab) && hitX(o.z, d.z, b.z0, b.z1, slab) && hitX(o.y, d.y, b.y0, b.y1, slab) && slab[0] > .01) best = slab[0]; } return best; }   // no small arrays in here: it is asked hundreds of times in one picture
 // Taking a light is seen from far down the water: the whole building, him small on it, and the reflection that keeps its light.
 // It tries many places round him and keeps the one with the longest clear view, a little along the wall and not straight out from it.
 function wide(g) {
