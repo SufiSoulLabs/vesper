@@ -20,7 +20,7 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **Umbra was a hero too.** The same body and skin as Vesper, in black and crimson with silver, and the dark he took in is climbing his arms and legs. His face is handsome, sure of himself, heavy-lidded, with one fine scar of fire (`umbra_face.py` draws `umbra-face.svg`, `umbra-face.webp` and `umbra-break.webp`). In `look.js` he is Vesper's material with his own numbers (`DARK`). **He fights with Vesper's own powers.** First the dash. After three blows also the jump: a ring on the water shows where he will land. After six he puts his hand on a freed building and takes the lights back, until he is hit. Every blow opens his face further; `umbra-break.webp` holds where and in what order. When he comes down the music stops and we look at it once, close. In the last scene the cracks heal to gold. He also has his own way of moving; none of the hero's moves are borrowed for standing, warning or tiring.
 
-**The cape** is one film, `cape-scene.js`: the two of them in front of a low sun, its face, his open hand, the cape crossing the sky, the cape landing, the take-off, and the star. `CUT` and `SKY` hold every time in it. For the take-off we go up with him, through the lanterns, and then stand on the water again to see him become the star. Any key after the first shot jumps to the landing.
+**The cape** comes straight after the last blow. `cape-scene.js` holds two films with one table of times, `CUT`. In the first Umbra kneels, the cape crosses the sky and lands on him, he rises in front of the moon, and the player has him back in the air, flying (hold Jump to climb). It is cut to its own music, `cape-music.mjs`, which makes `cape.mp3`. Any key jumps to the landing, and later to the end. Then the weight comes, and he has to let go. In the last film he looks up and leaves: up through two threads of lanterns that make way for him, until he is the evening star (`SKY`).
 
 **The people** are shadows on lamplit glass, never models. There are 48: 30 at home, 14 cheering, 4 rooms where somebody has just gone out. A rule in `look.js` sets them out so that the same one is never within eighteen metres of itself on a wall. `shadows.py` poses real bodies, dresses them and keeps the outline; `shadows_who.py` says who they are.
 
@@ -30,7 +30,7 @@ It holds only the files that differ from `skyline/`. The main game is untouched.
     cd OUT_FOLDER && python3 -m http.server 8171
     node play.cjs 60 300           # a pretend player with real keys; the first lines of the file explain the options
 
-- `hero.js` and `hero-lite.js` are him in his evening suit; `pack-hero.sh` makes both, with the poses in `poses.py`. `pose-sheet.cjs` shows any of them from several angles on one sheet.
+- `hero.js` and `hero-lite.js` are him in his evening suit; `pack-hero.sh` makes both, with the poses in `poses.py`. `pose-sheet.cjs` shows any of them from several angles on one sheet, and `touch.py` names every limb that passes through another.
 - `world.js` the flooded district, `look.js` painting, water, gold and spreading comic, `shades.js` the packs of shadows, the order his powers come in, and every number that sets how hard they are, `game.js` movement and camera.
 - `calm.jpg` and `heat.jpg` are from Halcyon (MIT, `paintings-LICENSE.txt`). The lettering is Cormorant Garamond (OFL, `calm-font-LICENSE.txt`).
 

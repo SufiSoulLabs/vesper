@@ -490,3 +490,16 @@ The landing was corrected twice and still "weird". The owner asked for something
 - **Small round things get an ink outline and turn into eggs.** Let them skip the depth buffer (`depthWrite: false`), and shrink them near the camera.
 - **Borrow the feeling, not the picture.** Rising hair and an aura belong to a whole kind of story. The colours, the ink, the drops from the lake and the hero are ours.
 - Hair can stand up without new models: push the vertices that are hair away from the skull, more at the tips, in locks (`uSurge` in `heroMaterial`).
+
+## The moment he becomes a superhero
+
+The owner: the cape "immediately after the fight and not later", "a more legendary scene with the appropriate music". And: "the villain also uses the super hero landing. Fix from there as well".
+
+- **Measure a pose before you argue about it.** `python3 painting/touch.py painting/hero.js`. The landing had been judged by eye three times; one measurement said the shin was inside the chest.
+- **When a move is wrong for one character, look for everybody who uses it.** It was fixed on the hero and left on the villain, twice (his entrance and his attack).
+- **A villain arrives in the opposite way from the hero.** Vesper bursts open. Umbra does almost nothing: upright, slow, no sound, one hand that closes. The less he does, the more the world breaks when he does it.
+- **Give the reward at once, and then let the player use it.** The scene ends in the air, with the music still going and the controls back in the player's hands. A film that ends in a power you can use is worth twice the film.
+- **Write the music to the film.** Pick a tempo where a bar is a round number of seconds (96 beats: 2.5 s), put the cuts on bars, and put the landing on the first beat of the loudest bar. Same tune as the whole game: alone and minor before, in major after. It is as quiet as possible until then; that is what makes it loud.
+- **Put the light behind him.** One huge moon exactly behind his head, a low camera that backs away as he rises. One picture carries the scene.
+- **Nothing may cross the hero or the lens in the great shot.** Give the crowd of things a shape with room inside it, and let them move out of his way.
+- `classList.toggle(name, undefined)` flips the class every time. Always give it a real true or false (`!!`). It hid a whole scene behind the curtain, and the scene itself was fine.

@@ -1,9 +1,10 @@
-// How it ends: what he let go of kneels and gives him the cape back, and he goes up until he is a star. One film, on open water in front of the sun. All times are seconds from its start.
+// The cape, and how it ends. Two films on open water in front of the sun, with one clock. First, straight after the last blow: Umbra kneels, gives the cape back, and he rises (`stage` to `end`). It is cut to cape-music.mjs: music starts at .7 and a bar is 2.5 s, so `land` is the first beat of bar 5 and `end` the first of bar 9.
+// Last, when he has let everything go: he looks up, and leaves (`leap`).
 // `stage` finds the place, `flight` moves the cloth, `shot` is the camera. shades.js runs the clock, game.js shows it.
 import * as THREE from 'three';
 import { SUN, U } from './look.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), soft = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }, UP = V(0, 1, 0);
-export const CUT = { stage: .45, face: 3.5, kneel: 4.3, hand: 5.7, tear: 6.7, sky: 7.05, home: 9.75, land: 10.9, back: 12.7, leap: 14.3 };
+export const CUT = { stage: .45, face: 3.2, kneel: 4.0, hand: 5.7, tear: 6.95, sky: 7.3, home: 9.6, land: 10.7, back: 13.2, rise: 15.7, end: 20.7, last: 23.4, leap: 26 };
 export const SKY = { gone: 6.8, blink: 7.6, title: 11.8, ride: .9, look: 3.7, far: 880, tilt: .50 };   // after he has left the water: when he is too small to see, when we go up with him and when we are back on the water, when the star lights, when his name comes, how far up he is by then and how steep we look
 // his place in the sky, and a little round it
 const PLACE = [[-.16, .44], [0, SKY.tilt], [.16, .44], [0, .34]];
@@ -33,12 +34,17 @@ export function flight(q, mine, its, time) {
 }
 // on his back it opens, wide as a sail, larger than cloth could be. It settles to its true size as he leaves
 function open(q, mine, time) {
-  const t = q.t, k = soft(CUT.land - .35, CUT.land + .18, t) * (1 - soft(CUT.leap - .35, CUT.leap, t)), at = mine.g.attributes.position, o = at.array, pop = 1 + .22 * Math.exp(-Math.max(0, t - CUT.land) * 2.2) * Math.cos((t - CUT.land) * 7), big = q.big || 1, L = 2.5 * pop * big, late = soft(CUT.back - .2, CUT.back, t);
-  for (let r = 1; r < M; r++) for (let c = 0; c < N; c++) { const i = (r * N + c) * 3, f = r / (M - 1), x = c / (N - 1) - .5 + (c === 3 ? .1 : c < 3 ? c * .034 : 0) * soft(.35, .6, f), w = k * Math.min(1, f * 5), wave = Math.sin(f * 5.2 - time * 4.6 + x * 3) * .20 * f, fold = Math.sin(x * 19 + f * 2 + Math.sin(time * 1.3)) * .10 * f, spread = x * (.5 + 2.3 * f ** .7) * pop * big;
+  const t = q.t, k = soft(CUT.land - .35, CUT.land + .18, t) * (1 - (q.last ? soft(CUT.leap - .35, CUT.leap, t) : soft(CUT.end - .5, CUT.end, t))), turn = !q.last && t >= CUT.back ? -1 : 1, at = mine.g.attributes.position, o = at.array, pop = 1 + .22 * Math.exp(-Math.max(0, t - CUT.land) * 2.2) * Math.cos((t - CUT.land) * 7), big = q.big || 1, L = 2.5 * pop * big, late = soft(CUT.back - .2, CUT.back, t), whole = q.last || t >= CUT.back, up = q.last ? 0 : soft(CUT.rise, CUT.rise + 1.6, t);
+  for (let r = 1; r < M; r++) for (let c = 0; c < N; c++) { const i = (r * N + c) * 3, f = r / (M - 1), x = c / (N - 1) - .5 + (whole ? 0 : c === 3 ? .1 : c < 3 ? c * .034 : 0) * soft(.35, .6, f), w = k * Math.min(1, f * 5), wave = Math.sin(f * 5.2 - time * 4.6 + x * 3) * .20 * f, fold = Math.sin(x * 19 + f * 2 + Math.sin(time * 1.3)) * .10 * f, spread = x * (.5 + 2.3 * f ** .7) * pop * big;
     // out to one side and behind, one corner high and one low
-    A.copy(q.m).multiplyScalar(-f * L * .86 + spread * .30).addScaledVector(q.s, -f * L * (.34 - .22 * late) - Math.abs(fold) * 1.4 - .12).addScaledVector(UP, -f * L * .16 - f * f * .25 + spread * -.86 + wave); A.x += o[c * 3]; A.y += o[c * 3 + 1]; A.z += o[c * 3 + 2]; A.addScaledVector(q.m, fold * .5); if (A.y < q.o.y + .08) A.y = q.o.y + .08 + (A.y - q.o.y) * .02;
+    A.copy(q.m).multiplyScalar(-f * L * .86 + spread * .30).addScaledVector(q.s, (-f * L * (.34 - .22 * late) - Math.abs(fold) * 1.4 - .12) * turn).addScaledVector(UP, -f * L * (.16 + .42 * up) - f * f * .25 + spread * -.86 + wave); A.x += o[c * 3]; A.y += o[c * 3 + 1]; A.z += o[c * 3 + 2]; A.addScaledVector(q.m, fold * .5); if (A.y < q.o.y + .08) A.y = q.o.y + .08 + (A.y - q.o.y) * .02;
     o[i] += (A.x - o[i]) * w; o[i + 1] += (A.y - o[i + 1]) * w; o[i + 2] += (A.z - o[i + 2]) * w; }
-  mine.g.computeVertexNormals(); at.needsUpdate = true;
+  sew(mine, whole); mine.g.computeVertexNormals(); at.needsUpdate = true;
+}
+// torn in two tails while he runs and fights; in the pictures where it is his, it is whole
+export function sew(cape, whole) {
+  const g = cape.g; if (!g.torn_) { g.torn_ = g.index; const ix = []; for (let r = 0; r + 1 < M; r++) for (let c = 0; c + 1 < N; c++) { const i = r * N + c; ix.push(i, i + N, i + 1, i + 1, i + N, i + N + 1); } g.whole_ = new THREE.BufferAttribute(new Uint16Array(ix), 1); }
+  const want = whole ? g.whole_ : g.torn_; if (g.index !== want) g.setIndex(want);
 }
 // one low sun, or by the end of the night a moon, larger than the real one, for as long as the scene lasts. The water doubles it by itself
 export function makeSun(scene) {
@@ -48,7 +54,9 @@ export function makeSun(scene) {
 }
 // the wind on the water, as a speed: the cloth feels it, and nothing else does
 export const wind = (q, o) => { const t = q.t, k = t < CUT.land ? 6 : 6 + 13 * Math.exp(-(t - CUT.land) * .8); return o.copy(q.m).multiplyScalar(-k * .8).addScaledVector(q.s, k * .62).addScaledVector(UP, t > CUT.land ? -5 - k * .1 : -3); };
-// six shots. Returns how wide the lens is
+// how high he hangs over the water once he has it
+export const lift = t => { const u = clamp((t - CUT.rise) / (CUT.end - CUT.rise), 0, 1); return 4.4 * u * u * (3 - 2 * u) + (t > CUT.rise ? .12 * Math.sin((t - CUT.rise) * 2.2) * Math.min(1, u * 4) : 0); };
+// the shots. Returns how wide the lens is
 export function shot(q, eye, at) {
   const t = q.t, set = (o, a, y, b) => o.copy(q.o).addScaledVector(q.m, a).addScaledVector(q.s, b).setY(q.o.y + y), run = (a, b) => clamp((t - a) / (b - a), 0, 1);
   if (t < CUT.face) { const k = run(CUT.stage, CUT.face); set(eye, -.5 + k * .5, .55, -10.5 + k * 1.6); set(at, 0, 1.75, 0); return 34; }                                   // two of him, and the sun between them
@@ -59,7 +67,9 @@ export function shot(q, eye, at) {
   if (t > CUT.leap) {   // we stay down here, and he does not. Our eyes go up with him, and come down again to the city with one new light over it
     const u = t - CUT.leap, k = soft(5.8, 10, u); if (u > SKY.ride && u < SKY.look) { const e = (u - SKY.ride) / (SKY.look - SKY.ride); rise(q, u + .02, T); T.sub(q.fly).normalize(); A.copy(q.fly); eye.copy(A).addScaledVector(T, 2.7 + 1.5 * e).addScaledVector(q.s, 1.2).addScaledVector(q.m, 1.5 - 2.2 * e); at.copy(A).addScaledVector(T, .5 - 1.4 * e); return 64; }   // up through the lanterns, ahead of him, with the whole city falling away under his feet
      set(eye, -2.15, .38 + .5 * k, -4.9 - 1.2 * k); at.copy(q.fly).setY(q.fly.y + 1); if (k > 0) { K.copy(q.s).setY(Math.tan(SKY.tilt - .23)).normalize().multiplyScalar(200).add(eye); A.subVectors(at, eye).setLength(200).add(eye); at.copy(A).lerp(K, k); } const w = Math.min(1, u / .5); return 44 + 18 * w * (2 - w) - 4 * k; }
-  const e = soft(CUT.back, CUT.leap, t); set(eye, -2.15, .38, -4.4 - .5 * e); set(at, -1.6, 1.62 + .25 * e, 0); return 44;                                                             // and he looks at the sun
+  if (!q.last) {   // he has turned to us, and the sun is behind his head like a coin. First his face, then all of him, and then he is not standing on anything
+    const a = soft(CUT.back, CUT.rise, t), b = soft(CUT.rise - .5, CUT.end - .4, t), h = lift(t); set(eye, -1.35 - .1 * b, 1.18 - .72 * a + .5 * b, -1.75 - 2.3 * a - 9.5 * b); set(at, -1.62, 1.52 - .22 * a + h * .92, 0); return 40 - 6 * a - 2 * b; }
+  const e = soft(CUT.last, CUT.leap, t); set(eye, -2.15, .38, -4.4 - .5 * e); set(at, -1.6, 1.62 + .25 * e, 0); return 44;                                                             // and he looks at the sun
 }
 
 // where he is, u seconds after he left: straight up at first, then away over the sun

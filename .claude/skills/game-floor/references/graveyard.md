@@ -32,9 +32,11 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 | Thrown into the sky after each building | "Looks beautiful but doesn't match the theme", and it spent the ending nine times | He rises once, at the end |
 | Falling back and sinking into the water | "Isn't visually delightful". It looked like defeat | Kneeling |
 | Kneeling, a palm on the water, gold cracks running out (`crack()` is still in `painting/look.js`) | Better, but it could "still be bettered" | The surge, and light that leaves as birds |
-| The superhero landing: first one fist and one knee from the side, then low and wide from the front | "Looks weird", twice. It was somebody else's famous pose, and it was about the ground, not about what he carries. (Umbra still arrives with it) | The surge: he closes round it, and it bursts open (`painting/surge.js`) |
+| The superhero landing: first one fist and one knee from the side, then low and wide from the front | "Looks weird", twice. It was somebody else's famous pose, and it was about the ground, not about what he carries. Measured later with `painting/touch.py`: his shin went 78 mm through his chest. That is what the eye kept calling weird | Vesper: the surge (`painting/surge.js`). Umbra: he comes down slowly, in silence, and closes his hand (`COME` in `shades.js`). His leap ends in a stamp |
 | A violet flame round him | A new effect for a word that meant one we had | The comic world spreading from him. The flame: `0fb5705:painting/chaos.js`. **It lives again,** in gold, for one second at a time: `painting/surge.js` |
-| The cape taken halfway through | It spent the best moment early | It comes at the end, and he leaves with it |
+| The cape taken halfway through | It spent the best moment early | It comes straight after the last fight, and he keeps it to the end |
+| The cape given only after he has let everything go | The owner: it should come "immediately after the fight and not later". That is when he becomes a superhero, and the reward had come two scenes late | Umbra falls, the cape, and the player flies with it before the story goes on |
+| A way up through lanterns hung at random | They went through him and through the camera: "a bit glitchy" | Two threads of lanterns wound round his path, and the shader pushes every one aside as he passes (`uPart` in `lanterns.js`) |
 | An opening flight for the painting | A misunderstanding: the owner meant the title page | The loud title page and a short film |
 
 ## Signs, words and extras

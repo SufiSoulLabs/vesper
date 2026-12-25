@@ -17,9 +17,10 @@ void main(){ if (q.y < 0. || k < .02) discard; float t = floor(uTime * 14.) / 14
   const N = 90, g = new THREE.SphereGeometry(.026, 8, 6), d = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, vertexShader: 'varying vec3 n; void main(){ n = normalize(mat3(instanceMatrix) * normal); vec4 o = viewMatrix * instanceMatrix * vec4(0., 0., 0., 1.), p = viewMatrix * instanceMatrix * vec4(position, 1.); p.xyz = o.xyz + (p.xyz - o.xyz) * clamp(-o.z / 4., .12, 1.); gl_Position = projectionMatrix * p; }',
     fragmentShader: 'varying vec3 n; void main(){ float s = n.y * .5 + .5; gl_FragColor = vec4(mix(vec3(.98, .58, .30), vec3(1., .92, .76), step(.45, s)), .62); }' }), N), M = new THREE.Matrix4(), q = new THREE.Quaternion(), P = new THREE.Vector3(), Z = new THREE.Vector3(), seed = Array.from({ length: N }, (_, i) => [i * 2.39996, .9 + 4.6 * Math.sqrt((i + .5) / N), .5 + Math.abs(Math.sin(i * 78.2)) * 1.0, Math.abs(Math.sin(i * 12.9))]);
   d.frustumCulled = false; d.visible = false; scene.add(d);
+  // flame: false leaves only the lake, rising
   // since: seconds from the snap (under 0: not yet). size: how much he carries, 0 to 1. long: how long it stays
-  return { m, drops: d, tick(at, since, size, long) {
-    const on = since >= 0 && since < long + .5, k = on ? Math.min(1, since / .10) * (1 + .22 * Math.exp(-since * 7)) * Math.max(0, 1 - Math.max(0, since - long + .25) / .45) * (.62 + .38 * size) : 0; u.k.value = k; m.visible = k > .02; m.position.copy(at);
+  return { m, drops: d, tick(at, since, size, long, flame = true) {
+    const on = since >= 0 && since < long + .5, k = on ? Math.min(1, since / .10) * (1 + .22 * Math.exp(-since * 7)) * Math.max(0, 1 - Math.max(0, since - long + .25) / .45) * (.62 + .38 * size) : 0; u.k.value = k; m.visible = flame && k > .02; m.position.copy(at);
     const alive = since >= 0 && since < long + 1.1; d.visible = alive; if (alive) { const up = 1 - Math.exp(-since * 3.2), down = Math.max(0, since - long); for (let i = 0; i < N; i++) { const [a, r, s, h] = seed[i], y = up * (.35 + 2.5 * h) * (.6 + .4 * size) + since * .12 - 9 * down * down; P.set(at.x + Math.cos(a + since * .10) * r, at.y + y, at.z + Math.sin(a + since * .10) * r); const z = y <= 0 || i > N * (.45 + .55 * size) ? 0 : s; Z.set(z, z * (1 + .8 * Math.exp(-since * 5) + Math.min(1.5, down * 3)), z); d.setMatrixAt(i, M.compose(P, q, Z)); } d.instanceMatrix.needsUpdate = true; }
     return k; } };
 }

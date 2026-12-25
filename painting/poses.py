@@ -43,9 +43,10 @@ P.update({
     # on one knee, a forearm lying on the other
     "vow": dict(hip=(-.03, 0, -.235), lean=10, curl=14, hips=(0, 4), chest=(0, 10), head=(28, 0, 0), foot_l=F(.15, .075, .06, 0), foot_r=F(-.27, -.06, .07, -62), hand_l=(.165, .020, -.105), hand_r=(.03, -.070, -.215), elbows=.5, knees=.6, knee_r=-.5),
 })
+P["ascend"] = dict(hip=(0, 0, .04), lean=-3, curl=-13, hips=(0, -6), chest=(0, 10), head=(4, -4, 0), foot_r=F(.05, -.030, .10, -58), foot_l=F(-.05, .040, .03, -72), hand_r=(-.010, -.115, -.140), hand_l=(-.045, .105, -.150), elbows=.8)   # he stands on nothing. Chest out, fists low
 GONE = ("land", "touch")                                                  # not wanted here, so not carried in hero.js
 FLUNG = {**P["surge"], "hip": (-.02, 0, -.040), "lean": -10, "curl": -20, "chest": (3, 14), "head": (-30, 0, 4), "hand_r": (-.050, -.165, -.050), "hand_l": (-.015, .170, -.020), "elbows": .8}
-AIR = ("leap", "drift", "drop", "fall", "fly", "glide", "float")               # these never hold still
+AIR = ("ascend", "leap", "drift", "drop", "fall", "fly", "glide", "float")               # these never hold still
 
 
 def keys(name):
