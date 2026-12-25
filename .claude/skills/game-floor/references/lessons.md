@@ -543,5 +543,5 @@ Measured part by part before changing anything. Our machine draws without a grap
 ## "Why are the hands being so weird?"
 
 - **Look at hands close up before calling them done.** From far away a bad hand only feels "off". `painting/pose-wall.cjs` with `R_Hand` or `L_Hand` and a close view shows it.
-- **A loose hand is not a half-made fist.** It hardly bends at the knuckles, more at the middle joint, and curls more towards the little finger. One number for all joints gives a sharp L.
+- **A loose hand is not a half-made fist.** It hardly bends at the knuckles, more at the middle joint, and a little at the tip (0-25, 29-35, 13-15 degrees, from google/xrblocks). One number for all joints gives a sharp L.
 - **All four fingers bend about the hand's own hinge.** Taken from each finger, the hinge tips over with it, and the first and little finger poke out of the fist.

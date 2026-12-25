@@ -107,11 +107,11 @@ if extra:
                 h = out[p].to_3x3() @ c.rest[p].to_3x3().inverted()
                 inward = h @ Mx.Identity(3).to_quaternion().slerp(TUCK[n], float(np.clip(grip[S], 0, 1)) * .9).to_matrix() @ h.inverted()
                 base = Mx.Translation(at) @ inward.to_4x4() @ Mx.Translation(-at) @ base
-            # a loose hand is not a half-made fist: it hardly bends at the knuckles, more at the middle joint, and more towards the little finger
+            # a loose hand is not a half-made fist: it hardly bends at the knuckles, more at the middle joint, and a little at the tip. Checked against the relaxed hand in google/xrblocks: 0-25, 29-35, 13-15 degrees
             shut = min(1., max(0., (hold - .55) / .3)); hold += (1 - hold) * shut if hold > .55 else 0    # and a fist is a whole fist: a first finger left behind points
             loose = max(0., 1 - hold) if hold > .06 else 0.
-            hold = min(1., hold * (1 + loose * {"I": -.18, "G": .04, "P": .30}[d[0]]))
-            turn = {"1": MOST[d] * hold ** 1.9, "2": MOST[d] * hold ** 1.05, "3": MOST[d] * hold + 22 * hold * loose}[d[-1]]
+            hold = min(1., hold * (1 + loose * {"I": -.10, "G": 0, "P": .06}[d[0]]))
+            turn = {"1": MOST[d] * hold ** 1.9, "2": MOST[d] * hold ** 1.05, "3": MOST[d] * hold + 46 * hold * loose}[d[-1]]
             out[n] = Mx.Translation(at) @ Mx.Rotation(np.radians(turn), 4, now) @ Mx.Translation(-at) @ base
         return out
     plain_solve = c._solve

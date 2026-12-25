@@ -324,3 +324,9 @@ Read for anatomy, blows and fights. No ready skill does this for us, but two are
 - **Copied but not yet read:** [claude-animation-skill](https://github.com/buildwithhanif/claude-animation-skill), licence not checked.
 - **Turned us away:** gamedesignskills.com, dglatour.blogspot, the Lancashire university library.
 - **Our own:** `painting/pose-wall.cjs` (every pose from every side in one picture, seconds), `painting/hits.cjs` (blows in the real game), `FINGERS=1`.
+
+### Hands
+
+- **[google/xrblocks](https://github.com/google/xrblocks)** `0248b1f`, Apache-2.0. Open `src/simulator/handPoses/`: joint angles for a relaxed hand, a fist, pinching and more, and the limits of every finger joint. We compared our angles with it and copied no code. Needed again for any hero with fingers.
+- Seen in searches, not opened: [handy.js](https://github.com/stewdio/handy.js) (over 100 hand poses, no longer looked after) and [handy-work](https://www.npmjs.com/package/handy-work) (relax, fist, flat, point). They recognise real hands in a headset.
+- Could not be reached: Neff and Seidel on the relaxed hand in animation (cs.ucdavis.edu).
