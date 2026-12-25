@@ -27,7 +27,9 @@ P = {
     # coming down on what he carries: upright, one leg behind the other, palms a little open
     "float": dict(hip=(0, 0, .04), lean=-10, curl=-20, hips=(-6, 10), chest=(6, -8), head=(-12, -6, 4), foot_r=F(.09, -.020, .20, -62), foot_l=F(-.07, .022, .01, -78), hand_r=(.060, -.125, -.075), hand_l=(-.020, .135, -.085), elbows=.35, grip_l=.2, grip_r=.16, roll_l=95, roll_r=105),
     # it goes out of him: chest up, palms up, one hand higher than the other. Not a scarecrow: the arms are low and give way at the elbow
-    "open": dict(hip=(-.004, -.016, -.002), lean=-8, curl=-15, hips=(-6, 6), chest=(4, -4), head=(-26, 6, 3), foot_r=F(-.02, -.034, .06, 0), foot_l=F(.055, .046, .06, 0), hand_r=(.050, -.120, -.095), hand_l=(.035, .135, -.045), elbows=.35, grip_l=.2, grip_r=.2, roll_l=125, roll_r=125),
+    "open": dict(hip=(-.004, -.016, -.002), lean=-8, curl=-15, hips=(-6, 6), chest=(4, -4), head=(-26, 6, 3), foot_r=F(-.05, -.022, .02, -72), foot_l=F(.015, .026, .17, -60), hand_r=(.050, -.120, -.095), hand_l=(.035, .135, -.045), elbows=.35, grip_l=.2, grip_r=.2, roll_l=125, roll_r=125),
+    # at rest in the air, when it is all over. He hangs from his chest, not from his feet: one leg long, the other knee a little up. The legs of somebody standing look nailed to a floor that is not there
+    "hover": dict(hip=(0, 0, .04), lean=2, curl=-14, hips=(-5, -10), chest=(5, 14), head=(4, 8, 0), foot_r=F(-.06, -.022, .02, -74), foot_l=F(.030, .028, .19, -58), hand_r=(-.030, -.085, -.140), hand_l=(.020, .090, -.135), elbows=.55, grip_l=.5, grip_r=.6, roll_l=55, roll_r=55),
     # the cleansing: all of it held between two hands, and then let out of them
     "gather": dict(hip=(0, -.012, -.012), lean=2, curl=14, hips=(-5, -8), chest=(3, 6), head=(26, 4, 0), foot_r=F(-.03, -.045, .06, 0), foot_l=F(.065, .055, .06, 0), hand_r=(.105, .045, -.085), hand_l=(.115, -.035, -.055), elbows=.75, grip_l=.45, grip_r=.45, roll_l=0, roll_r=130),
     "give": dict(hip=(.012, -.018, 0), lean=-7, curl=-16, hips=(-7, 10), chest=(8, -14), head=(-28, -8, 0), foot_r=F(.045, -.040, .06, 0), foot_l=F(-.075, .040, .08, -24), hand_l=(-.045, .060, -.150), hand_r=(.085, -.025, .152), elbows=.35, grip_l=.4, grip_r=.12, roll_l=50, roll_r=60),
@@ -58,7 +60,7 @@ P.update({
     # drawing it out of a wall: one hand on it, the whole body leaning away from what comes
     "drain": dict(hip=(-.045, 0, -.045), lean=6, curl=-10, hips=(-6, 12), chest=(4, 30), head=(6, -26, 0), foot_r=F(.085, -.050, .06, 0), foot_l=F(-.135, .060, .06, 0), hand_r=(.160, .010, .045), hand_l=(-.070, .060, -.135), elbows=.35, grip_l=1, grip_r=.12, roll_l=30, roll_r=10),
     # spent: it hangs him from the shoulders, and one arm holds the other
-    "slump": dict(hip=(-.012, -.018, -.028), lean=8, curl=26, hips=(-7, -6), chest=(-4, 6), head=(34, 8, 5), foot_r=F(-.03, -.040, .06, 0), foot_l=F(.050, .055, .06, 0), hand_r=(.030, -.012, -.170), hand_l=(.085, -.050, -.100), elbows=.4, grip_l=.55, grip_r=.3, roll_l=30, roll_r=55),
+    "slump": dict(hip=(-.012, -.018, -.028), lean=8, curl=26, hips=(-7, -6), chest=(-4, 6), head=(34, 8, 5), foot_r=F(-.07, -.024, .03, -74), foot_l=F(-.01, .028, .11, -66), hand_r=(.030, -.012, -.170), hand_l=(.085, -.050, -.100), elbows=.4, grip_l=.55, grip_r=.3, roll_l=30, roll_r=55),
 })
 P["ascend"] = dict(hip=(0, 0, .04), lean=-7, curl=-20, hips=(-6, -14), chest=(7, 20), head=(6, -10, 0), foot_r=F(.10, -.024, .21, -64), foot_l=F(-.06, .022, .01, -78), hand_r=(-.050, -.095, -.135), hand_l=(-.030, .100, -.130), elbows=.7, shoulder_l=(-4, 6), shoulder_r=(-4, 6), roll_l=20, roll_r=20, **FIST)   # he stands on nothing: one knee up, chest out, fists low and away from him
 GONE = ("land", "touch", "run", "jump", "slide")                                                  # not wanted here, so not carried in hero.js
@@ -110,14 +112,15 @@ for n_, w_ in STRIKES.items():
     P[n_] = w_[1]
 for n_, w_ in TAKEN.items():
     P[n_] = w_[1]
-AIR = ("ascend", "leap", "drift", "drop", "fall", "fly", "glide", "float")               # these never hold still
+AIR = ("open", "hover", "ascend", "leap", "drift", "drop", "fall", "fly", "glide", "float")               # these never hold still
 
 
 def carried(n, k):
     """How he carries himself, in every pose: hips level and under him, feet as wide as his shoulders, back straight, hands half closed.
     The poses came from fashion figures (hip out, feet on one line, arched back, pointed toes, soft fingers), and he read as feminine."""
-    up, k = n in AIR, dict(k)
+    up, k = n in AIR or n == "slump", dict(k)
     wide, toe = (.052, -48) if up else (.022, -90) if n == "taken" else (.078, -90)   # hanging, his legs fall together
+    if n in ("open", "hover", "slump"): wide, toe = .030, -66                    # seen from close by and from below
     k["hip"] = (k["hip"][0], k["hip"][1] * .3, k["hip"][2])
     k["hips"], k["chest"] = (k["hips"][0] * .25, k["hips"][1] * .7), (k["chest"][0] * .3, k["chest"][1] * .8)
     k["head"] = (*k["head"][:2], k["head"][2] * .3)

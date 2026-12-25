@@ -196,6 +196,11 @@ Poses `taken` and `torn`, the times in `takeover()` in `painting/surge.js`. Two 
 - Cords that wind round the body looked like tangled wire. Straight, tight and tapering ones look like force. Their ends must sit on the finger, or they float.
 - In a pure black outline, look between the legs: a coat tail there looks wrong. Hanging legs fall together.
 
+**Better looks for no speed**, 25 December 2026: *"Are there ways we can enhance the quality without impacting the performance?"* Yes: a pose, a camera and light cost nothing, more things do. Lay the big moments side by side, and repair only the weakest.
+
+- **Standing legs in the air look nailed to a floor that is not there.** The whole ending had them. In the air he hangs from his chest: one leg long, the other knee a little up, toes down (`hover`, `open`, `slump` in `painting/poses.py`).
+- **Sharpen fine things, never the outline.** Where the picture is drawn smaller than the screen, the last step in `painting/look.js` tightens windows, clouds and faces. Done everywhere, it gave his outline stairs. It costs about 2% of a picture without a graphics card.
+
 **Words age too.** *"Rework the text also because you wrote it initially and not as per the latest version."* When the story, a picture or a power changes, read all the lines again in one go, as one list. What had gone wrong: one enemy with three names (something dark, chaos, what he took in), Umbra as "it" and "he", and no word about what the picture now shows. One name for one thing; the count of nine tells how far the dark came; the last line answers the first.
 
 - **After two corrections of the same pose, change the idea, not the pose.**
