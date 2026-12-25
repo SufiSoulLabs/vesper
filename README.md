@@ -6,7 +6,7 @@ Small browser games, each better than the last, and what was learned making them
 
 | Folder | What it is |
 |---|---|
-| [`painting/`](painting/README.md) | **Vesper, the painting**, the newest game. The world is a painting, fights spread the comic. He begins as a man, frees nine buildings, faces nine packs of his own shadows and then Umbra, and has to let the darkness go |
+| [`painting/`](painting/README.md) | **Vesper, the painting**, the newest game. The world is a painting, fights spread the comic. He begins as a man, cleanses nine buildings, faces nine packs of his own shadows and then Umbra, and has to let the darkness go. The last thing you see is a star |
 | [`skyline/`](skyline/README.md) | **Vesper**, the original game. A 3D comic-book city: climb, glide, drink the light, choose who gets it back, in a city without an end |
 | [`city/`](city/README.md) | Vesper's first level, in 2D |
 | [`lakeside/`](lakeside/README.md) | A quiet 3D scene with a lantern-carrier |

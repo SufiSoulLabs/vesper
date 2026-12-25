@@ -1,9 +1,10 @@
-// How he gets the cape: one short film in six shots, on open water in front of the sun. All times are seconds from the start of the scene.
+// How it ends: what he let go of kneels and gives him the cape back, and he goes up until he is a star. One film, on open water in front of the sun. All times are seconds from its start.
 // `stage` finds the place, `flight` moves the cloth, `shot` is the camera. shades.js runs the clock, game.js shows it.
 import * as THREE from 'three';
 import { SUN } from './look.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), soft = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }, UP = V(0, 1, 0);
 export const CUT = { stage: .45, face: 3.5, kneel: 4.3, hand: 5.7, tear: 6.7, sky: 7.05, home: 9.75, land: 10.9, back: 12.7, leap: 14.3 };
+export const SKY = { gone: 5.4, blink: 6.2, title: 10.4, far: 880, tilt: .50 };   // after he has left the water: when he is too small to see, when the star lights, when his name comes, how far up he is by then and how steep we look
 const N = 9, M = 13;                                                     // the same threads as the cape he wears, so the flying one can become it
 // open water with nothing between him and the sun
 export function stage(near, H, ray, floor) {
@@ -28,8 +29,8 @@ export function flight(q, mine, its, time) {
 }
 // on his back it opens, wide as a sail, larger than cloth could be. It settles to its true size as he leaves
 function open(q, mine, time) {
-  const t = q.t, k = soft(CUT.land - .35, CUT.land + .18, t) * (1 - soft(CUT.leap - .35, CUT.leap, t)), at = mine.g.attributes.position, o = at.array, pop = 1 + .22 * Math.exp(-Math.max(0, t - CUT.land) * 2.2) * Math.cos((t - CUT.land) * 7), L = 2.5 * pop, late = soft(CUT.back - .2, CUT.back, t);
-  for (let r = 1; r < M; r++) for (let c = 0; c < N; c++) { const i = (r * N + c) * 3, f = r / (M - 1), x = c / (N - 1) - .5 + (c === 3 ? .1 : c < 3 ? c * .034 : 0) * soft(.35, .6, f), w = k * Math.min(1, f * 5), wave = Math.sin(f * 5.2 - time * 4.6 + x * 3) * .20 * f, fold = Math.sin(x * 19 + f * 2 + Math.sin(time * 1.3)) * .10 * f, spread = x * (.5 + 2.3 * f ** .7) * pop;
+  const t = q.t, k = soft(CUT.land - .35, CUT.land + .18, t) * (1 - soft(CUT.leap - .35, CUT.leap, t)), at = mine.g.attributes.position, o = at.array, pop = 1 + .22 * Math.exp(-Math.max(0, t - CUT.land) * 2.2) * Math.cos((t - CUT.land) * 7), big = q.big || 1, L = 2.5 * pop * big, late = soft(CUT.back - .2, CUT.back, t);
+  for (let r = 1; r < M; r++) for (let c = 0; c < N; c++) { const i = (r * N + c) * 3, f = r / (M - 1), x = c / (N - 1) - .5 + (c === 3 ? .1 : c < 3 ? c * .034 : 0) * soft(.35, .6, f), w = k * Math.min(1, f * 5), wave = Math.sin(f * 5.2 - time * 4.6 + x * 3) * .20 * f, fold = Math.sin(x * 19 + f * 2 + Math.sin(time * 1.3)) * .10 * f, spread = x * (.5 + 2.3 * f ** .7) * pop * big;
     // out to one side and behind, one corner high and one low
     A.copy(q.m).multiplyScalar(-f * L * .86 + spread * .30).addScaledVector(q.s, -f * L * (.34 - .22 * late) - Math.abs(fold) * 1.4 - .12).addScaledVector(UP, -f * L * .16 - f * f * .25 + spread * -.86 + wave); A.x += o[c * 3]; A.y += o[c * 3 + 1]; A.z += o[c * 3 + 2]; A.addScaledVector(q.m, fold * .5); if (A.y < q.o.y + .08) A.y = q.o.y + .08 + (A.y - q.o.y) * .02;
     o[i] += (A.x - o[i]) * w; o[i + 1] += (A.y - o[i + 1]) * w; o[i + 2] += (A.z - o[i + 2]) * w; }
@@ -39,7 +40,7 @@ function open(q, mine, time) {
 export function makeSun(scene) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, depthWrite: false, uniforms: { k: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: 'varying vec2 u; uniform float k; float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); } void main(){ float d = length(u) * 1.9 + (n(u * 9.) - .5) * .035 + (n(u * 31.) - .5) * .014, disc = 1. - smoothstep(.985, 1.01, d), halo = pow(max(0., 1. - (d - 1.) / .9), 3.) * .42; vec3 c = mix(vec3(.98, .52, .42), vec3(1., .84, .58), smoothstep(-.55, .35, u.y + (n(u * vec2(3., 13.)) - .5) * .22)); gl_FragColor = vec4(mix(vec3(1., .74, .55), c, disc), max(disc * .94, halo * .8) * k); if (gl_FragColor.a < .004) discard; }' }));
-  m.visible = false; m.frustumCulled = false; scene.add(m); return q => { m.visible = !!(q && q.o); if (!m.visible) return; m.material.uniforms.k.value = 1 - soft(CUT.leap + .3, CUT.leap + .9, q.t); m.position.copy(q.o).addScaledVector(q.s, 330); m.position.y += 47; m.scale.setScalar(118); m.lookAt(q.o.x, m.position.y, q.o.z); };
+  m.visible = false; m.frustumCulled = false; scene.add(m); return q => { m.visible = !!(q && q.o); if (!m.visible) return; const up = q.t - CUT.leap; m.material.uniforms.k.value = 1 - soft(4.2, 6, up) * .9; if (up > 7) m.visible = false; m.position.copy(q.o).addScaledVector(q.s, 330); m.position.y += 47 - 175 * soft(.6, 6.6, up); m.scale.setScalar(118); m.lookAt(q.o.x, m.position.y, q.o.z); };
 }
 // the wind on the water, as a speed: the cloth feels it, and nothing else does
 export const wind = (q, o) => { const t = q.t, k = t < CUT.land ? 6 : 6 + 13 * Math.exp(-(t - CUT.land) * .8); return o.copy(q.m).multiplyScalar(-k * .8).addScaledVector(q.s, k * .62).addScaledVector(UP, t > CUT.land ? -5 - k * .1 : -3); };
@@ -51,6 +52,18 @@ export function shot(q, eye, at) {
   if (t < CUT.sky) { const k = run(CUT.hand, CUT.sky); set(eye, .5 - k * .12, 1.05, 1.15); set(at, -1.55, 1.5, .05); return 36; }                                                    // he holds out his hand
   if (t < CUT.home) { const k = soft(CUT.sky, CUT.sky + .5, t); q.path.getPointAt(clamp(soft(CUT.tear - .5, CUT.land + .2, t) * 1.06 - .05, 0, 1), A); set(eye, -.4, .45, -7.4); set(at, 0, 2.6, 6).lerp(A, .5 * k); return 58; }   // it crosses the sun
   if (t < CUT.back) { const k = run(CUT.home, CUT.land), e = soft(CUT.land, CUT.back, t); set(eye, -.55 + .35 * e, .34, 2.9 + 1.0 * e); set(at, -1.75, 1.62 - .1 * k, 0); return 50; }            // it comes down on him
-  if (t > CUT.leap) { const u = Math.min(1, (t - CUT.leap) / .5); set(eye, -2.15, .38, -4.9); at.copy(q.fly).setY(q.fly.y + 1); return 44 + 18 * u * (2 - u); }   // we stay down here, and he does not
+  if (t > CUT.leap) {   // we stay down here, and he does not. Our eyes go up with him, and come down again to the city with one new light over it
+    const u = t - CUT.leap, k = soft(4.4, 8.6, u); set(eye, -2.15, .38 + .5 * k, -4.9 - 1.2 * k); at.copy(q.fly).setY(q.fly.y + 1); if (k > 0) { K.copy(q.s).setY(Math.tan(SKY.tilt - .23)).normalize().multiplyScalar(200).add(eye); A.subVectors(at, eye).setLength(200).add(eye); at.copy(A).lerp(K, k); } const w = Math.min(1, u / .5); return 44 + 18 * w * (2 - w) - 4 * k; }
   const e = soft(CUT.back, CUT.leap, t); set(eye, -2.15, .38, -4.4 - .5 * e); set(at, -1.6, 1.62 + .25 * e, 0); return 44;                                                             // and he looks at the sun
+}
+
+// where he is, u seconds after he left: straight up at first, then away over the sun
+export function rise(q, u, o) { const k = Math.min(1, u / SKY.gone), y = SKY.far * Math.sin(SKY.tilt), d = SKY.far * Math.cos(SKY.tilt); return o.copy(q.at).addScaledVector(q.s, d * k ** 3).setY(q.at.y + y * k ** 1.95 + .3 * Math.min(1, u * 6)); }
+// the evening star. Vesper is its old name. It goes out of sight for a moment, and then it is there
+export function makeStar(scene) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { k: { value: 0 }, t: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'varying vec2 u; uniform float k, t; void main(){ float d = length(u), tw = .86 + .14 * sin(t * 7.) * sin(t * 2.3), a = abs(u.x), b = abs(u.y); float core = exp(-d * d * 900.) * 1.6, ray = (exp(-b * 90.) * pow(max(0., 1. - a / .62), 3.) + exp(-a * 90.) * pow(max(0., 1. - b), 3.)) * .9, thin = (exp(-abs(u.x - u.y) * 110.) + exp(-abs(u.x + u.y) * 110.)) * pow(max(0., 1. - d / .34), 3.) * .5, halo = exp(-d * 9.) * .34 * smoothstep(1., .5, d); float s = (core + (ray + thin) * tw + halo) * k; vec3 c = mix(vec3(1., .72, .36), vec3(1., .97, .88), min(1., core + ray)); gl_FragColor = vec4(c, min(1., s)); }' }));
+  m.visible = false; m.frustumCulled = false; m.renderOrder = 40; scene.add(m); const at = V();
+  return (q, eye, time) => { const u = q ? q.t - CUT.leap : -1; m.visible = u > 1 && !!q.o; if (!m.visible) return; const small = soft(1, 4.2, u) * (1 - soft(SKY.gone - .5, SKY.gone, u)) * .42, b = u - SKY.blink, star = b < 0 ? 0 : b < .5 ? 1.9 * soft(0, .07, b) * (1 - .55 * soft(.1, .5, b)) : .86 + .5 * Math.exp(-(((b - 1.3) / .16) ** 2)); m.material.uniforms.k.value = Math.max(small, star); m.material.uniforms.t.value = time;
+    rise(q, u, at); if (b > 0) at.y += b * 1.2; at.sub(eye).setLength(700).add(eye); m.position.copy(at); m.scale.setScalar(b < 0 ? 34 : 92 * (b < .5 ? .7 + .6 * soft(0, .1, b) - .3 * soft(.1, .5, b) : 1)); m.lookAt(eye); };
 }

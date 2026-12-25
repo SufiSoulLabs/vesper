@@ -1,7 +1,7 @@
 """The people behind the glass: python -I shadows.py MPFB2_DATA_FOLDER shadows.png [sheet.png]
 
 Real bodies (MakeHuman, CC0), young and old, posed by the bones, dressed, and then only their outline is kept.
-The picture holds sixteen of them, four by four. Red is how far inside or outside the outline a point is, so edges stay sharp up close.
+The picture holds forty-eight of them, eight across and six down. Red is how far inside or outside the outline a point is, so edges stay sharp up close.
 """
 import gzip, json, sys
 from pathlib import Path
@@ -152,8 +152,8 @@ def field(im):                               # signed distance to the outline, b
 
 
 if __name__ == "__main__":
-    only = [int(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else range(16); atlas = Image.new("L", (CELL * 4, CELL * 4)); sheet = Image.new("RGB", (1600, 1600), (255, 196, 120))
+    only = [int(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else range(48); atlas = Image.new("L", (CELL * 8, CELL * 6)); sheet = Image.new("RGB", (2400, 1800), (255, 196, 120))
     for i in only:
-        c = Page(); WHO[i](c); d = field(c.im); a = Image.fromarray((np.clip(d / .24 + .5, 0, 1) * 255).astype(np.uint8)).resize((CELL, CELL), Image.BOX); atlas.paste(a, (i % 4 * CELL, i // 4 * CELL))
-        sheet.paste((58, 26, 58), (i % 4 * 400, i // 4 * 400), c.im.resize((400, 400), Image.LANCZOS))
+        c = Page(); WHO[i](c); d = field(c.im); a = Image.fromarray((np.clip(d / .24 + .5, 0, 1) * 255).astype(np.uint8)).resize((CELL, CELL), Image.BOX); atlas.paste(a, (i % 8 * CELL, i // 8 * CELL))
+        sheet.paste((58, 26, 58), (i % 8 * 300, i // 8 * 300), c.im.resize((300, 300), Image.LANCZOS))
     atlas.save(sys.argv[2], optimize=True); len(sys.argv) > 3 and sheet.save(sys.argv[3])

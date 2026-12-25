@@ -315,13 +315,13 @@ A pretend player that must play everything first never reaches the end in a shor
 Black on black at twice the size was no boss. What worked: an edge and embers that glow, more than twice his height, an arrival of its own (quiet, a fall, one knee, the water thrown back), and a cut to a camera at its feet.
 
 ## Length comes from kinds, not repeats
-To make it longer the owner asked for new kinds of enemy in a climbing order, not more of the same. Let the last fight of each kind bring in the next, and show the whole path from the start.
+To make it longer the owner asked for new kinds of enemy in a climbing order, not more of the same. Let the last fight of each kind bring in the next.
 
 ## Beauty decides what comes in
 The owner's rule for anything ported or added: it must make the picture more beautiful, or it stays out. "I don't want people if they're just blocks." Look at the old part up close, in the new world, before offering it. Figures built from balls and tubes do not pass.
 
 ## People without models: pose a real body, keep the outline
-Free body data (MakeHuman, CC0) posed by the bones, dressed, and reduced to a black shape behind lamplight gave warmth no small 3D figure did. `painting/shadows.py`. Lit in three tones, the same bodies make street stencils: `painting/murals.py`. Trousers and sleeves must be drawn as cloth, or everybody looks undressed.
+Free body data (MakeHuman, CC0) posed by the bones, dressed, and reduced to a black shape behind lamplight gave warmth no small 3D figure did. `painting/shadows.py`. Trousers and sleeves must be drawn as cloth, or everybody looks undressed.
 
 ## A beautiful thing nobody sees is not in the game
 The owner wants a game that is also an aesthetic, poetic micro experience. The first murals were perfect in posed pictures and invisible in play: he was thrown clear and the next fight came. Look at pictures from a real run, not staged ones. Then give beauty its own few still seconds, with no hints, no icons, and a key to skip.
@@ -342,3 +342,24 @@ Judged by the owner as beautiful: *One window* (`art/one-window/`). Render the s
 
 ## Keep every finished version apart
 While trying ideas, the original game's own folder was changed, fifteen files of it. A plain merge would have replaced the owner's original without a word. A new version goes in its own folder from the first line. Before any merge, compare the folders that were meant to stay the same.
+
+## The first page sells the game, so it is as loud as the game's best moment
+The owner on the quiet title of the painting: "so boring. I want how it was in the original game". It had taken the calm look because the world is calm. The comic at full strength, the big printed name and the hard button came back, and the comic drains into the painting when play begins. Put the new first page beside the old one before calling it done. The last page may be quiet; the first may not.
+
+## Ask what a scene is for before building it
+"The first start playing scene should be like the main version" was read as the opening flight, and a whole flight was written. The owner meant the title screen. When a request can mean two scenes, show one picture of each first.
+
+## The verb and the ending must agree with the theme
+Two corrections in one message. "Take doesn't make sense for what he does": he cleanses. And being thrown into the sky after each building "looks beautiful but doesn't match the theme". Beautiful is not enough. Now he is heavy with what he took and sinks, nine times, so the one time he rises, at the end, means something. Save the biggest picture for the last minute.
+
+## Repeats are seen at once
+Sixteen figures in hundreds of windows read as copies. What helped, in order: more figures (48), then a rule instead of chance for who stands where (column times nine plus floor times five, modulo thirty, keeps equal ones eighteen metres apart), then mirroring, small changes of size, and empty rooms. Chance alone puts twins side by side.
+
+## Not everything has to point at the story
+The first wall paintings were a poem about the hero. The owner wanted "just aesthetic graffiti". In a game that already explains itself, some things should only be beautiful.
+
+## Test the picture the player gets, at the speed they get it
+A jump in time during a test showed nine empty walls: the paint needs its five seconds. Check what a test skips before believing it.
+
+## No row of icons on top of a painting
+Nine small windows with shapes under them, in a corner, were meant to show the whole path. To the owner they looked "erratic and random". Progress should be something in the world: lit walls, his own colour, the sky. If it needs a legend, it does not belong. (How to show the nine is still open.)

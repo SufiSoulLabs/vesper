@@ -11,10 +11,10 @@ import bpy
 import charkit
 import face3
 import numpy as np
-import vesper3 as V
 from actions import make_gait
 from svgpng import svg2png
 from poses import POSES
+V = __import__(__import__("os").environ.get("SUIT", "vesper3"))                 # which clothes: vesper3 (the first game) or evening (the painting)
 
 source, out = sys.argv[1], Path(sys.argv[2]).resolve()
 F = lambda x, y, z, r=0: (x, y, z, r)  # noqa: E731

@@ -64,11 +64,13 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | A world that looks painted, without blur | `painting/look.js`, and *Soft is not blurred* in `references/lessons.md` |
 | Still water that mirrors the city, or shows it as it used to be | `painting/look.js` (`uMem`), `painting/world.js` |
 | A look that changes with what happens: calm painting, comic when there is action | `chaos` in `painting/shades.js`, `heatNow` in `painting/look.js` |
-| A story scene that feels big | `painting/cape-scene.js`: six shots, one table of times, a search for the best place to film |
+| A story scene that feels big | `painting/cape-scene.js`: one table of times, a search for the best place to film |
+| A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |
+| Many figures from few drawings, with no twins side by side | the lattice rule in `lamplit`, `painting/look.js` |
 | Kinds of enemy in a climbing order, taking turns, and a boss with an entrance | `painting/shades.js`, `painting/beasts.js` |
 | Powers that arrive one at a time | `S.has` and `S.able` in `painting/shades.js` |
 | People, with no small 3D people | `painting/shadows.py`: posed bodies turned into outlines behind lit glass |
-| Street paintings and words on walls | `painting/murals.py`, `mural` in `painting/world.js` |
+| Street paintings on walls | `painting/graffiti.py` (a pretend spray can: overspray, runs, a line that softens with distance), `mural` in `painting/world.js` |
 | A crowd that cheers, with no recordings | `painting/crowd.js` |
 | A still picture whose lights can change live | `art/one-window/`: one render for each light, added together on the page |
 | A last blow worth waiting for | `skyline/finale.js`, and the `fin` part of the last shader in `skyline/look.js` |

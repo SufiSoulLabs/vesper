@@ -1,0 +1,10 @@
+// As skyline/lite.mjs, but it keeps every colour edge, because in play he is nearly always drawn with it: node lite.mjs give.glb MESHOPTIMIZER_FOLDER > hero-lite.js   (same points, fewer triangles; meshoptimizer is MIT)
+import fs from 'node:fs'; import zlib from 'node:zlib'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
+const { MeshoptSimplifier: Z } = await import(pathToFileURL(path.resolve(process.argv[3], 'meshopt_simplifier.js')).href); await Z.ready;
+const f = fs.readFileSync(process.argv[2]), n = f.readUInt32LE(12), g = JSON.parse(f.subarray(20, 20 + n)), bin = f.subarray(28 + n);
+const read = (i, norm) => { const a = g.accessors[i], v = g.bufferViews[a.bufferView], T = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }[a.componentType], k = { SCALAR: 1, VEC3: 3, VEC4: 4 }[a.type], o = (v.byteOffset || 0) + (a.byteOffset || 0); if (v.byteStride && v.byteStride !== k * T.BYTES_PER_ELEMENT) throw Error('interleaved'); const r = new T(bin.buffer.slice(bin.byteOffset + o, bin.byteOffset + o + a.count * k * T.BYTES_PER_ELEMENT)); return norm && T !== Float32Array ? Float32Array.from(r, v => v / (T === Uint8Array ? 255 : 65535)) : r; };
+const prim = g.meshes.flatMap(m => m.primitives).find(p => p.attributes.COLOR_0 !== undefined), pos = read(prim.attributes.POSITION), ix = new Uint32Array(read(prim.indices));
+const col = read(prim.attributes.COLOR_0, true), k = col.length / (pos.length / 3), c3 = new Float32Array(pos.length / 3 * 4); for (let i = 0; i < pos.length / 3; i++) for (let j = 0; j < 4; j++) c3[i * 4 + j] = j < k ? col[i * k + j] : 1;
+const [out, err] = Z.simplifyWithAttributes(ix, pos, 3, c3, 4, [2, 2, 2, 2], null, Math.floor(ix.length * .36 / 3) * 3, .003);   // colour edges are seams: the cheaper body may never cut across one
+console.error(`triangles ${ix.length / 3} -> ${out.length / 3}, points ${pos.length / 3}, error ${err}`);
+console.log(`export const LITE = "${zlib.gzipSync(Buffer.from(out.buffer, out.byteOffset, out.byteLength), { level: 9 }).toString('base64')}";`);
