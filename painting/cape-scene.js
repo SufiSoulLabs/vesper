@@ -9,7 +9,7 @@ export const SKY = { gone: 6.8, blink: 7.6, title: 11.8, ride: .9, look: 3.7, fa
 // his place in the sky, and a little round it
 const PLACE = [[-.16, .44], [0, SKY.tilt], [.16, .44], [0, .34]];
 export const across = (a, y) => { const s = V(SUN.x, 0, SUN.z).normalize(); return V(-s.z, 0, s.x).multiplyScalar(Math.sin(a)).addScaledVector(s, Math.cos(a)).multiplyScalar(Math.cos(y)).setY(Math.sin(y)); };
-const N = 9, M = 13;                                                     // the same threads as the cape he wears, so the flying one can become it
+import { N, M } from './cape.js';                                         // the same net as the cape he wears, so the flying one can become it
 // open water with nothing between him and the sun
 export function stage(near, H, ray, floor) {
   const s = V(SUN.x, 0, SUN.z).normalize(), m = V(-s.z, 0, s.x), p = V(), d = V(), open_ = PLACE.map(a => across(...a)); let best = null, top = -1e9;
@@ -25,26 +25,21 @@ export function stage(near, H, ray, floor) {
 export function path(q) { const p = (a, y, b) => q.o.clone().addScaledVector(q.m, a).addScaledVector(q.s, b).setY(q.o.y + y); return new THREE.CatmullRomCurve3([p(1.6, 1.1, 0), p(2.7, 2.2, 2), p(5.4, 4.6, 9), p(1, 6.6, 14), p(-5.6, 6.6, 10), p(-6, 5.8, 1), p(-2.6, 5, -4.2), p(-1.6, 3, -2.2), p(-1.6, 1.7, -.2)], false, 'centripetal'); }
 const A = V(), B = V(), T = V(), W = V(), K = V();
 export function flight(q, mine, its, time) {
-  const t = q.t; if (t < CUT.tear) return; if (t > CUT.land + .25) return open(q, mine, time); const out = mine.g.attributes.position, o = out.array, from = its.geometry.attributes.position.array, u0 = soft(CUT.tear - .5, CUT.land + .2, t) * 1.06, grow = soft(CUT.tear, CUT.sky + .9, t) * (1 - soft(CUT.home + .1, CUT.land, t)), long = 1.5 + 7.5 * grow, wide = .7 + 2.1 * grow, all = q.path.getLength();
+  const t = q.t; if (t < CUT.tear) return; if (t > CUT.land + .25) return open(q, mine, time); const out = mine.g.attributes.position, o = out.array, from = its.userData.net.attributes.position.array, u0 = soft(CUT.tear - .5, CUT.land + .2, t) * 1.06, grow = soft(CUT.tear, CUT.sky + .9, t) * (1 - soft(CUT.home + .1, CUT.land, t)), long = 1.5 + 7.5 * grow, wide = .7 + 2.1 * grow, all = q.path.getLength();
   for (let r = 0; r < M; r++) { const f = r / (M - 1), u = clamp(u0 - f * long / all, 0, 1), leave = soft(f * .35, f * .35 + .5, t - CUT.tear), come = soft(CUT.home + .35 + f * .25, CUT.land + f * .2, t); q.path.getPointAt(u, A); q.path.getTangentAt(u, T); if (u >= 1 || u <= 0) A.y -= f * .8 * (1 - leave);
     W.crossVectors(T, K.set(q.s.x * .35, .4, q.s.z * .35).normalize()); if (W.lengthSq() < .01) W.copy(q.m); W.normalize().applyAxisAngle(T, Math.sin(time * 1.7 - f * 2.4) * .55); B.crossVectors(W, T).normalize();
     for (let c = 0; c < N; c++) { const i = (r * N + c) * 3, x = c / (N - 1) - .5, fold = Math.sin(f * 7 - time * 8 + x * 2.2) * .34 * grow * (.25 + f) + Math.sin(x * 15 + f * 3) * .09 * grow; for (let k = 0; k < 3; k++) { const e = 'xyz'[k], fly = A[e] + W[e] * x * wide * (.55 + f * .75) + B[e] * fold; o[i + k] = (from[i + k] * (1 - leave) + fly * leave) * (1 - come) + o[i + k] * come; } } }
   if (t > CUT.land - .35) open(q, mine, time); else
-  mine.g.computeVertexNormals(); out.needsUpdate = true;
+  out.needsUpdate = true;
 }
 // on his back it opens, wide as a sail, larger than cloth could be. It settles to its true size as he leaves
 function open(q, mine, time) {
-  const t = q.t, k = soft(CUT.land - .35, CUT.land + .18, t) * (1 - (q.last ? soft(CUT.leap - .35, CUT.leap, t) : soft(CUT.end - .5, CUT.end, t))), turn = !q.last && t >= CUT.back ? -1 : 1, at = mine.g.attributes.position, o = at.array, pop = 1 + .22 * Math.exp(-Math.max(0, t - CUT.land) * 2.2) * Math.cos((t - CUT.land) * 7), big = q.big || 1, L = 2.5 * pop * big, late = soft(CUT.back - .2, CUT.back, t), whole = q.last || t >= CUT.back, up = q.last ? 0 : soft(CUT.rise, CUT.rise + 1.6, t);
-  for (let r = 1; r < M; r++) for (let c = 0; c < N; c++) { const i = (r * N + c) * 3, f = r / (M - 1), x = c / (N - 1) - .5 + (whole ? 0 : c === 3 ? .1 : c < 3 ? c * .034 : 0) * soft(.35, .6, f), w = k * Math.min(1, f * 5), wave = Math.sin(f * 5.2 - time * 4.6 + x * 3) * .20 * f, fold = Math.sin(x * 19 + f * 2 + Math.sin(time * 1.3)) * .10 * f, spread = x * (.5 + 2.3 * f ** .7) * pop * big;
+  const t = q.t, k = soft(CUT.land - .35, CUT.land + .18, t) * (1 - (q.last ? soft(CUT.leap - .35, CUT.leap, t) : soft(CUT.end - .5, CUT.end, t))), turn = !q.last && t >= CUT.back ? -1 : 1, at = mine.g.attributes.position, o = at.array, pop = 1 + .22 * Math.exp(-Math.max(0, t - CUT.land) * 2.2) * Math.cos((t - CUT.land) * 7), big = q.big || 1, L = 2.5 * pop * big, late = soft(CUT.back - .2, CUT.back, t), up = q.last ? 0 : soft(CUT.rise, CUT.rise + 1.6, t);
+  for (let r = 1; r < M; r++) for (let c = 0; c < N; c++) { const i = (r * N + c) * 3, f = r / (M - 1), x = c / (N - 1) - .5, w = k * Math.min(1, f * 5), wave = Math.sin(f * 5.2 - time * 4.6 + x * 3) * .20 * f, fold = Math.sin(x * 19 + f * 2 + Math.sin(time * 1.3)) * .10 * f, spread = x * (.5 + 2.3 * f ** .7) * pop * big;
     // out to one side and behind, one corner high and one low
     A.copy(q.m).multiplyScalar(-f * L * .86 + spread * .30).addScaledVector(q.s, (-f * L * (.34 - .22 * late) - Math.abs(fold) * 1.4 - .12) * turn).addScaledVector(UP, -f * L * (.16 + .42 * up) - f * f * .25 + spread * -.86 + wave); A.x += o[c * 3]; A.y += o[c * 3 + 1]; A.z += o[c * 3 + 2]; A.addScaledVector(q.m, fold * .5); if (A.y < q.o.y + .08) A.y = q.o.y + .08 + (A.y - q.o.y) * .02;
     o[i] += (A.x - o[i]) * w; o[i + 1] += (A.y - o[i + 1]) * w; o[i + 2] += (A.z - o[i + 2]) * w; }
-  sew(mine, whole); mine.g.computeVertexNormals(); at.needsUpdate = true;
-}
-// torn in two tails while he runs and fights; in the pictures where it is his, it is whole
-export function sew(cape, whole) {
-  const g = cape.g; if (!g.torn_) { g.torn_ = g.index; const ix = []; for (let r = 0; r + 1 < M; r++) for (let c = 0; c + 1 < N; c++) { const i = r * N + c; ix.push(i, i + N, i + 1, i + 1, i + N, i + N + 1); } g.whole_ = new THREE.BufferAttribute(new Uint16Array(ix), 1); }
-  const want = whole ? g.whole_ : g.torn_; if (g.index !== want) g.setIndex(want);
+  at.needsUpdate = true;
 }
 // one low sun, or by the end of the night a moon, larger than the real one, for as long as the scene lasts. The water doubles it by itself
 export function makeSun(scene) {

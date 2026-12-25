@@ -5,4 +5,4 @@ Free to use, change and share, also commercially. Credit is not required; we giv
 fights.json: blows recorded from real athletes, Carnegie Mellon University Graphics Lab Motion Capture Database.
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 Free to use, change and put in products; the raw recordings themselves may not be resold (http://mocap.cs.cmu.edu/faqs.php).
-We cut eight blows, a block, a guard and a get-up out of the repack at https://huggingface.co/datasets/codepawl/cmu-mocap-glb with recordings.py.
+We cut eight blows, a block, a guard, a get-up and a two-person throw out of the repack at https://huggingface.co/datasets/codepawl/cmu-mocap-glb with recordings.py.

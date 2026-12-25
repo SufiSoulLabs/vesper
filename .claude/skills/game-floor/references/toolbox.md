@@ -343,3 +343,9 @@ Read for anatomy, blows and fights. No ready skill does this for us, but two are
 - Could not be reached: Neff and Seidel on the relaxed hand in animation (cs.ucdavis.edu).
 - **What solved it: our own `library/motion`** (Universal Animation Library by Quaternius, CC0). Real finger poses in every clip. See `hero/hands.json`.
 - Found in the second search, not opened: [hand-posing](https://github.com/SanjoSolutions/hand-posing) (GPL, lays a hand on a surface, needs Blender's Rigify), [fp_hand_studio](https://github.com/VioleGracex/fp_hand_studio) (20 poses, first-person hands), [WebXR input profiles](https://github.com/immersive-web/webxr-input-profiles) (MIT hand models). GripKit costs money.
+
+### Two people fighting, looked for and found
+
+- **Used:** the Carnegie Mellon set holds pairs recorded together. `20_10` and `21_10` are the throw (`PAIR` in `library/motion/recordings.py`). Not used yet: `18_04`/`19_04` one pulls the other, `18_05`/`19_05` by the elbow, `22_12`/`23_12` a stumble.
+- **Looked at, not used:** [RTK's BJJ lesson](https://huggingface.co/datasets/rtk-training/bjj-delariva-lesson006-commercial) costs money; [Motifect's martial arts pack](https://motifect.itch.io/motifect-martial-arts-motion-pack) is single people, licence unclear; [InterAct](https://arxiv.org/pdf/2509.05747) is daily life, not fighting; [MAAIP](https://arxiv.org/pdf/2311.02502) has no public download of its boxing.
+- **`painting/moments.cjs PORT PREFIX surge|end|leave|cape`** takes pictures of the big moments from close by and from the game's own camera, in under a minute. `THROW=1` before `painting/hits.cjs` makes the first chain end in a throw.

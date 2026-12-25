@@ -73,6 +73,15 @@ RECORDED["side"] = dict(grip=1, rise=.3, legs=("kick", 0, 1, 0), which="L")
 RECORDED["block"] = dict(grip=1, rise=.3, lean=8, arms=14, legs=("kick", 0, 1, 0))      # he turns the blow away, and what follows is his
 RECORDED["guard"] = dict(grip=1, rise=1, stand=1, bend=20, apart=6)                         # how he stands when somebody may come for him
 RECORDED["getup"] = dict(grip=.6, rise=1)
+# the same blows with his feet on the floor, for a fight where both of them stand: name + "G", the move it comes from
+RECORDED["crossG"] = dict(of="cross", grip=1, rise=1, stand=1, bend=14, apart=5, lean=8)
+RECORDED["hookG"] = dict(of="hook", grip=1, rise=1, stand=1, bend=14, apart=5, lean=5)
+RECORDED["upperG"] = dict(of="upper", grip=1, rise=1, stand=1, bend=10, apart=5)
+RECORDED["roundG"] = dict(of="round", grip=1, rise=1, stand=1, arms=8)
+RECORDED["sideG"] = dict(of="side", grip=1, rise=1, stand=1)
+RECORDED["blockG"] = dict(of="block", grip=1, rise=1, stand=1, bend=12, apart=5, arms=14)
+RECORDED["swing"] = dict(grip=1, rise=1, stand=1, bend=6, apart=9)                          # two real people: one has the other by the wrist and swings him round
+RECORDED["swung"] = dict(grip=.4, rise=1)
 STRIKE_AT = 3
 STRIKES = {
     # from above, and at the end of a fight: both fists over his head, and down

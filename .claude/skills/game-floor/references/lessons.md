@@ -586,3 +586,15 @@ Said on 25 December 2026, while I was still trying to film a man beside a giant.
 - **Fighters stand like fighters.** With a shadow near he keeps his fists up and his knees bent (`guard`), and he does not turn his back when he steps away.
 - **Whoever is thrown has to get up.** Before, a man who hit the ground was simply standing again.
 - **Where they wait and where the view turns must agree.** The shadow went to one side of the view while the view turned to the other, so it never came to rest and Vesper stood in front of him.
+
+## The throw, the cape, the light and the last suit
+
+- **Two people who touch must be recorded together.** The throw is one recording of two athletes. Two separate moves never meet at the hands. While he swings, the thrown man's wrist is locked to Vesper's hand every picture (`job.hold`).
+- **On the ground, keep both feet on the ground.** Moves lifted a little off the floor look weightless. Grounded copies of the blows end in `G`.
+- **Never give a recorded move the name of a pose that exists** (`whip` was both, and the wrong one played).
+- **A cape is a board until it has pleats.** Owner: "His cape can be better." The net that is simulated stays coarse and cheap; the graphics card lays a fine sheet through it and puts the pleats in there (`cape.js`, `CLOTH` in `look.js`). Then satin: dark valley, cloth, one hard band of light.
+- **Try a lining against the light behind him.** A gold lining was fine in the street and mud brown in front of the moon. Deep red held in both.
+- **A cape's edge stops on top of the shoulders.** Brought round to the front, it cut through the chest.
+- **Power is a shape he stands in, not a fire he stands under.** Owner: the power-up "can look more aesthetic". A thick arch with an ink outline looked like a campfire. Three thin veils, bright at the edge and clear in the middle, with leaning flame tips. No thread of light crosses his face.
+- **A saw-tooth needs a lean to become a flame.** Straight across, the jump in the wave is a cut; leaning outward it is a pointed tip.
+- **What the gold leaves is the universe.** Owner: when he lets go it leaves "universe like black" down to his trousers, and his boots stay gold. Mostly black, little violet, round stars that move less than he does, a thin edge of light so the night does not swallow him, the gold seams kept.

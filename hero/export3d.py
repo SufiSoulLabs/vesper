@@ -252,9 +252,9 @@ if FIGHTS:
         t = book["moves"][n]["turn"][f]
         return {b: TURN @ Matrix([t[i][k:k + 3] for k in (0, 3, 6)]) @ TURN.transposed() for b, i in theirs.items()}
     for n, how in FIGHTS.items():
-        mv, frames = book["moves"][n], []
+        src_ = how.get("of", n); mv, frames = book["moves"][src_], []
         for f, up in enumerate(mv["up"]):
-            got = told(n, f)
+            got = told(src_, f)
             if "legs" in how:                                         # a boxer stands on a floor and he does not: legs from somebody who is in the air, (move, frame at the start, at the end, 1 for the other side)
                 src, a, z, flip = how["legs"]
                 q = a + (z - a) * min(1, f / 8)

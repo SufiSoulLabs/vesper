@@ -53,6 +53,10 @@ WHOLE={  # not a blow but a stretch of time: recording, first frame, last frame,
     "guard":("15_13-boxing",660,748,1.5,1),
     "getup":("140_08-get-up-from-ground-laying-on-back",84,350,1.25,0),
 }
+PAIR={   # two people recorded together: whose move, the other one, first frame, last frame, seconds. Which way they stand to each other is taken out, so the game can turn them as far as it likes
+    "swing":("21_10-360-degree-two-person-whip-2-subjects-subject-b","20_10-360-degree-two-person-whip-2-subjects-subject-a",137,241,1.0),     # has him by the wrist and swings him round
+    "swung":("20_10-360-degree-two-person-whip-2-subjects-subject-a","21_10-360-degree-two-person-whip-2-subjects-subject-b",137,241,1.0),    # is swung, and at the end his feet leave the floor
+}
 HIT,LONG=3,20                                                     # frames at 24: the hit is on 3, the cut ends on 20
 def cut(m,rest,at,limb,before):
     I={b:i for i,b in enumerate(B)}; t=[]
@@ -78,11 +82,22 @@ def whole(m,rest,a,z,secs,loop):
         if loop: w=max(0,k-.6)/.4; w=w*w*(3-2*w); M=M*(1-w)+at(a+(z-a)*(k-1) if a+(z-a)*(k-1)>=0 else a)*w      # the end slides into what came just before the beginning
         out["turn"].append(np.round((Y@R(M)@np.swapaxes(R(rest),1,2)).reshape(len(B),9),4).tolist()); out["up"].append(round(float(M[0,1,3]-rest[0,1,3]),4))
     return out
+def pair(m,rest,other,a,z,secs):
+    R=lambda x:(lambda u:u[0]@u[2])(np.linalg.svd(x[...,:3,:3])); n=round(secs*24); out={"turn":[],"up":[]}
+    for f in range(n+1):
+        q=a+(z-a)*(f/n)**1.35; i=int(q); w=q-i; j=min(i+1,len(m)-1); M=m[i]*(1-w)+m[j]*w; O=other[i]*(1-w)+other[j]*w   # slow to start, fast at the end
+        d=O[0,:3,3]-M[0,:3,3]; yaw=np.arctan2(d[0],d[2]); c,s=np.cos(-yaw),np.sin(-yaw); Y=np.array([[c,0,s],[0,1,0],[-s,0,c]])
+        out["turn"].append(np.round((Y@R(M)@np.swapaxes(R(rest),1,2)).reshape(len(B),9),4).tolist()); out["up"].append(round(float(M[0,1,3]-rest[0,1,3]),4))
+    return out
 if __name__=='__main__':
     here=os.path.dirname(os.path.abspath(__file__)); w=sys.argv[1]; made={"bones":B,"moves":{}}
-    for name,(c,*how) in {**CUTS,**WHOLE}.items():
+    def got(c):
         o=f'{w}/{c}.npz'
         if not os.path.exists(o):
             g=f'{w}/{c}.glb'; subprocess.run(['curl','-sSLf','-m','80','-o',g,f'https://huggingface.co/datasets/codepawl/cmu-mocap-glb/resolve/main/engine/{c}/{c}.glb'],check=True); load(g,o); os.remove(g)
-        z=np.load(o); made["rest"]=np.round(z["rest"][:,:3,3],4).tolist(); made["moves"][name]=(cut if name in CUTS else whole)(z["m"],z["rest"],*how)
+        return np.load(o)
+    for name,(c,*how) in {**CUTS,**WHOLE,**PAIR}.items():
+        z=got(c); made["rest"]=np.round(z["rest"][:,:3,3],4).tolist()
+        if name in PAIR: how[0]=got(how[0])["m"]
+        made["moves"][name]=(cut if name in CUTS else whole if name in WHOLE else pair)(z["m"],z["rest"],*how)
     json.dump(made,open(f'{here}/fights.json','w'),separators=(',',':'))
