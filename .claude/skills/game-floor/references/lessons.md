@@ -290,3 +290,12 @@ The story became clear when a single thing (chaos) explained the flood, the empt
 
 ## Step back for the big moment
 A close camera made the most important act look like a blank wall. Seen from far down the water, level, with the waterline in the frame, the same act became the best picture in the piece.
+
+## Many enemies, one at a time
+A pack feels like a crowd but stays fair if they take turns: everyone circles, one (later two) may strike, and the view and the warning follow whoever is about to. Give each its own place round the hero and keep them pushed apart.
+
+## A trail must travel with him
+Coloured copies left standing after a dash end up behind a chase camera, where nobody sees them. Let them chase him at a little less than his speed and drift to the sides.
+
+## Test the power with the real key
+The hero could always glide, but from the ground he never got high enough to do it. Try each ability from where a player first stands, with the key they will press.

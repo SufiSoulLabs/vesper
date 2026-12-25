@@ -11,7 +11,6 @@ canvas{position:fixed;inset:0;display:block}button{font:inherit;color:inherit;bo
 #say{position:fixed;left:50%;bottom:max(9vh,44px);transform:translate(-50%,8px);width:max-content;max-width:min(640px,86vw);text-align:center;text-wrap:balance;font-size:clamp(23px,2.5vw,31px);line-height:1.2;text-shadow:0 0 18px #1d1a38,0 0 5px #1d1a38d0,0 1px 2px #1d1a38;opacity:0;transition:opacity .7s,transform .7s;pointer-events:none}#say.on{opacity:1;transform:translate(-50%,0)}
 .wide #say{bottom:auto;top:max(9vh,40px)}
 #lock{position:fixed;left:0;top:0;width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;opacity:0;pointer-events:none;will-change:transform}
-#chaos{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));min-height:44px;padding:0 10px;font-size:18px;text-shadow:0 0 8px #1d1a38}
 #mute{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));min-width:44px;height:44px;padding:0 10px;font-size:18px;text-shadow:0 0 8px #1d1a38}
 #intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:20px max(28px,7vw) max(9vh,34px)}
 h1{font:600 clamp(76px,15vw,190px)/.86 Calm,Georgia,serif;letter-spacing:-.03em;margin-left:-.04em;text-shadow:0 0 60px #1d1a3866}#keys{font-size:20px;margin-top:16px;text-shadow:0 0 10px #1d1a38}
@@ -22,7 +21,7 @@ h1{font:600 clamp(76px,15vw,190px)/.86 Calm,Georgia,serif;letter-spacing:-.03em;
 #stick{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:28px;width:124px;height:124px;border-radius:50%;background:#1d1a3860;border:1.5px solid #fff1dc66;pointer-events:none}#knob{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#fff1dcc0}
 @media(pointer:coarse){#say{bottom:auto;top:max(9vh,40px);max-width:min(560px,70vw)}#intro{padding-bottom:max(5vh,20px)}h1{font-size:min(15vw,34vh)}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div id="lock"></div><div id="say" role="status"></div><button id="chaos" type="button">Show it in red</button><button id="mute" hidden>Sound on</button>
+<div id="lock"></div><div id="say" role="status"></div><button id="mute" hidden>Sound on</button>
 <div id="pad" hidden><div id="stick"><div id="knob"></div></div><button id="E">Take</button><button id="X">Dash</button><button id="J">Jump</button></div>
 <section id="intro"><h1>Vesper</h1><p id="keys"></p><button id="go" disabled>Loading</button></section><div id="turn" hidden><b></b></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
