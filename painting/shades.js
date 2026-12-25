@@ -67,6 +67,17 @@ export function makeShades({ scene, W, P, C, cam, Sound, touch, fx }) {
   J.take = g => { g.lit = WET.H; g.on = 2; W.set(g); g.wait_ = 1.2; fading.push(g); J.freed.push(g); if (J.freed.length <= 9) { g.view = seat(g); W.mural(g, J.freed.length - 1, g.view.wall, g.view.end, 1e9); } if (J.lost > 0) J.lost = 0; if (J.foe || next || J.taken >= S.lights) return; J.taken++; next = true; red = g.red; wait = 4.2; if (J.taken === 1) fx.say('The lights come back on. They flew home.', 3.2); else fx.say(['', '', 'Two of nine. Look, somebody is at a window.', 'Three. More of them are coming home.', 'Four. The street has voices again.', 'Five. Somebody waved.', 'Six. They have started to wave.', 'Seven. He is getting heavy.', 'Eight. He can feel how full he is.', 'Nine. That is all he can hold.'][J.taken], 3.2); };
   J.has = k => S.has[k](J);
   J.umbra = () => { next = true; wait = 1; };   // for tests
+  // what is worth keeping when the page is closed, and how he wakes up from it. A fight that was going on begins again; so does a film. The end is kept in two steps: the cape is his, and he has let it go
+  const spot_ = g => [Math.round(g.parts[0].x * 10), Math.round(g.parts[0].z * 10)].join(), list = v => v.toArray().map(q => +q.toFixed(2));
+  J.pack = () => ({ freed: J.freed.map(g => ({ at: spot_(g), view: g.view && { ...g.view, eye: list(g.view.eye), slide: list(g.view.slide), at: list(g.view.at) } })), beaten: J.beaten, read: J.read, hurts: J.hurts, met: Object.keys(J.met).filter(k => !['near', 'held', 'over'].includes(k)), end: J.end === 'free' ? 'free' : J.end ? 'full' : '', dark: J.end === 'full' ? +Math.min(.55, J.dark).toFixed(2) : 0 });
+  J.unpack = s => {
+    const by = new Map(W.groups.filter(g => g.parts.length).map(g => [spot_(g), g])), homes = s.freed.map(q => by.get(q.at)); if (homes.some(g => !g)) return false;   // another city: begin again
+    J.beaten = J.n = clamp(s.beaten | 0, 0, S.boss); J.taken = Math.min(S.lights, homes.length); J.read = Math.min(s.read | 0, J.beaten, homes.length, 9); J.hurts = s.hurts | 0; for (const k of s.met || []) J.met[k] = 1;
+    homes.forEach((g, i) => { J.freed.push(g); g.lit = -9; g.on = 0; W.set(g); const v = s.freed[i].view; if (!v) return; g.view = { ...v, eye: V(...v.eye), slide: V(...v.slide), at: V(...v.at) }; const done = i < J.read; W.mural(g, i, v.wall, v.end, done ? -99 : 1e9); if (done) boats.launch(g, g.view.eye); });
+    J.gold = S.black[J.taken]; J.clean = S.gold[J.beaten]; J.white = J.beaten / S.boss; U.uGold.value = Math.max(.001, J.gold); U.uClean.value = J.clean; U.uWhite.value = J.white; U.uPeople.value = S.seen[J.taken]; U.uWave.value = S.wave[J.taken]; red = !!homes[homes.length - 1].red;
+    if (J.beaten >= S.boss) { if (s.end) { J.cape = true; J.end = s.end; J.endT = s.end === 'free' ? 9 : 0; J.give = s.end === 'free' ? 1 : 0; J.dark = +s.dark || 0; if (s.end === 'free') { U.uFree.value = 1; U.uDawn.value.set(P.p.x, P.p.z, 0); Sound.mood('give'); } } else gift(); }
+    else if (J.taken > J.beaten || J.beaten === S.lights) { next = true; wait = 4; }
+    return true; };
   J.able = () => S.able(J.taken ? J.beaten : -1);   // on foot he is only a man until the first building
   // which wall gets the paint: the one a person could stand back from and see whole. 
   function seat(g) {

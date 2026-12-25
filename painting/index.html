@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Vesper, the painting</title>
-<meta name="claude:search" content="A small playable 3D game in the browser. Fly a caped comic hero over a flooded city painted at dusk, cleanse nine buildings and fight the shadows of yourself that rise after each one. The world is a soft painting until a fight, when comic ink and fire spread around the blow, and he slowly turns to solid gold. Superhero, action, painterly, cel shaded.">
+<meta name="claude:search" content="A small playable 3D game in the browser. Fly a caped comic hero over a flooded city painted at dusk, cleanse nine buildings and fight the shadows of yourself that rise after each one. The world is a soft painting until a fight, when comic ink and fire spread around the blow, and he slowly turns to solid gold. Close it and continue later in the same browser. Superhero, action, painterly, cel shaded.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
 @font-face{font-family:Display;src:url(display.woff2)}@font-face{font-family:Calm;src:url(calm.woff2)}
@@ -16,6 +16,7 @@ canvas{position:fixed;inset:0;display:block}button{font:inherit;color:inherit;bo
 #intro{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:20px max(24px,6vw) max(34px,5vh);background:linear-gradient(75deg,#0d0b1ef2 6%,#0d0b1e00 56%)}@media(orientation:portrait){#intro{background:linear-gradient(#0d0b1e00 48%,#0d0b1ef2 78%)}}
 h1{font:900 min(clamp(92px,25vw,220px),36vh)/.8 Display;letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:0 100%;color:#fff4e0;text-shadow:-5px 3px 0 #26c9f2,6px 6px 0 #ff3f7f}
 #go{margin-top:24px;min-height:52px;background:#ff5b3a;color:#0d0b1e;font:900 27px/1 Display;padding:17px 28px 16px;transform:skewX(-8deg);box-shadow:6px 6px 0 #ffd75e;transition:transform .12s,box-shadow .12s}#go:hover{transform:skewX(-8deg) translate(-2px,-2px);box-shadow:9px 9px 0 #ffd75e}#go:active{transform:skewX(-8deg) translate(4px,4px);box-shadow:2px 2px 0 #ffd75e}#go:disabled{opacity:.6}#keys{font-size:19px;margin-top:16px;color:#fff4e0}
+#over{min-height:44px;padding:0;font-size:19px;color:#fff4e0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;margin-top:2px}#over:hover{color:#ffd75e}
 /* and the last page is quiet */
 .last #intro{background:none;align-items:center;text-align:center;padding-bottom:max(12vh,40px)}.last h1{font:600 clamp(54px,9vw,120px)/.9 Calm,Georgia,serif;letter-spacing:-.02em;transform:none;text-shadow:0 0 40px #1d1a38}.last #keys{order:1;font-size:24px;margin-top:10px;text-shadow:0 0 12px #1d1a38}.last #go{order:2;margin-top:26px;font:600 22px/1 Calm;color:var(--light);background:none;border:1.5px solid #fff1dc80;border-radius:99px;transform:none;box-shadow:none;padding:12px 34px 15px}.last #go:hover{background:#fff1dc22}.last :is(#mute,#pad){opacity:0!important;pointer-events:none}
 #skip{position:fixed;right:max(20px,env(safe-area-inset-right));top:max(2.4vh,8px);z-index:2;font-size:18px;opacity:0;pointer-events:none;transition:opacity .6s}.why #skip{opacity:.75}.why #say,.film #say{z-index:2;top:auto!important;bottom:0;height:9vh;max-width:none;display:grid;place-content:center;transform:translateX(-50%);font-size:clamp(14px,min(4.4vh,2.6vw),30px);text-shadow:none}
@@ -28,7 +29,7 @@ h1{font:900 min(clamp(92px,25vw,220px),36vh)/.8 Display;letter-spacing:-.02em;tr
 </style></head><body>
 <div id="lock"></div><div id="veil"></div><div id="say" role="status"></div><button id="mute" hidden>Sound on</button>
 <div id="pad" hidden><div id="stick"><div id="knob"></div></div><button id="E">Cleanse</button><button id="X">Dash</button><button id="J">Jump</button></div>
-<section id="intro"><h1>VESPER</h1><button id="go" disabled>LOADING</button><p id="keys"></p></section><p id="skip"></p><div id="turn" hidden><b></b></div>
+<section id="intro"><h1>VESPER</h1><button id="go" disabled>LOADING</button><p id="keys"></p><button id="over" hidden>Start from the beginning</button></section><p id="skip"></p><div id="turn" hidden><b></b></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script src="sound.js"></script><script type="module" src="game.js"></script>
 </body></html>

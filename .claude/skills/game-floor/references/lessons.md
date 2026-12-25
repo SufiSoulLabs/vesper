@@ -503,3 +503,15 @@ The owner: the cape "immediately after the fight and not later", "a more legenda
 - **Put the light behind him.** One huge moon exactly behind his head, a low camera that backs away as he rises. One picture carries the scene.
 - **Nothing may cross the hero or the lens in the great shot.** Give the crowd of things a shape with room inside it, and let them move out of his way.
 - `classList.toggle(name, undefined)` flips the class every time. Always give it a real true or false (`!!`). It hid a whole scene behind the curtain, and the scene itself was fine.
+
+## Close it and come back
+
+The owner asked for it after the game was finished: "make the game continuable if I close it". Plan it from the first day in anything longer than ten minutes. `painting/keep.js` is the small part to copy; `pack` and `unpack` in `painting/shades.js` show what goes in.
+
+- Keep facts, not the running game: which buildings, how many fights, how far the story is, where he last stood on the ground. Work the rest (powers, gold, hour, music) out from those.
+- A fight or a film that was cut off starts again. Never wake the player in the middle of a blow or in the air.
+- Save by itself, every two seconds and on `pagehide` and when the page is hidden. Phones often close a page without telling it.
+- The first page says where he was in one plain line, and offers "Start from the beginning". The old evening is only replaced when the new one has something worth keeping.
+- Name things by where they stand, not by their number in a list, and give the record a version. If it does not fit any more, start from the beginning without an error.
+- Test by really closing the page, in every stage of the story, and once with storage blocked and once with a broken record.
+- It lives in one browser on one device.

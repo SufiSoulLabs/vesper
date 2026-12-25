@@ -69,6 +69,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Still water that mirrors the city, or shows it as it used to be | `painting/look.js` (`uMem`), `painting/world.js` |
 | A look that changes with what happens: calm painting, comic when there is action | `chaos` in `painting/shades.js`, `heatNow` in `painting/look.js` |
 | A story scene that feels big | `painting/cape-scene.js`: one table of times, a search for the best place to film |
+| Closing the page and coming back | `painting/keep.js`, with `pack` and `unpack` in `painting/shades.js` |
 | Music that lands on the picture | `painting/cape-music.mjs`: the piece is written to the film's table of times, and both share one tempo |
 | A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |
 | Progress with no counter on the screen | The world itself: lit windows count the homes (`lamplit` in `painting/look.js`), and the light moves from dusk through rain to the hour before dawn (`painting/hours.js`) |
