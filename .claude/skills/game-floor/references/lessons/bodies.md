@@ -1,0 +1,116 @@
+# Bodies, poses, cloth and parkour
+
+## A hero landing that looked weird
+
+The owner said the superhero landing looked weird. It had the right parts (fist, knee, head up) and the wrong shape.
+
+- **Judge a pose by its outline, from the camera that will show it.** `painting/pose-sheet.cjs` does it. Render 3 or 4 versions from 4 angles, small, side by side, and pick. Changing numbers one at a time and looking at one angle cost four rounds; the sheet settled it in one.
+- **A hero landing is seen from the front, low.** From the side the raised arm hides behind the head and he looks like a runner at the start line.
+- **One long line.** Ours runs from the swept-out foot through the chest to the raised hand. One hand is down, the other is far from the body.
+- **Head down at the hit, then he looks up.** The look is the moment, not the hit.
+- **Never the same on both sides.** Standing: one foot forward, shoulders turned, arms different, hips level (tilted hips were corrected later, see *slightly feminine poses*). Falling: one knee up, arms wide and uneven.
+- A head bent far back on a leaning body stretches the neck. Turn the chest up first, the head only a little.
+- `charkit.py` could only point knees up. It now takes `knee_l` and `knee_r` (under 0 points to the ground), so kneeling is possible.
+- We found no ready skill or repo for hero poses (December 2026). What was found is listed in `toolbox.md`, under *Bodies, poses and hands*. The checks that helped are in `character-animation/references/principles.md`: outline, line of action, no twinning.
+
+## "A lot of postures still look off", and "he's still glitching"
+
+- **He had no fingers and no punch.** Each hand was one stiff piece, and every hit in the game was the flying pose. The owner felt it for days as "off". Before polishing poses, list what the body *cannot do*. `FINGERS=1` in `hero/export3d.py` now gives every pose a grip, from open to fist.
+- **Redraw the whole book, not the one pose that was named.** Rules that fixed nearly all of them: one foot forward and shoulders turned, with level hips; one line through the body; no twinned limbs; palms face the thighs; a fist only when he means it; the hand continues the forearm.
+- **A closed fist**: the three joints bend about 180 degrees together. More, and the fingertips come out through the back of the hand. The thumb lies across the fingers.
+- **A blow is three pictures**: wind-up, contact 0.125 s later, follow-through. Start the wind-up early enough that contact falls exactly on the hit (`blow`, `land` in `painting/game.js`). Bring the fist to the body: he used to stop two metres short.
+- **Whoever is hit must already be folded in the picture where time stands still** (`snap` in `painting/shades.js`). A blend that starts after the freeze throws the best picture away.
+- **No somersault on the way in.** The dash began with a flip, so he punched curled up like a ball.
+- **An arm that reaches must take its hand from a pose made for reaching.** A resting hand held out hangs like a claw. Seen only in the close-up.
+- **When the same glitch is reported again, measure him, the camera and the thing.** For the lanterns we had only moved the lanterns. The real cause: his clock moved once per picture while his place moved in fixed steps. Now both move once per picture (`soar`). Worst jump in speed between two pictures: 6.3 to 1.8 m/s at 60 Hz, 73.6 to 0.8 at 144 Hz.
+- **Look at a fight as a strip of still pictures** (`painting/hits.cjs`). At full speed every one of these faults hid.
+- **Draw him where the blow lands, at once.** The picture runs one step behind his real place. In two hits out of three the freeze showed him metres short, until `land` moved the drawn place too.
+- **Look at every pose on one sheet, front and side, on a plain ground,** before the owner finds the odd ones. What was wrong: flat on the ground, knees out like a frog in the air, both arms straight out, a twisted neck. What works: one long line, no two limbs doing the same, chest open, chin level. A game brings its own poses with `POSES_FILE`.
+
+## "Why are the hands being so weird?"
+
+- **Look at hands close up before calling them done.** From far away a bad hand only feels "off". `painting/pose-wall.cjs` with `R_Hand` or `L_Hand` and a close view shows it.
+- **A loose hand is not a half-made fist.** It hardly bends at the knuckles, more at the middle joint, and a little at the tip (0-25, 29-35, 13-15 degrees, from google/xrblocks). One number for all joints gives a sharp L.
+- **All four fingers bend about the hand's own hinge.** Taken from each finger, the hinge tips over with it, and the first and little finger poke out of the fist.
+- **"Still weird" after two repairs: stop bending joints and look at the whole hand in the game's own paint.** Three other things were wrong. The hands were enlarged by 17% on purpose, long ago (13% of his height, a real hand is near 11%). Hanging hands showed their backs to the front, like a gorilla: palms belong to the thighs, thumbs forward (`hang` in `hero/export3d.py` does it for every pose). And middle and ring finger shared their bones.
+- **Take hands from animators, do not invent them.** The answer was in our own `library/motion` all along: every clip has thirty finger joints, and we had thrown them away. `hero/hands.json` now holds an open hand, a loose one and a fist, read from those clips. Before building anything, ask what our own files already contain.
+- **What their hands do:** a loose hand is a cascade, first finger nearly straight, little finger most closed. A fist bends 78, 77 and 77 degrees, so the tips tuck in.
+
+## "Why does he have slightly feminine poses."
+
+Said on 25 December 2026, right after all the poses had been redrawn once more. The owner was right.
+
+- **Cause:** poses taken from fashion figures. Hip pushed out, feet on one line, back arched, toes pointed, fingers soft and open. Our own rule of tilting shoulders against hips, taken too far, makes exactly that.
+- **For Vesper and Umbra:** hips level and under him, feet as wide as his shoulders, back straight, feet not pointed, hands half closed. Open hands only where opening the hand is the meaning. `carried` in `painting/poses.py` applies this to the standing and flying poses.
+- **Never the same on both sides still holds**, but get it from one foot forward, turned shoulders and different arms, not from the hip.
+- **The walk counts most, he does it all day.** `Walk_Formal_Loop` is a catwalk walk. Now `Walk_Loop`, with each leg set 5 degrees outward (`APART`).
+- **Look at a new wall of poses and ask "who stands like this?"** before asking whether it is beautiful.
+
+## The throw, the cape, the light and the last suit
+
+- **Two people who touch must be recorded together.** The throw is one recording of two athletes. Two separate moves never meet at the hands. While he swings, the thrown man's wrist is locked to Vesper's hand every picture (`job.hold`).
+- **On the ground, keep both feet on the ground.** Moves lifted a little off the floor look weightless. Grounded copies of the blows end in `G`.
+- **Never give a recorded move the name of a pose that exists** (`whip` was both, and the wrong one played).
+- **A cape is a board until it has pleats.** Owner: "His cape can be better." The net that is simulated stays coarse and cheap; the graphics card lays a fine sheet through it and puts the pleats in there (`cape.js`, `CLOTH` in `look.js`). Then satin: dark valley, cloth, one hard band of light.
+- **Try a lining against the light behind him.** A gold lining was fine in the street and mud brown in front of the moon. Deep red held in both.
+- **A cape's edge stops on top of the shoulders.** Brought round to the front, it cut through the chest.
+- **Power is a shape he stands in, not a fire he stands under.** Owner: the power-up "can look more aesthetic". A thick arch with an ink outline looked like a campfire. Three thin veils, bright at the edge and clear in the middle, with leaning flame tips. No thread of light crosses his face.
+- **A saw-tooth needs a lean to become a flame.** Straight across, the jump in the wave is a cut; leaning outward it is a pointed tip.
+- **What the gold leaves is the universe.** Owner: when he lets go it leaves "universe like black" down to his trousers, and his boots stay gold. Mostly black, little violet, round stars that move less than he does, a thin edge of light so the night does not swallow him, the gold seams kept.
+
+## "Superhero poses, anatomy, parkour. First look for best material"
+
+Said on 25 December 2026. The aim: no browser game with better fights, bodies, poses and action.
+
+- **He had one flip for everything.** Dashes, vents, rails, wall jumps and hops all spun the same curled pose. It passed every fight review because we only ever filmed the blows. Film how he moves about, too (`painting/moves.cjs`).
+- **The best material used the skeleton we already had.** Nine new moves went from a downloaded file to his body in under an hour, because the cutter, the exporter and the picture sheets were already here.
+- **A random runner finds what a player test does not.** The scripted player goes from house to house. Somebody just roaming found that 26 of 175 cables ran straight through buildings, and he rode them through the walls. It had been so since the first version.
+- **Never change his proportions unasked.** His head is about a sixth of his height. Real is a seventh or more, heroic an eighth. Shown to the owner as three pictures side by side.
+
+## A second of power
+
+The great moment of `painting/`: the dark he took in takes him, and he breaks out of it. It was built four times. The scene is `painting/surge.js`, its times are in `takeover()`, its poses are `coil`, `taken`, `torn` and `surge` in `painting/poses.py`.
+
+| Round | What it was | The owner | What it taught |
+|---|---|---|---|
+| 1 | A burst of gold flame, chest out, hair up | "It's technically the opposite right. He's being taken over by dark energy" | Say in one sentence who does what to whom, before drawing |
+| 2 | Black, crouched, hands on his head, cords round his body | "Holding his head like a headache" | Give him something to pull against. Ask "what is this man doing?" of the outline alone |
+| 3 | Strung up by the wrists in a hand of ink, on red | "It's the right direction but it can be more visually delightful" | One big simple shape, and strong contrast |
+| 4 | A red sun behind him, whips from every side until he is gone, gold cracks, dawn | "Awesome", about the sun. The whips were the owner's own idea | He has to lose before he wins |
+
+**Who has the power decides every sign.** If the hero is the one it happens to, turn each of them round:
+
+| Power is his | It takes him |
+|---|---|
+| Light bursts out of him | The light goes out, and the brightness is behind him, so he is an outline |
+| Chest out, fists, feet planted | Strung up by the wrists, one arm high and one wide, feet hanging |
+| Shapes point up and away | Shapes close in over him |
+| All at once | It climbs, from the feet, the face last |
+| It fades | He vanishes in it. A quiet second. Then his own colour comes through the cracks from inside, and it goes to pieces |
+
+**The picture**
+
+- **One big simple shape beats many effects.** He was black on muddy red, and the gold burst was gold on orange. A black figure needs something bright behind him, a bright moment needs something dark around it. The fifth finger, the haze and half the size of the sparks went out.
+- **Let the shape carry the story.** The same sun rises red, turns to dawn when he tears free, then shrinks into his hands: that is what he gives back.
+- **He has to lose before he wins:** *"Let the tendrils snap at him from all directions till he vanishes in it."* Sixteen strike one after another, each sooner than the last. Then nothing moves in. The break is strong because of that quiet second.
+- **A tendril is a whip, not a pipe:** thick at the root, thin at the tip, two bends, uneven edge. Even tubes look like plumbing, and wound round him, like a mummy.
+- **Red sun and straight even rays make a war flag.** Uneven leaning flames instead. Flat yellow rings made it a child's sticker: soft paint and bars of cloud.
+- **Few big shapes with thin dull lines.** Many outlined arms looked like a neon tent. Cords wound round the body looked like tangled wire; straight, tight, tapering ones look like force, and their ends must sit on something.
+- **Do not end a style in the middle of a shape.** The comic look drained away while the sun was still there and left a dotted patch on it. It now stays until the sun is gone.
+
+**The poses**
+
+- **Hands on the head read as pain, not as a fight.** Hung up, hauling, bursting: each has a direction.
+- **Let one side win first:** one fist already at his chest, the other arm still dragged out. Both arms wide looked like a bow on a stage.
+- In a pure black outline, look between the legs: a coat tail there looks wrong. Hanging legs fall together.
+
+**Always true of such moments**
+
+- **After two corrections of the same pose, change the idea, not the pose.**
+- **Power needs its opposite first.** Half a second closed tight, then flung open in one drawing, then planted and shaking. The longest hold comes after the snap, never before it.
+- **Brief is what makes it powerful,** and the quiet after it makes the birds more beautiful. It grows with every building he frees.
+- **Bright behind him, not on him.** The first version was all light, and his face and coat were gone. A flame with a dark, hollow middle makes him the clearest thing in the picture.
+- **Glow is written in alpha.** Anything blended over the picture with its own alpha also writes glow, and burns out. Use `blendSrcAlpha: ConstantAlphaFactor` with a small `blendAlpha`.
+- **Small round things get an ink outline and turn into eggs.** Let them skip the depth buffer (`depthWrite: false`), and shrink them near the camera.
+- **Borrow the feeling, not the picture.** Rising hair and an aura belong to a whole kind of story. The colours, the ink, the drops from the lake and the hero are ours.
+- Hair can stand up without new models: push the vertices that are hair away from the skull, more at the tips, in locks (`uSurge` in `heroMaterial`).

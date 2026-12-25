@@ -6,7 +6,7 @@ The model does not change between sessions. What changes is what it is given to 
 2. **Judge separately from making.** Agents praise their own work. Look at the picture first, as a stranger, with the written rules in `library/anti-slop/`. For something important, let a fresh session judge it without the story of how it was made.
 3. **Two tries, then change the approach.** If a fix fails twice, the idea behind it is wrong. Say what was assumed, drop it and rebuild the part.
 4. **Name the weakest part and rebuild that one.** A little polish everywhere is how average work happens.
-5. **Turn every correction into a rule, the same day.** Write what happened, why, and what to do next time, in one or two lines in `lessons.md`. "Villain face" became "big eyes, soft brows, a smile, then check it tiny".
+5. **Turn every correction into a rule, the same day.** Write what happened, why, and what to do next time, in one or two lines, on its page in `lessons/`. "Villain face" became "big eyes, soft brows, a smile, then check it tiny".
 6. **Prune.** Notes that nobody needs hide the ones that matter. Remove what turned out wrong, merge repeats, and move whatever is repeated by hand into a script or a skill.
 
 **For the owner:** a precise correction is worth ten new skills. "Beard, ear rings" changed the face in one go. "Better" sends an agent back to the average. Say what is wrong, or show something that is right.

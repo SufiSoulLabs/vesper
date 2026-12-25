@@ -1,0 +1,48 @@
+# Movement and powers
+
+## About flying low (skimming, 24 December 2026)
+
+- **Reward the dangerous line.** Gliding close above a street now carries him and speeds him up: 49 metres a second against 26 for the same glide high up, after the same 1.8 seconds. A tap of jump throws him out of it. The best place to fly is now the most exciting one.
+- **At full speed, what stands still is not seen.** The first dust stayed where it was made, and the camera flew past it in a tenth of a second. It has to travel along with him, only a little slower.
+- **Never make an effect once per picture.** Count it by time, or a slow phone gets a quarter of the dust.
+
+## About chases
+
+- **Let the thing that flees use the space nobody else uses.** The truck drives down the middle of the road, between the lanes. It needs no overtaking and hits nobody.
+- **The city makes way.** Cars wait at the crossing it is heading for, and people step back or jump clear. That is cheaper than making the truck clever, and it looks better.
+- **Keep it near.** It turns towards the player while the chase is on and slows down when they fall behind. Only when the time is up does it really leave.
+- **A hit must keep you in the chase.** He bounces up with the truck's own speed, so the next dash is always possible.
+- **An attack on a moving target must allow for its movement.** The dash was timed for a target standing still and ended just short. The player would only have felt that the game was unfair.
+- **When a simulation reports a problem, print who and why before changing the game.** People were being hit because the test had not passed on the truck's warning. The first repair was made to the wrong thing.
+- **Zero is believable once the same counter has caught something.**
+- Slow test computers: wait in game time, not in seconds.
+
+## Test the power with the real key
+The hero could always glide, but from the ground he never got high enough to do it. Try each ability from where a player first stands, with the key they will press.
+
+## Let powers be earned, and let one be seen
+The owner wants a hero who starts as an ordinary person. Take away everything first, clothes and cape included, then give one thing back at a time. A power that can be worn is better than one that is announced: he takes the cape from the enemy who had it.
+
+## What separates big-studio movement is invisible help
+
+- **What separates big-studio movement is invisible help.** From Insomniac's own slides on Spider-Man (link in the toolbox), then measured here with `skyline/courier.mjs`, 120 trips before and after:
+  - People blame the game for a corner they clipped. So he clears roof edges he would just miss, and slips past corners he would just clip. Dead stops fell from 39 to 5.
+  - Help only where he is already heading. The first version steered people around the very roof they wanted, and trips got slower. Stop helping when he steers at the wall, brakes or turns away.
+  - After a lift over an edge, take the extra upward speed away again, or he sails past.
+  - "Do not grab a wall yet" must mean the wall he just left, not every wall. That one rule caused the worst crashes.
+  - Players go full speed and only then try to stop. Pulling back must brake hard, in every kind of flight. Roofs flown past fell from 0.56 to 0.34 a trip.
+  - One camera rule for all moves beats a special camera for each. Speed widens the view, and a burst leaves the camera behind. Vesper already did this.
+- **Measure a snag, do not guess it.** Half of the first count was couriers braking on purpose. Look at single cases before changing the game.
+
+## Growth the player can see
+
+- **Growth the player can see beats numbers.** In Crackdown the city is the ladder: buildings that took a climb become one jump. For Vesper: reach, not percentages. Built on 24 December 2026 (`skyline/star.js`, `flight` and `reach` in `places.js`):
+  - Hang the prize where he can see it before he can have it. The first star hung straight over the tower and nobody would have looked up. Now it leans out past the tower, and lit beads run down its chain so the eye follows it.
+  - Prove the lock and the key with one test (`reach.mjs`): never without a relit street, yes from the tower with one, yes from home with four.
+  - A gift that only just reaches is a gift that fails. Three seconds of flight worked for a perfect launch and failed one time in four otherwise. Four seconds, a wide catch and a gentle pull near the star made it six out of six.
+  - Two choices, two kinds of growth. Giving back lends reach. Keeping makes him drink faster and dash more, and never gets him to a star. Neither can buy the other.
+  - Test with the limits the player has. The first measurement tilted the view further than a mouse can.
+
+## Progress belongs in the world, not on top of it
+
+- **A counter needs a reason in the story.** Nine stars were pretty and said nothing about people coming home. Removed. The lit windows already count.

@@ -31,7 +31,7 @@ How to understand the owner of this repository the first time. Learnt over three
 
 ## A word, and what it has meant
 
-| They say | It was | What cured it | In `lessons.md` |
+| They say | It was | What cured it | Where, in `lessons/` |
 |---|---|---|---|
 | "just shapes", "blocky", "just blocks" | Things built from boxes and tubes | Real bodies and recordings, or an outline behind glass | *About making*, *People without models* |
 | "villain" (about the hero) | Low brows, slit eyes, a smirk, two eye colours | Level brows, bigger matching eyes, a true smile | *About faces* |
@@ -39,7 +39,7 @@ How to understand the owner of this repository the first time. Learnt over three
 | "slightly feminine" (about him) | Tilted hips, feet on one line, pointed toes | Level hips, feet as wide as the shoulders, straight back | *"Why does he have slightly feminine poses."* |
 | "weird" (a pose) | Limbs through each other, a borrowed pose, nothing to do with the story | Measure for overlaps, then change the idea of the pose | *A hero landing that looked weird* |
 | "weird" (hands) | Too big, backs to the front, bent by guess | Hands from recorded people | *"Why are the hands being so weird?"* |
-| "weird" (Umbra) | Too big, a drawn-on face, the hero's moves | A hero gone wrong: same size, own bearing, a handsome face | *Five corrections in one evening* |
+| "weird" (Umbra) | Too big, a drawn-on face, the hero's moves | A hero gone wrong: same size, own bearing, a handsome face | *A handsome villain, and a night that moves* |
 | "messy", "unclear" | Too many styles or lines at once | One style on screen, readable at a glance | *About a look nobody has* |
 | "vague" | A filter over the old picture | Paint it: chosen edges, few tones | *Soft is not blurred* |
 | "erratic and random", "doesn't seem relevant" | A counter laid over the picture | Let the world count: lit windows, the hour of the night | *Progress belongs in the world* |
@@ -50,6 +50,10 @@ How to understand the owner of this repository the first time. Learnt over three
 | "more classy" | Straps, pouches, guards | Fewer pieces, better cut | *Classy means fewer pieces* |
 | "more aesthetic" (light, cloth) | Thick shapes with an outline, flat cloth | Thin veils, clear in the middle; pleats and satin | *The throw, the cape, the light and the last suit* |
 | "glitchy", "stuttering" | His clock and his place moved in different steps | Measure him, the camera and the thing; move all once per picture | *"A lot of postures still look off"* |
+| "stutters a little bit" | One heavy picture in every four | Cut heavy work in pieces, one in each picture | `speed.md` |
+| "the quality suffers sharply suddenly" | Sharpness fell in one jump to keep the pace | Small steps, a floor, a steady 30 first | `speed.md` |
+| "it can be more visually delightful" | Right idea, muddy picture: dark on dark, gold on orange | One big simple shape, dark against bright | *A second of power* |
+| "it's technically the opposite" | The picture showed him gaining power while something took him | Say who does what to whom, turn every sign round | *A second of power* |
 | "lagging" | Too many pixels, and looks met for the first time | Sharpness that adapts, everything drawn once beforehand | *"The game is lagging. Why?"* |
 | "silhouettes repeat" | The same few figures side by side | A rule that keeps twins apart | *Repeats are seen at once* |
 | "aesthetic graffiti", "not related to the game" | Every wall explained the story | Some things are only there to be beautiful | *Not everything has to point at the story* |

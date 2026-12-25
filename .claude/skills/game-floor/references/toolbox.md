@@ -120,6 +120,7 @@ Everything used here fits the skeleton we already have.
 
 - **`painting/hits.cjs`** films a blow picture by picture. `COUNTER=1` meets them in their attack, `PARRY=1` lets Umbra block.
 - **`painting/moves.cjs PORT PREFIX vault|top|off|run|dive|dash|spring`** films him getting over things from the side. **`painting/roam.cjs PORT`** lets somebody run about at random without pictures, counts the moves and finds walls he ends up inside.
+- **`painting/scene-cost.cjs PORT`** says how much heavier the takeover is than normal play.
 - **`painting/moments.cjs PORT PREFIX surge|end|leave|cape`** takes pictures of the big moments from close by and from the game's own camera, in under a minute. `THROW=1` before `painting/hits.cjs` makes the first chain end in a throw.
 
 **Not used**

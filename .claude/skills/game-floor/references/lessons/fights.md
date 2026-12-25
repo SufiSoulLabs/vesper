@@ -1,0 +1,48 @@
+# Fights
+
+## "Atleast in browser games no one can have better fight scenes, human anatomy, and superhero poses better than us"
+
+The owner named *Sleeping Dogs* as the fights to learn from. What we took: blows come in chains, the body answers the blow it got, and you see it from the side.
+
+- **Recorded athletes beat blows we invent.** Every cross, hook, uppercut and kick now comes from a real person. We had redrawn ours three times and they still looked made up.
+- **A boxer's legs stand on a floor.** Put him in the air and they look parked. Take the legs from a jump, the fists from the boxer, and tip the whole body into it.
+- **The one who is hit sells the blow.** Straight blow: folds. From the side: the head goes first and drags the shoulders. From below: stretched off his feet.
+- **Two or three blows, not one.** Each lands before the body has recovered from the last.
+- **Move the camera to the side of the two of them.** From behind his back he hides his own fist. Not when reduced motion is asked for.
+- **Nothing on top of the contact.** The word KRAK! and the afterimages covered the very moment they were for.
+- **Fix the body before the pose.** His shoulders were too narrow and his hips too wide for a hero, so every pose looked weak. Shoulders 12% wider and hips 11% narrower improved all of them at once, and took half the depth off two of the overlaps.
+- **A new body needs its clothes checked.** Muscle showed through the coat as two little points. Smoothing from point to point leaves them, because the mesh is densest there. Smooth by distance (`iron` in `hero/vesper3.py`).
+- **Same numbers after a change means the change did not run.** A setting was lost between two commands and I judged the same picture twice. Settings belong in the build script.
+- **Two poses that look alike are one pose.** Rising and floating were twins, both straight. One knee up, and fists for one, open hands for the other.
+
+## About the last blow
+
+- Hold the enemy's death back until the picture is over. Sparks hid the hero for months; delaying the burst by half a second solved it without removing one spark.
+- Order: a held breath, one frame in ink, one comic panel held for half a second, the burst in slow motion, then home. About a second and a half in all, and only for a last blow, so it stays special.
+- Draw only the people and leave the rest as paper. Put them on their own camera layer. Anything far away is background, and that is all the shader needs to know.
+- Look from behind his shoulder on the sunlit side, so he is big, and test for walls before choosing.
+- Everything stands still but the cloth.
+- Move the camera and you must also move the eye that the shaders use. The skin turned pink because they still had the old one.
+- "Stop the world" must be a switch, not a short countdown. On a slow machine the countdown ran out between two pictures and the enemy died early.
+- With reduced motion switched on there is no flash and no cut, only the plain hit.
+
+## Many enemies, one at a time
+A pack feels like a crowd but stays fair if they take turns: everyone circles, one (later two) may strike, and the view and the warning follow whoever is about to. Give each its own place round the hero and keep them pushed apart.
+
+## A boss must be seen, sized and announced
+Black on black at twice the size was no boss. What worked: an edge and embers that glow, more than twice his height, an arrival of its own (quiet, a fall, one knee, the water thrown back), and a cut to a camera at its feet.
+
+## Look at the fight from the player's view
+A chase camera puts the hero exactly in front of whoever he fights. Turn the view a little to one side while an enemy is out.
+
+## Length comes from kinds, not repeats
+To make it longer the owner asked for new kinds of enemy in a climbing order, not more of the same. Let the last fight of each kind bring in the next.
+
+## A trail must travel with him
+Coloured copies left standing after a dash end up behind a chase camera, where nobody sees them. Let them chase him at a little less than his speed and drift to the sides.
+
+## Fair fights
+
+- **A crowd fight stays fair when few may attack.** God of War gives out a limited number of turns, and only to enemies the player can see. Vesper already does both (`F.atOnce`, `seen`). Not done yet: knocking a beaten enemy towards the middle of the picture, and an arrow for a threat behind you.
+- **Easing the attacks after two hits did nothing.** Longer warnings and fewer attacks for a while: 156 hits against 150 without, 24 games each. Taken out again.
+- **The first shot from out of sight goes wide.** The idea is from BioShock. Beginners were hit from out of sight 28 times instead of 45, twenty games each. All hits together stayed the same, 98 and 95. So it is probably fairer, and not easier.

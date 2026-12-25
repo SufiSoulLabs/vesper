@@ -1,0 +1,50 @@
+# How we work
+
+## Go back to the shelf
+The handbook had been read for the first Vesper and hardly since, and the game had become something else. Going through it again with the new game in mind was quick. What it gave, December 2026:
+
+| From | It says | Became |
+|---|---|---|
+| `library/game-audio/` | "Silence is a sound"; silence or a sparse bed when a boss is shown | The music stops while Umbra lifts his head, and before the city answers |
+| `library/highest-bar/enemies/` | No character is a black silhouette; a boss is alive on every screen | His face, the light in its cracks, his own idle |
+| `library/highest-bar/game-feel/` | Effects near the lens are capped; the big moment is rare | Lanterns shrink near the camera; only the ending gets everything |
+| `library/highest-bar/quality-bar/` | When polishing stalls, change the method | A new gesture for the cleansing, not a better fall |
+| `library/motion/` | Recorded moves we had never opened | The kneel, his walk, his stagger |
+| `library/aesthetic/` | One subject; near, middle and far | The view from behind him over the city |
+
+Looked at and left alone: hit markers, killcams, wave controllers, heads-up displays, auto exposure, light pools. They are for shooters or for realistic light, and this is a painting.
+Still open from the same reading: nobody has listened to the sound on real speakers.
+- Ask of each shelf: does this serve the feeling the game has *now*? Take three things, not thirty.
+
+## Keep every finished version apart
+While trying ideas, the original game's own folder was changed, fifteen files of it. A plain merge would have replaced the owner's original without a word. A new version goes in its own folder from the first line. Before any merge, compare the folders that were meant to stay the same.
+
+## "I don't want to figure out the things we have already figured out"
+
+Said on 25 December 2026, about this handbook, for at least the fifth time.
+
+- **We had written down what we found and what went wrong, but not the way.** Every repository was in here, and still a newcomer had no order to follow, no script for an empty machine, and numbers from the older game. Now: `from-zero.md`, `library/setup.sh`, and *The numbers of the painting*.
+- **Several tools were not saved at all.** The ones that measured lag and stutter, played on a phone and looked through recordings lived on a machine that gets wiped. A tool used twice goes into the repository the same day.
+- **File by subject, not by date.** Asked to tidy up, we found the two longest pages in the order things had happened. The same warning stood in three places and a pack had been called "kept for later" after it was in use. Put each new note beside its neighbours, and take out the one it replaces.
+- **Old attempts live in `earlier/`,** so the first page of the repository shows only what matters now.
+- **Test a handbook like a game: from a clean copy, with nothing else.** Take a fresh copy, follow only what is written, and compare the result. It takes minutes. Reading it over again proves nothing, because the reader already knows the answers.
+
+## Not solved yet
+
+- The painting, 25 December 2026: the owner has played it on a phone and found the stutter, the small buttons and the sudden loss of sharpness, which no test had. Not yet confirmed on that phone: the last cure for the sharpness, and whether the takeover scene is too heavy for it. Its sounds have not been judged by ear.
+
+- Difficulty is tuned with simulated hands only. No person has been timed yet.
+- Never measured on a real graphics card, and never heard by the one who wrote the music.
+- **Vesper against the highest bar, 24 December 2026, judged from its own pictures.** Holds up: the city, the comic look, one great verb. Falls short, worst first: (1) the opening was a nearly blank page and then a hero standing still under an instruction (rebuilt the same day, see below); (2) nothing grows, so the second evening plays like the first (built the same day, see below); (3) the player is alone, while four of the five best contest games are shared; (4) large plain roofs right under the camera; (5) distance markers cover the score labels.
+- Next ideas: a tuning panel so the owner can shape the feel, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
+
+## Keeping this handbook useful
+
+- **Written down is not the same as ready to use.** The owner asked for a floor and got a list of files to borrow from. Trying to start a different game from it showed that the controls, camera and sound could not be lifted without Vesper, and that nothing said where the anatomy came from. Test a handbook by starting something else with it.
+- **Label what you store.** After a lot of collecting, nobody could say which guides had helped. Each one now says proven, read or barely used, with the reason.
+- **Never describe a project from its listing.** A search result was written down as a swinging game with its own skill. Opened, it was a quiet walking game with no skill at all.
+- **A handbook must travel.** It was only useful inside its own repository until it was packed as a plugin. Pack it from the same files, with no second copy to keep in step, and test it from a folder that knows nothing.
+
+## Before inventing anything
+
+- **Use the effect the game already has.** "Chaos energy" meant the comic world spreading from him, as in the fights. I had made a new violet flame. Before inventing an effect, ask which existing one the words could mean.

@@ -1,0 +1,68 @@
+# Judging and testing
+
+## About judging
+
+- **The first photo tour found three faults in ten minutes that every test had passed:** street posts in front of the hero, shadow edges like stairs, and cars that all looked purple. See `critic.md`.
+- **Things between the camera and the hero step aside.** `aside()` in `look.js` leaves out the part of a post or a bus that would cover him.
+- **A shadow edge needs blurring and then cutting.** Average nine samples into a curve, then make it hard again. Sharpening four samples keeps the stairs.
+- **Do not paint moving things in the colours of the background.** Violet and indigo cars were picked fairly and still vanished into a purple city.
+
+- **Take the colour away.** `scripts/value.py` puts each picture beside a grey copy and a tiny one. Nine pictures of Vesper, 24 December 2026: whenever he flies, dashes or rolls with buildings behind him, he sinks into their lit windows in grey and is gone at thumbnail size. Against a plain roof or a dark wall he reads well. The windows are the brightest and busiest thing in the frame. Hue alone was holding him up. Fixed the same day: `quiet` in `look.js` drops the detail out of the walls right behind him, the way a comic drops a background out behind a figure. The first patch was too wide and put the whole skyline out. Keep it just wider than he is.
+- **Look at what the markers cover.** In the same pictures the target marker sits on his back, one marker lies over the cage counter, and the message box covers his feet. Fixed: `clear` in `job.js` lifts a marker over his head and off the words, and the message box sits in a corner, where comic captions go. A marker that has just appeared must start in the right place, not glide there.
+
+## About testing with human hands
+
+- **A bot that never errs says nothing about difficulty.** `skyline/fair.mjs` plays with late eyes, crooked aim and wrong choices, without drawing, so a mission takes seconds. The first run showed that an average player was hit 0 or 1 times in a whole mission.
+- **Check the test before believing it.** Its first results were nonsense, because the game had not started and only the test's clock ran. If an expert hand does badly, suspect the hand first.
+- **Then look at where the shots go, not only at the result.** Faster and better aimed shots changed nothing. They missed by 10 metres, because speed itself is the shield of a fast hero. Danger must fit how the hero moves: here shots bend after you, and dashing through one shakes it off.
+- **An enemy must not take away the only way to reach it.** The airship emptied the very buildings you launch from. Now you can pull that light back.
+- **Six lucky games are not proof.** Six beginners all finished, so it was reported as fixed. The next six did not: three were stuck at the airship. Repeat with other luck before saying "always".
+- **The last step of a won fight must be easy.** With every cage broken, players still had to land on a moving ship, and each miss cost 120 metres. Now lightning ties him to it from a distance.
+- **Measure sounds inside the game's mix.** `skyline/soundlevels.mjs` found the warning before a shot at -50 while the music sits near -28: practically silent. Blows were nearly as quiet, and landing and explosions vanished on a phone.
+- **Measure what the player hears, not the raw file.** The music for keeping the light is 5 dB quieter as a file, but the game already turned it up. Only about 1 dB is left. That warning was wrong.
+- **Try a suspected fault before fixing it.** The picture did come back after a phone took the graphics away. What was missing was the pause and the shadows.
+
+- **A test player cannot vouch for a person.** In a [record of thirteen AI-made games](https://github.com/wharton-generative-ai-labs/gamedev-skillset/blob/main/docs/GAME-LESSONS.md), one passed every check and its owner still called it "very very broken". The mouse had never been captured, and no bot noticed, because bots set the aim directly. Ours does that too. So aiming, touch, menus and understanding stay "not checked" until someone plays.
+- **Ask what a warning looks like to a stranger.** In that record a deadly thing was taken for a reward while every test passed.
+- **Check where things are, not what the variables say,** above all after a restart.
+- **About 100 games for a direction, 200 for a verdict.** Six or twelve show only large faults. Near the middle, 100 games are still about 10 points out either way.
+- **"Too hard here" means measure everything again.** One shared number moves every stage.
+- **Do not blame the test player too fast.** One average player in six stood at the airship for 15 minutes. It looked like a clumsy bot. It was the game: the ship had swallowed the last light of the building he was drinking from, so his charge froze and nothing told him why. Whenever two things feed on the same thing, decide what happens when it runs out.
+- **The same luck does not give the same game.** One stuck game finished when it was replayed. Record the path of every game that gets stuck while it happens.
+- **A pretend player must not know more than a person.** Ours dodged attacks from behind that nobody could have seen, so the numbers said all was well. It now answers only what is on the screen, or what the game tells it.
+- **Ask whether it could be seen in time, not whether it was seen.** Every shot is on the screen in its last instant. By that measure no hit came from behind. Counting only what was in sight for a third of a second, more than half did.
+- **First find out how much luck there is in the measurement.** The same game, measured twice with six beginners, gave 44 hits and then 32. Any change would have looked like a success. Use about twenty games on each side, and count hits per minute in short games.
+
+## Test the picture the player gets, at the speed they get it
+A jump in time during a test showed nine empty walls: the paint needs its five seconds. Check what a test skips before believing it.
+
+## A test that skips ahead must arrive in the same state
+The first photographs of the ending had no stars, because the shortcut to the end jumped over the moments that light them. Set what a player would have by then, or make the ending set it itself.
+
+## Test an ending from its own beginning
+A pretend player that must play everything first never reaches the end in a short run. Give it a way to start there, and one run for each ending, the bad one too.
+
+## Bugs worth remembering
+
+- **State that outlives a restart.** The light-off effect put the windows out again after they had been given back. Clear effects on restart, and test finishing, replaying and finishing again.
+- **Frame-based timing.** The fight music never started on slow machines, because its meter moved per frame. Use elapsed time everywhere: `1 - Math.exp(-rate * dt)`.
+- **Invisible things.** The gold sparks you were meant to aim at had never been drawn. If players need to see it, photograph it.
+- **A sound in every state.** Measure what leaves the speakers. The code can say "playing" while nothing plays.
+- **Effects near the camera.** Lightning, crowds and drones filled the screen up close. Scale or hide anything within about 3 m.
+- **`//` inside a long one-line function** comments out the rest of it. Use `/* */`.
+- **Mouse capture** makes the browser report one false jump, so ignore the first 200 ms. It also makes a headless browser crawl, so stub it in tests.
+- **Waiting for seconds in tests** fails on slow machines. Wait for a state.
+- **Counting things in tests.** A check expected four lit buildings and the street had eight. Read the expected number from the game.
+- **Placeholder wording.** "0 burned and 0 fell" reads like a form. Leave out zeros and write for one, none and many.
+
+## Close it and come back
+
+The owner asked for it after the game was finished: "make the game continuable if I close it". Plan it from the first day in anything longer than ten minutes. `painting/keep.js` is the small part to copy; `pack` and `unpack` in `painting/shades.js` show what goes in.
+
+- Keep facts, not the running game: which buildings, how many fights, how far the story is, where he last stood on the ground. Work the rest (powers, gold, hour, music) out from those.
+- A fight or a film that was cut off starts again. Never wake the player in the middle of a blow or in the air.
+- Save by itself, every two seconds and on `pagehide` and when the page is hidden. Phones often close a page without telling it.
+- The first page says where he was in one plain line, and offers "Start from the beginning". The old evening is only replaced when the new one has something worth keeping.
+- Name things by where they stand, not by their number in a list, and give the record a version. If it does not fit any more, start from the beginning without an error.
+- Test by really closing the page, in every stage of the story, and once with storage blocked and once with a broken record.
+- It lives in one browser on one device.

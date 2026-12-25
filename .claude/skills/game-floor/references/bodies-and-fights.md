@@ -1,6 +1,6 @@
 # Bodies, poses and fights
 
-Everything learnt about fight scenes, superhero poses, anatomy and proportions, in the order to use it. One page to open before making or judging a hero or a fight. The stories behind the rules are in `lessons.md`; the searches, with what was turned down, are in `toolbox.md`.
+Everything learnt about fight scenes, superhero poses, anatomy and proportions, in the order to use it. One page to open before making or judging a hero or a fight. The stories behind the rules are in `lessons/bodies.md` and `lessons/fights.md`; the searches, with what was turned down, are in `toolbox.md`.
 
 ## 1. The body first
 

@@ -1,0 +1,71 @@
+# The idea
+
+## About making
+
+| What we did | What it cost | Do this instead |
+|---|---|---|
+| Built before searching for skills | The first version was thrown away | That search is done: start from `library/`. Search only for a named gap |
+| Built a world around an unapproved character | Rebuilt the world | Approve the hero first, small and close up |
+| Polished a flat game | Several rounds of "it's not good enough" | Raise the ambition: new dimension, new verb, new motion |
+| Drew all the art in code | Shapes that look like shapes | Free models and recorded motion under one style. Code is for the game and the finish |
+| Added beauty before knowing it was fun | Nice pictures, nothing to do | Grey boxes, then beauty |
+| Made kindness free | No temptation. The run that took no light was the *fastest*, 37 s against 44 to 51 | Time both paths. In Vesper now, a bot that burns light finishes in about 29 s and one that saves it in about 48 s (one run each) |
+| Trusted passing tests | Wrong framing, wrong wording, dark windows | Look at every picture |
+
+## About searching
+
+- The first search finds the obvious. Search by the *problem* ("comic shading", "enemy turn taking"), not only "game skill".
+- Read the best two or three repos closely. Twelve installed skills helped less than two good ideas understood.
+- One tool per weak spot. Name the weakest part of the game, then look for that.
+- Say plainly what was used, what was only read and what was refused.
+
+## About the idea in the middle (24 December 2026)
+
+The owner asked whether the game stood out, and wanted it brutal. The answer was: the look, yes; the game, no. Then the middle was rebuilt.
+
+- **Ask it early, not after months: what does the player do here that they do nowhere else?** If the hero could be swapped for any other hero, the idea is not in the game yet, only in the story.
+- **Look for the rule that lies.** The story said he takes light from people. The rules said the windows come back by themselves. Fixing that one lie did more for the game than ten new features.
+- **Give the good choice the same thrill as the bad one.** Paying a light back throws him just as high as taking one. A kind act that feels like a chore will be skipped.
+- **One rule, said everywhere.** The same debt is in the windows (candles), the counter, the neighbours' words, the comic page, the paper and the map. No second system was added.
+- **Consequence without scolding.** The first version said "dark because of you" and "owed". The owner's own work is about gentleness, so now the water at the door keeps each home's light safe until he brings one back. Same rule, kinder words, no fine from the next district. A pool with the windows still lit says it better than any counter.
+- **Say who, at the moment of choosing.** "Dinner is on the stove in there" appears while the button is held and he can still let go.
+- **A getter does not survive `Object.assign`.** It is read once and frozen. The counter stayed at zero until a picture showed it.
+
+## About a look nobody has (24 December 2026)
+
+- **The owner turned this look down, and it was taken out.** "Every light draws" gave each home its own drawing style. On paper it was the boldest idea of all. In pictures it was "messy" and "unclear". It must read at a glance first, and be new second. The code is in the history at `63dd0cc`.
+- **A new look comes from the game's own rule, not from a list of styles.** About 500 projects were opened, two links out from the design ones. None held the answer. "Light is what he takes" did: so light became the thing that draws, and dark became paper.
+- **Make it visible the same hour, on a copy.** One picture settled what a page of argument could not.
+- **Do it once, over the finished picture.** `hands.js` (in the history) read depth, finds the spot in the world, asks which home is nearest, and redraws. Patterns are tied to walls and streets, and change size in steps with distance, so they neither swim nor flicker.
+- **The hero keeps his ink lines in every hand.** In pure stitches or blueprint he vanished.
+- **Say what was checked.** No game with this was found in the searches made. That is not proof that none exists.
+
+## About keeping to the look that was chosen
+
+- The owner chose the comic look by reacting to real pictures. A written guide to someone's taste never outranks that. Before trying another look, say plainly that it is a departure and why.
+- "Too flat" is a note about light and depth. It is not a reason to drop the comic look: light the scene properly first, then print the comic look over that light.
+- Offer a new look as the same moment two ways, with a switch, so it can be judged by eye.
+- Print dots belong on open sky and water. On walls and people they read as messy.
+
+## Do not call a concept a game
+The owner corrected this: the painting is a concept. Judge a concept by whether the idea lands, not by how much there is to do. Leave out everything that is only there because games have it.
+
+## One idea, one colour, everywhere
+The story became clear when a single thing (chaos) explained the flood, the empty rooms, the enemies and the hero's power, and had one colour in the walls, the fights and his body. When a story feels thin, look for the one cause behind what is already on the screen before adding anything.
+
+## The verb and the ending must agree with the theme
+Two corrections in one message. "Take doesn't make sense for what he does": he cleanses. And being thrown into the sky after each building "looks beautiful but doesn't match the theme". Beautiful is not enough. Now he is heavy with what he took and sinks, nine times, so the one time he rises, at the end, means something. Save the biggest picture for the last minute.
+
+## Not everything has to point at the story
+The first wall paintings were a poem about the hero. The owner wanted "just aesthetic graffiti". In a game that already explains itself, some things should only be beautiful.
+
+## Beauty decides what comes in
+The owner's rule for anything ported or added: it must make the picture more beautiful, or it stays out. "I don't want people if they're just blocks." Look at the old part up close, in the new world, before offering it. Figures built from balls and tubes do not pass.
+
+## About gifts and marks the player makes
+
+- Making things must be a free present, never the way forward.
+- Give the player's marks one style nobody else in the city uses, so they know their own from far away.
+- **Let the player make something with the move they already have.** Painting needed no new screen and no brush tool: running paints, jumping changes the colour. Repeating every stroke round the middle makes a careless run look designed.
+- **Shapes that cross must merge.** Outlining every stroke gave scribbles. Keep the ink of one colour on a sheet under its paint, and crossing lines become one bold shape with one clean edge.
+- **Never wipe the old one until the new one exists.** Starting to repaint and walking off first erased the painting. The old one now stays until the new one has more than thirty steps in it.

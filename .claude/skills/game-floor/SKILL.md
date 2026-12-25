@@ -37,7 +37,7 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 - `references/comic-look.md` how the printed look works
 - `references/toolbox.md` where everything came from, grouped by what you need: what it was good for, what was skipped, what was refused, and the reading
 - `references/hunt.md` 155 more game projects and skills, opened on 24 December 2026, one line each. Look here before searching again
-- `references/lessons.md` mistakes and bugs, grouped by subject, so nobody pays for them twice
+- `references/lessons.md` the index to `references/lessons/`: mistakes and bugs, one page for each subject, so nobody pays for them twice
 - `references/graveyard.md` every idea that was built and buried, why, and where it lies. Read it before proposing one
 - `references/bodies-and-fights.md` proportions, poses, blows and fights on one page
 - `references/critic.md` how to judge the pictures before the owner has to
@@ -70,7 +70,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
 | Deciding what a view is about, before you build it | `library/aesthetic/` (taste-skill): the one aesthetic reference |
 | Finding what looks machine-made, once it is built | `library/anti-slop/` (Hallmark): the one anti-slop reference |
-| A world that looks painted, without blur | `painting/look.js`, and *Soft is not blurred* in `references/lessons.md` |
+| A world that looks painted, without blur | `painting/look.js`, and *Soft is not blurred* in `references/lessons/world.md` |
 | Still water that mirrors the city, or shows it as it used to be | `painting/look.js` (`uMem`), `painting/world.js` |
 | A look that changes with what happens: calm painting, comic when there is action | `chaos` in `painting/shades.js`, `heatNow` in `painting/look.js` |
 | A story scene that feels big | `painting/cape-scene.js`: one table of times, a search for the best place to film |
@@ -79,8 +79,8 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |
 | Progress with no counter on the screen | The world itself: lit windows count the homes (`lamplit` in `painting/look.js`), and the light moves from dusk through rain to the hour before dawn (`painting/hours.js`) |
 | A hero's body, a pose, a blow or a whole fight | `references/bodies-and-fights.md` first |
-| Poses that read as a hero | `painting/poses.py` (our own, loaded with `POSES_FILE`), `painting/pose-sheet.cjs` to compare them from four angles, `painting/pose-wall.cjs` for all of them at once, `painting/hits.cjs` for blows in the real game, `painting/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons.md` |
-| Taken over: a hand of ink closes round him, its cords string him up by the wrists, the dark climbs his body, and he hauls them in until they burn gold and snap | `painting/surge.js`, `uLost` and `uTear` in `painting/look.js`, and *A second of power* in `references/lessons.md` |
+| Poses that read as a hero | `painting/poses.py` (our own, loaded with `POSES_FILE`), `painting/pose-sheet.cjs` to compare them from four angles, `painting/pose-wall.cjs` for all of them at once, `painting/hits.cjs` for blows in the real game, `painting/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons/bodies.md` |
+| Taken over: a red sun comes up behind him, a hand of ink strings him up, sixteen whips strike from every side until he is gone in the dark, gold comes through the cracks, he bursts it, the sun turns to dawn and goes into his hands | `painting/surge.js`, `uLost` and `uTear` in `painting/look.js`, and *A second of power* in `references/lessons/bodies.md` |
 | A cape that falls like cloth | `painting/cape.js` with `CLOTH` and `capeMaterial` in `painting/look.js`: a cheap net, and a fine pleated sheet drawn through it |
 | A throw, or anything where two people hold each other | `PAIR` in `library/motion/recordings.py`, `swing` in `painting/game.js`, `hold` in `painting/shades.js` |
 | A body with the night sky inside it | `SPACE` in `painting/look.js` |
@@ -100,7 +100,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Something the player makes, remembered in a few letters | `skyline/paint.js` |
 | Vaults, wall flips, dives into a roll | `PARK` in `library/motion/recordings.py`, `TRICKS`, `vault` and `grab` in `painting/game.js` |
 | Recorded people for any move, seen as stick figures before choosing | `library/motion/look.py`, then `library/motion/recordings.py` to cut it |
-| Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/even.cjs` for a heavy picture every so often, `painting/smooth.cjs` for uneven movement, then *"The game is lagging. Why?"* in `references/lessons.md` |
+| Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/even.cjs` for a heavy picture every so often, `painting/smooth.cjs` for uneven movement, `painting/scene-cost.cjs` for one big scene, then `references/lessons/speed.md` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
 | A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
@@ -190,7 +190,7 @@ node soundlevels.mjs                              # every effect: loud enough, a
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 
-For `painting/`: `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the power-up, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
+For `painting/`: `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the takeover, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
 
 The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault.
 
@@ -208,7 +208,7 @@ The first number given to `play.cjs` is a time limit: a whole game needs 700. "N
 - [ ] Every pose has been seen on one sheet, small, from four angles. None is the same on both sides, and each has one long line.
 - [ ] The hero is easy to find in a grey, thumbnail-sized picture, in every kind of place and at full speed.
 - [ ] No marker, message or button sits on the hero, and none sits on another.
-- [ ] A phone that is saving power still gets a sharp picture.
+- [ ] A phone that is saving power still gets a sharp picture, and the picture never changes sharpness in a way you can see.
 - [ ] Every action answers in movement, light and sound at once.
 - [ ] Every attack that can hurt gives a warning you can see, also when it comes from behind.
 - [ ] Pictures from a real run, not staged ones, show every beautiful thing that was made.

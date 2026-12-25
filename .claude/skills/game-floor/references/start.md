@@ -17,6 +17,7 @@ One page for the first hour of any new project: a game, a picture, a page, a sho
 | A film inside a page | One table of times, one idea in each shot, a search for the best place: `painting/cape-scene.js`, `painting/why.js` | the ending of `painting/` |
 | Light let go into the sky; light that flies home as birds | `painting/lanterns.js`, `painting/swallows.js` | the ending and the cleansing of `painting/` |
 | A pose that looks heroic | `painting/poses.py` and `painting/pose-sheet.cjs`: several versions, four angles, pick by the outline | the landing in `painting/` |
+| A great moment: something takes him, he vanishes, he breaks out | *A second of power* in `lessons/bodies.md`, then `painting/surge.js`: a painted sun, whips of ink, a dark that cracks | `painting/` |
 | A fight, a throw, a counter | `bodies-and-fights.md`; `library/motion/look.py` to look through thousands of recorded people | `painting/` |
 | Cloth, a cape | `painting/cape.js`: a cheap net, a fine pleated sheet drawn through it | `painting/` |
 | Closing the page and coming back | `library/parts/keep.js` | `painting/keep.js` |
@@ -48,8 +49,8 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 4. **Two or three real pictures of the look, side by side,** made in the medium itself. The owner points. Nothing is built around a look or a face before that.
 5. **The smallest whole thing.** Beginning, middle and end, a minute or two, all at final quality. Then more.
 6. **Look at it as a stranger would,** at their size and their speed. Fix the weakest part, not a little of everything.
-7. **When the work has changed shape, go through the shelf again.** What was read for the last version was read with other questions. Three ideas at most: *Go back to the shelf* in `lessons.md`.
-8. **Show, ask one precise question, and write down the answer as a rule** in `lessons.md` the same day.
+7. **When the work has changed shape, go through the shelf again.** What was read for the last version was read with other questions. Three ideas at most: *Go back to the shelf* in `lessons/how-we-work.md`.
+8. **Show, ask one precise question, and write down the answer as a rule** in `lessons/` the same day.
 
 ## The mistakes that cost the most
 
@@ -71,6 +72,8 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 | An effect thrown away | Invented a new effect for a word the owner used | Ask which effect the work already has that they could mean |
 | Trust | Said "fixed" after a few lucky runs | Repeat with other luck, and say what was not checked |
 | Trust | Said "everything is in the handbook" when it was not | Compare with the whole list of what was asked before saying it |
+| Four rounds on one scene | Drew the great moment before saying who does what to whom, then added effects | One sentence first. Then one big simple shape with strong contrast, and let him lose before he wins |
+| Trust in the picture | Cured stutter by dropping the sharpness in one jump | Quality may change only in steps nobody sees (`library/parts/sharp.js`) |
 | Days of "something is off" | Polished poses on a body with narrow shoulders, big stiff hands and no punch | List what the body cannot do, and measure it, before posing it |
 | Every blow, three times | Invented moves and fingers | Recorded people. They were in our own files |
 | Two rounds of camera work | Filmed round a problem, a boss twice the hero's size | At the third repair, ask what makes it hard, and remove that |
