@@ -62,25 +62,13 @@ FLUNG = {**P["surge"], "hip": (-.02, 0, -.040), "lean": -10, "curl": -20, "chest
 
 # ---- STRIKES. Each is a wind-up, the hit, and the way through it: the first two are 2 frames apart, because a blow is quick and only its ends are seen.
 # The line of a blow runs from the back foot through the hips and the chest to the fist: hips and chest turn into it, and the other hand comes back to guard. Contact is the pose at STRIKE_AT.
+# All but the hammer are real people: athletes recorded at Carnegie Mellon, cut by library/motion/recordings.py. rise: how much of their jump is kept, because in the game he is already in the air.
+RECORDED = {n: dict(grip=1, rise=.4) for n in ("cross", "hook", "upper", "kick", "heel", "scythe")}
+RECORDED["cross"].update(lean=24, legs=("kick", 0, 1, 1))              # fists come from boxers, who stand. Their legs come from a jump, and the whole of him is tipped into it
+RECORDED["hook"].update(lean=16, legs=("kick", 0, 1, 0))
+RECORDED["upper"].update(lean=-10, legs=("kick", 1, 0, 0))
 STRIKE_AT = 3
-LEGS = dict(foot_r=F(-.26, -.030, .13, -70), foot_l=F(.08, .045, .20, -40))      # back leg long, front knee up
 STRIKES = {
-    # right, straight, the golden fist
-    "cross": (dict(hip=(0, 0, .03), lean=8, curl=4, hips=(-4, -22), chest=(-6, -46), head=(-8, 24, 0), hand_r=(-.045, -.070, -.020), hand_l=(.120, .010, -.010), elbows=.6, foot_r=F(-.14, -.035, .16, -62), foot_l=F(.10, .045, .22, -36)),
-              dict(hip=(.02, 0, .03), lean=26, curl=-6, hips=(4, 24), chest=(6, 48), head=(-22, -30, 0), hand_r=(.174, .012, .012), hand_l=(-.020, .050, -.070), elbows=.5, shoulder_r=(14, 4), **LEGS),
-              dict(hip=(.03, 0, .02), lean=34, curl=4, hips=(6, 32), chest=(8, 64), head=(-26, -40, 0), hand_r=(.140, .085, -.050), hand_l=(-.060, .070, -.060), elbows=.6, shoulder_r=(16, 0), foot_r=F(-.30, -.030, .16, -72), foot_l=F(.03, .045, .17, -50))),
-    # left, round the side: the elbow is level with the fist and the whole trunk turns
-    "hook": (dict(hip=(0, 0, .03), lean=10, curl=6, hips=(4, 24), chest=(6, 44), head=(-8, -26, 0), hand_l=(-.020, .115, -.030), hand_r=(.085, .020, -.010), elbows=1, foot_l=F(-.12, .040, .15, -60), foot_r=F(.09, -.045, .22, -36)),
-             dict(hip=(.01, 0, .02), lean=18, curl=2, hips=(-6, -26), chest=(-8, -40), head=(-14, 26, 0), hand_l=(.130, -.030, .010), hand_r=(.020, -.040, -.060), elbows=1, shoulder_l=(16, 6), foot_l=F(-.24, .035, .12, -70), foot_r=F(.05, -.045, .16, -46)),
-             dict(hip=(.01, 0, .02), lean=22, curl=6, hips=(-8, -40), chest=(-10, -70), head=(-14, 44, 0), hand_l=(.050, -.120, -.010), hand_r=(-.040, -.080, -.070), elbows=1, shoulder_l=(16, 4), foot_l=F(-.26, .020, .16, -72), foot_r=F(.02, -.045, .13, -52))),
-    # a kick from the air: both knees in, then one leg out like a spear and the trunk lying back behind it
-    "kick": (dict(hip=(0, 0, .05), lean=4, curl=18, hips=(0, 14), chest=(0, 26), head=(6, -14, 0), hand_r=(-.050, -.080, -.090), hand_l=(.090, .010, -.040), elbows=.6, foot_r=F(.12, -.030, .42, -4), foot_l=F(-.03, .040, .30, -46)),
-             dict(hip=(.05, 0, .05), lean=-46, curl=20, hips=(0, 40), chest=(-4, 26), head=(34, -26, 0), hand_r=(-.050, -.090, -.110), hand_l=(.080, .080, -.060), elbows=.5, foot_r=F(.40, -.005, .56, 30), foot_l=F(.02, .045, .36, -56)),
-             dict(hip=(.05, 0, .04), lean=-28, curl=10, hips=(0, 52), chest=(-4, 34), head=(28, -30, 0), hand_r=(-.070, -.115, -.090), hand_l=(.040, .110, -.080), elbows=.6, foot_r=F(.38, .050, .42, 14), foot_l=F(-.03, .045, .30, -60))),
-    # from below: folded over the fist, then all of him one long line under it
-    "upper": (dict(hip=(0, 0, -.02), lean=26, curl=26, hips=(-6, -20), chest=(-14, -34), head=(-18, 20, 0), hand_r=(-.010, -.055, -.130), hand_l=(.100, .010, .000), elbows=.5, foot_r=F(.02, -.050, .16, -40), foot_l=F(-.04, .050, .14, -46)),
-              dict(hip=(.02, 0, .05), lean=-4, curl=-14, hips=(8, 16), chest=(16, 34), head=(-24, -16, 0), hand_r=(.075, .020, .155), hand_l=(-.020, .055, -.095), elbows=.4, shoulder_r=(6, 18), foot_r=F(-.14, -.025, .00, -76), foot_l=F(.07, .040, .20, -44)),
-              dict(hip=(.02, 0, .06), lean=-12, curl=-24, hips=(8, 24), chest=(16, 50), head=(-32, -24, 0), hand_r=(.010, .045, .168), hand_l=(-.060, .075, -.115), elbows=.4, shoulder_r=(4, 20), foot_r=F(-.18, -.020, .03, -78), foot_l=F(.02, .040, .15, -56))),
     # from above, and at the end of a fight: both fists over his head, and down
     "hammer": (dict(hip=(0, 0, .05), lean=-14, curl=-28, hips=(0, -4), chest=(0, 6), head=(-6, 0, 0), hand_r=(-.030, .030, .168), hand_l=(-.030, -.022, .170), elbows=1, foot_r=F(-.16, -.040, .16, -66), foot_l=F(-.22, .040, .24, -70)),
                dict(hip=(.02, 0, .04), lean=40, curl=30, hips=(0, 4), chest=(0, -4), head=(-20, 0, 0), hand_r=(.150, .045, -.060), hand_l=(.150, -.035, -.050), elbows=.5, foot_r=F(.02, -.050, .19, -50), foot_l=F(-.12, .050, .24, -62)),
@@ -89,9 +77,16 @@ STRIKES = {
 # what a blow does: the middle goes back first, and arms, legs and head are left behind it, like a bracket. Then he is thrown open
 HIT = (dict(hip=(-.05, 0, .02), lean=20, curl=44, hips=(-6, -10), chest=(8, -22), head=(-4, 14, 8), hand_r=(.130, -.040, -.060), hand_l=(.115, .060, -.030), elbows=.6, foot_r=F(.12, -.040, .12, -10), foot_l=F(.05, .055, .10, -20), grip_l=.15, grip_r=.15, roll_l=0, roll_r=0),
        dict(hip=(-.02, 0, .03), lean=-22, curl=-10, hips=(8, 10), chest=(-10, 22), head=(-20, -14, -8), hand_r=(.060, -.120, .020), hand_l=(-.020, .130, -.050), elbows=.6, foot_r=F(.16, -.045, .15, -20), foot_l=F(-.02, .060, .06, -50), grip_l=.2, grip_r=.2, roll_l=0, roll_r=0))
+# The one who is hit tells you what hit him. A straight fist or a foot folds him (HIT). From the side, his head goes first and drags the shoulders round after it. From below, he is stretched off his feet
+WHIP = (dict(hip=(-.01, .02, .01), lean=6, curl=4, hips=(6, -30), chest=(-16, -64), head=(-6, -58, -22), hand_r=(-.060, -.120, -.060), hand_l=(.110, .030, -.050), elbows=.6, foot_r=F(-.10, -.050, .08, -30), foot_l=F(.09, .060, .09, -10), grip_l=.3, grip_r=.2, roll_l=0, roll_r=0),
+        dict(hip=(-.02, .03, .01), lean=22, curl=18, hips=(8, -44), chest=(-12, -86), head=(12, -40, -26), hand_r=(-.110, -.090, -.030), hand_l=(.070, -.020, -.130), elbows=.6, foot_r=F(-.15, -.040, .10, -40), foot_l=F(.10, .050, .12, -20), grip_l=.4, grip_r=.3, roll_l=0, roll_r=0))
+LIFTED = (dict(hip=(-.01, 0, .06), lean=-10, curl=-26, hips=(4, 8), chest=(-6, -14), head=(-46, 8, 6), hand_r=(.010, -.110, -.125), hand_l=(.030, .095, -.135), elbows=.4, foot_r=F(-.03, -.035, .04, -72), foot_l=F(-.10, .040, .08, -70), grip_l=.2, grip_r=.2, roll_l=30, roll_r=30),
+          dict(hip=(-.03, 0, .06), lean=-30, curl=-22, hips=(6, 12), chest=(-8, -18), head=(-40, 10, 8), hand_r=(.060, -.120, .040), hand_l=(.040, .130, .010), elbows=.4, foot_r=F(.12, -.040, .14, -40), foot_l=F(.02, .050, .06, -62), grip_l=.2, grip_r=.2, roll_l=0, roll_r=0))
+TAKEN = {"hit": HIT, "whip": WHIP, "lifted": LIFTED}
 for n_, w_ in STRIKES.items():
     P[n_] = w_[1]
-P["hit"] = HIT[1]
+for n_, w_ in TAKEN.items():
+    P[n_] = w_[1]
 AIR = ("ascend", "leap", "drift", "drop", "fall", "fly", "glide", "float")               # these never hold still
 
 
@@ -100,8 +95,9 @@ def keys(name):
     if name in STRIKES:                                                 # wound up at 0, on it at 3, held for 2, through it at 10, and the fists back before him at 18
         a, b, c = ({**FIST, "roll_l": 0, "roll_r": 0, **x} for x in STRIKES[name])
         return {0: a, STRIKE_AT: b, STRIKE_AT + 2: {**b, "lean": b["lean"] + 2}, 10: c, 20: {**c, "lean": c["lean"] * .5, "curl": 0, "hand_r": (.040, -.050, -.110), "hand_l": (.080, .040, -.080)}}, 20
-    if name == "hit":
-        return {0: HIT[0], 3: HIT[0], 9: HIT[1], 20: {**HIT[1], "lean": -10, "curl": 8, "head": (6, -6, 0)}}, 20
+    if name in TAKEN:
+        a, b = TAKEN[name]
+        return {0: a, 3: a, 9: b, 20: {**b, "lean": b["lean"] * .5, "curl": 8, "head": (6, b["head"][1] * .4, 0)}}, 20
     if name == "coil":                                                  # he goes on sinking into it: a hold that is alive
         return {0: k, 24: {**k, "hip": (-.045, 0, -.135), "curl": 40}, 48: {**k, "hip": (-.045, 0, -.135), "curl": 40}}, 48
     if name == "surge":                                                 # flung open, then planted, and shaking with it

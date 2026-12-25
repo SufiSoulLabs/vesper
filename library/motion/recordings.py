@@ -1,0 +1,71 @@
+"""Real recorded moves, cut to the second that matters: python recordings.py WORK_FOLDER > writes fights.json beside this file.
+From the Carnegie Mellon motion capture database (mocap.cs.cmu.edu), as repacked on the same skeleton as our universal-2.glb: huggingface.co/datasets/codepawl/cmu-mocap-glb
+Each cut is (recording, the frame of the hit at 60 a second, limb that hits). The hit lies on frame HIT of the cut, which is 24 a second, and points along x."""
+import json,struct,sys,urllib.request,subprocess,os
+import numpy as np
+B="pelvis spine_01 spine_02 spine_03 neck_01 Head clavicle_l upperarm_l lowerarm_l hand_l clavicle_r upperarm_r lowerarm_r hand_r thigh_l calf_l foot_l ball_l thigh_r calf_r foot_r ball_r".split()
+def load(path,out):
+    b=open(path,'rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); bn=b[28+n:]
+    def acc(i):
+        a=j['accessors'][i]; v=j['bufferViews'][a['bufferView']]; t={5126:'<f4',5123:'<u2',5125:'<u4',5122:'<i2',5121:'u1',5120:'i1'}[a['componentType']]
+        w={'SCALAR':1,'VEC3':3,'VEC4':4,'MAT4':16,'VEC2':2}[a['type']]; o=v.get('byteOffset',0)+a.get('byteOffset',0)
+        x=np.frombuffer(bn,t,a['count']*w,o).reshape(-1,w).astype(float)
+        return x/{'<i2':32767,'i1':127}.get(t,1) if a.get('normalized') else x
+    N=j['nodes']; par={c:i for i,x in enumerate(N) for c in x.get('children',[])}
+    name={x.get('name'):i for i,x in enumerate(N)}
+    A=j['animations'][0]; ch={(c['target']['node'],c['target']['path']):c['sampler'] for c in A['channels']}
+    T=max(acc(s['input'])[-1,0] for s in A['samplers']); ts=np.arange(0,T,1/60.)
+    def samp(i,p,d):
+        k=ch.get((i,p))
+        if k is None: return np.tile(d,(len(ts),1))
+        s=A['samplers'][k]; t=acc(s['input'])[:,0]; v=acc(s['output']).copy()
+        if p=='rotation':
+            for q in range(1,len(v)):
+                if v[q]@v[q-1]<0: v[q]*=-1
+        r=np.stack([np.interp(ts,t,v[:,c]) for c in range(v.shape[1])],1)
+        return r/np.linalg.norm(r,axis=1,keepdims=True) if p=='rotation' else r
+    def mat(t,q,s):
+        x,y,z,w=q.T; M=np.zeros((len(q),4,4)); M[:,3,3]=1
+        R=np.stack([1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w),2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w),2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)],1).reshape(-1,3,3)
+        M[:,:3,:3]=R*s[:,None,:]; M[:,:3,3]=t; return M
+    memo={}; rest={}
+    def W(i,an):
+        d=memo if an else rest
+        if i in d: return d[i]
+        x=N[i]; t,q,s=(np.array(x.get(k,e),float) for k,e in(('translation',[0,0,0]),('rotation',[0,0,0,1]),('scale',[1,1,1])))
+        M=mat(samp(i,'translation',t),samp(i,'rotation',q),samp(i,'scale',s)) if an else mat(t[None],q[None],s[None])
+        if i in par: M=W(par[i],an)@M
+        d[i]=M; return M
+    np.savez_compressed(out,m=np.stack([W(name[b],1) for b in B],1).astype('f4'),rest=np.stack([W(name[b],0)[0] for b in B]).astype('f4'))
+    return len(ts)
+CUTS={   # name: recording, frame of the hit, what hits, seconds of the recording before it that are squeezed into the wind-up
+    "kick":("75_16-jump-kick",240,"foot_r",.20),
+    "heel":("88_06-jump-and-spin-kick",78,"foot_l",.30),
+    "scythe":("90_06-jump-kick",222,"foot_l",.20),
+    "cross":("13_17-boxing",117,"hand_r",.20),
+    "hook":("14_01-boxing",1459,"hand_l",.22),
+    "upper":("15_13-boxing",3296,"hand_l",.25),
+}
+HIT,LONG=3,20                                                     # frames at 24: the hit is on 3, the cut ends on 20
+def cut(m,rest,at,limb,before):
+    I={b:i for i,b in enumerate(B)}; t=[]
+    for f in range(LONG+1):                                       # quick into it, two frames of holding, then out of it at the speed it was done
+        s=-before*(1-f/HIT) if f<=HIT else (f-HIT)*.012 if f<=HIT+2 else .024+(f-HIT-2)/24
+        t.append(min(max(at+s*60,0),len(m)-1))
+    d=m[at,I[limb],:3,3]-m[at,I["pelvis"],:3,3]; yaw=np.arctan2(d[0],d[2])   # glTF: he faces +z at rest, so this is how far round the blow goes
+    c,s_=np.cos(-yaw),np.sin(-yaw); Y=np.array([[c,0,s_],[0,1,0],[-s_,0,c]])
+    def R(x): u,_,v=np.linalg.svd(x[...,:3,:3]); return u@v
+    out={"turn":[],"up":[]}
+    for q in t:
+        a=int(q); w=q-a; n=min(a+1,len(m)-1); M=R(R(m[a])*(1-w)+R(m[n])*w); D=Y@M@np.swapaxes(R(rest),1,2)   # turned from rest, in the world
+        out["turn"].append(np.round(D.reshape(len(B),9),4).tolist())
+        y=m[a,0,1,3]*(1-w)+m[n,0,1,3]*w; out["up"].append(round(float(y-m[at,0,1,3]),4))
+    return out
+if __name__=='__main__':
+    here=os.path.dirname(os.path.abspath(__file__)); w=sys.argv[1]; made={"bones":B,"moves":{}}
+    for name,(c,at,limb,before) in CUTS.items():
+        o=f'{w}/{c}.npz'
+        if not os.path.exists(o):
+            g=f'{w}/{c}.glb'; subprocess.run(['curl','-sSLf','-m','80','-o',g,f'https://huggingface.co/datasets/codepawl/cmu-mocap-glb/resolve/main/engine/{c}/{c}.glb'],check=True); load(g,o); os.remove(g)
+        z=np.load(o); made["rest"]=np.round(z["rest"][:,:3,3],4).tolist(); made["moves"][name]=cut(z["m"],z["rest"],at,limb,before)
+    json.dump(made,open(f'{here}/fights.json','w'),separators=(',',':'))

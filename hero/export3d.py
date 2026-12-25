@@ -146,6 +146,7 @@ WANT = {"sprint": "Sprint_Loop", "jog": "Jog_Fwd_Loop", "rest": "Idle_Loop", "le
 WANT = {n: v for n, v in WANT.items() if n not in MINE.get("P", {}) and n not in MINE.get("GONE", ())}
 MORE = [m.split(":") for m in __import__("os").environ.get("MOVES", "").split()]   # further recorded moves, as "name:library:Clip", library 1 or 2
 GRIP = {"sprint": .74, "jog": .64, "roll": .8, "stagger": .5, **{m[0]: float(m[3]) for m in MORE if len(m) > 3}}                # how closed the hands are in it: name:library:Clip:1 is fists
+SINK = {m[0]: float(m[4]) for m in MORE if len(m) > 4}                 # and a fifth: how much of its going down is kept, 0 for somebody thrown through the air
 MORE = [m[:3] for m in MORE]
 WANT.update({n: clip for n, _, clip in MORE})
 OURS = ["Hip", "Spine1", "Spine2", "Neck", "Head"] + [f"{s}_{b}" for s in "LR" for b in ("Clavicle", "Upperarm", "Forearm", "Hand", "Thigh", "Calf", "Foot")]
@@ -153,6 +154,44 @@ MAPS = [dict(zip(OURS, ["DEF-hips", "DEF-spine.001", "DEF-spine.003", "DEF-neck"
         dict(zip(OURS, ["pelvis", "spine_01", "spine_03", "neck_01", "Head"] + [f"{b}_{s}" for s in "lr" for b in ("clavicle", "upperarm", "lowerarm", "hand", "thigh", "calf", "foot")]))]
 NEXT = {f"{s}_{a}": f"{s}_{b}" for s in "LR" for a, b in (("Upperarm", "Forearm"), ("Forearm", "Hand"), ("Thigh", "Calf"), ("Calf", "Foot"))}
 FACE = Matrix.Rotation(math.radians(90), 4, "Z")                      # the library faces -Y, Vesper faces +X
+
+
+def fitted(at):                                                       # our resting bones, first turned to lie along theirs. at: where their joints are at rest
+    fit = {}
+    for b in OURS:
+        mine = c.rest[b].to_3x3()
+        a, z = (b, NEXT[b]) if b in NEXT else (b.replace("Hand", "Forearm"), b) if b.endswith("Hand") else (None, None)
+        fit[b] = (c.joint(z) - c.joint(a)).rotation_difference(at[z] - at[a]).to_matrix() @ mine if a else mine
+    return fit
+
+
+def lay(turns, fit, rise, hold):                                      # one frame: how far each of their bones has turned from rest, laid on ours
+    m = {}
+    for b in c.order:
+        p = c.parent[b]
+        local = c.rest[p].inverted() @ c.rest[b] if p else c.rest[b]
+        at = (m[p] @ local) if p else c.rest[b].copy()
+        m[b] = Matrix.Translation(c.rest[b].translation + Vector((0, 0, rise)) if b == "Hip" else at.translation) @ (turns[b] @ fit[b]).to_4x4() if b in fit else at
+    return fingers(m, {"L": hold, "R": hold}, {"L": 0, "R": 0}) if extra else m
+
+
+def keep(name, frames):
+    made = bpy.data.actions.new(name)
+    made.use_fake_user = True
+    c.arm.animation_data_create()
+    c.arm.animation_data.action = made
+    prev = {}
+    for f, m in enumerate(frames):
+        for b in c.order:
+            p, pb = c.parent[b], c.arm.pose.bones[b]
+            local = c.rest[p].inverted() @ c.rest[b] if p else c.rest[b]
+            loc, q, _ = (local.inverted() @ (m[p].inverted() @ m[b] if p else m[b])).decompose()
+            if b in prev and prev[b].dot(q) < 0:
+                q.negate()
+            prev[b] = q
+            pb.rotation_mode, pb.rotation_quaternion, pb.location = "QUATERNION", q, loc
+            pb.keyframe_insert("rotation_quaternion", frame=f)
+            pb.keyframe_insert("location", frame=f)
 
 
 def record(lib, names):
@@ -176,17 +215,7 @@ def record(lib, names):
 
     ref = use(acts["A_TPose"], 0)
     legs = c.joint("L_Thigh").z / ref["L_Thigh"].translation.z
-    fit = {}
-    for b in OURS:                                                   # first turn our resting bone to lie along theirs
-        mine = c.rest[b].to_3x3()
-        if b in NEXT:
-            ours, theirs = c.joint(NEXT[b]) - c.joint(b), ref[NEXT[b]].translation - ref[b].translation
-            mine = ours.rotation_difference(theirs).to_matrix() @ mine
-        elif b.endswith("Hand"):
-            p = b.replace("Hand", "Forearm")
-            ours, theirs = c.joint(b) - c.joint(p), ref[b].translation - ref[p].translation
-            mine = ours.rotation_difference(theirs).to_matrix() @ mine
-        fit[b] = mine
+    fit = fitted({b: ref[b].translation for b in OURS})
     fps = bpy.context.scene.render.fps
     for ours_name, theirs_name in names.items():
         act = acts[theirs_name]
@@ -194,48 +223,48 @@ def record(lib, names):
         count = max(2, round((z - a) / fps * 24))
         frames = []
         for i in range(count + 1):
-            now, m = use(act, a + (z - a) * i / count), {}
-            for b in c.order:
-                p = c.parent[b]
-                local = c.rest[p].inverted() @ c.rest[b] if p else c.rest[b]
-                at = (m[p] @ local) if p else c.rest[b].copy()
-                if b in fit:
-                    turn = (now[b].to_3x3() @ ref[b].to_3x3().inverted()).to_4x4() @ fit[b].to_4x4()
-                    where = at.translation
-                    if b == "Hip":
-                        move = (now[b].translation - ref[b].translation) * legs
-                        where = c.rest[b].translation + Vector((0, 0, move.z))
-                    m[b] = Matrix.Translation(where) @ turn
-                else:
-                    m[b] = at
-            if extra:
-                hold = GRIP.get(ours_name, .4)
-                fingers(m, {"L": hold, "R": hold}, {"L": 0, "R": 0})
-            frames.append(m)
-        made = bpy.data.actions.new(ours_name)
-        made.use_fake_user = True
-        c.arm.animation_data_create()
-        c.arm.animation_data.action = made
-        prev = {}
-        for f, m in enumerate(frames):
-            for b in c.order:
-                p, pb = c.parent[b], c.arm.pose.bones[b]
-                local = c.rest[p].inverted() @ c.rest[b] if p else c.rest[b]
-                loc, q, _ = (local.inverted() @ (m[p].inverted() @ m[b] if p else m[b])).decompose()
-                if b in prev and prev[b].dot(q) < 0:
-                    q.negate()
-                prev[b] = q
-                pb.rotation_mode, pb.rotation_quaternion, pb.location = "QUATERNION", q, loc
-                pb.keyframe_insert("rotation_quaternion", frame=f)
-                pb.keyframe_insert("location", frame=f)
+            now = use(act, a + (z - a) * i / count)
+            frames.append(lay({b: now[b].to_3x3() @ ref[b].to_3x3().inverted() for b in OURS}, fit, (now["Hip"].translation - ref["Hip"].translation).z * legs * SINK.get(ours_name, 1), GRIP.get(ours_name, .4)))
+        keep(ours_name, frames)
     for o in set(bpy.data.objects) - kept:
         bpy.data.objects.remove(o, do_unlink=True)
     for a in acts.values():
-        if a.name not in WANT and a.name not in P and a.name not in MINE.get("P", {}) and a.name not in ("run", "idle"):
+        if a.name not in WANT and a.name not in P and a.name not in MINE.get("P", {}) and a.name not in MINE.get("RECORDED", {}) and a.name not in ("run", "idle"):
             bpy.data.actions.remove(a)
 
 
 OWN = set(a.name for a in bpy.data.actions)
+FIGHTS = MINE.get("RECORDED", {})                                     # blows by real athletes, see library/motion/recordings.py: name -> what to change in them
+if FIGHTS:
+    book = __import__("json").loads((HERE.parent / "library/motion/fights.json").read_text())
+    TURN = FACE.to_3x3() @ Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))   # glTF to ours: y up and facing z, to z up and facing x
+    theirs = {b: book["bones"].index(MAPS[1][b]) for b in OURS}
+    rest_ = {b: TURN @ Vector(book["rest"][i]) for b, i in theirs.items()}
+    fit_, legs_ = fitted(rest_), c.joint("L_Thigh").z / rest_["L_Thigh"].z
+    MIRROR, LEGS = Matrix(((1, 0, 0), (0, -1, 0), (0, 0, 1))), ("Thigh", "Calf", "Foot")
+
+    def told(n, f):
+        t = book["moves"][n]["turn"][f]
+        return {b: TURN @ Matrix([t[i][k:k + 3] for k in (0, 3, 6)]) @ TURN.transposed() for b, i in theirs.items()}
+    for n, how in FIGHTS.items():
+        mv, frames = book["moves"][n], []
+        for f, up in enumerate(mv["up"]):
+            got = told(n, f)
+            if "legs" in how:                                         # a boxer stands on a floor and he does not: legs from somebody who is in the air, (move, frame at the start, at the end, 1 for the other side)
+                src, a, z, flip = how["legs"]
+                q = a + (z - a) * min(1, f / 8)
+                A, B_, w = told(src, int(q)), told(src, min(int(q) + 1, 20)), q % 1
+                for s in "LR":
+                    for b in LEGS:
+                        o = f"{'LR'['RL'.index(s)] if flip else s}_{b}"
+                        rel = (A["Hip"].transposed() @ A[o]).to_quaternion().slerp((B_["Hip"].transposed() @ B_[o]).to_quaternion(), w).to_matrix()
+                        got[f"{s}_{b}"] = got["Hip"] @ (MIRROR @ rel @ MIRROR if flip else rel)
+            if "lean" in how:                                         # tipped into it, all of him: most at the hit
+                tip = Matrix.Rotation(math.radians(how["lean"] * min(1, .45 + .55 * f / 3)), 3, "Y")
+                got = {b: tip @ v for b, v in got.items()}
+            frames.append(lay(got, fit_, up * legs_ * how.get("rise", .5), how.get("grip", 1)))
+        keep(n, frames)
+OWN |= set(FIGHTS)
 if LIBS:
     record(0, {k: v for k, v in WANT.items() if v in ("Sprint_Loop", "Jog_Fwd_Loop", "Idle_Loop", "Roll")} | {n: q for n, l, q in MORE if l == "1"})
     record(1, {k: v for k, v in WANT.items() if v in ("NinjaJump_Start", "NinjaJump_Idle_Loop", "NinjaJump_Land", "Slide_Loop")} | {n: q for n, l, q in MORE if l == "2"})
