@@ -91,3 +91,4 @@ The owner, on all the words: it should "make sense, and attractive to people who
 ## Words age too
 
 *"Rework the text also because you wrote it initially and not as per the latest version."* When the story, a picture or a power changes, read all the lines again in one go, as one list. What had gone wrong: one enemy with three names (something dark, chaos, what he took in), Umbra as "it" and "he", and no word about what the picture now shows. One name for one thing; the count of nine tells how far the dark came; the last line answers the first.
+- **Say why he can do it, before he does it.** The owner asked for "a better explanation of how he's able to do what he does". One cause, two sentences: he lit the city's lamps until the light stayed in his hands; the light holds the darkness, and the darkness makes him strong. It has to match what is already on the screen (his golden hand).

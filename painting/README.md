@@ -10,7 +10,7 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **What a yes costs before the end.** The painting on a drunk home dies (`W.wither`), and relighting the home brings it back. The black stays on his body for as long as homes are dark (`J.mark`). Every yes makes the next no harder to hold (`w.yes`), but it always asks, and holding on always wins; every no wins a step back.
 
-**What you see of it.** `J.sway` (0 to 1, from the yeses and the drunk light, and 0 until the first yes) keeps a thin glow of the chaos on him (`J.aura`, kept small so it never covers a fight) and changes the man in the water (`uTwin`): his reflection becomes Umbra. After 1, 3 and 5 yeses he looks down at it for about three seconds (`GAZE`). `uUmbra` dresses him in red when he falls.
+**What you see of it.** `J.sway` (0 to 1, from the yeses and the drunk light, and 0 until the first yes) draws a thin line of fire round his whole body (`uGlow`, the `glow` skin in `look.js`) and changes the man in the water (`uTwin`): his reflection becomes Umbra. Once, after the first yes, he looks down and watches it happen (`GAZE`). `uUmbra` dresses him in red when he falls.
 
 **Two last acts** (`asked` and `ending` in `shades.js`). With less than a third of the light drunk, the people help him let go. With more, the darkness asks him to let go of E, once to three times (`S.owes`, `S.asks`, `S.yes`). Keep holding and he gives every light back. Let go and he becomes red Umbra over a dark city, until one window lights, then the street, and the people call him home (`RESCUE`, `J.back`). Holding E brings him back in about four seconds; doing nothing brings him back too, only slower. Nobody can lose him.
 

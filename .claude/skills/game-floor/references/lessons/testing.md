@@ -84,3 +84,4 @@ A new rule that waits for the player stops a test that does not know it, and "no
 - **Test the thing the player does, all the way through, and look at the ordinary world afterwards.** The tests had photographed the takeover itself and the fights, and jumped over the street that came after.
 - `painting/cleanse.cjs` does one real cleanse, watches every shared number for NaN and compares the same wall before and after. It is in `check.sh`.
 - **A player's second report beats a theory about the first.** Missing graffiti had been explained by a picture that failed to load. "After I cleanse" found the cause of the darkness in one run. Ask what they did just before.
+- **Measure every line on an upright phone too** (390x780, 360x640, 320x568), in the films as well as in play. The opening ran off both sides of an upright phone while the check, which only knew sideways phones, said "all fit".
