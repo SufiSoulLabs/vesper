@@ -55,6 +55,11 @@ The owner agreed with two faults: the game asked for the same thing nine times, 
 - **Give both answers a thrill.** Letting go: double blows, nothing hurts him, the fight ends sooner. Holding: a golden pulse knocks everybody off balance. The price comes later, is seen in windows and not in numbers, and can be paid back.
 - **When a round repeats, change what the hand does, not only what comes after it.** One to three: hold on. Four to six: it escapes and is chased. Seven to nine: it holds him, and he has to let go in time. Three groups of three can be learned; nine different rules cannot.
 - **What runs away must be seen going.** It first flew through the building, so the player looked at a blank wall with a ring on it. It goes round the corners now, the first place is in view, and the camera looks after it. Black birds on black glass were invisible until they burned.
+- **A choice the ending does not answer is not a choice.** The owner asked "What happens if we listen to the darkness?", and the honest answer was: hardly anything. Now a player who let it drink over a third of the light (`S.owes`) meets another last act. Before adding a choice, write down what the last scene does with each answer.
+- **Judge by what can be seen and mended.** Only the dark windows count, not how often he said yes. A room lit again is forgiven, so there is always a way back.
+- **Turn the player's own lesson against him, once, and fairly.** Buildings 7 to 9 teach "let go in time". At the end the darkness says "Let go of E" when he must hold. The game warns first in its own voice, the lie is red and in quotes, and he has a second and a half to take it back.
+- **The bad ending gets its own picture and a door.** His face goes black, then he rises against the fire over a dead city, and the title reads Umbra. The button says "Say no this time" and goes back to that moment, not to the start.
+- **Measure a limit with a player before choosing it.** One who took the power nine times but guarded the windows lost about 0.2 of the light; the first limit had been a guess.
 - Not proven yet: whether a stranger hesitates. If nobody ever does, bury it.
 
 ## Do not call a concept a game
