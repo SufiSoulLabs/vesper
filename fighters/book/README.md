@@ -16,16 +16,16 @@
 
 ## The movements
 
-On the page, a move with an arrow can be watched: 44 recorded movements, tied to 322 of the 1,547 moves in 138 styles.
+On the page, a move with an arrow can be watched: 50 recorded movements, tied to 384 of the 1,547 moves in 166 styles. Six show two people.
 
 | | Moves | What it means |
 |---|---|---|
 | own | 9 | done by a person who practises that style (Shotokan karate only) |
-| same | 110 | the same move, by another fighter |
-| like | 203 | only an example: the book's entry is general, or the move is close |
-| none | 1,225 | no recording |
+| same | 116 | the same move, by another fighter |
+| like | 259 | only an example: the book's entry is general, or the move is close |
+| none | 1,163 | no recording |
 
-**What is missing:** every throw and hold (373, they need two people), every elbow (35), headbutt (19) and weapon thrust (32), most weapons (194 of 222), and open-hand blows: palms, fingers, claws, chops. Best covered: knees 37 of 43, kicks 106 of 178.
+**What is missing:** most throws and holds (319 of 373), every elbow (35), headbutt (19) and weapon thrust (32), most weapons (194 of 222), and open-hand blows: palms, fingers, claws, chops. Best covered: knees 37 of 43, kicks 106 of 178.
 
 | File | What |
 |---|---|
@@ -34,4 +34,4 @@ On the page, a move with an arrow can be watched: 44 recorded movements, tied to
 | `recordings.py WORK` | gets the recordings |
 | `match.py WORK` | writes `clips.json` (the movements, 17 points) and `matched.json`. `-v` lists every match |
 
-Then run `page.py`. Credit is due in any product: Open Motion Project by ACCAD, The Ohio State University (CC BY 3.0), and Carnegie Mellon (mocap.cs.cmu.edu, NSF EIA-0196217; the raw recordings may not be resold).
+Then run `page.py`. Credit is due in any product: Open Motion Project by ACCAD, The Ohio State University (CC BY 3.0), Harmony4D by Khirodkar, Song, Cao, Luo and Kitani (MIT; two people, 20 pictures a second, checked against how fast people fall), and Carnegie Mellon (mocap.cs.cmu.edu, NSF EIA-0196217; the raw recordings may not be resold).

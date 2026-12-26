@@ -71,3 +71,15 @@ defence: ^Knife-edge > k-shuto
 defence: ^(Parry: hand|Parry: turns the blow a|Parries: (hands|turn)|Parrying: (open|hands|learned)|Blocks?: (with the (forearm|muscle)|karate|basic|quick|arms)|Blocking: (learned|arms)|Blokaj) > ~blockmid
 weapon: ^(Men:|Cuts?: down|Descending|Kiritsuke|Scheitelhau|Zornhau) > ~swordlong
 weapon: ^(Do:|Cut: (edge|single)|Dha: sword|Slash: |Slashes: long|Talwar|Machete:|Sabre|Sword: curved|Vaal|Thang|Single stick|Stick: stick|Solo baston|Stick-fighting: stick|Tajo|Latéral) > ~swordside
+throw: ^Back heave > w-lift
+throw: ^(Lifts?: (lifts him off|off the feet)|Lifting|Off the feet|Pick-up|Heave: lifts|Bodyslam|Tsuridashi) > ~w-lift
+throw: ^Takedowns: (to the legs|on the legs) > w-legs
+throw: ^(Double.leg|Single leg|Leg: both legs) > ~w-legs
+throw: ^Body lock > ~w-waist
+throw: ^(Take.?downs?: (after|close|first|from (judo|wrestling|the lock)|off|quick|then|to the (ground|mat)|with the hold|wrestling|at the end)|Finishing takedowns|Throws?: (to the ground|on his back|off balance|flat on|throws him down)|Knock) > ~w-down
+hold: ^Waist: > w-waist
+hold: ^(Clinch|Chap kho|Neck hold|Grappling: (close|loose)) > ~w-tie
+hold: ^(Holds: controls|Ground: holds) > ~w-top
+stance: ^Collar tie > w-tie
+stance: ^Grip: arms round > ~w-waist
+movement: ^(Clinch: (hold on|one hand|against)|Clinch fighting|Control ties) > ~w-tie

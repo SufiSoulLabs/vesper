@@ -1,5 +1,5 @@
 // From plain words to a fighter: describe('a boxer, but drunk and angry, with a history of guerrilla fighting', 'Bo', school.styles)
-//   -> { card, heard, missing }   heard: what it understood. missing: what it understood but cannot show yet, such as nunchucks
+//   -> { card, heard, missing }   heard: what it understood. missing: what it understood but cannot show yet, such as nunchucks, or the throws of judo
 // Put together in layers: the style, then the past (it colours the style), then the nature (how), then the condition (how well: this moves the odds).
 // A list of words, no internet. Words it does not know change nothing. Without school.styles it knows only the common styles.
 const PUNCH = ['cross', 'hook', 'upper'], R = (re, set, say) => ({ re, set, say })
@@ -27,22 +27,27 @@ const PAST = [[/guerr?illa/, { trick: .85, counter: .8, distance: .6, aggression
 const BEFORE = /\b(history (of|in|as)|background (in|of|as)|past (in|as|of)|used to (be|do|fight)|once (was|a)|formerly|former|ex-|grew up|trained (in|as|with)|years (of|in)|learn(ed|t))\b/
 const ARMS = /\b(nunchucks?|nunchaku|swords?|katana|knife|knives|daggers?|staff|spear|axe|sticks?|clubs?|whip|shield|chains?(?= weapon)|guns?|bow|sai|tonfa|machete)\b/g, HOLDS = /\b(throws|holds|grapples?|grappling|wrestles?|chokes?|joint locks?|takedowns?|elbows?|knees)\b/
 const SOFT = /^(champion|veteran|grandmaster|prodigy|rookie|coward|bodybuilder|heavyweight|featherweight|flyweight|showman|giant|soldier|marine|thief|pirate|bandit|gangster|hooligan|bully|assassin|monk|dancer|acrobat|gymnast|clown|striker|duelist|southpaw)$/   // who somebody is, more than how they fight: gives way to a real style
-const find = (t, styles) => Object.keys(styles).filter(n => new RegExp(`\\b${n}\\b`).test(t)).sort((a, b) => SOFT.test(a) - SOFT.test(b) || b.length - a.length)[0]
+// The style somebody means, by any of its names, with or without hyphens and accents: [name, the words that said it]. A weapon's name gives way to a real way of fighting: a boxer who likes nunchaku is a boxer
+const bare = s => s.normalize('NFD').replace(/\p{M}/gu, ''), books = new WeakMap()
+const names = styles => { if (!books.has(styles)) books.set(styles, Object.entries(styles).flatMap(([n, s]) => [n, ...(s.aka ?? [])].map(a => ({ n, long: a.length, late: SOFT.test(a) + (s.lacks?.includes('weapons') && !/ /.test(a) && !Object.keys(s.names ?? {}).length), re: new RegExp(`\\b${bare(a).toLowerCase().replace(/[^a-z0-9]+/g, '[ -]?')}\\b`) }))).sort((a, b) => a.late - b.late || b.long - a.long)); return books.get(styles) }
+const find = (t, styles) => { t = bare(t); for (const { n, re } of names(styles)) { const m = re.exec(t); if (m) return [n, m[0], m.index] } }
 export function describe(text, name = 'fighter', styles = {}) {
   let t = ' ' + String(text).toLowerCase().replace(/’/g, "'") + ' '; const card = { name }, heard = [], missing = [], add = []; let level = 0, slip = 0
   // the past is one piece of the sentence: from "history of" to the next comma or "and"
   const cut = BEFORE.exec(t); let past = ''; if (cut) { const rest = t.slice(cut.index), end = /[,.;!?\n]| but | and |(?<=\w{3} )who | with /.exec(rest.slice(cut[0].length)); past = rest.slice(0, end ? cut[0].length + end.index : undefined); t = t.replace(past, ' , ') }
+  t = bare(t); const found = find(t, styles), style = found?.[0]
+  if (style) { const { names: _, stand, lacks, aka, edge, ...own } = styles[style]; Object.assign(card, own); heard.push(style); t = t.slice(0, found[2]) + ' ' + t.slice(found[2] + found[1].length) }
   t = t.replace(ARMS, w => { missing.push(w); return ' ' }).replace(/\b(likes? to |loves? to )?(uses?|fights? with|carries|with) +(a |an |two |his |her |their )?(?=[,.;]| and |$)/g, ' ')
-  const style = find(t, styles); if (style) { Object.assign(card, styles[style]); delete card.edge; heard.push(style); t = t.replace(style, ' ') }
   for (const part of t.split(/[,.;!?\n]| but | and (?=(?:he|she|they|it|when|if|once|goes|gets|then)\b)/)) {
     if (HURT.test(part)) { const w = WILD.exec(part), q = QUIET.exec(part); if (w && !NOT.test(part.slice(0, w.index))) { card.temper = 1; heard.push('wild when badly hurt') } else if (q || w) { card.temper = -1; heard.push('quiet when badly hurt') } continue }
     let left = part; for (const [re, up, s, say] of STATE) { const m = re.exec(left); if (!m || NOT.test(left.slice(0, m.index))) continue; level += up; slip = Math.max(slip, s); if (!heard.includes(say)) heard.push(say); if (/drunk/.test(say)) left = left.replace(m[0], ' ') }
     for (const { re, set, say } of LIST) { const m = re.exec(part); if (!m) continue; const no = NOT.test(part.slice(0, m.index)); if (no && !('trick' in set || 'aggression' in set || 'guard' in set || 'combos' in set || 'distance' in set)) continue
       for (const [k, v] of Object.entries(set)) if (k === 'add') add.push(v); else if (k === 'favourites') { if (!no && !style) card.favourites = v } else card[k] = no ? (k === 'weight' || k === 'size' ? -v : 1 - v) : v
       heard.push(no ? `not: ${say}` : say) } }
-  if (past) { const was = find(past, styles), p = was ? [0, { ...styles[was], add: styles[was].favourites[0] }, was] : PAST.find(([re]) => re.test(past)); if (p) { for (const [k, v] of Object.entries(p[1])) if (typeof v === 'number' && k !== 'edge' && k !== 'weight' && k !== 'size') { const base = card[k] ?? (k === 'temper' ? 0 : .5); card[k] = +(base + .35 * (v - base)).toFixed(3) } add.push(p[1].add); level += .4; heard.push(`${p[2]} in the past`) } else missing.push('that past') }
+  if (past) { const was = find(past, styles)?.[0], p = was ? [0, { ...styles[was], add: styles[was].favourites[0] }, was] : PAST.find(([re]) => re.test(past)); if (p) { for (const [k, v] of Object.entries(p[1])) if (typeof v === 'number' && k !== 'weight' && k !== 'size') { const base = card[k] ?? (k === 'temper' ? 0 : .5); card[k] = +(base + .35 * (v - base)).toFixed(3) } add.push(p[1].add); level += .4; heard.push(`${p[2]} in the past`) } else missing.push('that past') }
   if (/drunk/.test(heard.join()) && !/drunken/.test(style ?? '')) card.guard = Math.min(card.guard ?? .5, .3)
   const hold = HOLDS.exec(t); if (hold) missing.push(hold[0])
+  for (const x of styles[style]?.lacks ?? []) missing.push(`the ${x} of ${style}`)
   if (add.length) { const own = card.favourites ?? ['cross', 'round', 'hook'], more = [...new Set(add)].filter(x => !own.includes(x)); card.favourites = [...more.slice(0, 2), ...own].slice(0, 3) }
   if (level) card.level = +Math.max(-5, Math.min(5, level)).toFixed(2); if (slip) card.slip = slip
   return { card, heard: [...new Set(heard)], missing: [...new Set(missing)] }

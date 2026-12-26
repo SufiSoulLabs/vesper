@@ -35,9 +35,9 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 | Part | State |
 |---|---|
 | Moves | Begun. Tools find and fetch them; **no move is ready for a game yet** |
-| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **322 of the moves can be watched**: 9 by a person of that style, 110 the same move by somebody else, 203 only an example |
-| Fight cards | 225 styles, written from general knowledge, not measured from real fighters |
-| Model | Works. In three bouts it shows its style clearly: the right one of 225 came first 65% of the time, among the first five 92% |
+| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **384 of the moves can be watched**: 9 by a person of that style, 116 the same move by somebody else, 259 only an example |
+| Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **204 of the styles fight only with stand-in blows**: the ring has no throws, holds, weapons, elbows or open hands. The model says so |
+| Model | Works. In three bouts it shows its style clearly: the right one of 377 came first 52% of the time, among the first five 80% |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
 | Odds | Follow from the condition (`odds.py`). `words-check.mjs` tests them: drunk against calm, champion against rookie, and more |
 | Fairness | Fair on average (93% of styles win 40 to 60%), **not pair by pair**: after the new training 12% of pairs in one sample of 40 styles are hopeless for one side (another sample gave 22% before it). Sumo against capoeira is one to look at |
@@ -56,7 +56,7 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 **2. The techniques.** Real recorded moves, one by one.
 - [x] The book of styles: which named moves belong to each style ([`book/`](book/README.md)). Asked for by the owner: "a compilation of all 200+ fighting styles with accurate moves".
 - [x] Link every move in the book to a recording: *own*, *same*, *like* or none ([how](book/README.md#the-movements)).
-- [ ] Fill the holes, biggest first: throws and holds (373, two people, start from Harmony4D), weapons (194), open-hand blows, elbows (35).
+- [ ] Fill the holes, biggest first: throws and holds (319 of 373 still empty; six movements from real wrestling are in), weapons (194), open-hand blows, elbows (35).
 - [ ] Somebody who practises a style reads its page.
 - [ ] Better names (a roundhouse is called a front kick), then cleaning.
 - [ ] **20 sample moves for the owner to judge.** The karate set is the cleanest.
@@ -65,10 +65,10 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 - [ ] Weapons. The largest job: the sword recordings do not show the sword, and no free nunchuck recording has been found.
 
 **3. The styles.** Which techniques belong together.
-- [ ] The model's 225 names and the book are two lists. About 90 of the 225 are characters (golem, bully), not styles. Make the book the list of styles, and characters a layer on top.
+- [x] One list: the book is the list of styles, characters (golem, bully) are a layer of their own.
+- [ ] Give the ring throws and holds, then train again. Until then grapplers win a little less (46%).
 - [ ] A move set for every style: stance, step, guard, quick, heavy, low, high, special, answer to a miss. Every move marked *from this style*, *borrowed from a close one* or *missing*.
 - [ ] Check them against real matches and with people who know the styles.
-- [ ] Then add the wrestling and weapon styles.
 
 **4. The person.** Past, nature, condition.
 - [x] Layers from plain words, a first version.

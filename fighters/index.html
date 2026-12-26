@@ -61,7 +61,7 @@ const put = c => { card = c; for (const t in ASK) $(id(t)).value = c[t]; [0, 1, 
 const read = () => { card = S.card({ name: 'Mine', level: card?.level ?? 0, slip: card?.slip ?? 0, ...Object.fromEntries(Object.keys(ASK).map(t => [t, +$(id(t)).value])), favourites: [0, 1, 2].map(i => $('f' + i).value) }) }
 $('mine').oninput = () => put(hear(0)); $('other').oninput = () => hear(1); $('sliders').oninput = $('favs').onchange = read
 const fight = () => { game.now = null; draw(); show(card, hear(1), Math.random()) }
-$('book').innerHTML = '<option value="">' + Object.keys(S.styles).length + ' styles</option>' + Object.keys(S.styles).sort().map(n => `<option>${n[0].toUpperCase() + n.slice(1)}</option>`).join('')
+$('book').innerHTML = (all => `<option value="">${all.filter(n => S.styles[n].lacks).length} styles and ${all.filter(n => !S.styles[n].lacks).length} characters</option>` + [['Styles', n => S.styles[n].lacks], ['Characters', n => !S.styles[n].lacks]].map(([t, of]) => `<optgroup label="${t}">${all.filter(of).map(n => `<option>${n[0].toUpperCase() + n.slice(1)}</option>`).join('')}</optgroup>`).join(''))(Object.keys(S.styles).sort())
 $('book').onchange = e => { if (!e.target.value) return; $('mine').value = e.target.value; put(hear(0)); fight(); up() }
 $('fight').onclick = () => { fight(); up() }
 $('tries').onclick = e => { const b = e.target.closest('button'); if (b) { $('mine').value = b.textContent; put(hear(0)); fight(); up() } }

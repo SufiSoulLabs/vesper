@@ -32,7 +32,7 @@ const { card, heard } = describe('an old sumo who fakes a lot', 'Bo', school.sty
 const viking = school.style('viking')                                                  // or straight from the style book
 ```
 
-It is a list of words, not a language model: it says what it understood and ignores the rest. The style book, `styles.txt`, holds 225 named styles, written from general knowledge and not measured from footage. Throws and holds are missing, so sumo, judo and wrestling are only rough. After changing it: `python3 fighters/styles.py`, then `pack.py`.
+It is a list of words, not a language model: it says what it understood and ignores the rest. `styles.txt` holds every style of the [book](book/README.md) with its other names (272), and 105 characters such as `golem`. The numbers are general knowledge, not measured. Blows the book names for a style come first; `school.styles[name].stand` lists the blows that only stand in, `lacks` what the ring cannot show (throws, holds, weapons, elbows, knees). After changing it: `python3 fighters/styles.py`, then `pack.py`.
 
 ## The card
 
@@ -74,9 +74,9 @@ Train again: `pip install jax optax numpy`, then `python fighters/train.py model
 |---|---|
 | Does behaviour follow the card? (1 is perfectly) | blows a second .94, chains .95, feints .97, blocks not ducks .97, answers .83, distance .60 |
 | Does it throw its favourites? | 71%, by chance 14% |
-| Three bouts watched, which of the 225 styles is it? | right first 65%, among five 92%, among twenty 99% |
+| Three bouts watched, which of the 377 is it? | right first 52%, among five 80%, among twenty 94% |
 | Against simple opponents | one blow over and over 77% won, block and poke 95%, pressing anything 78% |
-| Fair on average? | 78% of styles win 30 to 70%, counted in the game itself, only 16 bouts each |
+| Fair on average? | 85% of the 272 styles win 30 to 70% (`balance.py`, 192 bouts each). Weakest: schwingen 12%, vale tudo 17%. Strongest: juttejutsu 79% |
 | Odds as asked? (`odds.py`, cards it never met) | asked 73%, won 72%; asked 88%, won 85%; asked 95%, won 90% |
 | Drunk against calm, both boxers | the drunk wins 25% |
 | Fair pair by pair? (40 styles, 780 pairs, 32 bouts each) | **not yet:** 54% of pairs are 7 to 3 or closer, 12% are 9 to 1 or worse |

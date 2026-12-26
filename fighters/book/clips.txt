@@ -44,3 +44,10 @@ roll | dives and rolls over the shoulder | 127_23-run-dive-over-roll-run | 4 125
 jumpkick | kick in the air | 90_05-jump-kick | 72 190 | 60
 swordlong | long cut down with both hands | 02_07-swordplay | 150 262 | 60
 swordside | sweeping cut with one hand | 02_09-swordplay | 312 442 | 40
+# two: = two people really wrestling, Harmony4D (Khirodkar, Song, Cao, Luo, Kitani, 2024; MIT), 20 pictures a second. The one who does it, 1 or 2, stands before the frames. No hands or feet in it
+w-lift | lifts the other one from behind and puts them down | two:train-02_grappling/023_grappling 1 | 86 122 | 0
+w-legs | drives at the legs and takes the other one down | two:train-02_grappling/026_grappling 2 | 438 473 | 0
+w-down | takes the other one down onto the back | two:train-02_grappling/048_grappling 2 | 406 458 | 0
+w-tie | heads together, arms round neck and shoulder | two:test-03_grappling2/034_grappling2 1 | 0 48 | 0
+w-waist | arms round the waist from behind | two:test-03_grappling2/036_grappling2 1 | 44 64 | 0
+w-top | holds from above, the other one on hands and knees | two:train-03_grappling2/014_grappling2 1 | 0 17 | 0

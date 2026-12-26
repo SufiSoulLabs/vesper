@@ -13,6 +13,11 @@ if not list((w / 'bvh').glob('*.bvh')):
     Z = zipfile.ZipFile(io.BytesIO(get('https://accad.osu.edu/sites/accad.osu.edu/files/Male2_bvh.zip')))
     for i in Z.namelist():
         if i.endswith('.bvh'): (w / 'bvh' / os.path.basename(i)).write_bytes(Z.read(i))
+import subprocess
+for f in sorted({t[4:].split('/')[0] for t in takes if t[:4] == 'two:'}):
+    o = w / 'two' / f'{f}.npz'; o.parent.mkdir(exist_ok=True)
+    if not o.exists(): subprocess.run([sys.executable, '-I', str(here.parents[1] / 'moves/two.py'), f.replace('-', '/', 1) + '.zip', str(o)], check=True)
+takes = {t for t in takes if t[:4] != 'two:'}
 for t in sorted(takes):
     if t[:4] != 'osu:': cmu(t)
     elif not (w / 'osu' / f'{t[4:]}.npz').exists(): ns['fit'](str(w / 'bvh'), t[4:], rest, w / 'osu' / f'{t[4:]}.npz')

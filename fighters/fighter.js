@@ -57,6 +57,7 @@ export function open(model) {
       } }
     return B
   }
-  return { styles: model.styles ?? {}, style: n => { if (!model.styles?.[n]) throw new Error(`no style called ${n}`); return card({ name: n, ...model.styles[n] }) }, moves: names, actions: ACTS, card, bout, wants }
+  const style = n => { const k = String(n).toLowerCase(), S = model.styles ?? {}, f = S[k] ? k : Object.keys(S).find(x => S[x].aka?.includes(k)); if (!f) throw new Error(`no style called ${n}`); return card({ ...S[f], name: f }) }
+  return { styles: model.styles ?? {}, style, moves: names, actions: ACTS, card, bout, wants }
 }
 const PULLED = 5

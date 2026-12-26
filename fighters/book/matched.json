@@ -31,6 +31,10 @@
 "8": [
 "blockmid",
 "like"
+],
+"9": [
+"w-tie",
+"like"
 ]
 },
 "out-boxing": {
@@ -164,6 +168,10 @@
 ]
 },
 "dirty boxing": {
+"0": [
+"w-tie",
+"like"
+],
 "3": [
 "knee",
 "same"
@@ -301,6 +309,10 @@
 "7": [
 "knee",
 "same"
+],
+"9": [
+"w-tie",
+"like"
 ]
 },
 "muay boran": {
@@ -311,11 +323,19 @@
 "2": [
 "cross",
 "like"
+],
+"7": [
+"w-tie",
+"like"
 ]
 },
 "lerdrit": {
 "2": [
 "knee",
+"like"
+],
+"5": [
+"w-down",
 "like"
 ]
 },
@@ -340,6 +360,10 @@
 ],
 "4": [
 "cross",
+"like"
+],
+"5": [
+"w-tie",
 "like"
 ]
 },
@@ -373,6 +397,10 @@
 "4": [
 "knee",
 "same"
+],
+"5": [
+"w-tie",
+"like"
 ]
 },
 "savate": {
@@ -410,6 +438,10 @@
 ],
 "1": [
 "push",
+"like"
+],
+"5": [
+"w-down",
 "like"
 ],
 "6": [
@@ -501,6 +533,12 @@
 "9": [
 "k-down",
 "own"
+]
+},
+"goju-ryu": {
+"7": [
+"w-down",
+"like"
 ]
 },
 "wado-ryu": {
@@ -607,6 +645,10 @@
 "0": [
 "k-lunge",
 "like"
+],
+"1": [
+"w-down",
+"like"
 ]
 },
 "shuri-ryu": {
@@ -653,6 +695,10 @@
 "4": [
 "k-shuto",
 "same"
+],
+"6": [
+"w-down",
+"like"
 ]
 },
 "nippon kempo": {
@@ -691,7 +737,17 @@
 "like"
 ]
 },
+"sumo": {
+"10": [
+"w-lift",
+"like"
+]
+},
 "ninjutsu": {
+"1": [
+"w-down",
+"like"
+],
 "4": [
 "roll",
 "like"
@@ -709,6 +765,20 @@
 "2": [
 "knee",
 "like"
+],
+"3": [
+"w-legs",
+"same"
+],
+"4": [
+"w-down",
+"like"
+]
+},
+"shoot wrestling": {
+"3": [
+"w-legs",
+"same"
 ]
 },
 "kendo": {
@@ -820,6 +890,10 @@
 ],
 "2": [
 "cross",
+"like"
+],
+"7": [
+"w-down",
 "like"
 ]
 },
@@ -981,9 +1055,19 @@
 "like"
 ]
 },
+"eagle claw": {
+"2": [
+"w-down",
+"like"
+]
+},
 "mok gar": {
 "0": [
 "roundbody",
+"like"
+],
+"1": [
+"w-tie",
 "like"
 ]
 },
@@ -1057,6 +1141,12 @@
 "like"
 ]
 },
+"shuai jiao": {
+"3": [
+"w-lift",
+"like"
+]
+},
 "jian": {
 "2": [
 "swordside",
@@ -1101,6 +1191,10 @@
 "3": [
 "blockmid",
 "like"
+],
+"5": [
+"w-down",
+"like"
 ]
 },
 "bakti negara": {
@@ -1121,6 +1215,10 @@
 "2": [
 "blockmid",
 "like"
+],
+"3": [
+"w-tie",
+"like"
 ]
 },
 "balintawak": {
@@ -1138,6 +1236,10 @@
 "dumog": {
 "4": [
 "knee",
+"like"
+],
+"6": [
+"w-down",
 "like"
 ]
 },
@@ -1200,9 +1302,19 @@
 ]
 },
 "vajra-mushti": {
+"1": [
+"w-down",
+"like"
+],
 "3": [
 "knee",
 "like"
+]
+},
+"malla-yuddha": {
+"6": [
+"w-waist",
+"same"
 ]
 },
 "pehlwani": {
@@ -1229,9 +1341,49 @@
 "like"
 ]
 },
+"inbuan": {
+"1": [
+"w-lift",
+"like"
+]
+},
 "paika akhada": {
 "2": [
 "roll",
+"like"
+]
+},
+"koresh": {
+"2": [
+"w-lift",
+"like"
+]
+},
+"mongolian wrestling": {
+"3": [
+"w-lift",
+"like"
+]
+},
+"kazakh kures": {
+"1": [
+"w-down",
+"like"
+]
+},
+"kokh": {
+"1": [
+"w-down",
+"like"
+]
+},
+"trânta": {
+"0": [
+"w-waist",
+"like"
+],
+"1": [
+"w-down",
 "like"
 ]
 },
@@ -1239,11 +1391,27 @@
 "2": [
 "knee",
 "like"
+],
+"4": [
+"w-down",
+"like"
 ]
 },
 "kapap": {
 "0": [
 "cross",
+"like"
+]
+},
+"laamb": {
+"0": [
+"w-lift",
+"like"
+]
+},
+"nuba wrestling": {
+"0": [
+"w-down",
 "like"
 ]
 },
@@ -1291,6 +1459,72 @@
 "2": [
 "cross",
 "like"
+],
+"6": [
+"w-lift",
+"like"
+]
+},
+"greco-roman wrestling": {
+"2": [
+"w-waist",
+"like"
+]
+},
+"freestyle wrestling": {
+"0": [
+"w-legs",
+"like"
+],
+"1": [
+"w-down",
+"like"
+]
+},
+"catch wrestling": {
+"5": [
+"w-legs",
+"same"
+]
+},
+"collegiate wrestling": {
+"1": [
+"w-legs",
+"like"
+],
+"6": [
+"w-tie",
+"like"
+]
+},
+"cumberland wrestling": {
+"0": [
+"w-waist",
+"like"
+]
+},
+"cornish wrestling": {
+"2": [
+"w-lift",
+"same"
+]
+},
+"lancashire wrestling": {
+"0": [
+"w-tie",
+"same"
+],
+"2": [
+"w-waist",
+"like"
+],
+"7": [
+"w-legs",
+"like"
+],
+"8": [
+"w-legs",
+"like"
 ]
 },
 "ringen": {
@@ -1306,6 +1540,12 @@
 "combat sambo": {
 "3": [
 "knee",
+"like"
+]
+},
+"systema": {
+"1": [
+"w-tie",
 "like"
 ]
 },
@@ -1447,9 +1687,35 @@
 "like"
 ]
 },
+"brazilian jiu-jitsu": {
+"0": [
+"w-down",
+"like"
+]
+},
 "luta livre": {
+"0": [
+"w-down",
+"like"
+],
+"3": [
+"w-top",
+"like"
+],
 "5": [
 "front",
+"like"
+]
+},
+"vale tudo": {
+"3": [
+"w-down",
+"like"
+]
+},
+"huka-huka": {
+"2": [
+"w-down",
 "like"
 ]
 },
@@ -1507,6 +1773,12 @@
 "like"
 ]
 },
+"professional wrestling": {
+"1": [
+"w-lift",
+"like"
+]
+},
 "american kenpo": {
 "3": [
 "knee",
@@ -1516,6 +1788,10 @@
 "kajukenbo": {
 "1": [
 "front",
+"like"
+],
+"4": [
+"w-down",
 "like"
 ]
 },
@@ -1527,6 +1803,10 @@
 "1": [
 "knee",
 "same"
+],
+"4": [
+"w-down",
+"like"
 ]
 },
 "mixed martial arts": {
@@ -1541,6 +1821,20 @@
 "2": [
 "knee",
 "like"
+],
+"4": [
+"w-legs",
+"like"
+],
+"6": [
+"w-tie",
+"like"
+]
+},
+"ground and pound": {
+"0": [
+"w-down",
+"like"
 ]
 },
 "sprawl and brawl": {
@@ -1550,6 +1844,16 @@
 ],
 "2": [
 "front",
+"like"
+]
+},
+"limalama": {
+"1": [
+"w-top",
+"like"
+],
+"2": [
+"w-down",
 "like"
 ]
 },
