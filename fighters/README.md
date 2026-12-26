@@ -56,6 +56,7 @@ It sees the other fighter 0.2 seconds late, as a person does.
 | `measure.py` | recorded blows to `moves.json` |
 | `ring.py`, `train.py`, `pack.py` | rules, training, `model.json` |
 | `fighter.js`, `serve.mjs` | the model for games, and over the web |
+| `balance.py`, `edges.json` | how fair the styles are, and what makes them fair |
 | `check.py`, `check.mjs`, `serve-check.mjs` | do the game's rules equal the training's; does the web side answer |
 | `exam.mjs` | does the card show in the fight |
 | `index.html`, `shadow.js`, `poses.json` | the test page: who is who |
@@ -67,6 +68,8 @@ Train again: `pip install jax optax numpy`, then `python fighters/train.py model
 **The model saved here is an early one: training on the style book is still running, and this one has not seen it.** `node fighters/exam.mjs` gives the numbers for whichever model is in the folder. An earlier checkpoint (about round 100 of 1500): same body and same favourites, three cards, one bout watched, a computer matched 83% to the right card, 33% by chance. Weak then: answering a miss hardly showed, and most bouts ran to the time limit.
 
 ## Asked for by the owner, for later
+
+**The rule for fairness (owner, 26 December 2026):** every style starts with a fair chance, and mixing is what changes the odds. `balance.py` measures it and gives each style of the book an `edge`, a small factor on its blows. Mend the rules first and use the edge for what is left.
 
 1. **Mix and match:** two or more styles become one fighter.
 2. **Evolve:** styles change over generations of fights, and good ones carry on.

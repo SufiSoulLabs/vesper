@@ -75,3 +75,11 @@ With a wall within six metres behind the enemy, the last blow becomes a push kic
 - **Pushed out of a wall in one picture.** Let the drawn body slide there, and limit how fast it can turn.
 
 Ask which shadows are meant when somebody says "the shadows": on the ground, or the enemies. We measured the wrong ones first.
+
+## Every style gets a fair chance
+
+The owner, about fighters with hundreds of styles: "If we don't give every fighting style a fair chance then why even consider it." Not rock, paper, scissors: each style on its own wins about half its fights against the others, and mixing styles is what changes the odds.
+
+- **Measure all of them before guessing why one loses.** One pair said "kicks are too strong". All 217 said something else: patience and trickery did not pay.
+- **Mend the rules first, then the numbers.** A bonus for losers hides that a whole way of fighting is useless. A fake has to open the other one, an answer to a miss has to hurt, and attacking without end has to tire.
+- How: `fighters/balance.py`.

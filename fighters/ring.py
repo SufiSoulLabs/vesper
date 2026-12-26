@@ -5,7 +5,7 @@ M = json.loads((pathlib.Path(__file__).parent / 'moves.json').read_text()); NAME
 col = lambda k: jnp.array([M[n][k] for n in NAMES], jnp.float32)
 REACH, HEIGHT, SPEED, REC = col('reach'), col('height'), col('speed'), col('recover')
 TELL = .12 + col('windup'); LEG = jnp.array([M[n]['limb'].startswith('foot') for n in NAMES], jnp.float32)
-DMG = 2 + .7 * SPEED * (.8 + .2 * LEG); COST = 4 + 1.1 * SPEED; LOW, HIGH = HEIGHT < 1.0, HEIGHT >= 1.45; BOOT = NAMES.index('boot')
+DMG = 2 + .7 * SPEED * (.8 + .2 * LEG); COST = 5 + 1.5 * SPEED; LOW, HIGH = HEIGHT < 1.0, HEIGHT >= 1.45; BOOT = NAMES.index('boot')
 KIND = jnp.stack([REACH, HEIGHT / 1.8, SPEED / 10, TELL * 2, LOW * 1., HIGH * 1.], 1)
 WAIT, IN, OUT, BLOCK, DUCK, PULL, HITS = 0, 1, 2, 3, 4, 5, 6; ACTS = HITS + K
 FREE, WIND, REST, STUN, GUARD, UNDER = range(6); DT = .1; WALL = 3.; LATE = 2          # sees the other one 0.2 s late, as a person does
@@ -27,7 +27,7 @@ def wants(c, hp):
 def seen(s): return jnp.concatenate([jax.nn.one_hot(s['phase'], 6), KIND[s['move']] * (s['phase'] == WIND)[..., None] ], -1)
 def start(key, n):
     k1, k2 = jax.random.split(key); z = jnp.zeros((n, 2)); g = jax.random.uniform(k2, (n, 1), minval=.7, maxval=1.5); c = cards(k1, (n, 2)); zi = z.astype(int)
-    s = dict(x=jnp.concatenate([-g, g], 1), phase=zi, timer=z, move=zi, hp=z + 100, stam=z + 100, since=z + 2, danger=z + 2, card=c, t=z[:, 0])
+    s = dict(x=jnp.concatenate([-g, g], 1), phase=zi, timer=z, move=zi, hp=z + 100, stam=z + 100, since=z + 2, danger=z + 2, card=c, edge=z + 1, bluff=z + 2, sly=z > 1, ans=z > 1, t=z[:, 0])
     s['ema'] = jnp.stack([z + .5, z + 1.2, z + .35, z + .4, z + .5, z + .2, z + .5], -1); s['late'] = jnp.stack([seen(s)] * LATE); return s
 flip = lambda a: a[:, ::-1]
 def look(s):
@@ -45,21 +45,23 @@ def step(s, a):
     go = jnp.where(free & (a == IN), 1.6, 0) - jnp.where(free & (a == OUT), 1.3, 0); x = s['x'] + sgn * go * b['quick'] * DT
     ph = jnp.where(hit, WIND, jnp.where(pull, REST, jnp.where(blk, GUARD, jnp.where(dck, UNDER, s['phase']))))
     t = jnp.where(hit, TELL[m] / b['quick'], jnp.where(pull, .15, jnp.where(blk, .3, jnp.where(dck, .35, s['timer'])))) - DT
-    st = s['stam'] - jnp.where(hit, COST[m], 0) - jnp.where(dck, 3, 0)
+    st = s['stam'] - jnp.where(hit, COST[m], 0) - jnp.where(dck, 3, 0) + jnp.where(pull, .7 * COST[m], 0)
+    # a fake opens the other one for the next blow; an answer to a miss hits harder; tired blows are weak
+    chain = s['since'] < .35; answer = (was == REST) | (s['danger'] < .6); sly = jnp.where(hit, s['bluff'] < .8, s['sly']); ans = jnp.where(hit, answer, s['ans'])
     over = (t <= 1e-4) & (ph != FREE); land = over & (ph == WIND); ph = jnp.where(land, REST, jnp.where(over, FREE, ph)); t = jnp.where(land, REC[m] / b['quick'], jnp.where(over, 0, t))
     gap = (x[:, 1] - x[:, 0])[:, None]; far = REACH[m] * b['size']; near = land & (gap <= far + .28) & (gap >= .5 * far); op = flip(ph)
-    stopped = near & (op == GUARD) & ~LOW[m]; under = near & (op == UNDER) & HIGH[m]; clean = near & ~stopped & ~under
-    d = DMG[m] * b['power'] / flip(b['tough']) * jnp.where(op == REST, 1.4, 1) * jnp.where((op == UNDER) & ~HIGH[m], 1.25, 1); dealt = jnp.where(clean, d, 0) + jnp.where(stopped, .15 * d, 0)
+    stopped = near & (op == GUARD) & ~LOW[m] & ~sly; under = near & (op == UNDER) & HIGH[m] & ~sly; clean = near & ~stopped & ~under
+    d = DMG[m] * s['edge'] * b['power'] / flip(b['tough']) * jnp.where(op == REST, 1.4, 1) * jnp.where(sly, 1.3, 1) * jnp.where(ans, 1.3, 1) * (.6 + .4 * jnp.clip(st / 50, 0, 1)) * jnp.where((op == UNDER) & ~HIGH[m], 1.25, 1); dealt = jnp.where(clean, d, 0) + jnp.where(stopped, .15 * d, 0)
     t = t + jnp.where(land & ~clean, .1, 0); got, gd = flip(clean), flip(d); ph = jnp.where(got, STUN, ph); t = jnp.where(got, .25 + .015 * gd, t)
     push = jnp.where(got, jnp.where(flip(m) == BOOT, .6, .12 + .01 * gd), jnp.where(flip(stopped), .1, 0)); x = jnp.clip(x - sgn * push, -WALL, WALL)
     lack = jnp.maximum(0, .45 - (x[:, 1] - x[:, 0])) / 2; mid = jnp.clip((x[:, 0] + x[:, 1]) / 2, -WALL + .225, WALL - .225); x = jnp.where((lack > 0)[:, None], jnp.stack([mid - .225, mid + .225], 1), x)
     st = jnp.clip(st - jnp.where(flip(stopped), 4 + .8 * gd, 0) + jnp.where(ph == FREE, 9, 4) * DT, 0, 100); hp = jnp.maximum(0, s['hp'] - flip(dealt))
     # habits, remembered with fading
-    e = s['ema']; fav = jnp.take_along_axis(s['card'][..., 9:], m[..., None], -1)[..., 0]; chain = s['since'] < .35; answer = (was == REST) | (s['danger'] < .6); mix = lambda i, on, v, r: jnp.where(on, e[..., i] * (1 - r) + v * r, e[..., i])
+    e = s['ema']; fav = jnp.take_along_axis(s['card'][..., 9:], m[..., None], -1)[..., 0]; mix = lambda i, on, v, r: jnp.where(on, e[..., i] * (1 - r) + v * r, e[..., i])
     r = DT / 4; ended = land | pull
     e = jnp.stack([e[..., 0] * (1 - r) + hit * r / DT, e[..., 1] * (1 - DT / 3) + (x[:, 1] - x[:, 0])[:, None] * DT / 3, mix(2, hit, chain, .15), mix(3, hit, answer, .15), mix(4, blk | dck, blk, .2), mix(5, ended, pull, .15), mix(6, hit, fav, .15)], -1)
     since = jnp.where(ph == WIND, 0, jnp.where((s['phase'] == WIND) | (ph == REST), 0, s['since'] + DT)); danger = jnp.where(flip(land), 0, s['danger'] + DT)
-    n = dict(x=x, phase=ph, timer=jnp.where(ph == FREE, 0, t), move=m, hp=hp, stam=st, since=since, danger=danger, card=s['card'], t=s['t'] + DT, ema=e); n['late'] = jnp.concatenate([s['late'][1:], seen(n)[None]])
+    n = dict(x=x, phase=ph, timer=jnp.where(ph == FREE, 0, t), move=m, hp=hp, stam=st, since=since, danger=danger, card=s['card'], edge=s['edge'], bluff=jnp.where(pull, 0, s['bluff'] + DT), sly=sly, ans=ans, t=s['t'] + DT, ema=e); n['late'] = jnp.concatenate([s['late'][1:], seen(n)[None]])
     done = (hp <= 0).any(1) | (n['t'] > 45); lead = (hp - flip(hp)); won = jnp.where(done[:, None], jnp.sign(lead), 0)
     scale = jnp.array([1., 1., 2., 2., .6, 2., 1.]); off = (jnp.minimum(jnp.abs(e - wants(s['card'], hp)), 1) * scale)
     return n, dict(done=done, won=won, dealt=dealt, off=off, hit=hit, clean=clean, stopped=stopped, under=under, pull=pull, blk=blk, dck=dck, chain=hit & chain, answer=hit & answer, land=land, fav=hit * fav)

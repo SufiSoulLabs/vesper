@@ -139,6 +139,17 @@ Everything used here fits the skeleton we already have.
 - [three-procedural-locomotion](https://github.com/PabloMesquida/three-procedural-locomotion) (MIT): a person who walks, runs, turns, climbs stairs and balances on ledges with no recorded animation. For a hero on foot. Young and still changing, so pin a version. Only its description was read.
 - [nara-motion](https://github.com/Mateus-Az/nara-motion) (Apache-2.0): a character who picks from 314 recorded takes by where you want to go, with feet that stay planted. Flat ground only, so not for Vesper's roofs. Strong for a new game on foot. Check its notice about the recordings first. Description read.
 
+## Many fighters with styles of their own (searched 26 December 2026, for `fighters/`)
+
+- **[Pro-level AI for Blade & Soul](https://arxiv.org/pdf/1904.03821)**, NCSOFT, parts read. The nearest to what we make: a commercial fighting game, three styles by paying for different behaviour, trained against each other, 62% of matches won against professionals. **Take from it:** opponents come from a shared pool of recent and *older* selves of every style, not only the newest. Ours plays only its newest self.
+- **[Regret matching over match-ups](https://arxiv.org/pdf/2401.12557)**, parts read: one brain for 13 characters. An average can look good while single pairs stay hopeless, so practise the bad pairs more. **Take from it:** choose training pairs by how uneven they are.
+- **[pyribs](https://github.com/icaros-usc/pyribs)**, MIT, top of its page only: breeds many different good answers and not one best. For evolving styles without all of them turning into the same fighter. [Generational Adversarial MAP-Elites](https://arxiv.org/pdf/2505.06617) does it for two sides; summary only.
+- [Sirlin on Fantasy Strike](https://sirlin.net/posts/game-balance-and-fantasy-strike), summary only: uneven pairs, 7 to 3 or 8 to 2, are normal in finished fighting games.
+- **Recordings, promising:** [UMONS-TAICHI](https://zenodo.org/records/2784581), about 2200 tai chi recordings of 12 people in 13 techniques, said to be CC BY 4.0. [Kyokushin karate](https://www.nature.com/articles/s41597-021-00801-5), 3229 kicks and punches by 37 people, noted earlier here as CC0. zenodo.org and figshare are blocked here, so neither licence was seen by us.
+- **Recordings, careful:** [KungfuAthlete](https://github.com/NPCLEI/KungFuAthleteBot), 848 kung fu clips worked out from athletes' training videos. Its own pages disagree (MIT on GitHub, Apache-2.0 on Hugging Face), and it was made with GVHMR and a body model that have terms of their own. Not for products until that is settled.
+- **Numbers for the cards:** studies count blows and pauses in real matches ([one](https://pmc.ncbi.nlm.nih.gov/articles/PMC10974023), [two](https://pmc.ncbi.nlm.nih.gov/articles/PMC12197034)). Pages blocked here, not read.
+- About a dozen small GitHub projects for fighting-game AI: descriptions seen, nothing to take.
+
 ## Fights and enemies
 
 - [Evolving God of War's combat](https://media.gdcvault.com/gdc2019/presentations/Sheth_Mihir_EvolvingCombat.pdf), Mihir Sheth, Santa Monica Studio. Read before making a fight against several enemies with a close camera.
