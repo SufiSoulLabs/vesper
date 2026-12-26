@@ -31,6 +31,7 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 
 ## Not solved yet
 
+- The new contact in fights and the new run, 26 December 2026: measured and seen in still pictures. Nobody has yet said how they feel in the hand.
 - The painting, 25 December 2026: the owner has played it on a phone and found the stutter, the small buttons and the sudden loss of sharpness, which no test had. Not yet confirmed on that phone: the last cure for the sharpness, and whether the takeover scene is too heavy for it. Its sounds have not been judged by ear.
 
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
