@@ -8,7 +8,7 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **The darkness has a will** (`will.js`). It calls in a fight and, from the fifth building, near lit windows. Hold E to hold it back, or let it fight: twice as hard, unhurt, and afterwards it drinks light from a saved building until he is pulled away. Dark rooms can be lit again by holding E there. Buildings 1 to 3 are held, 4 to 6 the darkness escapes as a flock and is chased, 7 to 9 he has to let go in time. The last page counts the buildings it never touched.
 
-**What a yes costs before the end.** The painting on a drunk home dies (`W.wither`), and relighting the home brings it back. The black stays on his body for as long as homes are dark (`J.mark`). Every yes makes the next no harder to hold (`w.yes`), but it always asks, and holding on always wins; every no wins a step back.
+**What a yes costs before the end.** The painting on a drunk home dies (`W.wither`) only if the player does nothing: one press while he drinks, or letting go at the wall that holds him, saves it (`g.spared`). The lights are lost either way, and relighting the home brings back both. The black stays on his body for as long as homes are dark (`J.mark`). Every yes makes the next no harder to hold (`w.yes`), but it always asks, and holding on always wins; every no wins a step back.
 
 **What you see of it.** `J.sway` (0 to 1, from the yeses and the drunk light, and 0 until the first yes) draws a thin line of fire round his whole body (`uGlow`, the `glow` skin in `look.js`) and changes the man in the water (`uTwin`): his reflection becomes Umbra. Once, after the first yes, he looks down and watches it happen (`GAZE`). `uUmbra` dresses him in red when he falls.
 
