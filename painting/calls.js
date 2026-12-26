@@ -1,0 +1,60 @@
+// The nearest dark building calls him, very quietly. High in the black glass one person is still up and holds a lamp to the window. It breathes, and with the breath come two soft notes from that side.
+// When a corner hides the lamp, a few small lights drift off along the street, the way he could go. In a fight, a film or a talk there is nothing at all. No arrow, no number, no line on the screen.
+import * as THREE from 'three';
+import { U, WET } from './look.js';
+const hash = (x, y) => { const f = v => v - Math.floor(v); x = f(x * 123.34); y = f(y * 456.21); const d = x * (x + 45.32) + y * (y + 45.32); return f((x + d) * (y + d)); };
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), BAR = 2.032, LOOP = BAR * 16, FEW = 7, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+// who holds it: the number in shadows.png, and where the raised hand is in that square. The first is a child with a bear
+const WHO = [[24, .69, .76], [35, .33, .81], [44, .28, .92]];
+// bar of the score -> the second note. The first is always D, which lies in all four of these chords; half a bar in, where the tune holds its breath
+const SECOND = { 0: 81, 4: 81, 8: 89, 12: 79 };
+const LIGHT = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
+export function makeCalls(scene, world, ray, Sound) {
+  const own = { k: { value: 0 }, br: { value: 0 }, o: { value: V() }, n: { value: V(0, 0, 1) }, who: { value: new THREE.Vector3(...WHO[0]) }, h: { value: new THREE.Vector2(1, 1.3) } };
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, uniforms: { ...U, ...own },
+    vertexShader: 'uniform vec3 o, n; uniform vec2 h; varying vec2 u; void main(){ u = position.xy * 2. * (h + .2); vec3 s = vec3(n.z, 0., -n.x); gl_Position = projectionMatrix * viewMatrix * vec4(o + s * u.x + vec3(0., u.y, 0.) + n * .06, 1.); }',
+    fragmentShader: `uniform sampler2D uFolk; uniform float k, br, uTime; uniform vec3 who; uniform vec2 h; varying vec2 u;
+void main(){ vec2 q = u, m = abs(q) - h; float px = length(fwidth(u)) + .004, r = max(m.x, m.y), in_ = 1. - smoothstep(-px, px, r); if (in_ < .01) discard;
+  float z = h.y / 1.30; q /= z; px /= z; vec2 f = vec2(q.x / 2.4 + .5 + (who.y - .5) * .42, (q.y + 1.30) / 2.4), hand = vec2((who.y - .5 - (who.y - .5) * .42) * 2.4, who.z * 2.4 - 1.30 + .10); float l = length(q - hand), a = f.x > .01 && f.x < .99 && f.y > .01 && f.y < .985 ? texture2D(uFolk, (vec2(mod(who.x, 8.), 5. - floor(who.x / 8.)) + f) / vec2(8., 6.)).r : 0.;
+  float fl = .95 + .05 * sin(uTime * 5.3) * sin(uTime * 3.7); vec3 c = mix(vec3(1., .93, .64), vec3(.93, .56, .22), smoothstep(.05, 2.2, l)) * (.62 + .42 * br) * fl;
+  c = mix(c, vec3(.20, .07, .10), smoothstep(.5 - px * .5, .5 + px * .5, a) * .94); c = mix(c, vec3(1., .97, .82), smoothstep(.20 + px, .13, length((q - hand) * vec2(1.25, 1.))));
+  float bar = min(abs(q.x), abs(q.y + .10)); c = mix(c, vec3(.10, .05, .12), (1. - smoothstep(.028, .028 + px, bar)) * .8); c = mix(c, vec3(.10, .05, .12), smoothstep(-.09 - px, -.09, r / z));
+  gl_FragColor = vec4(c, in_ * k); }` }));
+  // the light it throws into the air. Far off it stays the size of a small star, so it is found, and never grows larger than that
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ ...LIGHT, uniforms: { ...U, ...own }, vertexShader: 'uniform vec3 uCam, o, n; varying vec2 u; varying float r; void main(){ u = position.xy; vec4 v = viewMatrix * vec4(o + n * .9, 1.); r = length(v.xyz); v.xy += u * max(3.6, r * .062); gl_Position = projectionMatrix * v; }',
+    fragmentShader: 'uniform float k, br; varying vec2 u; varying float r; void main(){ float l = length(u); if (l > 1.) discard; float a = (exp(-l * 9.) * .70 + exp(-l * 3.2) * .30) * (1. - l) * (.45 + .75 * br) * smoothstep(2., 14., r); gl_FragColor = vec4(1., .68, .30, a * k); }' }));
+  const at = new THREE.InstancedBufferAttribute(new Float32Array(FEW * 4), 4), g = new THREE.PlaneGeometry(2, 2); g.setAttribute('at', at);
+  const few = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ ...LIGHT, vertexShader: 'attribute vec4 at; varying vec2 u; varying float a; void main(){ u = position.xy; a = at.w; vec4 v = viewMatrix * vec4(at.xyz, 1.); v.xy += u * .30; gl_Position = projectionMatrix * v; }',
+    fragmentShader: 'varying vec2 u; varying float a; void main(){ float l = length(u); if (l > 1.) discard; gl_FragColor = vec4(1., .76, .40, (smoothstep(.20, .10, l) * .8 + exp(-l * 4.) * .5 * (1. - l)) * a); }' }), FEW);
+  for (const m of [pane, halo, few]) { m.frustumCulled = false; m.renderOrder = 7; scene.add(m); }
+  const wall = (b, p) => Math.hypot(Math.max(b.x0 - p.x, 0, p.x - b.x1), Math.max(b.z0 - p.z, 0, p.z - b.z1)), a = V(), d = V();
+  const clear = (from, to, slack = 1) => { d.subVectors(to, from); const n = d.length(); return ray(from, d.divideScalar(n), n) > n - slack; };
+  const away = g => Math.min(...g.parts.map(b => wall(b, C.man)));
+  // The windows are drawn by the chip (TOWN_F in look.js). This is the same sum, so that the lamp fills one of them and never lies across a wall
+  const windows = (b, x) => { const hw = (x ? b.z1 - b.z0 : b.x1 - b.x0) / 2, kind = Math.floor(hash(b.seed, 2) * 3), n = Math.max(1, Math.floor((hw * 2 - 1.6) / (kind > 1.5 ? 4.2 : 3.1))), w = (hw * 2 - 1.6) / n, half = [[.27, .31], [.40, .24], [.36, .33]][kind]; return { n, w, rows: Math.floor((b.tall - 2.2) / 3.7), at: (i, j) => [.8 - hw + (i + .5) * w, b.y0 + 1.2 + (j + .52) * 3.7], h: [w * half[0] + .06, 3.7 * half[1] + .06] }; };
+  // a window for him to see: on the side that faces him, over his head, nothing in front of it
+  const spot = g => { const b = g.parts[0]; let best = null; for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const w = windows(b, x), low = Math.ceil((WET.H + 6 - b.y0 - 1.2) / 3.7); for (const s of new Set([.5, .2, .8].map(v => Math.min(w.n - 1, Math.floor(v * w.n))))) for (const j of [low, low + 2]) { if (j >= w.rows) continue;
+    const [u, y] = w.at(s, j), o = V(x ? (x > 0 ? b.x1 : b.x0) : (b.x0 + b.x1) / 2 + u, y, z ? (z > 0 ? b.z1 : b.z0) : (b.z0 + b.z1) / 2 + u), n = V(x, 0, z); a.copy(o).addScaledVector(n, .4); if (ray(a, n, 9) < 9) continue;
+    d.subVectors(C.eye, a); const face = d.dot(n) / d.length(); if (face < .07) continue; const v = face + (clear(a, C.eye) ? 2 : 0) - Math.abs(s / w.n - .4) * .3 - (j - low) * .02; if (!best || v > best.v) best = { v, o, n, h: w.h, seen: v > 1.6 }; } } return best; };
+  // the way along the street: of the open directions, the one that ends nearest to it
+  const way = p => { let best = null; a.copy(p).setY(p.y + 1.2); for (let i = 0; i < 16; i++) { const t = i * Math.PI / 8, x = Math.sin(t), z = Math.cos(t), r = Math.min(18, ray(a, d.set(x, 0, z), 19) - 1.5); if (r < 6) continue; const left = Math.hypot(C.o.x - p.x - x * r, C.o.z - p.z - z * r); if (!best || left < best.left) best = { left, x, z }; } return best; };
+  const hz = n => 440 * 2 ** ((n - 69) / 12);
+  const sing = (second, side, vol) => { const [ac, out] = Sound.wire(); if (!ac || ac.state !== 'running') return; const t = ac.currentTime + .02, pan = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(), soft = ac.createBiquadFilter(); if (pan.pan) pan.pan.value = side * .75; soft.type = 'lowpass'; soft.frequency.value = 2400; soft.connect(pan).connect(out);
+    // a glass touched with a finger: it swells and is gone, and two walls answer
+    for (const [n, at] of [[86, 0], [second, BAR / 4]]) for (const [late, v] of [[0, 1], [BAR * 3 / 16, .34], [BAR * 6 / 16, .13]]) for (const [m, w] of [[1, 1], [2, .16], [1.003, .5]]) { const o = ac.createOscillator(), q = ac.createGain(), s = t + at + late; o.type = 'sine'; o.frequency.value = hz(n) * m; q.gain.setValueAtTime(0, s); q.gain.linearRampToValueAtTime(vol * v * w, s + .07); q.gain.setTargetAtTime(0, s + .09, .34); o.connect(q).connect(soft); o.start(s); o.stop(s + 2.4); } };
+  const C = { g: null, o: own.o.value, n: own.n.value, k: 0, seen: false, sung: 0, flew: 0, lost: 0, man: V(), eye: V(), bar: -1, wait: 0, fly: -1, path: null, late: 0, met: 0,
+    reset() { Object.assign(C, { g: null, k: 0, seen: false, sung: 0, flew: 0, lost: 0, bar: -1, wait: 0, fly: -1 }); own.k.value = 0; },
+    // may: he is free to go looking. good: which buildings would answer him
+    tick(dt, time, may, good, P, cam, first) {
+      C.man.copy(P); C.eye.copy(cam.position); if ((C.wait -= dt) < 0 && may) { C.wait = .4; let best = null, cost = 1e9, s = null; const all = []; for (const g of world().groups) if (good(g)) all.push([away(g), g]); all.sort((x, y) => x[0] - y[0]);
+        // the nearest, but one he can see from here counts as thirty metres nearer than one behind a corner. And the one that has begun to call keeps calling
+        for (const [r, g] of all.slice(0, 4)) { const q = spot(g), c = r + (q && q.seen ? 0 : 30) - (g === C.g ? 6 + r * .25 : 0); if (c < cost) { cost = c; best = g; s = q; } } const near = best ? away(best) : 1e9, same = best === C.g && C.g, kept = same && d.subVectors(C.eye, C.o).normalize().dot(C.n) > .06; C.seen = !!best && kept && clear(a.copy(C.o).addScaledVector(C.n, .4), C.eye) && a.copy(C.o).project(cam).z < 1 && Math.abs(a.x) < .95 && Math.abs(a.y) < .95; C.near = near;
+        C.next = best && (!kept || s && s.seen && !clear(a.copy(C.o).addScaledVector(C.n, .4), C.eye)) ? s ? { g: best, ...s } : same ? null : { g: best, o: a.set(best.x, WET.H + 9, best.z).clone(), n: V(0, 0, 1), blind: true } : null; if (!best) C.g = null; }
+      const show = may && C.g && !C.next && !C.blind; C.k = clamp(C.k + (show ? dt / 1.8 : -dt / (may ? .9 : .5)), 0, 1); if (C.next && C.k === 0) { const q = C.next; own.who.value.set(...WHO[q.g.who ??= C.met++ % WHO.length]); C.g = q.g; C.o.copy(q.o); C.n.copy(q.n); if (q.h) own.h.value.set(...q.h); C.blind = !!q.blind; C.next = null; }
+      const clock = Sound.clock ? Sound.clock() : -1, t = clock >= 0 ? clock : time, now = ((t - BAR / 2) % LOOP + LOOP) % LOOP, bar = Math.floor(now / BAR), every = first ? 4 : 8, close = C.near < 9; own.br.value = close ? 1 : (.5 + .5 * Math.cos((now / BAR - .35) * Math.PI)) ** 1.5; C.breath = own.br.value; own.k.value = C.k * C.k * (3 - 2 * C.k); pane.visible = halo.visible = C.k > .001;
+      C.lost = may && C.g && !C.seen ? C.lost + dt : 0; if (bar !== C.bar) { C.bar = bar; if (may && C.g && !C.next && bar % 4 === 0) { d.subVectors(C.o, C.eye).setY(0).normalize(); const e = cam.matrixWorld.elements, side = d.x * e[0] + d.z * e[2]; if (bar % every === 0 && !close) { sing(clock >= 0 ? SECOND[bar] : 81, side, .075 * clamp(1.15 - C.near / 260, .45, 1)); C.sung++; } if (C.lost > 1.2 && !close) C.late = .5; } }
+      if (C.late > 0 && (C.late -= dt) <= 0 && may && C.g) { const w = way(P); if (w) { const f = cam.getWorldDirection(a).setY(0).normalize(); let q = Math.atan2(w.x, w.z) - Math.atan2(f.x, f.z); q = Math.atan2(Math.sin(q), Math.cos(q)); q = clamp(q, -1.5, 1.5); const h = Math.atan2(f.x, f.z), e = h + q; C.path = { o: V(P.x + Math.sin(h) * 3.4, P.y + 1.1, P.z + Math.cos(h) * 3.4), x: Math.sin(e), z: Math.cos(e) }; C.fly = 0; C.flew++; } }
+      few.visible = C.fly >= 0; if (few.visible) { C.fly += dt; const L = 4.2; if (C.fly > L + 1.4) C.fly = -1; for (let i = 0; i < FEW; i++) { const u = clamp((C.fly - i * .16) / L, 0, 1), q = C.path, s = i * 2.4, go = u * u * (3 - 2 * u) * 15, sw = .35 + .55 * u; at.setXYZW(i, q.o.x + q.x * go + Math.sin(s + u * 5) * sw, q.o.y + Math.sin(s * 1.7 + u * 6) * sw * .7 + u * 1.6, q.o.z + q.z * go + Math.cos(s + u * 5) * sw, Math.sin(Math.PI * u) ** .8 * (may ? .85 : 0) * (.6 + .4 * Math.sin(s + time * 3))); } at.needsUpdate = true; }
+    } };
+  return C;
+}
