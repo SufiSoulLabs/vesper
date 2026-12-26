@@ -14,8 +14,8 @@ The owner named *Sleeping Dogs* as the fights to learn from. What we took: blows
 - **What falls once must rise once.** A clip that plays in a loop laid Umbra down a second time. Falling and getting up play once and stop on their last picture (`shades.js`). Look at whoever *survives* the new blow, not only at the last one beaten.
 - **Give him a moment after winning.** Feet wide, chest open, fists low, a look over the shoulder, until the player moves.
 - **Move the camera to the side of the two of them.** From behind his back he hides his own fist. Not when reduced motion is asked for.
-- **Black needs a light wall.** We darkened the houses behind him so that their windows would not distract. That was right for his light coat. When his coat turned black, black fought black on dark red and his legs were gone. Now the wall behind the two of them turns one warm colour, like the panel of a comic (`stage` in `painting/look.js`, `uStage` in `game.js`). It is there from the first blow, follows both of them and fades when it is over. It is only a colour in a shader that ran anyway. For another game: `LightWall` in `library/parts/fight.js`. After every change of costume, film a fight against a wall again: `WALL=1 node painting/hits.cjs PORT OUT 2 man game`.
-- **Film every fight on an upright phone as well.** The owner plays there. Tuned on a wide screen, the view cut him off at the edge in the first blow, and after a big kick only his boot was left. An upright phone is narrow, and beside a wall there is no room to step back. So the lens looks where the two of them really are and opens as far as it must, at once for him, softly for the other one (`need` in `painting/game.js`). `PHONE=1 node painting/hits.cjs PORT OUT 3 man game` now says who is outside; Vesper never may be. 0 of 72 pictures since.
+- **Black needs a light wall.** We darkened the houses behind him so that their windows would not distract. That was right for his light coat. When his coat turned black, black fought black on dark red and his legs were gone. Now the wall behind the two of them turns one warm colour, like the panel of a comic (`stage` in `painting/look.js`, `uStage` in `game.js`). It is there from the first blow, follows both of them and fades when it is over. It is only a colour in a shader that ran anyway. For another game: `LightWall` in `library/parts/fight.js`. After every change of costume, film a fight against a wall again: `WALL=1 node painting/check/hits.cjs PORT OUT 2 man game`.
+- **Film every fight on an upright phone as well.** The owner plays there. Tuned on a wide screen, the view cut him off at the edge in the first blow, and after a big kick only his boot was left. An upright phone is narrow, and beside a wall there is no room to step back. So the lens looks where the two of them really are and opens as far as it must, at once for him, softly for the other one (`need` in `painting/game.js`). `PHONE=1 node painting/check/hits.cjs PORT OUT 3 man game` now says who is outside; Vesper never may be. 0 of 72 pictures since.
 - **Nothing on top of the contact.** The word KRAK! and the afterimages covered the very moment they were for.
 - **Fix the body before the pose.** His shoulders were too narrow and his hips too wide for a hero, so every pose looked weak. Shoulders 12% wider and hips 11% narrower improved all of them at once, and took half the depth off two of the overlaps.
 - **A new body needs its clothes checked.** Muscle showed through the coat as two little points. Smoothing from point to point leaves them, because the mesh is densest there. Smooth by distance (`iron` in `hero/vesper3.py`).
@@ -54,7 +54,7 @@ With a wall within six metres behind the enemy, the last blow becomes a push kic
 - Not twice in a row, and the word for the wall must be gone before the word for the blow.
 - Cracks are ink with a thin pale edge. Ink alone cannot be seen on a dark wall. Never gold: the building is not the kintsugi, he is.
 - Whoever sits against a wall gets up from sitting. Our recording starts flat on the back, and he lay down into the wall first.
-- Film it with `WALL=1 node painting/hits.cjs`.
+- Film it with `WALL=1 node painting/check/hits.cjs`.
 
 ## Fair fights
 
@@ -66,10 +66,10 @@ With a wall within six metres behind the enemy, the last blow becomes a push kic
 - **A last kick to the head turned nobody's head:** every last blow folded him forward, so the foot went over his back. Now a blow to the head turns the head first (`TOOK` in `painting/shades.js`), and only then he flies.
 - **Every blow has its own distance** (`FAR` in `painting/game.js`). A high kick needs a third of a metre less than a low one with the same leg.
 - **Two answers to an attack, by turns:** turned away with the forearm, or it goes over him and he comes up out of his knees into an uppercut. Two kicks on one leg, ribs then head, are worth more than two different kicks: the foot does not come down between them.
-- Look at one chain: `START=5 node painting/hits.cjs PORT OUT 1 man 1 0`. The numbers are the order of `STANDS`.
+- Look at one chain: `START=5 node painting/check/hits.cjs PORT OUT 1 man 1 0`. The numbers are the order of `STANDS`.
 
 ## An enemy must never hang
-"The enemies I meant. They hang." Five causes, all found by following every enemy picture by picture (`painting/shades-check.cjs`):
+"The enemies I meant. They hang." Five causes, all found by following every enemy picture by picture (`painting/check/shades-check.cjs`):
 - **Poses 14 times a second on a body that glides 60 times a second.** In nearly half of all pictures the body moved and the arms and legs did not. Drawing on twos needs the body to step too. Now enemies are posed in every picture; it cost nothing we could measure.
 - **The freeze of a blow was slowed down by the slow motion.** .045 s became a sixth of a second, and the pose after it hung as well. Count a freeze in real time.
 - **A pose that ends before the next blow comes.** Whoever waits for a blow staggers.
@@ -82,7 +82,7 @@ Ask which shadows are meant when somebody says "the shadows": on the ground, or 
 
 "Atleast in browser games no one should be able to have better combat, anatomy, poses, and parkour better than us." We looked for more moves and needed none. What was missing was contact.
 
-- **Measure the gap.** `painting/contact.cjs` counts the centimetres between fist and skin in the picture where a blow lands. On the ground the middle blow missed by 15 cm and the worst by 80. We had looked at strips of these blows many times and never counted. Now 3 and 9.
+- **Measure the gap.** `painting/check/contact.cjs` counts the centimetres between fist and skin in the picture where a blow lands. On the ground the middle blow missed by 15 cm and the worst by 80. We had looked at strips of these blows many times and never counted. Now 3 and 9.
 - **Steer the last twelfth of a second** (`library/parts/meet.js`): two bones are bent so the fist lands on the head, chest, belly or shin it was meant for, and the body steps in for the rest. Big studios call it motion warping. A recorded move cannot know where the other one stands.
 - **He winds up for the blow he lands.** The chain was chosen at the moment of contact, so he drew back for a kick and landed a punch. Choose it when the wind-up starts (`first` in `painting/game.js`).
 - **Poses drawn for the air do not work on the ground.** Toes down and one foot hanging made whoever was hit look like a dancer. On the ground there are five of their own: chest, belly, head from the left, head from the right, chin (`FIRM` in `painting/shades.js`).

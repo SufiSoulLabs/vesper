@@ -1,4 +1,4 @@
-// The cape: the music of the moment he becomes a superhero. node painting/cape-music.mjs library/cozy-tracker OUT_FOLDER   (needs ffmpeg), then copy OUT_FOLDER/cape.mp3 here
+// The cape: the music of the moment he becomes a superhero. node painting/making/cape-music.mjs library/cozy-tracker OUT_FOLDER   (needs ffmpeg), then copy OUT_FOLDER/cape.mp3 to painting/
 // 96 beats a minute, so a bar is exactly 2.5 seconds, and the film in cape-scene.js is cut to it: it starts .7 s in, and CUT.land is the first beat of bar 5.
 // Same tune as everywhere (1 - 2 - 3 - 5). It begins alone in the minor. The cape lands, and it is major.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';

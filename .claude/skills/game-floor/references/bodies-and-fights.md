@@ -13,12 +13,12 @@ A pose cannot rescue a body. Check these before posing anything.
 | Hip joint, share of height | about half | the extra length goes into chest and legs | 54% |
 | Hand, share of height | near 11% | the same | 10.4% |
 
-- **Seven heads, chosen by the owner** on 26 December 2026 from three real pictures side by side: 6.4 as it was, 7, and 7.5. The large head kept his face readable but was part of what once made him "too cute". One number in one place: `HEAD` in `painting/pack-hero.sh`, done by `hero/head.py` (.91 is 7 heads, .85 is 7.5). Decide it before the clothes, and tell `library/parts/meet.js` when a head gets smaller, or fists stop short of it.
+- **Seven heads, chosen by the owner** on 26 December 2026 from three real pictures side by side: 6.4 as it was, 7, and 7.5. The large head kept his face readable but was part of what once made him "too cute". One number in one place: `HEAD` in `painting/making/pack-hero.sh`, done by `hero/head.py` (.91 is 7 heads, .85 is 7.5). Decide it before the clothes, and tell `library/parts/meet.js` when a head gets smaller, or fists stop short of it.
 - How it was measured: chin and eye line from his own mesh; the eyes sit half way up a head, which gives the skull under the hair. So it can be off by about 0.3 of a head.
 - Shoulders 12% wider and hips 11% narrower improved every pose at once.
 - Hands: 17% too big was enough to look weird. Palms face the thighs, thumbs forward. Take fingers from recorded hands (`hero/hands.json`), never invent them.
 - **Muscles work:** the arm swells when it bends or strikes, the thigh when he crouches. Done while the game runs, so the hero's file does not grow (`strain`, `flesh`).
-- After changing a body, check its clothes for bumps, and limbs for passing through each other (`painting/touch.py`).
+- After changing a body, check its clothes for bumps, and limbs for passing through each other (`painting/check/touch.py`).
 
 Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [ImagineFX on heroic figures](https://www.pressreader.com/australia/imagine-fx/20160422/282368333813293).
 
@@ -36,7 +36,7 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 
 - **Real athletes beat invented moves.** Cut from recordings (`library/motion/recordings.py`). Trained people hold the end of a kick, which is why those are the best poses in the game.
 - **Three pictures:** wind-up, contact 0.125 s after the blow starts, follow-through. Hips lead, then chest, then arm.
-- Bring him to where the blow lands, and draw him there at once. Then steer the fist or foot the last few centimetres onto the body (`library/parts/meet.js`), and count them (`painting/contact.cjs`).
+- Bring him to where the blow lands, and draw him there at once. Then steer the fist or foot the last few centimetres onto the body (`library/parts/meet.js`), and count them (`painting/check/contact.cjs`).
 - **On the ground, whoever is hit keeps his feet on it.** Poses drawn for the air float.
 - **The one who is hit sells it,** and must already be bent in the picture where time stands still. Straight blow: folds. From the side: the head goes first. From below: stretched off his feet.
 - **The hero takes blows as well as he gives them.** Light: he stumbles back on real steps and gets his fists up. Heavy: over backwards on his hand and up. Never thrown into the air to hang there. The player can jump or dash out of both. How: `lessons/fights.md`.
@@ -59,18 +59,18 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 
 | Question | Tool |
 |---|---|
-| Is the pose good? | `painting/pose-wall.cjs` (all, plain light), then `painting/pose-sheet.cjs` (the game's own paint, last word) |
-| Do limbs pass through each other? | `painting/touch.py` |
-| Does the blow land and read? | `painting/hits.cjs`, with `THROW=1` (a throw), `KICK=1`, `COUNTER=1`, `PARRY=1`, `DODGE=1` or `WALL=1` (a wall close behind him) |
-| Does the fist reach the body, in centimetres? | `painting/contact.cjs` |
-| When he is hit: how does he take it, does he hang, does anybody stand inside him? | `painting/hurt.cjs` |
-| Does the foot he stands on slide? Does he face the way he runs? | `painting/slide.cjs` |
-| Do his hands meet the edge? | `painting/moves.cjs`, with `NTH=1` to `5` for another way over and `CAPE=1`; `dash` and `roof` for the two dashes; `turn`, `stop`, `start`, `land` for his footwork |
-| Can he get stuck or into a wall? | `painting/roam.cjs` |
-| How long and how hard is a duel? | `painting/duel.cjs` |
-| Do the enemies hang, jump or spin? | `painting/shades-check.cjs` |
-| Is the cape on his back when he leaves? | `painting/cape-check.cjs` |
-| Power-up, cape, ending | `painting/moments.cjs` |
+| Is the pose good? | `painting/check/pose-wall.cjs` (all, plain light), then `painting/check/pose-sheet.cjs` (the game's own paint, last word) |
+| Do limbs pass through each other? | `painting/check/touch.py` |
+| Does the blow land and read? | `painting/check/hits.cjs`, with `THROW=1` (a throw), `KICK=1`, `COUNTER=1`, `PARRY=1`, `DODGE=1` or `WALL=1` (a wall close behind him) |
+| Does the fist reach the body, in centimetres? | `painting/check/contact.cjs` |
+| When he is hit: how does he take it, does he hang, does anybody stand inside him? | `painting/check/hurt.cjs` |
+| Does the foot he stands on slide? Does he face the way he runs? | `painting/check/slide.cjs` |
+| Do his hands meet the edge? | `painting/check/moves.cjs`, with `NTH=1` to `5` for another way over and `CAPE=1`; `dash` and `roof` for the two dashes; `turn`, `stop`, `start`, `land` for his footwork |
+| Can he get stuck or into a wall? | `painting/check/roam.cjs` |
+| How long and how hard is a duel? | `painting/check/duel.cjs` |
+| Do the enemies hang, jump or spin? | `painting/check/shades-check.cjs` |
+| Is the cape on his back? | in flight and on slow phones `painting/check/cape-air.cjs`, when he leaves `painting/check/cape-check.cjs`, on another body `library/parts/check/cape.cjs` |
+| Power-up, cape, ending | `painting/check/moments.cjs` |
 
 Look at still pictures in a row. At full speed every one of these faults hid. Hanging is the other way round: no still picture shows it, only the count does.
 
@@ -88,5 +88,5 @@ Look at still pictures in a row. At full speed every one of these faults hid. Ha
 - **Off a wall he goes backwards,** and turns round in the second half. Flipping forwards away from a wall has no push in it.
 - **A kick may end with him kicking himself off.** His foot is on the enemy anyway: he goes backwards over from it and lands facing him. Only after a foot. After a throw there is nothing to push against.
 - **Whoever dodges goes over sideways,** not sliding.
-- **A dash is a move with a beginning and an end,** not a speed with one flat pose. On the ground one low stride that runs on; in the air shut, one turn, thrown open; at an enemy the fist already back (`blade`, `lance`, `charge` in `painting/poses.py`). His copies stay behind him.
+- **A dash is a move with a beginning and an end,** not a speed with one flat pose. On the ground one low stride that runs on; in the air shut, one turn, thrown open; at an enemy the fist already back (`blade`, `lance`, `charge` in `painting/making/poses.py`). His copies stay behind him.
 - **End the clip facing the way he goes.** A side flip ends a quarter turn round. Take that out little by little over the whole clip.

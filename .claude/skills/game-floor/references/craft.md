@@ -11,7 +11,7 @@ Write the rules down and let them decide arguments. Vesper's:
 1. Tones meet in printed dots or pen hatching. They never blend.
 2. Far things misprint (their colours slip apart). They never blur.
 3. Speed leaves crisp coloured copies, never motion blur.
-4. Poses are held: 14 drawings a second, while the camera and the player's position stay smooth.
+4. Poses may be held at 14 drawings a second only on somebody who stands still. On anybody who moves, the feet slide and he seems to hang: we took it back, first for enemies and then for the hero.
 5. Sounds are lettered into the city.
 
 - **Few colours, with jobs.** Violet night, coral and gold sun, cyan for things you can use, hot pink for danger and for the hero's edge.
@@ -29,7 +29,7 @@ Write the rules down and let them decide arguments. Vesper's:
 - Blink, strain, smile and awe as shape keys, driven by what is happening.
 - Recorded human motion (Quaternius, CC0) beats hand-made poses for walking, running and fighting. The big held moments (landing, leap, flight, giving) were better made by us: recordings are natural, and a hero moment is a drawing.
 - A hero pose: one long line from foot to hand, no two limbs doing the same, chest open, a camera low and in front. If it does not read as a small black shape, change it.
-- Something must drag behind: cloth, hair or a tail.
+- Something must drag behind: cloth, hair or a tail. A cape is ready: `library/parts/cape.js`.
 - Use a light copy of the model for outlines, trails and phones. Vesper's went from 101,000 to 28,000 triangles.
 
 ## Movement

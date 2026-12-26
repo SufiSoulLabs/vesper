@@ -20,13 +20,13 @@ python hero/export3d.py hero/body.npz OUT/hero.glb library/motion/universal-1.gl
 ```
 
 `../skyline/pack.sh` does that and then packs the result for the game. 
-**How large his head is** is one number, set at the very end: `HEAD=.91 bash painting/pack-hero.sh ...` (`head.py`). .91 makes him 7 heads tall, which is what the owner chose.
+**How large his head is** is one number, set at the very end: `HEAD=.91 bash painting/making/pack-hero.sh ...` (`head.py`). .91 makes him 7 heads tall, which is what the owner chose.
 
 ## His evening suit
 
 `body-heroic.npz` is the body the painting uses: wider shoulders and back, narrower hips, stronger arms. `BUILD=heroic` before the `human.py` command makes it, and `SMOOTH=60` before the export irons the coat over it. `pack-hero.sh` sets that itself. `body.npz` is the first Vesper and stays.
 
-`evening.py` is the same body, face, hair and golden arm in other clothes: an ivory tailcoat, dark trousers, tall boots. `SUIT=evening` before the command above chooses it. `../painting/pack-hero.sh` packs it for the painting. It is also the shortest example of dressing him again.
+`evening.py` is the same body, face, hair and golden arm in other clothes: an ivory tailcoat, dark trousers, tall boots. `SUIT=evening` before the command above chooses it. `../painting/making/pack-hero.sh` packs it for the painting. It is also the shortest example of dressing him again.
 
 ## A different hero
 
@@ -41,7 +41,7 @@ Copy this folder to a new one beside it (the scripts look for `.claude/` and `li
 
    The shapes to choose from are the file names in `mpfb2/targets/`. Unchanged, this makes exactly the `body.npz` kept here (checked 24 December 2026).
 2. **Clothes and hair:** a copy of `vesper3.py`. **Face:** a copy of `face3.py`.
-3. **Moves:** `export3d.py` lists the recorded ones it keeps, and adds poses nobody recorded. `MOVES="kneel:1:Fixing_Kneeling walk:1:Walk_Formal_Loop"` before the command adds more for one game only (name, library 1 or 2, clip); `../painting/pack-hero.sh` is the example.
+3. **Moves:** `export3d.py` lists the recorded ones it keeps, and adds poses nobody recorded. `MOVES="kneel:1:Fixing_Kneeling walk:1:Walk_Formal_Loop"` before the command adds more for one game only (name, library 1 or 2, clip); `../painting/making/pack-hero.sh` is the example.
 4. **Look at the face** close up and tiny before anything else. What went wrong with Vesper's is in the game floor: `craft.md`, *Hero*, and `lessons/people.md`.
 
 Tried with an older, heavier woman's body: bones, moves and clothes followed with no change to the code, but Vesper's shoulder guard no longer fitted. Most of the difference people see is clothes, hair and face, so expect the work to be in step 2.

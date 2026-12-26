@@ -1,0 +1,8 @@
+// Does cape.js stay on the back of a body that is not Vesper's, on fast and slow screens? From the top of the repository:  python3 -m http.server 8125 &   then   node library/parts/check/cape.cjs 8125 [picture]
+// He stands, runs, jumps, glides, dives and climbs at random for a minute; every picture counts how much cloth is on his chest side.
+const { chromium } = require('playwright'), [,, port = 8125, pic] = process.argv; (async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 640, height: 560 } }); let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.stack.slice(0, 400)); }); p.on('console', m => { if (m.type() === 'error') { errs++; console.log('ERR', m.text().slice(0, 400)); } });
+  await p.goto(`http://127.0.0.1:${port}/library/parts/check/cape.html`); await p.waitForFunction(() => window.check, null, { timeout: 60000 }); let ok = true; console.log('ankle to head', await p.evaluate(() => +check.tall().toFixed(2)));
+  for (const hz of [60, 30, 15]) { const r = await p.evaluate(hz => [check.fly(hz), check.fly(hz, 60, true)], hz); console.log(`${hz} a second: in front in ${r[0].bad}% of the pictures, worst ${r[0].worst}% of the cloth ${JSON.stringify(r[0].by)}; without "off": ${r[1].bad}%`); ok &&= r[0].bad <= 2; }
+  if (pic) for (const w of ['stand', 'run', 'glide', 'dive', 'climb']) { await p.evaluate(w => check.shot(w), w); await p.screenshot({ path: `${pic}-${w}.png` }); }
+  ok &&= !errs; console.log(ok ? 'ok' : 'NOT OK', 'errors', errs); if (!ok) process.exitCode = 1; await b.close(); })();

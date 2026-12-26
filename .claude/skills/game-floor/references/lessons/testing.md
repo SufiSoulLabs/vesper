@@ -43,7 +43,7 @@ The first photographs of the ending had no stars, because the shortcut to the en
 A pretend player that must play everything first never reaches the end in a short run. Give it a way to start there, and one run for each ending, the bad one too.
 
 ## A picture cannot show that something hangs
-Every still picture of the enemies looked right, and they had been hanging for days. Follow the thing through many pictures in a row and count the ones where it should have moved and did not (`painting/shades-check.cjs`).
+Every still picture of the enemies looked right, and they had been hanging for days. Follow the thing through many pictures in a row and count the ones where it should have moved and did not (`painting/check/shades-check.cjs`).
 
 - **Measure the whole body.** The first count watched one wrist, which rests in many good poses, and still said 24% after the repair. Hands, feet and head together said 0 to 1%.
 - **Run the same count on the old version.** Only 48% before and 1% after shows that the repair did something.
@@ -82,7 +82,7 @@ A new rule that waits for the player stops a test that does not know it, and "no
 
 - **When something is taken out, search for everything that read from it** before the build, not only for its name.
 - **Test the thing the player does, all the way through, and look at the ordinary world afterwards.** The tests had photographed the takeover itself and the fights, and jumped over the street that came after.
-- `painting/cleanse.cjs` does one real cleanse, watches every shared number for NaN and compares the same wall before and after. It is in `check.sh`.
+- `painting/check/cleanse.cjs` does one real cleanse, watches every shared number for NaN and compares the same wall before and after. It is in `check.sh`.
 - **A player's second report beats a theory about the first.** Missing graffiti had been explained by a picture that failed to load. "After I cleanse" found the cause of the darkness in one run. Ask what they did just before.
 - **Measure every line on an upright phone too** (390x780, 360x640, 320x568), in the films as well as in play. The opening ran off both sides of an upright phone while the check, which only knew sideways phones, said "all fit".
 - **"No errors" can mean it never started.** The page said COULD NOT START, the test reported 0 errors, because the start catches its own. Look for those words in the test, and look at the first picture. The same test pressed a key by a name the game does not use, so check that the pilot moves before blaming the game.

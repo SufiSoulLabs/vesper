@@ -1,5 +1,5 @@
 // Does the blow touch? For every blow of every chain: how far the hand or foot that strikes is from the body that is struck, in centimetres, in the picture where it lands. Under 0 it is inside him.
-//   node painting/contact.cjs PORT [ground|air|bare|airbare] (bare: without meet.js) [how many chains]. Serve the build first
+//   node painting/check/contact.cjs PORT [ground|air|bare|airbare] (bare: without meet.js) [how many chains]. Serve the build first
 const { chromium } = require('playwright'), [,, port, where = 'ground', most = 11] = process.argv; (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 160, height: 90 } }); let errs = 0; p.on('pageerror', e => { if (errs++ < 3) console.log('ERR', e.stack.slice(0, 400)); });
   await p.addInitScript(() => { Element.prototype.requestPointerLock = () => Promise.resolve(); let t = 0; const raf = requestAnimationFrame.bind(window), q = []; window.__hold = false; window.requestAnimationFrame = f => window.__hold ? q.push(f) : raf(n => { t = n; f(n); }); window.__step = k => { for (let i = 0; i < k; i++) { t += 1000 / 60; const l = q.splice(0); for (const f of l) f(t); } }; });

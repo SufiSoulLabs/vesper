@@ -12,14 +12,14 @@ One page for the first hour of any new project: a game, a picture, a page, a sho
 | A still picture with light that moves | One render for each lamp, added together on the page. Blender runs from Python, no window or graphics card needed | `art/one-window/` |
 | A quiet page to look at | A painted sky, a mirror of water, one thing that answers a touch | `art/what-the-water-kept/`, `painting/look.js` |
 | A person: body, face, clothes, moves | `library/setup.sh`, then `hero/README.md`. New clothes for the same body: `hero/evening.py`, the short example | `painting/hero.js` |
-| Many people, no models | Real bodies posed, dressed, kept as outlines: `painting/shadows.py` | `painting/shadows.png` |
-| Wall paintings, prints, posters | `painting/graffiti.py`; `library/comic-cover/` for print | `painting/murals.webp` |
+| Many people, no models | Real bodies posed, dressed, kept as outlines: `painting/making/shadows.py` | `painting/shadows.png` |
+| Wall paintings, prints, posters | `painting/making/graffiti.py`; `library/comic-cover/` for print | `painting/murals.webp` |
 | A film inside a page | One table of times, one idea in each shot, a search for the best place: `painting/cape-scene.js`, `painting/why.js` | the ending of `painting/` |
 | Light let go into the sky; light that flies home as birds | `painting/lanterns.js`, `painting/swallows.js` | the ending and the cleansing of `painting/` |
-| A pose that looks heroic | `painting/poses.py` and `painting/pose-sheet.cjs`: several versions, four angles, pick by the outline | the landing in `painting/` |
+| A pose that looks heroic | `painting/making/poses.py` and `painting/check/pose-sheet.cjs`: several versions, four angles, pick by the outline | the landing in `painting/` |
 | A great moment: something takes him, he vanishes, he breaks out | *A second of power* in `lessons/bodies.md`, then `painting/surge.js`: a painted sun, a flower that opens and shuts, a dark that cracks | `painting/` |
 | A fight, a throw, a counter | `bodies-and-fights.md`; `library/motion/look.py` to look through thousands of recorded people | `painting/` |
-| Cloth, a cape | `painting/cape.js`: a cheap net, a fine pleated sheet drawn through it | `painting/` |
+| Cloth, a cape | `library/parts/cape.js`, for any body: a cheap net, a fine pleated sheet drawn through it | `painting/` |
 | Closing the page and coming back | `library/parts/keep.js` | `painting/keep.js` |
 | Music and sound | `library/cozy-tracker/` to write it, `library/game-audio/` to judge it | `skyline/score/` |
 | Story pages, a storyboard | `library/storyboarding/`, `skyline/comic.js` | `skyline/` |
@@ -77,7 +77,7 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 | Days of "something is off" | Polished poses on a body with narrow shoulders, big stiff hands and no punch | List what the body cannot do, and measure it, before posing it |
 | Every blow, three times | Invented moves and fingers | Recorded people. They were in our own files |
 | Days of better poses in fights that still felt off | Looked at the poses, never at the gap between the two bodies. The middle blow missed by 15 cm, the worst by 80, and his foot slid when he ran | Where two things touch, measure it in centimetres: fist and body, hand and edge, foot and ground |
-| Every start, stop and turn, since the first version | Filmed the vaults and flips, never the dull moves. He ran backwards when pulled round, and nobody had seen it | Film everything he can do, the dull things first (`painting/moves.cjs`), and let a test count it (`painting/slide.cjs`) |
+| Every start, stop and turn, since the first version | Filmed the vaults and flips, never the dull moves. He ran backwards when pulled round, and nobody had seen it | Film everything he can do, the dull things first (`painting/check/moves.cjs`), and let a test count it (`painting/check/slide.cjs`) |
 | Good work locked inside one game | Contact, weight and footwork were written into Vesper with his bones and his names | Take a solved thing out as a part and prove it on another body the same week. That test found a fault Vesper had too: a straight arm at a high head falls short |
 | Half a second of a doll, for days | Filmed every blow he gives, never one he takes. The recordings that fixed it were already here | Film both sides of everything, and past the end of the move. Look in your own library before searching |
 | Two rounds of camera work | Filmed round a problem, a boss twice the hero's size | At the third repair, ask what makes it hard, and remove that |
@@ -99,7 +99,7 @@ A cloud machine without a graphics card, wiped between visits. So:
 - **Showing it:** a private Claude page takes the whole built folder, many files at once, and keeps its address. Afterwards send only the files that changed. Say so when the page is newer than the main version, and compare the two after merging (`diff -rq`).
 - **Blocked websites:** many game sites do not open from here, and some turn machines away even when allowed. `toolbox.md` lists them. GitHub and Hugging Face files mostly open. Ask the owner once, for all of them together.
 - After an interruption your local servers are gone. Look there first when every test fails at once.
-- Long checks: split them and run three or four side by side. A whole playthrough can start from any fight (`painting/play.cjs`).
+- Long checks: split them and run three or four side by side. A whole playthrough can start from any fight (`painting/check/play.cjs`).
 - Three or four browsers at once is the limit. 3D runs at a third to half of real speed: wait for a state, never for seconds.
 - `node scripts/look.cjs` photographs any page, at any size, after any steps. `scripts/sheet.py` puts the pictures on one sheet, so one look judges them all.
 - When a test moves the camera by itself, the shaders must be told as well, or colours go wrong in the picture and not in the game.

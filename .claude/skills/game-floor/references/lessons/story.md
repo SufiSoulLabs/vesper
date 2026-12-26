@@ -18,7 +18,7 @@ The owner's words about the first cape scene: "needs to be more legendary and we
 
 The owner: the cape "immediately after the fight and not later", "a more legendary scene with the appropriate music". And: "the villain also uses the super hero landing. Fix from there as well".
 
-- **Measure a pose before you argue about it.** `python3 painting/touch.py painting/hero.js`. The landing had been judged by eye three times; one measurement said the shin was inside the chest.
+- **Measure a pose before you argue about it.** `python3 painting/check/touch.py painting/hero.js`. The landing had been judged by eye three times; one measurement said the shin was inside the chest.
 - **When a move is wrong for one character, look for everybody who uses it.** It was fixed on the hero and left on the villain, twice (his entrance and his attack).
 - **A villain arrives in the opposite way from the hero.** Vesper bursts open. Umbra does almost nothing: upright, slow, no sound, one hand that closes. The less he does, the more the world breaks when he does it.
 - **Give the reward at once, and then let the player use it.** The scene ends in the air, with the music still going and the controls back in the player's hands. A film that ends in a power you can use is worth twice the film.

@@ -1,5 +1,5 @@
 // Looks at poses the way a stranger does: small, side by side, from several angles, on a plain ground.
-//   node painting/pose-sheet.cjs http://127.0.0.1:8171/ OUT land,rest,fly [-60,-25,5,35]
+//   node painting/check/pose-sheet.cjs http://127.0.0.1:8171/ OUT land,rest,fly [-60,-25,5,35]
 // OUT is a folder. One picture for each clip and angle (0 is the front, 90 his left side), and OUT/sheet.png with one row for each clip.
 // land:.2 shows a clip at .2 seconds. Without a time it is shown settled. The page must be a built painting (painting/build.sh).
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), path = require('path');
@@ -29,6 +29,6 @@ const [,, url, out, list, turns = '-60,-25,5,35'] = process.argv, angles = turns
     await p.waitForFunction(() => window.__left <= 1e-4, null, { timeout: 20000 }); await p.waitForTimeout(150); await p.screenshot({ path: file }); pics.push(file);
   }
   await b.close();
-  execFileSync('python3', [path.join(__dirname, '../.claude/skills/game-floor/scripts/sheet.py'), path.join(out, 'sheet.png'), ...pics], { env: { ...process.env, COLS: angles.length } });
+  execFileSync('python3', [path.join(__dirname, '../../.claude/skills/game-floor/scripts/sheet.py'), path.join(out, 'sheet.png'), ...pics], { env: { ...process.env, COLS: angles.length } });
   console.log(path.join(out, 'sheet.png'));
 })();

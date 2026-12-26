@@ -42,7 +42,6 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 - `references/graveyard.md` every idea that was built and buried, why, and where it lies. Read it before proposing one
 - `references/bodies-and-fights.md` proportions, poses, blows and fights on one page
 - `references/critic.md` how to judge the pictures before the owner has to
-- `references/learning.md` how an agent gets better at this, and what keeps it out of loops
 
 ## Do not search again
 
@@ -54,7 +53,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 
 | You need | Open |
 |---|---|
-| Controls, camera, main loop, sharpness, sound, a warning for danger out of sight, saving the player's progress, a test player | `library/parts/` |
+| Controls, camera, main loop, sharpness, sound, a warning for danger out of sight, a body with weight, blows that land, the view in a fight, a cape, saving the player's progress, a test player | `library/parts/` |
 | Another part Vesper solved | `skyline/`, see *Borrowing code from Vesper* below |
 | A 3D game's structure, movement, shaders, worlds | `library/threejs-ops/SKILL.md` |
 | A 2D game | the `pixijs` skill, and `earlier/city/` as an example |
@@ -71,34 +70,35 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Still water that mirrors the city, or shows it as it used to be | `painting/look.js` (`uMem`), `painting/world.js` |
 | A look that changes with what happens: calm painting, comic when there is action | `chaos` in `painting/shades.js`, `heatNow` in `painting/look.js` |
 | A story scene that feels big | `painting/cape-scene.js`: one table of times, a search for the best place to film |
+| Putting a finished game on a website without losing what only the website's page has | `painting/to-site.sh` |
 | After the ending: the page remembers, one new thing each day | `painting/home.js` |
 | Closing the page and coming back | `painting/keep.js`, with `pack` and `unpack` in `painting/shades.js` |
-| Music that lands on the picture | `painting/cape-music.mjs`: the piece is written to the film's table of times, and both share one tempo |
+| Music that lands on the picture | `painting/making/cape-music.mjs`: the piece is written to the film's table of times, and both share one tempo |
 | A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |
 | Progress with no counter on the screen | The world itself: lit windows count the homes (`lamplit` in `painting/look.js`), and the light moves from dusk through rain to the hour before dawn (`painting/hours.js`) |
 | A hero's body, a pose, a blow or a whole fight | `references/bodies-and-fights.md` first |
-| Poses that read as a hero | `painting/poses.py` (our own, loaded with `POSES_FILE`), `painting/pose-sheet.cjs` to compare them from four angles, `painting/pose-wall.cjs` for all of them at once, `painting/hits.cjs` for blows in the real game, `painting/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons/bodies.md` |
+| Poses that read as a hero | `painting/making/poses.py` (our own, loaded with `POSES_FILE`), `painting/check/pose-sheet.cjs` to compare them from four angles, `painting/check/pose-wall.cjs` for all of them at once, `painting/check/hits.cjs` for blows in the real game, `painting/check/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons/bodies.md` |
 | Taken over: a black lotus opens under him and folds shut, a red sun comes up behind it, gold comes through the cracks, he bursts it, the sun turns to dawn | `painting/surge.js`, `uLost` and `uTear` in `painting/look.js`, and *A second of power* in `references/lessons/bodies.md` |
 | A body with weight: sway, shudder, eyes that follow | `library/parts/alive.js`, for any skeleton with a spine and a head |
-| Blows that arrive, and feet that do not slide | `library/parts/meet.js` (`Meet` and `Plant`), for any skeleton. Say which bone is which and what each blow is meant for. `painting/contact.cjs` measures it. Put it in with the first punch, not after the last |
+| Blows that arrive, and feet that do not slide | `library/parts/meet.js` (`Meet` and `Plant`), for any skeleton. Say which bone is which and what each blow is meant for. `painting/check/contact.cjs` measures it. Put it in with the first punch, not after the last |
 | Setting off, stopping and turning round with weight, and never running backwards | `library/parts/footwork.js`. `library/parts/check/body.html` shows it, `meet.js` and `alive.js` on a body that is not Vesper's |
 | Seen from the side while they fight, both in the picture, nobody inside anybody, a blow taken on the feet, black figures on a light wall | `library/parts/fight.js`, any bodies. Example and test: `library/parts/check/fight.html`, `fight.cjs` |
 | How large a hero's head is | `hero/head.py`: one number, no new modelling |
-| A cape that falls like cloth | `painting/cape.js` with `CLOTH` and `capeMaterial` in `painting/look.js`: a cheap net, and a fine pleated sheet drawn through it |
+| A cape that falls like cloth | `library/parts/cape.js`, for any skeleton: a cheap net, and a fine pleated sheet drawn through it. Example and test: `library/parts/check/cape.html`, `cape.cjs`. The satin look is `capeMaterial` in `painting/look.js` |
 | Somebody kicked into a wall, the crack, and sliding down it | `wallBy` and `combo` in `painting/game.js`, `J.slam` and `crack` in `painting/shades.js`, *The place fights too* in `references/lessons/fights.md` |
-| A dash that is a move, with copies that trail behind | `dash` and `ghost` in `painting/game.js`, `lance`, `blade` and `charge` in `painting/poses.py` |
+| A dash that is a move, with copies that trail behind | `dash` and `ghost` in `painting/game.js`, `lance`, `blade` and `charge` in `painting/making/poses.py` |
 | Muscles that swell as they work | `strain` in `painting/game.js`, `flesh` in `painting/look.js` |
 | A throw, or anything where two people hold each other | `PAIR` in `library/motion/recordings.py`, `swing` in `painting/game.js`, `hold` in `painting/shades.js` |
 | A body with the night sky inside it | `SPACE` in `painting/look.js` |
-| A villain made from the hero | `DARK` in `painting/look.js`: the hero's material with its own numbers. `painting/umbra_face.py`: a handsome face, and a scar that spreads with every blow |
+| A villain made from the hero | `DARK` in `painting/look.js`: the hero's material with its own numbers. `painting/making/umbra_face.py`: a handsome face, and a scar that spreads with every blow |
 | A flock, or light that travels home | `painting/swallows.js`: 150 birds in one drawing call, each with a window to reach |
-| The same hero in other clothes | `hero/evening.py`, then `painting/pack-hero.sh`. `painting/lite.mjs` makes the cheaper body without tearing the clothes |
+| The same hero in other clothes | `hero/evening.py`, then `painting/making/pack-hero.sh`. `painting/making/lite.mjs` makes the cheaper body without tearing the clothes |
 | Many figures from few drawings, with no twins side by side | the lattice rule in `lamplit`, `painting/look.js` |
 | Kinds of enemy in a climbing order, taking turns, and a boss with an entrance | `painting/shades.js`, `painting/beasts.js` |
 | A temptation with a price, a power that wants something, a fall that ends in a rescue | `painting/will.js`, `J.ask`, `GAZE` and `RESCUE` in `painting/shades.js`, and *The best idea must be in the hands* in `references/lessons/idea.md` |
 | Powers that arrive one at a time | `S.has` and `S.able` in `painting/shades.js` |
-| People, with no small 3D people | `painting/shadows.py`: posed bodies turned into outlines behind lit glass |
-| Street paintings on walls | `painting/graffiti.py` (a pretend spray can: overspray, runs, a line that softens with distance), `mural` in `painting/world.js` |
+| People, with no small 3D people | `painting/making/shadows.py`: posed bodies turned into outlines behind lit glass |
+| Street paintings on walls | `painting/making/graffiti.py` (a pretend spray can: overspray, runs, a line that softens with distance), `mural` in `painting/world.js` |
 | A crowd that cheers, with no recordings | `painting/crowd.js` |
 | A still picture whose lights can change live | `art/one-window/`: one render for each light, added together on the page |
 | A last blow worth waiting for | `skyline/finale.js`, and the `fin` part of the last shader in `skyline/look.js` |
@@ -107,14 +107,14 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Something the player makes, remembered in a few letters | `skyline/paint.js` |
 | Vaults, a handspring, wall flips, dives into a roll | `PARK` in `library/motion/recordings.py`, `TRICKS`, `vault` and `grab` in `painting/game.js` |
 | Recorded people for any move, seen as stick figures before choosing | `library/motion/look.py`, then `library/motion/recordings.py` to cut it |
-| Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/even.cjs` for a heavy picture every so often, `painting/smooth.cjs` for uneven movement, `painting/scene-cost.cjs` for one big scene, then `references/lessons/speed.md` |
+| Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/check/even.cjs` for a heavy picture every so often, `painting/check/smooth.cjs` for uneven movement, `painting/check/scene-cost.cjs` for one big scene, then `references/lessons/speed.md` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
 | A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
 | A world made by rules, or one without an end | `library/procwright/`, with `skyline/places.js` as the example |
 | Story pages | `skyline/comic.js`, `library/storyboarding/` |
 | Impact and polish | the `game-feel` skill |
-| A test player that knows the story | `painting/play.cjs`: starts from any fight or straight at an ending, and takes pictures as it goes |
+| A test player that knows the story | `painting/check/play.cjs`: starts from any fight or straight at an ending, and takes pictures as it goes |
 | Testing | `playtest.js`, `bot.js`, `fair.mjs`, `soundcheck.js`, `soundlevels.mjs`, and the `web-game-playtest` skill |
 
 Search only when the new game needs something none of these cover. Name the gap first, look for that one thing, and store what you use in `library/` with its licence.
@@ -187,7 +187,7 @@ Optional. Start the new game in its own empty folder. For controls, camera, loop
 | `chase.js` | something that runs away through traffic, and stops when beaten | the truck, its route, the reward |
 | `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
 | `paint.js` | paint that follows the feet, the repeat round the middle, clean merged shapes, the short save | the colours and what is painted on |
-| `cape.js` (take the newer one in `painting/`), `bolt.js`, `people.js` | cloth, lightning, a small crowd | colours, designs |
+| `bolt.js`, `people.js` | lightning, a small crowd | colours, designs |
 | `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
 | `playtest.js`, `tour.js`, `bot.js`, `soundcheck.js` | how every scene is driven and photographed | scenes and names |
 
@@ -213,7 +213,7 @@ node soundlevels.mjs                              # every effect: loud enough, a
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 
-For `painting/`: `bash painting/check.sh OUT` runs the whole set before a change goes out, in about three minutes. One at a time: `contact.cjs` for blows that miss the body, `slide.cjs` for a standing foot that slides, `hurt.cjs` for how he takes a blow and whether bodies stand inside each other, `words.cjs` for text that does not fit, `will-check.cjs` for what each choice costs, `shades-check.cjs` for enemies that hang, `cape-check.cjs` for the cape, `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the takeover, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
+For `painting/`: `bash painting/check.sh OUT` runs the whole set before a change goes out, in three to five minutes. One at a time, all in `painting/check/`: `contact.cjs` for blows that miss the body, `slide.cjs` for a standing foot that slides, `hurt.cjs` for how he takes a blow and whether bodies stand inside each other, `words.cjs` for text that does not fit, `will-check.cjs` for what each choice costs, `shades-check.cjs` for enemies that hang, `cape-air.cjs` and `cape-check.cjs` for the cape, `home.cjs` for coming back on other days, `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the takeover, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
 
 The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault: from Umbra to the end (`0 9` last) needs 200. When in doubt, run the last version beside it.
 

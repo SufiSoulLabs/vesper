@@ -1,6 +1,6 @@
 # Vesper, the painting
 
-A concept, not a finished game: one small part of a city, playable. The world is a painting while he moves; a fight makes the comic spread from the blow, then the painting returns.
+Playable from beginning to end, and after it. The world is a painting while he moves; a fight makes the comic spread from the blow, then the painting returns.
 
 **The story it tells.** The first page is the comic at full strength, as in the main game. Then a short film (`why.js`, half a minute, any key skips it) says who he is and why he can do it. He lit the city's lamps every evening, until the light stayed in his hands. A darkness put out every window, and his own building was the last. He put his hand on the wall; the darkness went into him, and the light in his hands held it there. Now its strength is his. After that the city is flooded and empty; far out, where it is worst, it burns red. The water shows the city as it was.
 
@@ -22,15 +22,15 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **How it ends.** With every building, more people come back to their windows. Umbra wears a cape. When Umbra is beaten he is full, and the black starts to close over him. If he goes to somebody he freed and lets go, they talk him through it, one line at a time, and lanterns rise past him as his body opens. When the last of it is out, the music and everything else stops for a breath. Then every light in the city comes on, everybody sends up a lantern (`lanterns.js`), and we see it from behind him. If he keeps it, he becomes one of the shadows, until somebody remembers who turned the lights on. What he let go of stands up in front of him and gives him the cape. He leaves the water and does not come down: we watch until he is too small to see, and then there is a star, the tenth, and gold runs down both sides of the arch. Vesper is the old name of the evening star. The cheering is made in `crowd.js`, without recordings.
 
-**The walls.** After each of the nine fights the game goes still for a few seconds: paint arrives on the wall of the building he freed, and candle boats go out over the water. Nine paintings that say nothing about the game: flowers, fish, a feather, a moth, birds, and more. Any key moves on. `graffiti.py` makes them, `seat` in `shades.js` picks the wall you can best stand back from.
+**The walls.** After each of the nine fights the game goes still for a few seconds: paint arrives on the wall of the building he freed, and candle boats go out over the water. Nine paintings that say nothing about the game: flowers, fish, a feather, a moth, birds, and more. Any key moves on. `making/graffiti.py` makes them, `seat` in `shades.js` picks the wall you can best stand back from.
 
 **It remembers.** From the first building on, the evening is kept in the browser (`keep.js`), and the first page offers to continue. A fight or film that was cut off begins again. When he becomes the star, the story's record is cleared and his city is kept.
 
-**The star comes home** (`home.js`). After the ending the first page shows the evening star, and calling him brings him down in his last suit over the finished city: no enemies, no tasks. Every real day has its own weather and one lantern on another roof, with one sentence from the person who lit it. Each lantern he finds stays in his sky. The record is `vesper-star`, separate from the story, so starting again never costs it. `home.cjs` plays three visits.
+**The star comes home** (`home.js`). After the ending the first page shows the evening star, and calling him brings him down in his last suit over the finished city: no enemies, no tasks. Every real day has its own weather and one lantern on another roof, with one sentence from the person who lit it. Each lantern he finds stays in his sky. The record is `vesper-star`, separate from the story, so starting again never costs it. `check/home.cjs` plays three visits.
 
 **The night moves on.** Three homes in the last of the sun, three in the rain, three in the hour before dawn, and the ending under a low moon. One number, `uHour`, turns the colours (`hour()` in `look.js`); `hours.js` holds the clock, the rain and its sound.
 
-**Umbra was a hero too.** The same body and skin as Vesper, in black and crimson with silver, and the dark he took in is climbing his arms and legs. His face is handsome, sure of himself, heavy-lidded, with one fine scar of fire (`umbra_face.py` draws `umbra-face.svg`, `umbra-face.webp` and `umbra-break.webp`). In `look.js` he is Vesper's material with his own numbers (`DARK`). **He is exactly Vesper's size, and better.** He aims sooner, comes faster and hits harder. When Vesper comes at him he either steps aside or takes the blow on his forearm and answers at once, and in a chain he still turns away the first blow. The way through is the counter: dash into him while he attacks. `lord(F)` in `shades.js` marks every number that is his alone. **He fights with Vesper's own powers.** First the dash. After three blows also the jump: a ring on the water shows where he will land. After six he puts his hand on a freed building and takes the lights back, until he is hit. Every blow opens his face further; `umbra-break.webp` holds where and in what order. When he comes down the music stops and we look at it once, close. In the last scene the cracks heal to gold. He also has his own way of moving; none of the hero's moves are borrowed for standing, warning or tiring.
+**Umbra was a hero too.** The same body and skin as Vesper, in black and crimson with silver, and the dark he took in is climbing his arms and legs. His face is handsome, sure of himself, heavy-lidded, with one fine scar of fire (`making/umbra_face.py` draws `umbra-face.svg`, `umbra-face.webp` and `umbra-break.webp`). In `look.js` he is Vesper's material with his own numbers (`DARK`). **He is exactly Vesper's size, and better.** He aims sooner, comes faster and hits harder. When Vesper comes at him he either steps aside or takes the blow on his forearm and answers at once, and in a chain he still turns away the first blow. The way through is the counter: dash into him while he attacks. `lord(F)` in `shades.js` marks every number that is his alone. **He fights with Vesper's own powers.** First the dash. After three blows also the jump: a ring on the water shows where he will land. After six he puts his hand on a freed building and takes the lights back, until he is hit. Every blow opens his face further; `umbra-break.webp` holds where and in what order. When he comes down the music stops and we look at it once, close. In the last scene the cracks heal to gold. He also has his own way of moving; none of the hero's moves are borrowed for standing, warning or tiring.
 
 **The throw.** Now and then a chain ends with him taking the man by the wrist, swinging him round and letting go, into another shadow or a wall if there is one to aim at (`swing` in `game.js`, `hold`, `strike` and `flung` in `shades.js`).
 
@@ -38,29 +38,30 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **Weight.** `library/parts/alive.js` lays over every recorded move what no recording has: his chest carries on when he brakes, a hit body shudders, and everybody looks at whoever matters.
 
-**Footwork.** `footwork` in `game.js`: he falls into a run, skids out of it side on, and pushes off the other way when you pull back. `moves.cjs` films it.
+**Footwork.** `footwork` in `game.js`: he falls into a run, skids out of it side on, and pushes off the other way when you pull back. `check/moves.cjs` films it.
 
-**Contact.** `library/parts/meet.js` bends the arm or the leg in the last twelfth of a second so that the blow lands on the body it was meant for, his and theirs, and holds the foot he runs on where it came down. `contact.cjs` counts the centimetres.
+**Contact.** `library/parts/meet.js` bends the arm or the leg in the last twelfth of a second so that the blow lands on the body it was meant for, his and theirs, and holds the foot he runs on where it came down. `check/contact.cjs` counts the centimetres.
 
-**When he is hit.** On the ground he stays on it: a light blow makes him stumble back (`reel`), a heavy one or a second one soon after takes him over his hand (`spill`). `hurt.cjs` plays it and counts, `WALL=1` with his back to a wall.
+**When he is hit.** On the ground he stays on it: a light blow makes him stumble back (`reel`), a heavy one or a second one soon after takes him over his hand (`spill`). `check/hurt.cjs` plays it and counts, `WALL=1` with his back to a wall.
 
-**The cape** is crimson with a gold hem, one pleated piece (`cape.js`). It comes straight after the last blow. `cape-scene.js` holds two films with one table of times, `CUT`. In the first Umbra kneels, the cape crosses the sky and lands on him, he rises in front of the moon, and the player has him back in the air, flying (hold Jump to climb). It is cut to its own music, `cape-music.mjs`, which makes `cape.mp3`. Any key jumps to the landing, and later to the end. Then the weight comes, and he has to let go. In the last film he looks up and leaves: up through two threads of lanterns that make way for him, until he is the evening star (`SKY`).
+**The cape** is crimson with a gold hem, one pleated piece (`library/parts/cape.js`). It comes straight after the last blow. `cape-scene.js` holds two films with one table of times, `CUT`. In the first Umbra kneels, the cape crosses the sky and lands on him, he rises in front of the moon, and the player has him back in the air, flying (hold Jump to climb). It is cut to its own music, `making/cape-music.mjs`, which makes `cape.mp3`. Any key jumps to the landing, and later to the end. Then the weight comes, and he has to let go. In the last film he looks up and leaves: up through two threads of lanterns that make way for him, until he is the evening star (`SKY`).
 
-**The people** are shadows on lamplit glass, never models. There are 48: 30 at home, 14 cheering, 4 rooms where somebody has just gone out. A rule in `look.js` sets them out so that the same one is never within eighteen metres of itself on a wall. `shadows.py` poses real bodies, dresses them and keeps the outline; `shadows_who.py` says who they are.
+**The people** are shadows on lamplit glass, never models. There are 48: 30 at home, 14 cheering, 4 rooms where somebody has just gone out. A rule in `look.js` sets them out so that the same one is never within eighteen metres of itself on a wall. `making/shadows.py` poses real bodies, dresses them and keeps the outline; `making/shadows_who.py` says who they are.
 
-It holds only the files that differ from `skyline/`. The main game is untouched.
+This folder holds the game: only what differs from `skyline/`, which is untouched. `check/` tests it, `making/` is the workshop that draws, poses and composes what the game loads.
 
     bash build.sh OUT_FOLDER       # lays these files over a copy of the rest
     cd OUT_FOLDER && python3 -m http.server 8171
-    bash check.sh OUT              # before a change goes out: builds it and runs the whole set, about three minutes
-    node shades-check.cjs 8171     # do the enemies hang, jump, spin or flicker between poses? stuck, jumps and spins should be 0
-    node will-check.cjs 8171       # what a yes to the darkness costs, and that one tap saves the painting
-    node words.cjs 8171            # does every line fit on every screen, phones upright too?
-    node cape-air.cjs 8171 30      # and does it stay there when he flies, dives and flips, on a slow phone too?
-    node cape-check.cjs 8171       # does the cape stay on his back when he leaves for the sky?
-    node play.cjs 60 300           # a pretend player with real keys; the first lines of the file explain the options
+    bash check.sh OUT              # before a change goes out: builds it and runs the whole set, three to five minutes
+    bash to-site.sh OUT/game SITE/vesper   # onto a website, keeping what only its page has
+    node check/shades-check.cjs 8171     # do the enemies hang, jump, spin or flicker between poses? stuck, jumps and spins should be 0
+    node check/will-check.cjs 8171       # what a yes to the darkness costs, and that one tap saves the painting
+    node check/words.cjs 8171            # does every line fit on every screen, phones upright too?
+    node check/cape-air.cjs 8171 30      # and does it stay there when he flies, dives and flips, on a slow phone too?
+    node check/cape-check.cjs 8171       # does the cape stay on his back when he leaves for the sky?
+    node check/play.cjs 60 300           # a pretend player with real keys; the first lines of the file explain the options
 
-- `hero.js` and `hero-lite.js` are him in his evening suit; `pack-hero.sh` makes both, with the poses in `poses.py`. `pose-sheet.cjs` shows any of them from several angles on one sheet, and `touch.py` names every limb that passes through another.
+- `hero.js` and `hero-lite.js` are him in his evening suit; `making/pack-hero.sh` makes both, with the poses in `making/poses.py`. `check/pose-sheet.cjs` shows any of them from several angles on one sheet, and `check/touch.py` names every limb that passes through another.
 - `world.js` the flooded district, `look.js` painting, water, gold and spreading comic, `shades.js` the packs of shadows, the order his powers come in, and every number that sets how hard they are, `game.js` movement and camera.
 - `calm.jpg` and `heat.jpg` are from Halcyon (MIT, `paintings-LICENSE.txt`). The lettering is Cormorant Garamond (OFL, `calm-font-LICENSE.txt`).
 

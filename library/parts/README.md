@@ -7,13 +7,14 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `input.js` | Keys, mouse, and a phone's stick and buttons with both thumbs at once. Early presses count, and nothing sticks when the window loses focus |
 | `camera.js` | Follows from behind, never looks through a wall, shakes when told to, respects people who turn movement off |
 | `loop.js` | Equal steps for the rules, smooth pictures on any screen, freezing and slow motion |
-| `sharp.js` | Keeps pictures coming evenly: a little softer when one in eight is late two seconds running, in steps too small to see, never under 1.2 on a phone that can hold 60, and a steady 30 before it goes softer than that. `loop.js` uses it. Ask `due(now)` before each picture. `painting/` uses this very file: `build.sh` copies it. Tried on seven pretend phones by `painting/sharp-check.mjs` |
+| `sharp.js` | Keeps pictures coming evenly: a little softer when one in eight is late two seconds running, in steps too small to see, never under 1.2 on a phone that can hold 60, and a steady 30 before it goes softer than that. `loop.js` uses it. Ask `due(now)` before each picture. `painting/` uses this very file: `build.sh` copies it. Tried on seven pretend phones by `painting/check/sharp-check.mjs` |
 | `sound.js` | Effects made by code, and music in layers that change on the bar. Works with no sound files |
 | `warn.js` | Points at danger the player cannot see, and says when to move. The same file as `skyline/warn.js` |
 | `alive.js` | Weight: his chest carries on when he brakes, a hit body shudders, and he looks at whoever matters. Lies over any move |
 | `meet.js` | Blows that arrive: arm or leg is bent in the last twelfth of a second so it lands on the head, chest, belly or shin it was meant for. `Plant` holds the foot he runs on |
 | `fight.js` | The view stands beside the two of them and loses neither, also on an upright phone. Bodies never inside each other, a blow taken on the feet, and a light wall behind dark figures |
 | `footwork.js` | Setting off, skidding to a stop and turning round, and never running backwards |
+| `cape.js` | A cape that hangs, blows and stays on his back whichever way up he is, on slow phones too. A plain red to begin with |
 | `keep.js` | Closing the page and coming back, and one new thing each real day (`today`, `ofDay`). Old or broken records are left alone |
 | `play.cjs` | Plays the game with real keys and touches, on a computer screen and a phone, takes pictures, fails on any error |
 
@@ -26,7 +27,7 @@ python3 -m http.server 8125 &       # stop it when finished
 node library/parts/play.cjs library/parts/check/plan.cjs OUT
 ```
 
-The three body parts have their own test, on the free dummy from `library/motion` whose bones have other names. `check/body.html` is also the example of how to put them on any body:
+`alive.js`, `meet.js` and `footwork.js` have their own test, on the free dummy from `library/motion` whose bones have other names. `check/body.html` is also the example of how to put them on any body:
 
 ```bash
 node library/parts/check/body.cjs 8125 picture.png
@@ -42,4 +43,12 @@ node library/parts/check/fight.cjs 8125 picture.png
 
 It should say: nobody outside the picture, nobody inside anybody, the camera never behind a wall. The last two numbers are how far the wall stands out from the bodies in grey.
 
-Tested in Chromium without a graphics card, on 25 and 26 December 2026. Not yet on a real phone. Vesper has his own `fight.js` ideas inside `painting/game.js`, and still uses older versions of the rest, apart from `warn.js`, and in the painting `sharp.js`, `alive.js`, `meet.js` and `footwork.js`, which are these files.
+The cape has its own, a minute of running, gliding and diving at three speeds of screen:
+
+```bash
+node library/parts/check/cape.cjs 8125 picture
+```
+
+It should say: in front in 0% of the pictures at 60, 30 and 15 a second.
+
+Tested in Chromium without a graphics card, on 25 and 26 December 2026. Not yet on a real phone. Vesper has his own `fight.js` ideas inside `painting/game.js`, and still uses older versions of the rest, apart from `warn.js`, and in the painting `sharp.js`, `alive.js`, `meet.js`, `footwork.js` and `cape.js`, which are these files.

@@ -4,12 +4,12 @@
 
 | Rule | How we know | Checked by |
 |---|---|---|
-| Even comes before fast. If 60 a second cannot be held, show a steady 30 | "It still stutters a little bit" | `painting/even.cjs`, `painting/smooth.cjs` |
-| Nothing heavy happens "every so often". Cut it in pieces, one in each picture | A rhythm of 48 48 48 83 | `painting/even.cjs` |
-| Quality never changes suddenly. Steps of .08, and never under 1.2 on a phone while 60 can be held | "It didn't stutter but the quality suffers sharply suddenly", then "still diminishes more than I'd want" | `painting/sharp-check.mjs` |
+| Even comes before fast. If 60 a second cannot be held, show a steady 30 | "It still stutters a little bit" | `painting/check/even.cjs`, `painting/check/smooth.cjs` |
+| Nothing heavy happens "every so often". Cut it in pieces, one in each picture | A rhythm of 48 48 48 83 | `painting/check/even.cjs` |
+| Quality never changes suddenly. Steps of .08, and never under 1.2 on a phone while 60 can be held | "It didn't stutter but the quality suffers sharply suddenly", then "still diminishes more than I'd want" | `painting/check/sharp-check.mjs` |
 | Draw every look once, unseen, on the first page | Umbra's arrival froze the game for 0.9 s | `scripts/cost.cjs` |
 | Pixels cost, triangles rarely. The game's own thinking hardly at all | Under a tenth of the time | `scripts/cost.cjs` |
-| A big scene may cost more, but know how much | The takeover: 14% over normal play without a graphics card. It was 25 to 40% while the hand was a picture filled by the pixel; petals are shapes | `painting/scene-cost.cjs` |
+| A big scene may cost more, but know how much | The takeover: 14% over normal play without a graphics card. It was 25 to 40% while the hand was a picture filled by the pixel; petals are shapes | `painting/check/scene-cost.cjs` |
 
 ## "The game is lagging. Why?"
 
@@ -30,10 +30,10 @@ Said on 25 December 2026, minutes after the painting went public: the first repo
 - **Even beats fast, and even beats sharp.** Our rule looked at the middle picture, so four late ones in ten counted as fine. Now one late in eight is too many (`library/parts/sharp.js`). If 60 cannot be held, show a steady 30.
 - **Start a phone low and climb.** It used to start at one and a half times and work its way down while somebody was forming an opinion. Now it starts at 1.25, just above its floor.
 - **If lowering does not help at once, keep going.** The old rule went back up to full sharpness, because a screen can only show whole beats and the first step often changes nothing.
-- **Test the rule on pretend phones** (`painting/sharp-check.mjs`): fast, slow, hot after three minutes, saving power. It takes a second and showed what no picture could.
-- **"It still stutters a little bit", said later that day. An average hides a rhythm.** Every fourth picture took nearly twice as long (48 48 48 83): the shadow map was drawn again in one go every 12 metres. Now it is drawn unseen in nine pieces, one in each picture, and then swapped, and squares of the city the sun's map cannot see are skipped. `painting/even.cjs` shows the rhythm. Look for it before looking for anything else.
+- **Test the rule on pretend phones** (`painting/check/sharp-check.mjs`): fast, slow, hot after three minutes, saving power. It takes a second and showed what no picture could.
+- **"It still stutters a little bit", said later that day. An average hides a rhythm.** Every fourth picture took nearly twice as long (48 48 48 83): the shadow map was drawn again in one go every 12 metres. Now it is drawn unseen in nine pieces, one in each picture, and then swapped, and squares of the city the sun's map cannot see are skipped. `painting/check/even.cjs` shows the rhythm. Look for it before looking for anything else.
 - **Everything done "every so often" is a hiccup.** The list of buildings was measured, sorted, filled in and sent in one picture in 24. Now each step has its own picture.
-- **"It didn't stutter but the quality suffers sharply suddenly", the next answer from a real phone.** We had cured one fault with another: in a heavy moment the picture could lose 40% of its sharpness in one step, and we had even written that softer is forgiven. Soft is, sudden is not. Now: steps of .08, two bad seconds before anything happens, never under a floor while 60 can be held, then a steady 30 before going softer. The first floor, .85, was still too soft for the owner (a phone has about 3 dots to a point, so 1 is already a third of what it can show). Now a phone starts at 1.25 and the floor is 1.2; under that it goes to a steady 30 first, and in steps to 1, .7 and .5 only if even 30 fails. `painting/sharp-check.mjs` fails on any drop over .1.
+- **"It didn't stutter but the quality suffers sharply suddenly", the next answer from a real phone.** We had cured one fault with another: in a heavy moment the picture could lose 40% of its sharpness in one step, and we had even written that softer is forgiven. Soft is, sudden is not. Now: steps of .08, two bad seconds before anything happens, never under a floor while 60 can be held, then a steady 30 before going softer. The first floor, .85, was still too soft for the owner (a phone has about 3 dots to a point, so 1 is already a third of what it can show). Now a phone starts at 1.25 and the floor is 1.2; under that it goes to a steady 30 first, and in steps to 1, .7 and .5 only if even 30 fails. `painting/check/sharp-check.mjs` fails on any drop over .1.
 - **A screen changes its own pace.** Many phones show 60 on a quiet page and 120 when touched. We learned the pace once, on the quiet page, so pictures came unevenly in play. `sharp.js` now keeps learning it.
 - **No small arrays in inner loops.** The camera's question "what is in the way?" got three times quicker and the cape a third quicker, with the same answers to the last digit (compare old and new by numbers).
 - **Buttons for thumbs: 108 to 126 points across,** in an arc round the right thumb, words at 24 or more, and a stick of 130 to 158. Ours were 78 to 92 and passed every test, because a pretend finger never misses.
@@ -58,7 +58,7 @@ A still-water mirror looked too expensive to keep, but most of its cost was the 
 
 *"Are there ways we can enhance the quality without impacting the performance?"* Yes: a pose, a camera and light cost nothing, more things do. Lay the big moments side by side, and repair only the weakest.
 
-- **Standing legs in the air look nailed to a floor that is not there.** The whole ending had them. In the air he hangs from his chest: one leg long, the other knee a little up, toes down (`hover`, `open`, `slump` in `painting/poses.py`).
+- **Standing legs in the air look nailed to a floor that is not there.** The whole ending had them. In the air he hangs from his chest: one leg long, the other knee a little up, toes down (`hover`, `open`, `slump` in `painting/making/poses.py`).
 - **Sharpen fine things, never the outline.** Where the picture is drawn smaller than the screen, the last step in `painting/look.js` tightens windows, clouds and faces. Done everywhere, it gave his outline stairs. It costs about 2% of a picture without a graphics card.
 
 ## A file that does not come

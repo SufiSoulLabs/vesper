@@ -1,5 +1,5 @@
 // Every pose in one picture, in seconds: his body in plain light, one row for each clip and one column for each angle, with the ground drawn in.
-//   node painting/pose-wall.cjs BUILT_FOLDER OUT.png rest,fly:.2,punch:.1 [angles, 0 is the front] [close: 1 whole body, 3 a hand] [cell height] [bone to look at]
+//   node painting/check/pose-wall.cjs BUILT_FOLDER OUT.png rest,fly:.2,punch:.1 [angles, 0 is the front] [close: 1 whole body, 3 a hand] [cell height] [bone to look at]
 // For looking at the pose alone. pose-sheet.cjs shows it in the game's own paint, and that one has the last word.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http');
 const [,, dir, out, list, turns = '-70,-30,0,40,90,180', close = '1', cell = '230', bone = ''] = process.argv;

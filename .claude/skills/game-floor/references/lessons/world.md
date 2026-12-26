@@ -46,7 +46,7 @@
 - Choose hair, coat and skirt separately. Whole ready-made characters repeat within one queue.
 
 ## People without models: pose a real body, keep the outline
-Free body data (MakeHuman, CC0) posed by the bones, dressed, and reduced to a black shape behind lamplight gave warmth no small 3D figure did. `painting/shadows.py`. Trousers and sleeves must be drawn as cloth, or everybody looks undressed.
+Free body data (MakeHuman, CC0) posed by the bones, dressed, and reduced to a black shape behind lamplight gave warmth no small 3D figure did. `painting/making/shadows.py`. Trousers and sleeves must be drawn as cloth, or everybody looks undressed.
 
 ## Repeats are seen at once
 Sixteen figures in hundreds of windows read as copies. What helped, in order: more figures (48), then a rule instead of chance for who stands where (column times nine plus floor times five, modulo thirty, keeps equal ones eighteen metres apart), then mirroring, small changes of size, and empty rooms. Chance alone puts twins side by side.

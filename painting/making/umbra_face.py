@@ -1,5 +1,5 @@
 """Umbra's face: Vesper's features, drawn sharper and surer of himself. Same millimetres as hero/face3.py, so both sit on the same head.
-python painting/umbra_face.py    writes umbra-face.svg, umbra-face.webp and umbra-break.webp beside this file (needs cairosvg and Pillow)
+python painting/making/umbra_face.py    writes umbra-face.svg, umbra-face.webp and umbra-break.webp into painting/ (needs cairosvg and Pillow)
 Rules: the skin is Vesper's, so the neck fits. The fire is in umbra-break.webp, not in the skin. One scar, not a net of them."""
 import io
 import pathlib
@@ -48,7 +48,7 @@ if __name__ == "__main__":
     import cairosvg
     from PIL import Image
     def pic(s): return Image.open(io.BytesIO(cairosvg.svg2png(bytestring=s.encode(), output_width=1024, output_height=1024))).convert("RGB")
-    here = pathlib.Path(__file__).parent
+    here = pathlib.Path(__file__).parent.parent
     (here / "umbra-face.svg").write_text(svg())
     scar, line, when = [pic(s).getchannel(0) for s in later()]
     Image.merge("RGB", (line, when, scar)).resize((512, 512), Image.LANCZOS).save(here / "umbra-break.webp", lossless=True)

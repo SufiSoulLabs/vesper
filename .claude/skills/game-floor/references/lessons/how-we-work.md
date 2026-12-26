@@ -49,6 +49,23 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 - **A solved thing is finished when it works somewhere else.** Weight, contact and footwork became real parts only once a dummy with other bone names could use them.
 - **A handbook must travel.** It was only useful inside its own repository until it was packed as a plugin. Pack it from the same files, with no second copy to keep in step, and test it from a folder that knows nothing.
 
+- **Make the thing smaller to find.** On 26 December 2026 the owner asked to consolidate the repository. Forty test and workshop files lay among the game's own; they are now in `painting/check/` and `painting/making/`, and the root holds only the game. Move with a script that rewrites every mention, then let another one look for names that lead nowhere.
+- **The instructions are part of the part.** The cape was lifted out and its own first lines said "facing" where the code wanted "behind him". On a stranger's body it came round to the front in 21 of 100 pictures. The author never sees such a mistake, because he knows what he meant. Follow your own instructions on a body that is not yours, with a test that counts.
+- **Copying over something that has grown its own lines loses them.** The game's page was copied onto the website by hand, and its description and share picture were gone for some minutes. The rule against it stood in this handbook. What has been done by hand twice, and has a trap in it, becomes a script: `painting/to-site.sh`.
+
+## How an agent gets better
+
+The model does not change between sessions. What changes is what it is given to read, what it can check and who corrects it.
+
+1. **Something outside the agent says pass or fail.** A test, a picture, a bot that finishes the game, a number. Without that an agent goes round in circles, because its own opinion is the only feedback.
+2. **Judge separately from making.** Agents praise their own work. Look at the picture first, as a stranger, with the written rules in `library/anti-slop/`. For something important, let a fresh session judge it without the story of how it was made.
+3. **Two tries, then change the approach.** If a fix fails twice, the idea behind it is wrong. Say what was assumed, drop it and rebuild the part.
+4. **Name the weakest part and rebuild that one.** A little polish everywhere is how average work happens.
+5. **Turn every correction into a rule, the same day.** Write what happened, why, and what to do next time, in one or two lines, on its page in `lessons/`. "Villain face" became "big eyes, soft brows, a smile, then check it tiny".
+6. **Prune.** Notes that nobody needs hide the ones that matter. Remove what turned out wrong, merge repeats, and move whatever is repeated by hand into a script or a skill.
+
+**For the owner:** a precise correction is worth ten new skills. "Beard, ear rings" changed the face in one go. "Better" sends an agent back to the average. Say what is wrong, or show something that is right.
+
 ## Before inventing anything
 
 - **Use the effect the game already has.** "Chaos energy" meant the comic world spreading from him, as in the fights. I had made a new violet flame. Before inventing an effect, ask which existing one the words could mean.

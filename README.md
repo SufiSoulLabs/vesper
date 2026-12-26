@@ -8,7 +8,7 @@ Small browser games, each better than the last, and what was learned making them
 
 | Folder | What it is |
 |---|---|
-| [`painting/`](painting/README.md) | **Vesper, the painting**, the newest game. The world is a painting, fights spread the comic. He begins as a man, cleanses nine buildings, faces nine packs of his own shadows and then Umbra, and has to let the darkness go. With each building the night moves on and people come home; at the end he becomes the evening star |
+| [`painting/`](painting/README.md) | **Vesper, the painting**, the newest game. The world is a painting, fights spread the comic. He begins as a man, cleanses nine buildings, faces nine packs of his own shadows and then Umbra, and has to let the darkness go. With each building the night moves on and people come home; at the end he becomes the evening star, and can be called home on other days |
 | [`skyline/`](skyline/README.md) | **Vesper**, the original game. A 3D comic-book city: climb, glide, drink the light, choose who gets it back, in a city without an end |
 | [`art/`](art/README.md) | Two quiet pieces: *One window* and *What the water kept* |
 | [`library/`](library/README.md) | Skills, tools and recorded movement for the next game, with licences |
@@ -29,16 +29,13 @@ Then say what you want to make: *"Use the game floor. I want a game about…"* I
 
 ## Play Vesper
 
-```bash
-cd skyline && python3 -m http.server 8124
-```
-
-Open http://localhost:8124.
-
-The painting and *What the water kept* are laid over the original game, so build them first:
+The newest one is at https://sufisoullabs.github.io/vesper/. From this repository:
 
 ```bash
-bash painting/build.sh /tmp/painting && cd /tmp/painting && python3 -m http.server 8171
+bash painting/build.sh /tmp/painting && cd /tmp/painting && python3 -m http.server 8171   # the painting
+cd skyline && python3 -m http.server 8124                                               # the original
 ```
+
+Open http://localhost:8171 or http://localhost:8124. The painting and *What the water kept* are laid over the original game, which is why they are built first.
 
 Because they borrow from it, `skyline/` is kept as it is. New work goes in a folder of its own. Everything was made with free tools; credits are in [`skyline/vendor/credits.txt`](skyline/vendor/credits.txt).

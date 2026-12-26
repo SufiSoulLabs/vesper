@@ -78,9 +78,9 @@ The two references for every screen come first.
 
 No ready skill for hero poses was found, in nine searches. `bodies-and-fights.md` says how to use all this.
 
-- **Our own:** `painting/pose-wall.cjs` (every pose from every side in one picture, seconds), `painting/hits.cjs` (blows in the real game), `FINGERS=1`.
+- **Our own:** `painting/check/pose-wall.cjs` (every pose from every side in one picture, seconds), `painting/check/hits.cjs` (blows in the real game), `FINGERS=1`.
 - **[MengTo/skills](https://github.com/MengTo/skills)** `e822e1e`, MIT. The combat-animation skill has the limits we use: elbow 10 to 152 degrees and never locked in a blow, wrist under 50, hips lead, then chest, then arm.
-- **Opened last, and the most useful of all:** [pose-contact-skill](https://github.com/motouchi6124-ship-it/pose-contact-skill) `89fca79`, MIT, for limbs that go through each other. Its order is the lesson: check that the pose is possible, measure the overlap in millimetres, repair the pose, and only then look. We wrote our own small version, `painting/touch.py`: every limb is a capsule as thick as the hero's own mesh, and all 35 moves are checked in under a second. Its soft-body baking (Blender, VRM) is not used.
+- **Opened last, and the most useful of all:** [pose-contact-skill](https://github.com/motouchi6124-ship-it/pose-contact-skill) `89fca79`, MIT, for limbs that go through each other. Its order is the lesson: check that the pose is possible, measure the overlap in millimetres, repair the pose, and only then look. We wrote our own small version, `painting/check/touch.py`: every limb is a capsule as thick as the hero's own mesh, and all 35 moves are checked in under a second. Its soft-body baking (Blender, VRM) is not used.
 - **Opened later, with the owner's permission:** [pixel-motion](https://github.com/2MeterScale/pixel-motion) `1dabcfe`, MIT. Nine short skills for pixel art, and the best rules on posing we have met. What we use: every key states its line, one limb clear of the body, and how it differs from the pose before; no two sides alike; the drawing before a blow is held 100 ms or more, the blow 33 to 67, and the longest hold comes after; hips move first, the head last; four different hold lengths at least.
 - **Used:** `character-animation/references/principles.md`, already here: a readable outline, one line through the body, no twinning. [Three-Point Landing](https://tvtropes.org/pmwiki/pmwiki.php/Main/ThreePointLanding) on TV Tropes, seen only as a search summary: one hand down, feet wide, the other arm out and up.
 - **Read later:** a teaching sheet on the [golden pose](https://wendywang.myblog.arts.ac.uk/files/2025/10/Week-1-Golden-Pose.pdf) (clear as an outline; an S or C through the body; beware of twins, both arms or legs doing the same; the last test is a pose that works from all sides) and AnimSchool on the [line of action](https://blog.animschool.edu/tag/line-of-action/) (find the force and its direction first, then the pose; energy is a change of shape; push past the reference).
@@ -107,10 +107,10 @@ Everything used here fits the skeleton we already have.
 
 **To see it in the game**
 
-- **`painting/hits.cjs`** films a blow picture by picture. `COUNTER=1` meets them in their attack, `PARRY=1` lets Umbra block, `WALL=1` puts a wall behind them.
-- **`painting/moves.cjs PORT PREFIX vault|top|off|run|dive|dash|roof|spring`** films him getting over things from the side. **`painting/roam.cjs PORT`** lets somebody run about at random without pictures, counts the moves and finds walls he ends up inside.
-- **`painting/scene-cost.cjs PORT`** says how much heavier the takeover is than normal play.
-- **`painting/moments.cjs PORT PREFIX surge|end|leave|cape`** takes pictures of the big moments from close by and from the game's own camera, in under a minute. `THROW=1` before `painting/hits.cjs` makes the first chain end in a throw.
+- **`painting/check/hits.cjs`** films a blow picture by picture. `COUNTER=1` meets them in their attack, `PARRY=1` lets Umbra block, `WALL=1` puts a wall behind them.
+- **`painting/check/moves.cjs PORT PREFIX vault|top|off|run|dive|dash|roof|spring`** films him getting over things from the side. **`painting/check/roam.cjs PORT`** lets somebody run about at random without pictures, counts the moves and finds walls he ends up inside.
+- **`painting/check/scene-cost.cjs PORT`** says how much heavier the takeover is than normal play.
+- **`painting/check/moments.cjs PORT PREFIX surge|end|leave|cape`** takes pictures of the big moments from close by and from the game's own camera, in under a minute. `THROW=1` before `painting/check/hits.cjs` makes the first chain end in a throw.
 
 **Not used**
 

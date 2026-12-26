@@ -3,7 +3,7 @@
 # It finds errors, enemies that hang, a cape on the wrong side, words that do not fit, a yes that costs too much or nothing, uneven pictures and fights nobody can win. It cannot see whether the picture is beautiful: look at OUT_FOLDER/check*.png yourself.
 [ -n "$1" ] || { echo 'bash check.sh OUT_FOLDER'; exit 2; }; here="$(cd "$(dirname "$0")" && pwd)"; mkdir -p "$1"; out="$(cd "$1" && pwd)"; bash "$here/build.sh" "$out/game" || exit 1
 export NODE_PATH="${NODE_PATH:-$(npm root -g)}"; port=${PORT:-8171}; if curl -s -o /dev/null "http://127.0.0.1:$port/"; then echo "Port $port is taken: PORT=8172 bash check.sh $1"; exit 2; fi
-python3 -m http.server "$port" -d "$out/game" >/dev/null 2>&1 & server=$!; trap 'kill $server' EXIT; sleep 1; cd "$here"; bad=0
+python3 -m http.server "$port" -d "$out/game" >/dev/null 2>&1 & server=$!; trap 'kill $server' EXIT; sleep 1; cd "$here/check"; bad=0
 run() { local name=$1; shift; timeout 150 "$@" > "$out/$name.txt" 2>&1; echo $? > "$out/$name.code"; }
 (run shadows node shades-check.cjs "$port" 3,7,10 20; run sharpness node sharp-check.mjs; run words node words.cjs "$port") & a=$!
 (run duel node duel.cjs "$port" .26 .5; run leaving node smooth.cjs "$port" 60; run contact node contact.cjs "$port" ground 11; run feet node slide.cjs "$port"; run will node will-check.cjs "$port") & b=$!

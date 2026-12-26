@@ -8,4 +8,4 @@ py=$(command -v python3.13 || true); [ -n "$py" ] || { command -v uv >/dev/null 
 [ -x "$W/py/bin/python" ] || "$py" -m venv "$W/py"; "$W/py/bin/python" -m pip install -q -r "$here/requirements.txt"
 [ -d "$W/node_modules/meshoptimizer" ] || npm install --silent --no-audit --no-fund --prefix "$W" meshoptimizer@1.3.0
 "$W/py/bin/python" -c "import bpy, numpy, PIL; print('Blender', bpy.app.version_string, 'ready')"; node -e "require('$W/node_modules/meshoptimizer'); console.log('mesh packer ready')"; node -e "require('playwright'); console.log('browser ready')"
-echo "Hero again from nothing: bash painting/pack-hero.sh $W/py/bin/python $W/suit $W/node_modules/meshoptimizer"
+echo "Hero again from nothing: bash painting/making/pack-hero.sh $W/py/bin/python $W/suit $W/node_modules/meshoptimizer"

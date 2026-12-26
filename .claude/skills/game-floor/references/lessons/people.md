@@ -15,7 +15,7 @@ Vesper's face was redrawn several times. The owner's words were "villain", then 
 ## Classy means fewer pieces, better cut
 "More classy" was not answered with more detail. The old suit had a guard, pouches, a thigh strap, knee pads, stripes and laces. The new one has a coat, trousers, boots and one glove. The rule that worked: nothing on him that a tailor would not have a word for. Judge it from behind first, because that is what the player sees.
 - Gold edges are a thin cord sewn on (`piping` in `hero/evening.py`). Painted edges bleed across large triangles.
-- The cheaper body used at normal distance had been cutting across colour edges, so clothes looked torn in play and perfect in close-up. `painting/lite.mjs` keeps the seams. Always judge the version the player gets.
+- The cheaper body used at normal distance had been cutting across colour edges, so clothes looked torn in play and perfect in close-up. `painting/making/lite.mjs` keeps the seams. Always judge the version the player gets.
 - When he turns black, the seams stay gold. Without them a fine coat becomes a catsuit.
 
 ## A villain needs a face, and his own way to stand
