@@ -24,6 +24,7 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 
 - **Every style gets a fair chance; who the person is changes the odds.** Boxing against karate starts even. Drunk against calm does not, nor beginner against master: the odds are skewed, but the weaker one can still win. Mixing styles may change the odds too. Not rock, paper, scissors. "If we don't give every fighting style a fair chance then why even consider it."
 - **The master is the test that the model is complete.** One fighter who holds every style and answers each opponent with the right one. "Not because I want the model to be the greatest fighter but because if he is, it means our model is complete." He gets no extra strength, so the fair chance of every style stays: he is ahead only because he knows more, and he can still lose. Winning alone proves nothing, one good trick could do it: he must also win with moves out of many styles, and lose the edge when styles are taken away from him.
+- **Hand to hand first, weapons after.** "Leave the weapons for now. Let it come next when hand to hand is mastered." Hand to hand is 1,293 of the 1,547 moves in the book.
 - **Later, not now:** mix and match styles; let styles evolve; work out how two styles would fight each other, and why one wins.
 - **From inside to outside.** "Prioritize what forms first." The to-do list follows that: nothing outer is polished while something inside it is missing.
 - Search widely before building: repositories, best practices, materials.
@@ -64,7 +65,8 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 - [ ] **20 sample moves for the owner to judge.** The karate set is the cleanest.
 - [ ] The rest of the punches and kicks, then elbows and knees. For each move: when it starts, lands and ends.
 - [ ] Throws and holds, from the two-person recordings.
-- [ ] Weapons. The largest job: the sword recordings do not show the sword, and no free nunchuck recording has been found.
+- [ ] Knees, elbows, headbutts, open hands, low kicks: the rest of hand to hand. Real knees in the clinch and kicks at the legs are in Harmony4D's MMA files.
+- [ ] **Only after hand to hand is mastered:** weapons. The largest job: the sword recordings do not show the sword, and no free nunchuck recording has been found.
 
 **3. The styles.** Which techniques belong together.
 - [x] One list: the book is the list of styles, characters (golem, bully) are a layer of their own.
