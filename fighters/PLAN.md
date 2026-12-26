@@ -1,5 +1,7 @@
 # The fighter project: everything in one place
 
+> **Moved on 26 December 2026 to [SufiSoulLabs/fighter-model](https://github.com/SufiSoulLabs/fighter-model).** Work there. This copy is old.
+
 Read this first in any new chat about fighters or fight moves. It holds the mission, what was decided, where things stand, what is next and every useful link. **Keep it true: when something is done, decided or found, change it here the same day.** How the model works is in [README.md](README.md); fight moves are in [`moves/`](../moves/README.md).
 
 Last changed: 26 December 2026.
