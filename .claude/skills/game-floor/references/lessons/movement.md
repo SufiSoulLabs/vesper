@@ -44,3 +44,8 @@ The owner wants a hero who starts as an ordinary person. Take away everything fi
   - Test with the limits the player has. The first measurement tilted the view further than a mouse can.
 - **Cut a recording half a second before the hand touches.** The game starts a vault as early as the way there is long. With less than a third of a second before the touch the hand came down in thin air.
 - **The best air move is a butterfly** (`wing`, from `87_01`): he lies flat in the air and both legs sweep round. One leg up and one leg low reads from any distance.
+
+## The foot that is down stays down (26 December 2026)
+
+- **He had the fault we had cured in the enemies.** His legs were drawn 14 times a second on a body that glides 60 times, so the standing foot slid at 8 metres a second. Drawing on twos is for somebody who stands still. When a fault is found in one figure, look for it in all the others.
+- **Hold the foot where it came down** until the leg is stretched or the recorded move lifts it (`Plant` in `painting/meet.js`). It slides 0 now, and the stride got longer and stronger by itself.

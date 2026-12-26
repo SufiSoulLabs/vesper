@@ -136,7 +136,27 @@ SLAM = (dict(hip=(-.030, 0, -.030), lean=-4, curl=-14, hips=(0, 4), chest=(-6, 6
         dict(hip=(-.020, 0, -.070), lean=8, curl=22, hips=(0, -4), chest=(4, -10), head=(30, -12, -8), hand_r=(-.030, -.120, -.120), hand_l=(-.020, .125, -.130), elbows=.4, foot_r=F(.13, -.075, .06, 0), foot_l=F(.08, .085, .06, 0), grip_l=.2, grip_r=.2, roll_l=0, roll_r=0))
 SLID = (dict(hip=(-.030, 0, -.090), lean=0, curl=30, hips=(0, 6), chest=(-4, 14), head=(-20, 20, 8), hand_r=(.050, -.120, -.070), hand_l=(.040, .130, -.080), elbows=.4, foot_r=F(.16, -.070, .06, 0), foot_l=F(.11, .080, .06, 0), grip_l=.2, grip_r=.2, roll_l=0, roll_r=0),
         dict(hip=(-.030, 0, -.405), lean=-6, curl=26, hips=(0, 4), chest=(0, 8), head=(38, 16, 8), hand_r=(.030, -.120, -.150), hand_l=(.040, .125, -.145), elbows=.4, foot_r=F(.40, -.090, .06, 0), foot_l=F(.27, .100, .06, 0), grip_l=.3, grip_r=.3, roll_l=0, roll_r=0))
-TAKEN = {"hit": HIT, "whip": WHIP, "lifted": LIFTED, "slam": SLAM, "slid": SLID}
+# The same on the ground. Those above hang in the air, toes down, and somebody standing looked like a dancer in them. Here his feet stay where they are, his knees give, and one foot steps back to catch him
+FIRM = dict(elbows=.6, grip_l=.3, grip_r=.3, roll_l=0, roll_r=0)
+HIT_G = (dict(FIRM, hip=(-.035, 0, -.035), lean=4, curl=30, hips=(-4, -8), chest=(6, -20), head=(18, 10, 4), hand_r=(.120, -.050, -.070), hand_l=(.110, .060, -.050), foot_r=F(.07, -.078, .06, 0), foot_l=F(-.07, .080, .06, -6)),
+         dict(FIRM, hip=(-.055, 0, -.030), lean=-16, curl=-12, hips=(6, 8), chest=(-8, 20), head=(-14, -10, -6), hand_r=(.040, -.140, -.010), hand_l=(-.030, .140, -.060), foot_r=F(.05, -.080, .06, 0), foot_l=F(-.20, .085, .08, -22)))
+GUT_G = (dict(FIRM, hip=(-.075, 0, -.050), lean=40, curl=44, hips=(0, -6), chest=(4, -10), head=(-6, 8, 4), hand_r=(.105, -.030, -.100), hand_l=(.100, .040, -.090), foot_r=F(.06, -.080, .06, 0), foot_l=F(-.08, .085, .07, -10)),
+         dict(FIRM, hip=(-.070, 0, -.080), lean=34, curl=40, hips=(0, -4), chest=(4, -8), head=(16, 8, 4), hand_r=(.060, .035, -.130), hand_l=(.060, -.010, -.135), foot_r=F(.04, -.082, .06, 0), foot_l=F(-.19, .085, .08, -20)))
+WHIP_G = (dict(FIRM, hip=(-.010, .015, -.030), lean=4, curl=4, hips=(4, -22), chest=(-10, -52), head=(-6, -56, -20), hand_r=(-.050, -.115, -.070), hand_l=(.110, .030, -.060), foot_r=F(.05, -.080, .06, 0), foot_l=F(-.05, .080, .06, 0)),
+          dict(FIRM, hip=(-.020, -.015, -.065), lean=22, curl=20, hips=(6, -34), chest=(-8, -72), head=(14, -38, -22), hand_r=(-.095, -.100, -.050), hand_l=(.075, -.010, -.130), foot_r=F(-.10, -.105, .06, 0), foot_l=F(.02, .070, .07, -16)))
+LIFT_G = (dict(FIRM, hip=(-.010, 0, .020), lean=-12, curl=-24, hips=(4, 6), chest=(-6, -12), head=(-46, 8, 6), hand_r=(.010, -.115, -.120), hand_l=(.030, .100, -.130), foot_r=F(.03, -.074, .095, -36), foot_l=F(-.06, .076, .100, -40)),
+          dict(FIRM, hip=(-.060, 0, -.035), lean=-24, curl=-14, hips=(4, 8), chest=(-6, -14), head=(-30, 10, 6), hand_r=(.060, -.130, .010), hand_l=(.030, .140, -.010), foot_r=F(.04, -.080, .06, 0), foot_l=F(-.22, .085, .09, -26)))
+
+
+def mirrored(k):                                                        # a blow from the other side
+    o = {n.replace("_r", "_#").replace("_l", "_r").replace("_#", "_l"): v for n, v in k.items()}
+    for n in ("hand_r", "hand_l", "foot_r", "foot_l", "hip"):
+        o[n] = (o[n][0], -o[n][1], *o[n][2:])
+    o["hips"], o["chest"], o["head"] = (o["hips"][0], -o["hips"][1]), (o["chest"][0], -o["chest"][1]), (o["head"][0], -o["head"][1], -o["head"][2])
+    return o
+
+
+TAKEN = {"hitG": HIT_G, "gutG": GUT_G, "whipG": WHIP_G, "whopG": tuple(mirrored(k) for k in WHIP_G), "liftG": LIFT_G, "hit": HIT, "whip": WHIP, "lifted": LIFTED, "slam": SLAM, "slid": SLID}
 for n_, w_ in STRIKES.items():
     P[n_] = w_[1]
 for n_, w_ in TAKEN.items():
@@ -177,6 +197,8 @@ def keys(name):
         a, b = TAKEN[name]
         if name == "slid":                                              # held up for a moment, then all the way down, and the head falls last
             return {0: a, 4: a, 9: {**a, "hip": (-.030, 0, -.20), "foot_r": F(.24, -.075, .06, 0), "foot_l": F(.17, .085, .06, 0)}, 15: {**b, "head": (-6, 18, 4)}, 21: b, 30: b}, 30
+        if name.endswith("G"):                                          # he stays bent and finds his feet, he does not straighten up at once
+            return {0: a, 3: a, 10: b, 24: {**b, "lean": b["lean"] * .7, "curl": b["curl"] * .7, "head": (b["head"][0] * .5, b["head"][1] * .4, 0)}}, 24
         return {0: a, 3: a, 9: b, 20: {**b, "lean": b["lean"] * .5, "curl": 8, "head": (6, b["head"][1] * .4, 0)}}, 20
     if name == "coil":                                                  # he goes on sinking into it: a hold that is alive
         return {0: k, 24: {**k, "hip": (-.045, 0, -.135), "curl": 40}, 48: {**k, "hip": (-.045, 0, -.135), "curl": 40}}, 48

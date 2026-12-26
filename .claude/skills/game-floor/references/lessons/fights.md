@@ -75,3 +75,14 @@ With a wall within six metres behind the enemy, the last blow becomes a push kic
 - **Pushed out of a wall in one picture.** Let the drawn body slide there, and limit how fast it can turn.
 
 Ask which shadows are meant when somebody says "the shadows": on the ground, or the enemies. We measured the wrong ones first.
+
+## The fist must arrive (26 December 2026)
+
+"Atleast in browser games no one should be able to have better combat, anatomy, poses, and parkour better than us." We looked for more moves and needed none. What was missing was contact.
+
+- **Measure the gap.** `painting/contact.cjs` counts the centimetres between fist and skin in the picture where a blow lands. On the ground the middle blow missed by 15 cm and the worst by 80. Nobody had seen it, because the flash covered it. Now 3 and 9.
+- **Steer the last twelfth of a second** (`painting/meet.js`): two bones are bent so the fist lands on the head, chest, belly or shin it was meant for, and the body steps in for the rest. Big studios call it motion warping. A recorded move cannot know where the other one stands.
+- **He winds up for the blow he lands.** The chain was chosen at the moment of contact, so he drew back for a kick and landed a punch. Choose it when the wind-up starts (`first` in `painting/game.js`).
+- **Poses drawn for the air do not work on the ground.** Toes down and one foot hanging made whoever was hit look like a dancer. On the ground there are five of their own: chest, belly, head from the left, head from the right, chin (`FIRM` in `painting/shades.js`).
+- **He turns the way the blow would turn him** (`struck` in `painting/alive.js`): where it lands and which way it travels decide, not one pose for all. Take the direction from the whole wind-up. At full stretch a fist stands still, and its direction there is noise.
+- **Look at the blows he takes, too.** Theirs landed in the air, a moment after he had already been thrown back.

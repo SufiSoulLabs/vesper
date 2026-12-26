@@ -6,7 +6,7 @@ export NODE_PATH="${NODE_PATH:-$(npm root -g)}"; port=${PORT:-8171}; if curl -s 
 python3 -m http.server "$port" -d "$out/game" >/dev/null 2>&1 & server=$!; trap 'kill $server' EXIT; sleep 1; cd "$here"; bad=0
 run() { local name=$1; shift; timeout 150 "$@" > "$out/$name.txt" 2>&1; echo $? > "$out/$name.code"; }
 (run shadows node shades-check.cjs "$port" 3,7,10 20; run sharpness node sharp-check.mjs; run words node words.cjs "$port") & a=$!
-(run duel node duel.cjs "$port" .26 .5; run leaving node smooth.cjs "$port" 60; run will node will-check.cjs "$port") & b=$!
+(run duel node duel.cjs "$port" .26 .5; run leaving node smooth.cjs "$port" 60; run contact node contact.cjs "$port" ground 11; run will node will-check.cjs "$port") & b=$!
 (run phone node phone.cjs "$port" "$out/check"; run cape node cape-check.cjs "$port"; run cleanse node cleanse.cjs "$port" "$out/check-cleanse") & c=$!
 wait $a $b $c; run rhythm node even.cjs "$port"; [ "$(cat "$out/rhythm.code")" = 0 ] || run rhythm node even.cjs "$port"   # alone, because it measures time; a second chance, because this machine is uneven itself
-for n in shadows sharpness words duel leaving will cape cleanse phone rhythm; do ok=OK; { [ "$(cat "$out/$n.code")" != 0 ] || grep -qE '^ERR|errors [1-9]' "$out/$n.txt"; } && { ok='NOT OK'; bad=1; }; echo "$ok  $n: $(grep . "$out/$n.txt" | tail -1 | cut -c1-200)"; done; exit $bad
+for n in shadows sharpness words duel contact leaving will cape cleanse phone rhythm; do ok=OK; { [ "$(cat "$out/$n.code")" != 0 ] || grep -qE '^ERR|errors [1-9]' "$out/$n.txt"; } && { ok='NOT OK'; bad=1; }; echo "$ok  $n: $(grep . "$out/$n.txt" | tail -1 | cut -c1-200)"; done; exit $bad
