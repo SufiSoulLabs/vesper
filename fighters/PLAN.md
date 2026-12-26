@@ -39,7 +39,11 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 1. **In training since 26 December, 06:10 UTC:** 47 moves: the 22 first blows, elbow, knee, low kick, five open-hand blows (`chop hammer ridge spear push`), eight throws (`tackle throw lift hip reap shoulder trip snap`), three plain holds (`clinch waist pin`), six chokes and locks (`choke guillotine armbar triangle armlock leglock`), and two new defences: `shin` (stops kicks at the legs) and `sprawl` (stops takedowns that need the hips). In a choke or lock somebody with 18 health or less **gives up**. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
 2. **After it:** `odds.py`, `pack.py`, then `balance.py`, `check.py` with several seeds, `words-check.mjs`, `serve-check.mjs`, `exam.mjs`; then the page "Tell me a fighter".
 3. **Then:** the master test without weapons (ring 7). It shows what is still missing.
-4. **Still nothing to watch for:** headbutts, true palm strikes (the wrist bends back), claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
+4. **The way to the master (the owner asked "how long?", 26 December):**
+   - *First master:* this training (about 3.3 s a round, 1,000 rounds, done about 07:05 UTC), then odds, checks and `master.py`. The same day.
+   - *A master who passes the three checks:* a guess of three to six more rounds of "see what he lacks, add it, train again", about an hour of training each.
+   - *A master who holds every hand-to-hand move:* no date. It waits for recordings nobody has given away yet (headbutts, palms, wrist locks), and for people who practise a style to say whether it is right.
+5. **Still nothing to watch for:** headbutts, true palm strikes (the wrist bends back), claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
 
 ## Where it stands
 
@@ -47,13 +51,13 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 |---|---|
 | Moves | Begun. Tools find and fetch them; **no move is ready for a game yet** |
 | **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **663 of the moves can be watched**: 11 by a person of that style (Shotokan, tai chi), 144 the same move by somebody else, 48 the same move **drawn by hand after a teacher, not recorded**, 460 only an example |
-| Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **89 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
+| Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **70 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
 | Model | Before throws and holds: in three bouts the right one of 377 came first 52% of the time, among the first five 80%. To be measured again |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
 | Odds | Follow from the condition (`odds.py`). `words-check.mjs` tests them: drunk against calm, champion against rookie, and more |
 | Complete? | **No.** Of the 1,547 moves in the book, the ring can do 602 (39%): 8 by a person of that style, 131 the same move by somebody else, 47 the same but drawn by hand, 416 only a close example. `styles.py` counts it every time. 103 styles have three favourites out of their own book, 70 have none yet. Steps and stances are not counted |
 | Fairness | Before throws and holds: 85% of the 272 styles win 30 to 70% (`balance.py`), **not fair pair by pair**: about 12% of pairs were hopeless for one side, in a sample of 40 styles. To be measured again |
-| Style's own moves | **Only partly.** Each style has three favourites out of 31 shared moves. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own |
+| Style's own moves | **Only partly.** Each style has three favourites out of 47 shared moves. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own |
 | API | A first version works, in the page (`fighter.js`) and over the web (`serve.mjs`, no password yet) |
 | Test page | "Tell me a fighter", private, among the owner's Claude pages |
 
