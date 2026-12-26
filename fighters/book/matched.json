@@ -1,0 +1,1566 @@
+{
+"boxing": {
+"0": [
+"guard",
+"same"
+],
+"2": [
+"jab",
+"same"
+],
+"3": [
+"cross",
+"same"
+],
+"4": [
+"hook",
+"same"
+],
+"5": [
+"uppercut",
+"same"
+],
+"6": [
+"slip",
+"same"
+],
+"7": [
+"duck",
+"same"
+],
+"8": [
+"blockmid",
+"like"
+]
+},
+"out-boxing": {
+"0": [
+"guard",
+"like"
+],
+"1": [
+"jab",
+"same"
+],
+"2": [
+"cross",
+"same"
+],
+"4": [
+"blockmid",
+"like"
+],
+"5": [
+"slip",
+"same"
+]
+},
+"swarming": {
+"1": [
+"bodyhook",
+"like"
+],
+"2": [
+"uppercut",
+"same"
+],
+"3": [
+"duck",
+"same"
+],
+"4": [
+"bodycross",
+"like"
+]
+},
+"slugging": {
+"0": [
+"guard",
+"like"
+],
+"1": [
+"hook",
+"same"
+],
+"2": [
+"uppercut",
+"same"
+],
+"3": [
+"cross",
+"same"
+]
+},
+"counter punching": {
+"0": [
+"slip",
+"same"
+],
+"2": [
+"cross",
+"like"
+],
+"3": [
+"jab",
+"same"
+]
+},
+"peek-a-boo": {
+"0": [
+"cover",
+"same"
+],
+"1": [
+"duck",
+"like"
+],
+"2": [
+"hook",
+"same"
+],
+"3": [
+"uppercut",
+"same"
+],
+"4": [
+"slip",
+"same"
+]
+},
+"philly shell": {
+"4": [
+"cross",
+"like"
+],
+"5": [
+"jab",
+"like"
+]
+},
+"bare-knuckle boxing": {
+"0": [
+"hook",
+"same"
+]
+},
+"bartitsu": {
+"3": [
+"cross",
+"like"
+]
+},
+"jailhouse rock": {
+"2": [
+"hook",
+"like"
+],
+"4": [
+"front",
+"like"
+],
+"5": [
+"knee",
+"like"
+]
+},
+"dirty boxing": {
+"3": [
+"knee",
+"same"
+]
+},
+"kickboxing": {
+"0": [
+"jab",
+"same"
+],
+"1": [
+"cross",
+"same"
+],
+"2": [
+"hook",
+"same"
+],
+"3": [
+"uppercut",
+"same"
+],
+"4": [
+"front",
+"same"
+],
+"5": [
+"round",
+"same"
+],
+"6": [
+"side",
+"same"
+],
+"8": [
+"axe",
+"same"
+],
+"9": [
+"spinback",
+"same"
+],
+"10": [
+"knee",
+"same"
+]
+},
+"dutch kickboxing": {
+"0": [
+"roundbody",
+"like"
+],
+"1": [
+"bodyhook",
+"like"
+],
+"2": [
+"cross",
+"same"
+],
+"3": [
+"round",
+"same"
+],
+"4": [
+"knee",
+"like"
+]
+},
+"american kickboxing": {
+"0": [
+"jab",
+"same"
+],
+"1": [
+"cross",
+"same"
+],
+"2": [
+"side",
+"same"
+],
+"3": [
+"round",
+"same"
+],
+"5": [
+"axe",
+"same"
+],
+"6": [
+"front",
+"same"
+]
+},
+"japanese kickboxing": {
+"0": [
+"roundbody",
+"like"
+],
+"1": [
+"round",
+"same"
+],
+"2": [
+"hook",
+"same"
+],
+"3": [
+"cross",
+"same"
+],
+"4": [
+"knee",
+"like"
+],
+"5": [
+"push",
+"same"
+]
+},
+"muay thai": {
+"1": [
+"push",
+"same"
+],
+"2": [
+"roundbody",
+"like"
+],
+"3": [
+"roundbody",
+"like"
+],
+"7": [
+"knee",
+"same"
+]
+},
+"muay boran": {
+"0": [
+"k-horse",
+"like"
+],
+"2": [
+"cross",
+"like"
+]
+},
+"lerdrit": {
+"2": [
+"knee",
+"like"
+]
+},
+"lethwei": {
+"5": [
+"roundbody",
+"like"
+]
+},
+"kun khmer": {
+"1": [
+"round",
+"same"
+],
+"2": [
+"roundbody",
+"like"
+],
+"3": [
+"knee",
+"like"
+],
+"4": [
+"cross",
+"like"
+]
+},
+"muay lao": {
+"0": [
+"round",
+"same"
+],
+"2": [
+"knee",
+"like"
+],
+"3": [
+"cross",
+"like"
+],
+"4": [
+"blockhigh",
+"like"
+]
+},
+"tomoi": {
+"0": [
+"round",
+"same"
+],
+"1": [
+"push",
+"same"
+],
+"4": [
+"knee",
+"same"
+]
+},
+"savate": {
+"0": [
+"round",
+"same"
+],
+"1": [
+"push",
+"like"
+],
+"4": [
+"cross",
+"like"
+],
+"5": [
+"hook",
+"same"
+],
+"6": [
+"uppercut",
+"same"
+]
+},
+"chausson": {
+"0": [
+"round",
+"same"
+]
+},
+"sanda": {
+"0": [
+"cross",
+"like"
+],
+"1": [
+"push",
+"like"
+],
+"6": [
+"knee",
+"like"
+]
+},
+"shootboxing": {
+"0": [
+"cross",
+"like"
+],
+"1": [
+"roundbody",
+"like"
+],
+"2": [
+"knee",
+"like"
+]
+},
+"yaw-yan": {
+"1": [
+"axe",
+"like"
+],
+"5": [
+"round",
+"like"
+]
+},
+"sikaran": {
+"1": [
+"blockmid",
+"like"
+]
+},
+"combat karate": {
+"0": [
+"cross",
+"like"
+],
+"1": [
+"roundbody",
+"like"
+],
+"2": [
+"knee",
+"same"
+]
+},
+"shotokan": {
+"0": [
+"k-long",
+"own"
+],
+"1": [
+"k-horse",
+"own"
+],
+"2": [
+"k-back",
+"own"
+],
+"3": [
+"k-lunge",
+"own"
+],
+"4": [
+"cross",
+"same"
+],
+"5": [
+"k-front",
+"own"
+],
+"6": [
+"k-side",
+"own"
+],
+"7": [
+"k-round",
+"own"
+],
+"8": [
+"k-rise",
+"own"
+],
+"9": [
+"k-down",
+"own"
+]
+},
+"wado-ryu": {
+"0": [
+"slip",
+"like"
+]
+},
+"shito-ryu": {
+"0": [
+"k-long",
+"same"
+],
+"2": [
+"k-down",
+"same"
+],
+"4": [
+"k-rise",
+"same"
+],
+"6": [
+"backfist",
+"same"
+],
+"7": [
+"k-front",
+"same"
+],
+"8": [
+"k-round",
+"same"
+]
+},
+"uechi-ryu": {
+"1": [
+"cross",
+"like"
+],
+"2": [
+"hook",
+"same"
+]
+},
+"shorin-ryu": {
+"2": [
+"blockmid",
+"like"
+]
+},
+"isshin-ryu": {
+"1": [
+"cross",
+"like"
+],
+"3": [
+"k-side",
+"like"
+],
+"4": [
+"blockmid",
+"like"
+]
+},
+"kyokushin": {
+"1": [
+"bodycross",
+"like"
+],
+"2": [
+"roundbody",
+"like"
+],
+"3": [
+"knee",
+"same"
+],
+"4": [
+"round",
+"same"
+]
+},
+"ashihara karate": {
+"1": [
+"roundbody",
+"like"
+]
+},
+"enshin karate": {
+"4": [
+"roundbody",
+"like"
+],
+"5": [
+"bodycross",
+"like"
+],
+"6": [
+"blockmid",
+"like"
+]
+},
+"shindo jinen ryu": {
+"0": [
+"k-lunge",
+"like"
+]
+},
+"shuri-ryu": {
+"0": [
+"cross",
+"like"
+],
+"1": [
+"blockmid",
+"like"
+],
+"2": [
+"front",
+"same"
+]
+},
+"motobu-ryu": {
+"1": [
+"cross",
+"like"
+],
+"2": [
+"backfist",
+"same"
+],
+"4": [
+"knee",
+"same"
+],
+"5": [
+"k-side",
+"same"
+],
+"7": [
+"k-front",
+"same"
+]
+},
+"chito-ryu": {
+"0": [
+"jumpkick",
+"like"
+],
+"4": [
+"k-shuto",
+"same"
+]
+},
+"nippon kempo": {
+"1": [
+"cross",
+"like"
+],
+"2": [
+"roundbody",
+"like"
+],
+"3": [
+"knee",
+"like"
+]
+},
+"shorinji kempo": {
+"0": [
+"cross",
+"like"
+],
+"4": [
+"slip",
+"like"
+]
+},
+"taido": {
+"1": [
+"roll",
+"like"
+]
+},
+"jujutsu": {
+"6": [
+"cross",
+"like"
+]
+},
+"ninjutsu": {
+"4": [
+"roll",
+"like"
+]
+},
+"shooto": {
+"0": [
+"cross",
+"like"
+],
+"1": [
+"roundbody",
+"like"
+],
+"2": [
+"knee",
+"like"
+]
+},
+"kendo": {
+"1": [
+"swordlong",
+"like"
+],
+"3": [
+"swordside",
+"like"
+]
+},
+"kenjutsu": {
+"1": [
+"swordlong",
+"like"
+]
+},
+"iaido": {
+"2": [
+"swordlong",
+"like"
+]
+},
+"battojutsu": {
+"1": [
+"swordside",
+"like"
+]
+},
+"naginatajutsu": {
+"1": [
+"swordlong",
+"like"
+]
+},
+"sojutsu": {
+"1": [
+"swordside",
+"like"
+]
+},
+"tonfa": {
+"3": [
+"cross",
+"like"
+],
+"5": [
+"sidestep",
+"like"
+]
+},
+"taekwondo": {
+"0": [
+"k-horse",
+"same"
+],
+"2": [
+"k-back",
+"same"
+],
+"3": [
+"front",
+"same"
+],
+"4": [
+"round",
+"same"
+],
+"5": [
+"side",
+"same"
+],
+"6": [
+"axe",
+"same"
+],
+"7": [
+"spinback",
+"same"
+],
+"10": [
+"cross",
+"like"
+],
+"11": [
+"blockmid",
+"like"
+]
+},
+"taekkyon": {
+"1": [
+"push",
+"like"
+],
+"7": [
+"knee",
+"like"
+]
+},
+"tang soo do": {
+"0": [
+"front",
+"same"
+],
+"1": [
+"side",
+"same"
+],
+"2": [
+"cross",
+"like"
+]
+},
+"hapkido": {
+"4": [
+"jumpkick",
+"like"
+]
+},
+"kuk sool won": {
+"1": [
+"blockmid",
+"like"
+],
+"5": [
+"roll",
+"like"
+]
+},
+"hwa rang do": {
+"1": [
+"roundbody",
+"like"
+]
+},
+"haidong gumdo": {
+"0": [
+"swordlong",
+"like"
+]
+},
+"shaolin kung fu": {
+"0": [
+"k-horse",
+"same"
+],
+"1": [
+"k-long",
+"same"
+],
+"2": [
+"slip",
+"like"
+],
+"3": [
+"blockmid",
+"like"
+],
+"4": [
+"blockmid",
+"like"
+],
+"8": [
+"cross",
+"like"
+]
+},
+"changquan": {
+"0": [
+"k-long",
+"same"
+],
+"1": [
+"front",
+"same"
+],
+"5": [
+"cross",
+"like"
+]
+},
+"northern shaolin": {
+"1": [
+"round",
+"like"
+],
+"2": [
+"jumpkick",
+"like"
+],
+"4": [
+"advance",
+"like"
+]
+},
+"nanquan": {
+"0": [
+"k-horse",
+"same"
+],
+"2": [
+"uppercut",
+"like"
+]
+},
+"hung ga": {
+"0": [
+"k-horse",
+"same"
+]
+},
+"choy li fut": {
+"1": [
+"backfist",
+"like"
+],
+"2": [
+"uppercut",
+"like"
+]
+},
+"wing chun": {
+"9": [
+"front",
+"like"
+],
+"10": [
+"side",
+"like"
+]
+},
+"northern praying mantis": {
+"4": [
+"knee",
+"like"
+]
+},
+"snake kung fu": {
+"1": [
+"hook",
+"same"
+],
+"2": [
+"uppercut",
+"same"
+],
+"3": [
+"backfist",
+"same"
+],
+"4": [
+"round",
+"like"
+]
+},
+"black tiger kung fu": {
+"0": [
+"k-horse",
+"like"
+],
+"2": [
+"jumpkick",
+"like"
+]
+},
+"leopard kung fu": {
+"4": [
+"knee",
+"like"
+]
+},
+"mok gar": {
+"0": [
+"roundbody",
+"like"
+]
+},
+"li gar": {
+"3": [
+"cross",
+"like"
+]
+},
+"tibetan white crane": {
+"1": [
+"cross",
+"like"
+],
+"3": [
+"jumpkick",
+"like"
+]
+},
+"bajiquan": {
+"0": [
+"k-horse",
+"same"
+],
+"5": [
+"knee",
+"like"
+]
+},
+"xingyiquan": {
+"2": [
+"uppercut",
+"like"
+],
+"3": [
+"cross",
+"like"
+]
+},
+"fanziquan": {
+"2": [
+"roll",
+"like"
+]
+},
+"chuojiao": {
+"0": [
+"front",
+"like"
+],
+"1": [
+"jumpkick",
+"like"
+]
+},
+"mizongyi": {
+"2": [
+"front",
+"like"
+]
+},
+"tantui": {
+"0": [
+"front",
+"like"
+]
+},
+"huaquan": {
+"4": [
+"knee",
+"like"
+]
+},
+"jian": {
+"2": [
+"swordside",
+"like"
+]
+},
+"jeet kune do": {
+"0": [
+"jab",
+"same"
+],
+"4": [
+"side",
+"like"
+]
+},
+"pencak silat": {
+"5": [
+"knee",
+"same"
+],
+"6": [
+"front",
+"like"
+]
+},
+"silat harimau": {
+"2": [
+"roll",
+"like"
+]
+},
+"silat gayong": {
+"1": [
+"cross",
+"like"
+],
+"2": [
+"front",
+"like"
+],
+"3": [
+"blockmid",
+"like"
+]
+},
+"bakti negara": {
+"2": [
+"roundbody",
+"like"
+]
+},
+"tarung derajat": {
+"0": [
+"cross",
+"like"
+],
+"1": [
+"roundbody",
+"like"
+],
+"2": [
+"blockmid",
+"like"
+]
+},
+"balintawak": {
+"0": [
+"swordside",
+"like"
+]
+},
+"pekiti tirsia": {
+"1": [
+"swordside",
+"like"
+]
+},
+"dumog": {
+"4": [
+"knee",
+"like"
+]
+},
+"bokator": {
+"1": [
+"knee",
+"like"
+],
+"2": [
+"roundbody",
+"like"
+]
+},
+"bando": {
+"0": [
+"blockmid",
+"like"
+],
+"1": [
+"blockmid",
+"like"
+],
+"2": [
+"swordside",
+"like"
+]
+},
+"vovinam": {
+"3": [
+"roundbody",
+"like"
+],
+"4": [
+"knee",
+"like"
+]
+},
+"kuntao": {
+"0": [
+"round",
+"like"
+]
+},
+"adimurai": {
+"0": [
+"cross",
+"like"
+]
+},
+"silambam": {
+"3": [
+"swordside",
+"like"
+]
+},
+"musti-yuddha": {
+"3": [
+"knee",
+"like"
+]
+},
+"vajra-mushti": {
+"3": [
+"knee",
+"like"
+]
+},
+"pehlwani": {
+"5": [
+"blockmid",
+"like"
+]
+},
+"mardani khel": {
+"2": [
+"swordside",
+"like"
+]
+},
+"gatka": {
+"3": [
+"swordside",
+"like"
+]
+},
+"thang-ta": {
+"0": [
+"swordside",
+"like"
+]
+},
+"paika akhada": {
+"2": [
+"roll",
+"like"
+]
+},
+"krav maga": {
+"2": [
+"knee",
+"like"
+]
+},
+"kapap": {
+"0": [
+"cross",
+"like"
+]
+},
+"engolo": {
+"0": [
+"handstand",
+"same"
+],
+"1": [
+"handkick",
+"same"
+],
+"2": [
+"crescent",
+"same"
+],
+"4": [
+"slip",
+"like"
+]
+},
+"moraingy": {
+"0": [
+"cross",
+"like"
+],
+"1": [
+"hook",
+"same"
+],
+"3": [
+"uppercut",
+"like"
+]
+},
+"pankration": {
+"0": [
+"guard",
+"like"
+],
+"1": [
+"push",
+"same"
+],
+"2": [
+"cross",
+"like"
+]
+},
+"ringen": {
+"2": [
+"knee",
+"like"
+],
+"3": [
+"cross",
+"like"
+]
+},
+"combat sambo": {
+"3": [
+"knee",
+"like"
+]
+},
+"defendu": {
+"3": [
+"knee",
+"like"
+]
+},
+"combatives": {
+"5": [
+"knee",
+"like"
+]
+},
+"marine martial arts": {
+"2": [
+"knee",
+"like"
+]
+},
+"longsword": {
+"4": [
+"swordlong",
+"like"
+],
+"8": [
+"swordlong",
+"like"
+]
+},
+"destreza": {
+"2": [
+"swordside",
+"like"
+]
+},
+"sabre": {
+"3": [
+"swordside",
+"like"
+]
+},
+"messer": {
+"0": [
+"swordside",
+"like"
+]
+},
+"canne de combat": {
+"3": [
+"swordside",
+"like"
+]
+},
+"baton francais": {
+"1": [
+"swordside",
+"like"
+]
+},
+"capoeira": {
+"1": [
+"crescent",
+"like"
+],
+"2": [
+"wheel",
+"like"
+],
+"3": [
+"spincrescent",
+"same"
+],
+"4": [
+"crescent",
+"like"
+],
+"5": [
+"round",
+"same"
+],
+"6": [
+"push",
+"same"
+],
+"7": [
+"cartwheel",
+"same"
+],
+"12": [
+"duck",
+"like"
+]
+},
+"capoeira angola": {
+"2": [
+"wheel",
+"like"
+],
+"3": [
+"push",
+"like"
+],
+"6": [
+"cartwheel",
+"same"
+]
+},
+"capoeira regional": {
+"1": [
+"round",
+"same"
+],
+"2": [
+"spincrescent",
+"same"
+],
+"3": [
+"crescent",
+"like"
+],
+"4": [
+"wheel",
+"like"
+],
+"5": [
+"push",
+"same"
+]
+},
+"capoeira carioca": {
+"1": [
+"push",
+"like"
+],
+"4": [
+"swordside",
+"like"
+]
+},
+"luta livre": {
+"5": [
+"front",
+"like"
+]
+},
+"garrote larense": {
+"1": [
+"swordside",
+"like"
+]
+},
+"ladja": {
+"0": [
+"handkick",
+"same"
+],
+"5": [
+"slip",
+"like"
+],
+"6": [
+"blockmid",
+"like"
+]
+},
+"colombian grima": {
+"0": [
+"swordside",
+"like"
+]
+},
+"cocobale": {
+"0": [
+"handkick",
+"same"
+],
+"2": [
+"blockmid",
+"like"
+],
+"4": [
+"swordside",
+"like"
+]
+},
+"takanakuy": {
+"0": [
+"cross",
+"like"
+],
+"1": [
+"roundbody",
+"like"
+],
+"2": [
+"advance",
+"like"
+]
+},
+"american kenpo": {
+"3": [
+"knee",
+"like"
+]
+},
+"kajukenbo": {
+"1": [
+"front",
+"like"
+]
+},
+"shoot fighting": {
+"0": [
+"roundbody",
+"like"
+],
+"1": [
+"knee",
+"same"
+]
+},
+"mixed martial arts": {
+"0": [
+"cross",
+"like"
+],
+"1": [
+"roundbody",
+"like"
+],
+"2": [
+"knee",
+"like"
+]
+},
+"sprawl and brawl": {
+"1": [
+"cross",
+"like"
+],
+"2": [
+"front",
+"like"
+]
+},
+"combat hopak": {
+"2": [
+"jumpkick",
+"like"
+],
+"5": [
+"swordside",
+"like"
+]
+}
+}

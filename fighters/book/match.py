@@ -1,0 +1,32 @@
+"""Which recorded movement goes with each move in the book: python fighters/book/match.py RECORDINGS   (folder with raw/*.npz and osu/*.npz)
+Reads clips.txt and match.txt. Writes clips.json (the movements, 30 pictures a second, 16 points, in centimetres) and matched.json:
+own = done by a person of that style, same = the same move by another fighter, like = only an example. Not in the list: no recording."""
+import collections, json, pathlib, re, sys, numpy as np
+here = pathlib.Path(__file__).parent; B = json.loads((here / 'styles-book.json').read_text())
+BONES = "pelvis spine_01 spine_02 spine_03 neck_01 Head clavicle_l upperarm_l lowerarm_l hand_l clavicle_r upperarm_r lowerarm_r hand_r thigh_l calf_l foot_l ball_l thigh_r calf_r foot_r ball_r".split()
+KEEP = "pelvis spine_03 neck_01 Head upperarm_l lowerarm_l hand_l upperarm_r lowerarm_r hand_r thigh_l calf_l foot_l ball_l thigh_r calf_r foot_r ball_r".split(); K = [BONES.index(b) for b in KEEP]
+rows = lambda f: [l for l in (here / f).read_text().splitlines() if l.strip() and l[0] != '#']
+C = {c[0]: c for c in ([x.strip() for x in l.split('|')] for l in rows('clips.txt'))}; R = []
+for l in rows('match.txt'):
+    a, to = l.rsplit(' > ', 1); kind, pat = a.split(': ', 1); to = to.strip(); assert to == '-' or to.strip('~') in C, l; R.append([kind, re.compile(pat), to, l, 0])
+OWN = {'shotokan': 'k-'}      # who really is of the style. Nobody else says so of himself
+M, say = {}, collections.defaultdict(list)
+for s, b in B.items():
+    for i, m in enumerate(b['moves']):
+        t = f"{m['name']}: {m['what']}"; r = next((r for r in R if r[0] == m['kind'] and r[1].search(t)), None)
+        if r: r[4] += 1
+        if not r or r[2] == '-': say['none ' + m['kind']].append(f'{s}>{t}'); continue
+        c = r[2].strip('~'); how = 'own' if c.startswith(OWN.get(s, '?')) else 'like' if r[2][0] == '~' else 'same'; M.setdefault(s, {})[i] = [c, how]; say[f'{c} {how}'].append(f'{s}>{t}')
+for r in R:
+    if not r[4]: print('fits nothing:', r[3])
+n = sum(len(b['moves']) for b in B.values()); H = collections.Counter(h for v in M.values() for _, h in v.values()); print(dict(H), 'of', n, 'moves;', len(M), 'of', len(B), 'styles have at least one; recordings unused:', set(C) - {c for v in M.values() for c, _ in v.values()})
+(here / 'matched.json').write_text(json.dumps(M, ensure_ascii=False, indent=0) + '\n')
+if '-v' in sys.argv: [print(f'## {k} {len(v)}:', '; '.join(v)) for k, v in sorted(say.items())]
+if len(sys.argv) > 1 and sys.argv[1] != '-v':
+    w = pathlib.Path(sys.argv[1]); out = {}
+    for c, what, take, fr, cam in C.values():
+        a, z = map(int, fr.split()); P = np.load(w / ('osu' if take[:4] == 'osu:' else 'raw') / (take.replace('osu:', '') + '.npz'))['m'][..., :3, 3].astype(float); z = min(z, len(P) - 1)
+        P = P[a:z + 1:2]; h = P[0, 14] - P[0, 18]; y = np.arctan2(-h[2], h[0]) - np.radians(float(cam)); co, si = np.cos(y), np.sin(y)
+        X = P[..., 0] * co - P[..., 2] * si; Z = P[..., 0] * si + P[..., 2] * co; X -= X[:1, :1]; Z -= Z[:1, :1]; Y = P[..., 1] - P[..., [16, 17, 20, 21, 9, 13], 1].min()
+        tall = np.linalg.norm(P[0, 15] - P[0, 16]) + np.linalg.norm(P[0, 14] - P[0, 15]); q = 85 / tall; out[c] = dict(what=what, f=np.round(np.stack([X, Y, Z], -1)[:, K] * q).astype(int).reshape(len(P), -1).tolist())
+    (here / 'clips.json').write_text(json.dumps(dict(points=KEEP, rate=30, clips=out), separators=(',', ':')) + '\n'); print(len(out), 'clips', (here / 'clips.json').stat().st_size, 'bytes')

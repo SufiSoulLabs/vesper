@@ -1,0 +1,46 @@
+# The recorded movements we have. id | what the body does | recording | first and last frame at 60 a second | how the person faces the camera, in degrees
+# osu: = one trained fighter, Ohio State University (ACCAD), CC BY 3.0. k- = one person who does Shotokan forms (heian, empi, bassai), Carnegie Mellon 135. Rest: Carnegie Mellon
+guard | stands ready, left side in front | osu:Male2_E8_Bounce | 100 190 | 55
+advance | quick steps forward | osu:Male2_E4_QuickAdvance | 60 200 | 60
+retreat | quick steps back | osu:Male2_E6_QuickRetreat | 110 285 | 60
+sidestep | quick step to the side | osu:Male2_E9_SideStepLeft | 28 95 | 20
+jab | straight punch, front hand | osu:Male2_E1_JabLeft | 48 92 | 65
+cross | straight punch, back hand | osu:Male2_E4_CrossRight | 24 88 | 65
+bodycross | straight punch to the body, back hand | osu:Male2_E14_BodyCrossRight | 46 96 | 65
+hook | bent arm from the side | osu:Male2_E5_HookLeft | 34 98 | 35
+bodyhook | bent arm from the side, to the body | osu:Male2_E9_BodyHookLeft | 48 112 | 35
+uppercut | rising punch | osu:Male2_E8_UppercutRight | 10 62 | 55
+backfist | back of the fist | osu:Male2_E12_BackfistRight | 34 78 | 35
+round | round kick at head height | osu:Male2_G9_RoundhouseRightT2 | 16 104 | 60
+roundbody | round kick to the body | osu:Male2_G15_RoundhouseBodyRight | 2 90 | 60
+side | side kick | osu:Male2_G1_SidekickLeadingLeft | 30 118 | 60
+front | front kick | osu:Male2_G2_FrontKick | 16 84 | 80
+push | pushing kick with the sole | osu:Male2_G17_PushKickLeft | 128 220 | 70
+spinback | turns, heel straight back | osu:Male2_G4_SpinningBackKick | 22 122 | 60
+axe | heel drops from above | osu:Male2_G6_AxeKick | 72 136 | 65
+crescent | leg swings across like a gate | osu:Male2_G13_CrescentRight | 10 92 | 45
+spincrescent | turns, then the leg swings across | osu:Male2_G20_ReverseSpinCrescentRight | 8 98 | 45
+wheel | hands down, legs go over | osu:Male2_G7_Capoeira | 0 92 | 60
+blockhigh | forearm rises over the head | osu:Male2_E11_BlockLeftHigh | 24 72 | 45
+blockmid | forearm turns a blow aside | osu:Male2_E15_BlockLeftMiddle | 28 72 | 40
+cover | both arms in front of the face | osu:Male2_E17_BlockMiddleHigh | 14 66 | 45
+slip | body leans past a blow | osu:Male2_E19_DodgeLeft | 22 96 | 25
+duck | goes under a blow | osu:Male2_E21_DuckLeft | 40 112 | 45
+k-front | front kick out of a long stance | 135_04-front-kick | 372 440 | 80
+k-round | round kick out of a long stance | 135_07-mawashigeri | 346 424 | 60
+k-side | side kick out of a wide stance | 135_11-yokogeri | 272 350 | 20
+k-lunge | steps forward and punches, same side | 135_09-oiduki | 345 410 | 80
+k-down | forearm sweeps down | 135_05-gedanbarai | 34 100 | 65
+k-rise | steps forward, forearm rises over the head | 135_06-heiansyodan | 530 584 | 60
+k-shuto | open-hand block, edge of the hand | 135_10-syutouuke | 192 250 | 65
+k-long | long stance, front knee bent | 135_05-gedanbarai | 90 125 | 15
+k-back | stance with the weight behind | 135_10-syutouuke | 245 285 | -20
+k-horse | wide stance, both knees bent | 135_11-yokogeri | 222 262 | 0
+knee | knee rises into a target | 86_06-walking-running-kicking-punching-knee-kicking-an | 3100 3168 | 70
+cartwheel | cartwheel | 49_06-cartwheel | 75 205 | 60
+handkick | upside down on the hands, legs kick | 85_05-handstandkicks | 215 420 | 40
+handstand | upside down on the hands | 85_05-handstandkicks | 262 370 | 40
+roll | dives and rolls over the shoulder | 127_23-run-dive-over-roll-run | 4 125 | 75
+jumpkick | kick in the air | 90_05-jump-kick | 72 190 | 60
+swordlong | long cut down with both hands | 02_07-swordplay | 150 262 | 60
+swordside | sweeping cut with one hand | 02_09-swordplay | 312 442 | 40

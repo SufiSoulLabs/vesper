@@ -14,4 +14,24 @@
 
 **Left out:** nine styles with fewer than two moves we could check (among them musangwe, donga and Bajan stick-licking); archery and riding; characters such as `golem` or `coward`, which are in the model's list but are not styles.
 
-**Not in here:** the movement itself. No move is linked to a recording yet.
+## The movements
+
+On the page, a move with an arrow can be watched: 44 recorded movements, tied to 322 of the 1,547 moves in 138 styles.
+
+| | Moves | What it means |
+|---|---|---|
+| own | 9 | done by a person who practises that style (Shotokan karate only) |
+| same | 110 | the same move, by another fighter |
+| like | 203 | only an example: the book's entry is general, or the move is close |
+| none | 1,225 | no recording |
+
+**What is missing:** every throw and hold (373, they need two people), every elbow (35), headbutt (19) and weapon thrust (32), most weapons (194 of 222), and open-hand blows: palms, fingers, claws, chops. Best covered: knees 37 of 43, kicks 106 of 178.
+
+| File | What |
+|---|---|
+| `clips.txt` | the recorded movements: which recording, from where to where. Each was looked at |
+| `match.txt` | the rules that tie a move to a recording, strict on purpose |
+| `recordings.py WORK` | gets the recordings |
+| `match.py WORK` | writes `clips.json` (the movements, 17 points) and `matched.json`. `-v` lists every match |
+
+Then run `page.py`. Credit is due in any product: Open Motion Project by ACCAD, The Ohio State University (CC BY 3.0), and Carnegie Mellon (mocap.cs.cmu.edu, NSF EIA-0196217; the raw recordings may not be resold).

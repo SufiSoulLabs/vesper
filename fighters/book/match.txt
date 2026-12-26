@@ -1,0 +1,73 @@
+# Which recording goes with which move. The first line that fits wins. kind : pattern on "name: what it is" > recording, or - when we have none.
+# A ~ before the recording: only an example, because the book's entry is a general heading ("Kicks: low") or the move is close but not the same.
+stance: ^Orthodox > guard
+stance: ^Upright: (tall stance|planted)|^Stance: half side on > ~guard
+stance: ^Peek-a-boo > cover
+stance: ^Bow stance|^Zenkutsu > k-long
+stance: ^Horse|^Kiba > k-horse
+stance: ^Low, wide stances|^Stance: low and wide > ~k-horse
+stance: ^Back stance|^Kokutsu > k-back
+stance: ^Handstand > handstand
+movement: ^Bob and weave > duck
+movement: ^Weaving|^Esquiva: ducks > ~duck
+movement: ^Dodge|^Eskiv|^Evaded: turns > ~slip
+movement: ^Sidestepping > ~sidestep
+movement: ^Au: > cartwheel
+movement: ^(Unshin|Acrobatic: rolls|Acrobatic: leaps and rolls|Falling: rolls|Ukemi|Tumbling) > ~roll
+movement: ^(Quick advances|Quickness: fast) > ~advance
+hand: ^Jab: up from > ~jab
+hand: ^Jab|^Straight lead > jab
+hand: ^(Cross:|Gyaku-zuki) > cross
+hand: ^(Cross-counter|Counter: straight) > ~cross
+hand: ^Oi-zuki > k-lunge
+hand: ^Entering strikes > ~k-lunge
+hand: ^(Hook: .*to the body|Hook: short, to body) > ~bodyhook
+hand: ^(Left hook|Hook|Crochet|Mandraoky|Mawashi zuki) > hook
+hand: ^Punch: hooks > ~hook
+hand: ^(Upper ?cut) > uppercut
+hand: ^(Cup chui|Paoquan|Vangomioriky|Zuan) > ~uppercut
+hand: ^(Uraken|Ura uchi|Gui quen) > backfist
+hand: ^Gwa chui > ~backfist
+hand: ^(Direct|Straight:|Seiken|Choku-zuki|Tsuki: straight|Mitso|Punch: straight(,| English|$)|Boxing: straight|Fist: straight|Vertical fist|Fully extended|Beng:|Hand strikes: straight|Siu sup) > ~cross
+hand: ^(Body: many|Punches: to (body|the body)) > ~bodycross
+hand: ^(Punches: (basic|gloves|quick, boxing|karate|full contact|small gloves|to open|stays|with the|powerful|before)|Punch: with the hip|Punching: (closed|hard|to open|settles)) > ~cross
+elbow: . > -
+knee: jump|spring knee|legs$|seven star|side knee > -
+knee: trong|straight up|dot|^Hiza-geri|^Dengkul|to body|into the body > knee
+knee: . > ~knee
+kick: ^(Flying|Jumping back|Whirlwind|Tengkong|Đòn|Dō mawashi|Biakid|Hook kick|Ura mawashi|Revers|Bō geri|Soccer|Stomp|Upkick|Stop kick|No-shadow|Snapping|Kick catches|Khonglon|Savate|Sokusen|Shin: |Three low|Tantui|Untai|Sentai|Hentai|Groin|Below|Leg:|Low-line|Low kicks|Coup de pied|Espada) > -
+kick: ^(High jump|Jumping kicks|Jumps: kicks|Kick: out of the jump|Leaping|Acrobatic kicks) > ~jumpkick
+kick: ^Au: > cartwheel
+kick: ^(Okusanena|Inverted)|upside down > handkick
+kick: ^(Rabo|Meia lua de compasso) > ~wheel
+kick: ^Armada > spincrescent
+kick: ^(Queixada|Meia lua de frente) > ~crescent
+kick: ^Crescent > crescent
+kick: ^Axe > axe
+kick: ^Downward-cutting > ~axe
+kick: ^Back kick: turn > spinback
+kick: ^(Benção|Foot-thrust|Front leg: push|Front kick: push|Thip) > push
+kick: ^(Chapa|Chassé|Foot kicks: low and push|Kicks: pushing|Side kick: side kick to stop) > ~push
+kick: ^(Front kick|Front snap.*): low > ~front
+kick: geri: (front|ball)|^Choku-geri > k-front
+kick: ^(Front kicks?|Front snap) > front
+kick: ^Mawashi.geri > k-round
+kick: ^(Martelo|Roundhouse|Head: high|Fouetté) > round
+kick: ^(Low kick:|Low kicking|Inner and outer|Te chiang|Shin kicks: round) > ~roundbody
+kick: ^(Yoko-geri: edge|Sokutō) > k-side
+kick: ^Yoko-geri > ~k-side
+kick: ^Side ?kick: (low|heel, )?.*(low) > ~side
+kick: ^Side ?kick > side
+kick: ^(High kicks|Kicking: high|Long range) > ~round
+kick: ^(Kicks?|Kicking): .*(round|shin to|from the side|circular|to body and legs|legs and body|head, body|body, head|the leg and head|low and high) > ~roundbody
+kick: ^(Kicks?|Kicking|Tendangan|Varied).*(straight$|basic|kicks$|low to high|stays|fighting|front and|karate|one after) > ~front
+defence: ^Slip > slip
+defence: ^Bob > duck
+defence: ^Dodge > ~slip
+defence: ^Age.uke > k-rise
+defence: ^Cross-arm defense > ~blockhigh
+defence: ^Gedan > k-down
+defence: ^Knife-edge > k-shuto
+defence: ^(Parry: hand|Parry: turns the blow a|Parries: (hands|turn)|Parrying: (open|hands|learned)|Blocks?: (with the (forearm|muscle)|karate|basic|quick|arms)|Blocking: (learned|arms)|Blokaj) > ~blockmid
+weapon: ^(Men:|Cuts?: down|Descending|Kiritsuke|Scheitelhau|Zornhau) > ~swordlong
+weapon: ^(Do:|Cut: (edge|single)|Dha: sword|Slash: |Slashes: long|Talwar|Machete:|Sabre|Sword: curved|Vaal|Thang|Single stick|Stick: stick|Solo baston|Stick-fighting: stick|Tajo|Latéral) > ~swordside
