@@ -9,7 +9,10 @@ def layers(key, sizes, last): ks = jax.random.split(key, len(sizes)); return [(j
 def run(p, x):
     for w, b in p[:-1]: x = jnp.tanh(x @ w + b)
     return x @ p[-1][0] + p[-1][1]
-def logits(p, o, ok): return jnp.where(ok, run(p, o), -1e9)
+def load(d, pre=''): return [tuple(jnp.array(d[f'{pre}{x}{i}']) for x in 'wbf' if f'{pre}{x}{i}' in d) for i in range(3)]
+def logits(p, o, ok):
+    """f: each move's own pull when it is a favourite, straight from the card. So a new move is used from the first day by the styles that love it"""
+    l = run(p, o); return jnp.where(ok, l.at[..., R.HITS:].add(p[-1][2] * o[..., -1 - R.K:-1]) if len(p[-1]) > 2 else l, -1e9)
 def bots(key, s, kind, pet):
     """0 one blow over and over, 1 blocks and pokes, 2 runs and strikes back, 3 presses anything, 4 only grabs"""
     k1, k2, k3 = jax.random.split(key, 3); n = kind.shape[0]; u = jax.random.uniform(k1, (n,)); any_ = R.HITS + jax.random.randint(k2, (n,), 0, R.K); gap = s['x'][:, 1] - s['x'][:, 0]; pet = R.HITS + pet; far = gap > R.REACH[pet - R.HITS] + .2
@@ -17,8 +20,8 @@ def bots(key, s, kind, pet):
     a = jnp.select([kind == 4, kind == 0, kind == 1, kind == 2], [jnp.where(gap > .85, R.IN, jnp.where(u < .5, grab, R.WAIT)), jnp.where(far, R.IN, jnp.where(u < .5, pet, R.WAIT)), jnp.where(u < .75, R.BLOCK, jnp.where(far, R.IN, pet)), jnp.where(gap < 1.1, jnp.where(u < .25, any_, R.OUT), R.WAIT)], jnp.where(u < .4, any_, jax.random.randint(k3, (n,), 0, 5)))
     ok = jnp.take_along_axis(R.can(s)[:, 1], a[:, None], 1)[:, 0]; return jnp.where(ok, a, R.WAIT)
 def main(out, rounds, begin=None):
-    key = jax.random.PRNGKey(7); key, a, b, c = jax.random.split(key, 4); pi, v = layers(a, [R.OBS, 128, 128, R.ACTS], .01), layers(b, [R.OBS, 128, 128, 1], 1.)
-    if begin: d = np.load(begin); pi = [(jnp.array(d[f'w{i}']), jnp.array(d[f'b{i}'])) for i in range(3)]; v = [(jnp.array(d[f'vw{i}']), jnp.array(d[f'vb{i}'])) for i in range(3)]
+    key = jax.random.PRNGKey(7); key, a, b, c = jax.random.split(key, 4); pi, v = layers(a, [R.OBS, 128, 128, R.ACTS], .01), layers(b, [R.OBS, 128, 128, 1], 1.); pi[-1] = (*pi[-1], jnp.ones(R.K))
+    if begin: d = np.load(begin); pi, v = load(d), load(d, 'v')
     P = (pi, v); opt = optax.chain(optax.clip_by_global_norm(.5), optax.adam(optax.linear_schedule(6e-4, 5e-5, rounds * EPOCHS * PARTS), eps=1e-5)); O = opt.init(P); s = R.start(c, N); bot = jnp.arange(N) < N // 4; past = ~bot & (jnp.arange(N) < N // 2)
     def fresh(key): a, b = jax.random.split(key); s = R.start(a, N); s['edge'] = s['edge'] * jnp.exp(FORM * jax.random.normal(b, (N, 2))); return s
     kind = jnp.arange(N) % 5
@@ -44,7 +47,7 @@ def main(out, rounds, begin=None):
             def mb(c, i): P, O = c; (_, e), g = jax.value_and_grad(loss, has_aux=True)(P, *[x[i] for x in flat]); u, O = opt.update(g, O, P); return (optax.apply_updates(P, u), O), e
             return jax.lax.scan(mb, c, idx)
         (P, O), e = jax.lax.scan(ep, (P, O), jax.random.split(k2, EPOCHS)); bd = d & bot; return P, O, s, (r.mean(), e.mean(), off[:, :, 0].mean((0, 1)), d.sum(), (bd * (won > 0)).sum() / jnp.maximum(1, bd.sum()))
-    save = lambda: np.savez(out, **{f'{n}{i}': np.array(x) for q, pre in ((P[0], ''), (P[1], 'v')) for i, l in enumerate(q) for n, x in zip((pre + 'w', pre + 'b'), l)})
+    save = lambda: np.savez(out, **{f'{n}{i}': np.array(x) for q, pre in ((P[0], ''), (P[1], 'v')) for i, l in enumerate(q) for n, x in zip((pre + 'w', pre + 'b', pre + 'f'), l)})
     t0 = time.time(); old = [P[0]]
     for i in range(rounds):
         key, k = jax.random.split(key); P, O, s, st = turn(P, O, old[np.random.default_rng(i).integers(len(old))], s, k)

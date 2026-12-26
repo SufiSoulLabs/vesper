@@ -15,6 +15,6 @@ def tell(w, c, ko, t):
     o = np.argsort(w); print(f'{c:.0f} bouts each, {t:.0f} s long, {ko:.0%} knockouts. Styles winning 40 to 60%: {np.mean((w > .4) & (w < .6)):.0%}, 30 to 70%: {np.mean((w > .3) & (w < .7)):.0%}'); print('  weakest', [(NAMES[i], round(w[i], 2)) for i in o[:6]]); print('  strongest', [(NAMES[i], round(w[i], 2)) for i in o[-6:]])
     X = np.array(R.BOOK); print('  helps to win:', {t: round(float(np.corrcoef(X[:, i], w)[0, 1]), 2) for i, t in enumerate(R.TRAITS)}, 'kicks among favourites', round(float(np.corrcoef(X[:, 9:] @ np.array(R.LEG), w)[0, 1]), 2))
 if __name__ == '__main__':
-    d = np.load(sys.argv[1]); p = [(jnp.array(d[f'w{i}']), jnp.array(d[f'b{i}'])) for i in range(3)]; key = jax.random.PRNGKey(5); edge = np.array(R.EDGE); tell(*rates(p, key, edge, 4)); go = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+    d = np.load(sys.argv[1]); p = T.load(d); key = jax.random.PRNGKey(5); edge = np.array(R.EDGE); tell(*rates(p, key, edge, 4)); go = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     for i in range(go): key, k = jax.random.split(key); w, *_ = rates(p, k, edge, 3); edge = np.clip(edge * np.exp(-(1.2 if i < go // 2 else .5) * (w - .5)), .5, 2); edge /= np.exp(np.log(edge).mean())
     if go: tell(*rates(p, jax.random.PRNGKey(99), edge, 6)); print('  edges from', edge.min().round(2), 'to', edge.max().round(2)); (here / 'edges.json').write_text(json.dumps({k: round(float(e), 3) for k, e in zip(NAMES, edge)}, separators=(',', ':')))

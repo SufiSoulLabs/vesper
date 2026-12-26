@@ -36,9 +36,9 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 
 Working on **hand to hand**. Read this first if a chat was cut off.
 
-1. **In training:** six throws and holds (`tackle throw lift clinch waist pin`) and three new blows (`elbow knee legkick`), on the branch `claude/friendly-goldberg-ca1cbl`. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
+1. **In training since 26 December, 06:10 UTC:** 47 moves: the 22 first blows, elbow, knee, low kick, five open-hand blows (`chop hammer ridge spear push`), eight throws (`tackle throw lift hip reap shoulder trip snap`), three plain holds (`clinch waist pin`), six chokes and locks (`choke guillotine armbar triangle armlock leglock`), and two new defences: `shin` (stops kicks at the legs) and `sprawl` (stops takedowns that need the hips). In a choke or lock somebody with 18 health or less **gives up**. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
 2. **After it:** `odds.py`, `pack.py`, then `balance.py`, `check.py` with several seeds, `words-check.mjs`, `serve-check.mjs`, `exam.mjs`; then the page "Tell me a fighter".
-3. **Next round in the ring, all in the book already:** hip throw, uchi mata, o-soto-gari, shoulder throw, inside trip, leg takedown, sprawl, snap down; choke from behind, arm bar, triangle, kimura, knee bar, heel hook, mount (all `d-`); knife-hand, falling arm, ridge hand, straight fingers (`g-`); the push (`t-`). Locks and chokes end in a tap, so the ring needs a **give up** beside the knock-out. The raised shin (`w-check`) and the sprawl should become defences.
+3. **Then:** the master test without weapons (ring 7). It shows what is still missing.
 4. **Still nothing to watch for:** headbutts, true palm strikes (the wrist bends back), claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
 
 ## Where it stands
@@ -51,7 +51,7 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 | Model | Before throws and holds: in three bouts the right one of 377 came first 52% of the time, among the first five 80%. To be measured again |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
 | Odds | Follow from the condition (`odds.py`). `words-check.mjs` tests them: drunk against calm, champion against rookie, and more |
-| Complete? | **No.** Of the 1,547 moves in the book, the ring can do 339 (22%): 4 by a person of that style, 113 the same move by somebody else, 222 only a close example. `styles.py` counts it every time. Stepping, blocking and ducking it does in its own way, not counted |
+| Complete? | **No.** Of the 1,547 moves in the book, the ring can do 602 (39%): 8 by a person of that style, 131 the same move by somebody else, 47 the same but drawn by hand, 416 only a close example. `styles.py` counts it every time. 103 styles have three favourites out of their own book, 70 have none yet. Steps and stances are not counted |
 | Fairness | Before throws and holds: 85% of the 272 styles win 30 to 70% (`balance.py`), **not fair pair by pair**: about 12% of pairs were hopeless for one side, in a sample of 40 styles. To be measured again |
 | Style's own moves | **Only partly.** Each style has three favourites out of 31 shared moves. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own |
 | API | A first version works, in the page (`fighter.js`) and over the web (`serve.mjs`, no password yet) |
@@ -73,7 +73,7 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 - [ ] Better names (a roundhouse is called a front kick), then cleaning.
 - [ ] **20 sample moves for the owner to judge.** The karate set is the cleanest.
 - [ ] For each move: when it starts, lands and ends.
-- [ ] Throws and holds: six from the two-person recordings are in training. 25 more are in the book, drawn by hand (GrappleMap), not yet in the ring.
+- [ ] Throws and holds: six from the two-person recordings are in training. Eleven more, drawn by hand (GrappleMap), are in the ring and in training.
 - [ ] **Hand to hand is mastered when:** every hand-to-hand move in the book has something to watch or is on a short list with the reason; the ring can do each *family* of them (blows with hand, elbow, knee, foot, head; throws; holds; locks and chokes with giving up; defences); every style uses its own; and the master test of ring 7 passes without weapons.
 - [x] Knees, elbows and low kicks, from real sparring (Harmony4D, MMA files 12 to 15).
 - [x] Chokes and arm, leg and shoulder locks (GrappleMap); knife-hand, ridge hand, falling arm (G1 Moves); tai chi push and press (Carnegie Mellon 12).
@@ -169,6 +169,8 @@ All other projects that came up and touch this work, by name: [repos.md](repos.m
 
 ## Mistakes already made
 
+- Each new move needed its own wiring in the net by hand. Now every move has one number, its own pull when it is a favourite (`f` in `train.py`), and `grow.py` carries an old model over to more moves by name. **When a job comes back a third time, build the tool.**
+- A training was left to run for moves that were already out of date. **Finish the list of moves first, then train once.**
 - "Kicks are too strong", said after one pair. Measuring all styles showed the opposite problem: patience and trickery did not pay. **Measure all before explaining.**
 - "93% fair", an average that hid the hopeless pairs. **Always check pair by pair too.**
 - "No free recordings of two people exist." They do. **Open the good finds, not only the search results.**

@@ -17,7 +17,7 @@ def draw(key, n):
 def own(q, card, slip): return T.run(q, jnp.concatenate([card, slip[..., None] / SLIP], -1))[..., 0]
 def edge_for(q, k, card, slip, level): return jnp.clip(jnp.exp((level - own(q, card, slip)) / k), .15, 6)
 def main(name):
-    d = np.load(name); p = [(jnp.array(d[f'w{i}']), jnp.array(d[f'b{i}'])) for i in range(3)]; key = jax.random.PRNGKey(1); data = []
+    d = np.load(name); p = T.load(d); key = jax.random.PRNGKey(1); data = []
     q, k = T.layers(key, [R.CARD + 1, 48, 1], .1), jnp.array(2.)
     opt = optax.adam(3e-3); loss = lambda P, c, s, e, y: (lambda l: optax.sigmoid_binary_cross_entropy(l, y).mean() + 1e-4 * sum((w ** 2).sum() for w, _ in P[0]))(own(P[0], c[:, 0], s[:, 0]) - own(P[0], c[:, 1], s[:, 1]) + P[1] * (jnp.log(e[:, 0]) - jnp.log(e[:, 1])))
     @jax.jit

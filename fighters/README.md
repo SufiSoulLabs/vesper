@@ -57,12 +57,20 @@ It sees the other fighter 0.2 seconds late, as a person does.
 | `tackle` | dives at the legs from a distance, the other one goes down | a blow in time, stepping back |
 | `throw`, `lift` | puts the other one on the ground | the same, or ducking |
 | `clinch`, `waist` | holds; it hurts little by little | the same; ducking against `clinch` |
+| `hip`, `shoulder`, `trip` | over the hip, over the shoulder, a leg hooked from inside; the other one goes down | a blow in time, stepping back, `sprawl` |
+| `reap`, `snap` | the leg swept from behind; the head pulled down | a blow in time, stepping back |
+| `choke` | arm round the neck from behind | the same; ducking |
+| `guillotine`, `armbar`, `triangle`, `armlock`, `leglock` | a choke or lock on somebody who is on the ground | getting up in time, struggling |
 | `pin` | holds down somebody who is on the ground | getting up in time |
 | `sweep` | the old leg sweep, now it fells | a blow in time, stepping back |
 
-`elbow`, `knee` and `legkick` come from the same recordings. They only touched each other lightly, so the harm these do is chosen by us too (`HARM`). A low kick goes under a block.
+**Giving up.** In a choke or lock (`choke` and the five on the ground) somebody with 18 health or less gives up, and the bout is over: event `tap`.
 
-A block does not stop a grab. Who is held can struggle (`out`): out sooner, but it costs breath. Nobody can be struck while on the ground, only pinned. The bodies come from two people really wrestling (Harmony4D); how strong and how long each one is was chosen by us (`GRABS` in `measure.py`), not measured. In the events: `throw`, `hold`, `release`; `poses.json` has both bodies for each under `duo`.
+**Two more defences.** `shin` raises the shin and stops kicks at the legs, which a block does not. `sprawl` throws the legs back and stops `tackle lift waist hip shoulder trip`; whoever does it can be struck hard meanwhile.
+
+`chop`, `ridge`, `hammer` and `spear` come from karate recordings (G1 Moves), `push` from tai chi, four times faster than it was done there. `elbow`, `knee` and `legkick` come from the same recordings. They only touched each other lightly, so the harm these do is chosen by us too (`HARM`). A low kick goes under a block.
+
+A block does not stop a grab. Who is held can struggle (`out`): out sooner, but it costs breath. Nobody can be struck while on the ground, only pinned, choked or locked. The bodies of `tackle throw lift clinch waist pin` come from two people really wrestling (Harmony4D). The others were **drawn by hand** after teachers (GrappleMap, public domain), so their speed is a guess; how strong and how long each one is was chosen by us (`GRABS` in `measure.py`), not measured. In the events: `throw`, `hold`, `release`; `poses.json` has both bodies for each under `duo`.
 
 ## Files
 
