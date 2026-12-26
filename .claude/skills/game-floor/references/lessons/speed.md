@@ -26,6 +26,8 @@ Measured part by part before changing anything. Our machine draws without a grap
 
 Said on 25 December 2026, minutes after the painting went public: the first report from outside our own tests.
 
+- **Buttons for thumbs, sizes from the owner's own phone.** 126 and 108 points were our answer to "bigger", and a day later a little too much: "dash and jump 10 percent smaller and cleanse 20 percent smaller". Now jump 113, dash 97, cleanse 86, on an arc with at least 10 between them (`#pad` in `painting/index.html`). A button's size says how often it is needed. Start a new game with these.
+
 - **Never share heavy work out over every second picture.** On phones the reflection was drawn in every other picture to save time. Heavy and light pictures took turns, and that is what stutter is. Draw it small, every time.
 - **Even beats fast, and even beats sharp.** Our rule looked at the middle picture, so four late ones in ten counted as fine. Now one late in eight is too many (`library/parts/sharp.js`). If 60 cannot be held, show a steady 30.
 - **Start a phone low and climb.** It used to start at one and a half times and work its way down while somebody was forming an opinion. Now it starts at 1.25, just above its floor.

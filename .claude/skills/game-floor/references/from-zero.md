@@ -55,7 +55,7 @@ Three rules that hold for every row:
 
 - **What is felt comes from what it means.** The best parts of Vesper (enemies who are his own shadows, a painting that turns to comic only when there is action, a body that shows what it carried, winning by letting go) came from one idea followed all the way. None came from a repository.
 - **Recorded beats invented, measured beats guessed, and our own files come before the web.** Hands, walks and blows were all lying in `library/motion/` while we searched.
-- **Give the player one spectacle he steers himself, about halfway.** Films and great moments are watched. Until the lightning came, after the fifth win, nothing in Vesper was both the biggest picture and in the player's hands. Plan it with the powers: one line for what he can do now that he could not before (`lessons/movement.md`, `lessons/fights.md`).
+- **Give the player one spectacle he steers himself, about halfway.** Films and great moments are watched. Until the lightning came, after the fifth win, nothing in Vesper was both the biggest picture and in the player's hands. Plan it with the powers: one line for what he can do now that he could not before, on a key he already has (`lessons/movement.md`).
 - **Beauty, body and fights are one budget.** Do not finish the world before the body: every fault people named in the last days was in the body.
 
 ## 2. When the new thing is different

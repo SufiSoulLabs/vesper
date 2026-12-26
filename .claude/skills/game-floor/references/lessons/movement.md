@@ -68,3 +68,16 @@ The owner, 26 December 2026, on the list of Vesper's powers. Yes: same button, s
 
 - **A power is something the player can do that he could not do before.** Judge it by the button and by what changes in the world, not by its name. A better version of an old power belongs inside the old one, to be found. Say what it is when the player finds it, not before.
 - **Write the whole list before adding to it.** One table, when he gets it and what it is for, shows doubles and gaps at once: here nearly everything was movement.
+
+## "How about 5 second electric teleports" / "more like a fun thing"
+
+The owner, 26 December 2026. I heard "spectacle" and built a weapon: charged by blows, with its own button, extra enemies to feed it, rules for the boss and for the darkness on the same key. The owner: "it's unnecessarily complicating the game. I wanting the lighting speed not to fight but more like a fun thing". All of that came out again. What stayed is one sentence: **keep dash pressed, and he races through the city as lightning.** `races` in `painting/game.js`, the bolts in `painting/lightning.js`.
+
+- **Ask what a wish is for before building it: to win, or to enjoy.** "Spectacle" and "fun" were not a request for a stronger fight.
+- **Count what a new thing needs to work.** A button, a charge, a limit, helpers, exceptions: more than one is a system, and nobody asked for a system. When its first fault needs yet another rule, stop and take rules away instead. The clash with the darkness was that sign, and I answered it with a rule.
+- **Put it on a key he already has, as more of the same.** Press: a dash. Keep pressing: more than a dash. A short press stays exactly what it was.
+- **A thing for fun never says no.** A wall is not an end, he goes up it. A roof below, he comes down on it. Sparks on the way are his. A fight waits until he arrives.
+- **Teleport the body, fly the camera.** He is nine metres on in one picture. The camera moves evenly between his places (`C.zip`), a third of a step ahead. Twelve metres at a time he was too small to see, and up a wall, where the camera is close, more than four and a half took him out of the picture.
+- **At ninety metres a second everything near the lens is in the way.** His ribbon became a straight beam, his glowing dots white blobs, a ring at the end filled the picture. All off while it lasts.
+- **Draw a bolt with ink round it.** Pure light vanishes against an evening sky. It keeps its width on the screen and fades near the lens. No more than three big flashes in any second.
+- **Search for a name before giving it.** Two new functions had names the ending already used. One crashed, the other quietly began the ending in the middle of a fight.
