@@ -90,6 +90,11 @@ A card is only numbers and favourite blows, so mixing and changing cards needs n
 
 ## Not there yet
 
+**Styles missing from the book** (checked 26 December 2026 against a list from memory; there is no complete list anywhere):
+- Fighting by hand and foot, can be added now: muay boran, bando, tarung derajat, musti yuddha, varma kalai, bartitsu, rough and tumble, 52 blocks.
+- Needs throws and holds first: Brazilian jiu-jitsu, catch, Greco-Roman and freestyle wrestling, luta livre, shuai jiao, ssireum, kushti, Mongolian bökh, kurash, Turkish oil wrestling, coreeda, Senegalese wrestling.
+- Needs weapons first: kendo, kenjutsu, iaido, naginata, longsword, rapier, gatka, silambam, jogo do pau, canne de combat, mau rakau, Zulu stick fighting, spear, staff, knife. `samurai`, `fencer`, `viking` and `kali` are in the book but fight with empty hands.
+
 - It picks from recorded blows. It does not invent movements.
 - One against one, on a line. No throws, no walls to use, no groups.
 - Nobody has played against it by hand, and no person has done the guessing test yet.
