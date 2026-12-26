@@ -80,6 +80,46 @@ defence: ^Knife-edge > k-shuto
 defence: ^(Parry: hand|Parry: turns the blow a|Parries: (hands|turn)|Parrying: (open|hands|learned)|Blocks?: (with the (forearm|muscle)|karate|basic|quick|arms)|Blocking: (learned|arms)|Blokaj) > ~blockmid
 weapon: ^(Men:|Cuts?: down|Descending|Kiritsuke|Scheitelhau|Zornhau) > ~swordlong
 weapon: ^(Do:|Cut: (edge|single)|Dha: sword|Slash: |Slashes: long|Talwar|Machete:|Sabre|Sword: curved|Vaal|Thang|Single stick|Stick: stick|Solo baston|Stick-fighting: stick|Tajo|Latéral) > ~swordside
+# -- drawn by hand after a teacher (d-), so these say "drawn", not "same"
+throw: ^(O goshi|Hip:|Cross-buttock: (hip|throw)|Mjaðmarhnykkur|Hüfter|Fore hip|Koshinage|Buttocks) > d-hip
+throw: ^Uchi mata > d-uchi
+throw: ^(Harai|Brienzer|Sniðglíma|Übersprung|Klofbragð|Hipes) > ~d-uchi
+throw: ^(Osoto gari|Outside stroke) > d-osoto
+throw: ^(Sotogake|Tai otoshi|Back heel|Throw: leg behind|Vingativa|Trips?:|Leg sweeps: (take|when)|Leg sweeping|Leg: hooks|Sweeps: (takes the leg|foot takes the leg|then down|after)|Sweeping: takes|Sweep: takes|Leggjar|Heel: heel|Tripping|Banda) > ~d-osoto
+throw: ^(Ippon seoi|Dhobi) > ~d-seoi
+throw: ^(Flying mare|Arm throw|Back-carry) > ~d-seoi
+throw: ^(Shoulder and hip|Throwing: hip|Throw: over hip|Throws: (from jujutsu|from judo|leg sweep, hip|from jacket)|Throwing: from (jujutsu|judo)|Judo: throws|Nage-waza) > ~d-hip
+throw: ^Fireman > d-fire
+throw: ^(Uchigake|Inside click|Wyberhaagge) > d-inside
+throw: ^(Crook|Kliked) > ~d-inside
+throw: ^(Deuljaebae|Fall: lifts|Throws: lift and over) > d-lift
+throw: ^(Suplex|Lift: grabs|Kurz|Powerbomb) > ~d-lift
+throw: ^Sacrifice throws > d-spin
+throw: ^Tomoe > ~d-spin
+throw: ^Tesoura > d-scissor
+throw: ^Single leg > d-single
+throw: ^Hatakikomi > d-snap
+hold: ^(Rear naked choke|Hadaka jime|Choke: from behind|Sleeper hold|Sleeper|Chokeholds: from behind) > d-choke
+hold: ^(Chokeholds?: (standing|arm)|Choking: (arm|neck)|Chokes: (arm|close|legal|blood)|Strangling|Chokeholds: neck) > ~d-choke
+hold: ^Chokeholds: on the ground > ~d-ground
+hold: ^Back mount > ~d-ground
+hold: ^(Armbar|Juji gatame) > d-armbar
+hold: ^(Lock: shoulder and elbow|Joint locks: arm|Submissions?: (choke|without|on the|joint)|Submission (holds|grappling)|Locks: on the ground) > ~d-armbar
+hold: ^(Triangle|Sankaku: choke) > d-triangle
+hold: ^(Kimura|Double wrist lock) > d-kimura
+hold: ^Hook: joint > ~d-kimura
+hold: ^Knee bars > d-kneebar
+hold: arm and neck$ > ~d-armtri
+hold: ^Leg ?locks > ~d-kneebar
+hold: ^Heel hooks > d-heel
+hold: ^Toe hold > d-toe
+hold: ^Neck cranks? > ~d-twister
+hold: ^Mount > d-mount
+hold: ^Top: sits > d-mount
+hold: ^Kesa gatame > d-scarf
+hold: ^(Side control|Pinning: (holds|ends)|Pins?: |Katame) > ~d-scarf
+hold: ^Headlock > ~d-guillotine
+defence: [Ss]prawl > d-sprawl
 throw: ^Back heave > w-lift
 throw: ^(Lifts?: (lifts him off|off the feet)|Lifting|Off the feet|Pick-up|Heave: lifts|Bodyslam|Tsuridashi) > ~w-lift
 throw: ^Takedowns: (to the legs|on the legs) > w-legs

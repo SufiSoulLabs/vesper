@@ -17,7 +17,8 @@ import subprocess
 for f in sorted({t[4:].split('/')[0] for t in takes if t[:4] == 'two:'}):
     o = w / 'two' / f'{f}.npz'; o.parent.mkdir(exist_ok=True)
     if not o.exists(): subprocess.run([sys.executable, '-I', str(here.parents[1] / 'moves/two.py'), f.replace('-', '/', 1) + '.zip', str(o)], check=True)
-takes = {t for t in takes if t[:4] != 'two:'}
+subprocess.run([sys.executable, '-I', str(here.parents[1] / 'moves/drawn.py'), str(w / 'map.npz'), *sorted({t[4:].split()[0] for t in takes if t[:4] == 'map:'})], check=True)
+takes = {t for t in takes if t[:4] not in ('two:', 'map:')}
 for t in sorted(takes):
     if t[:4] != 'osu:': cmu(t)
     elif not (w / 'osu' / f'{t[4:]}.npz').exists(): ns['fit'](str(w / 'bvh'), t[4:], rest, w / 'osu' / f'{t[4:]}.npz')

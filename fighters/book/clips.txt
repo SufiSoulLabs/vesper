@@ -55,3 +55,29 @@ w-low | kicks low at the other one's leg | two:train-12_mma/006_mma 2 | 196 212 
 w-check | raises the shin and stops a low kick with it | two:train-14_mma3/003_mma3 2 | 650 668 | 0
 w-knee | knee to the body while holding on | two:test-15_mma4/016_mma4 1 | 174 195 | 0
 w-elbow | swings the elbow into the face from the side | two:train-13_mma2/005_mma2 2 | 197 217 | 0
+# map: = NOT recorded: drawn by hand after a named teacher, GrappleMap (Eelis van der Weegen and others, public domain). See moves/drawn.py. Pieces, who does it (1 or 2), frames at 30 a second. The timing is a guess
+d-hip | hip under him, throws him over it | map:1982 1 | 0 42 | 0
+d-uchi | leg sweeps up between his, over the hip | map:1984+1989 1 | 0 90 | 0
+d-osoto | steps beside him and reaps the outer leg | map:1142+1144+1143 1 | 12 72 | 0
+d-seoi | drops under him and throws him over the shoulder | map:1140 1 | 6 72 | 0
+d-fire | carries him over the shoulders and drops him | map:1514+1515+1595 1 | 0 66 | 0
+d-inside | hooks the inside of the leg and drives him back | map:1562+1849 2 | 0 72 | 0
+d-lift | lifts him off the feet, turns him over and puts him down | map:1763 1 | 0 96 | 0
+d-spin | falls to throw him over | map:1588 2 | 0 60 | 0
+d-scissor | jumps in, legs like scissors round his | map:1504+1690 1 | 0 48 | 0
+d-single | shoots in, takes one leg and puts him down | map:1579+1604+1601 1 | 0 66 | 0
+d-sprawl | throws the legs back so that he cannot take them | map:2074+984 2 | 0 18 | 0
+d-snap | pulls the head down | map:1598 1 | 0 12 | 0
+d-choke | choke from behind, on his back, until he taps | map:1903+1904 1 | 0 72 | 0
+d-ground | choke from behind on the ground, until he taps | map:716+1791 2 | 0 54 | 0
+d-armbar | stretches the elbow across the body, until he taps | map:1492+1808 1 | 0 72 | 0
+d-triangle | legs round neck and arm, until he taps | map:675+1807 1 | 0 66 | 0
+d-kimura | twists the shoulder with both hands, until he taps | map:839+1793 1 | 0 66 | 0
+d-kneebar | stretches the knee, until he taps | map:831+1805 2 | 0 42 | 0
+d-heel | twists the heel, until he taps | map:717+1817 2 | 0 42 | 0
+d-toe | twists the foot, until he taps | map:630+1803 1 | 0 54 | 0
+d-armtri | arm round neck and arm, until he taps | map:1434+1798 1 | 0 54 | 0
+d-twister | turns neck and back, until he taps | map:1823+1824 1 | 0 84 | 0
+d-mount | sits on the chest | map:1444 1 | 0 48 | 0
+d-guillotine | arm round the neck from the front | map:1441 2 | 0 30 | 0
+d-scarf | sits beside him, arm round head, and holds him down | map:1143 1 | 0 24 | 0

@@ -1,6 +1,6 @@
 """Which recorded movement goes with each move in the book: python fighters/book/match.py RECORDINGS   (folder with raw/*.npz and osu/*.npz)
 Reads clips.txt and match.txt. Writes clips.json (the movements, 30 pictures a second, 16 points, in centimetres) and matched.json:
-own = done by a person of that style, same = the same move by another fighter, like = only an example. Not in the list: no recording."""
+own = done by a person of that style, same = the same move by another fighter, drawn = the same move, drawn by hand after a teacher, like = only an example. Not in the list: no recording."""
 import collections, json, pathlib, re, sys, numpy as np
 here = pathlib.Path(__file__).parent; B = json.loads((here / 'styles-book.json').read_text())
 BONES = "pelvis spine_01 spine_02 spine_03 neck_01 Head clavicle_l upperarm_l lowerarm_l hand_l clavicle_r upperarm_r lowerarm_r hand_r thigh_l calf_l foot_l ball_l thigh_r calf_r foot_r ball_r".split()
@@ -16,7 +16,7 @@ for s, b in B.items():
         t = f"{m['name']}: {m['what']}"; r = next((r for r in R if r[0] == m['kind'] and r[1].search(t)), None)
         if r: r[4] += 1
         if not r or r[2] == '-': say['none ' + m['kind']].append(f'{s}>{t}'); continue
-        c = r[2].strip('~'); how = 'own' if c.startswith(OWN.get(s, '?')) else 'like' if r[2][0] == '~' else 'same'; M.setdefault(s, {})[i] = [c, how]; say[f'{c} {how}'].append(f'{s}>{t}')
+        c = r[2].strip('~'); how = 'own' if c.startswith(OWN.get(s, '?')) else 'like' if r[2][0] == '~' else 'drawn' if C[c][2].startswith('map:') else 'same'; M.setdefault(s, {})[i] = [c, how]; say[f'{c} {how}'].append(f'{s}>{t}')
 for r in R:
     if not r[4]: print('fits nothing:', r[3])
 n = sum(len(b['moves']) for b in B.values()); H = collections.Counter(h for v in M.values() for _, h in v.values()); print(dict(H), 'of', n, 'moves;', len(M), 'of', len(B), 'styles have at least one; recordings unused:', set(C) - {c for v in M.values() for c, _ in v.values()})
@@ -26,6 +26,11 @@ if len(sys.argv) > 1 and sys.argv[1] != '-v':
     w = pathlib.Path(sys.argv[1]); out = {}
     for c, what, take, fr, cam in C.values():
         a, z = map(int, fr.split()); P2 = None
+        if take[:4] == 'map:':     # 23 points drawn by hand, y up, already 30 pictures a second. The line the two move along goes across the page, the one who does it starts on the left
+            take, who = take[4:].split(); Q = np.load(w / 'map.npz')[take].astype(float)[a:z + 1]; me = int(who) - 1; g = lambda i: Q[:, :, i]; hip, core, neck = (g(8) + g(9)) / 2, g(20), g(21)
+            S = np.stack([hip, core * .4 + neck * .6, neck, g(22), *map(g, (10, 12, 16, 11, 13, 17, 8, 6, 4, 0, 9, 7, 5, 1))], 2); q = Q[..., (0, 2)].reshape(-1, 2); v = np.linalg.svd(q - q.mean(0), full_matrices=False)[2][0]; o = Q[0].mean(1)[:, (0, 2)] @ v; v = -v if o[me] > o[1 - me] else v
+            X, Z = S[..., 0] * v[0] + S[..., 2] * v[1], S[..., 2] * v[0] - S[..., 0] * v[1]; k = .85 / np.mean(np.linalg.norm(Q[0, me, 8] - Q[0, me, 6]) + np.linalg.norm(Q[0, me, 6] - Q[0, me, 4])); S = np.stack([X - X[0].mean(), S[..., 1], Z - Z[0].mean()], -1) * k
+            out[c] = {k: np.round(S[:, m] * 100).astype(int).reshape(len(S), -1).tolist() for k, m in (('f', me), ('g', 1 - me))} | dict(what=what, drawn=1); continue
         if take[:4] == 'two:':     # 17 points of a photo reader: nose eyes ears shoulders elbows wrists hips knees ankles, z up. Put on our points, 20 -> 30 pictures a second
             take, who = take[4:].split(); f, k = take.split('/'); Q = np.load(w / 'two' / f'{f}.npz')[k].astype(float); at = np.arange(a, min(z, len(Q) - 1) + 1e-6, 2 / 3); i = at.astype(int); j = np.minimum(i + 1, len(Q) - 1); u = (at - i)[:, None, None, None]
             Q = Q[i] * (1 - u) + Q[j] * u; n = np.ones(5) / 5; Q = np.apply_along_axis(lambda c: np.convolve(np.pad(c, 2, 'edge'), n, 'valid'), 0, Q); Q = np.stack([Q[..., 0], Q[..., 2], -Q[..., 1]], -1)
