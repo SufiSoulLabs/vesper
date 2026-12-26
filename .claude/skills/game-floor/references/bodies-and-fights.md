@@ -8,12 +8,12 @@ A pose cannot rescue a body. Check these before posing anything.
 
 | | A real man | Drawn heroes | Vesper, measured 25 December 2026 |
 |---|---|---|---|
-| Height, in heads | about 7.5 | 8 is the ideal figure, 8.5 the heroic one | **about 6.4**, without his hair |
+| Height, in heads | about 7.5 | 8 is the ideal figure, 8.5 the heroic one | **about 7**, without his hair |
 | Shoulders | about 2 heads (by height) wide | about 3 head-widths, sometimes more | 2.5 head-heights, a bit over 3 head-widths |
 | Hip joint, share of height | about half | the extra length goes into chest and legs | 54% |
 | Hand, share of height | near 11% | the same | 10.4% |
 
-- **His head is large for a hero.** That keeps his face readable from far away, and it is also part of what once made him "too cute". It was never decided on purpose. **Open question for the owner:** 7 and 7.5 heads were put beside today's in the real game on 26 December 2026; the choice is theirs. It only takes the size of the `Head` bone (.91 or .85).
+- **Seven heads, chosen by the owner** on 26 December 2026 from three real pictures side by side: 6.4 as it was, 7, and 7.5. The large head kept his face readable but was part of what once made him "too cute". One number in one place: `HEAD` in `painting/pack-hero.sh`, done by `hero/head.py` (.91 is 7 heads, .85 is 7.5). Decide it before the clothes, and tell `library/parts/meet.js` when a head gets smaller, or fists stop short of it.
 - How it was measured: chin and eye line from his own mesh; the eyes sit half way up a head, which gives the skull under the hair. So it can be off by about 0.3 of a head.
 - Shoulders 12% wider and hips 11% narrower improved every pose at once.
 - Hands: 17% too big was enough to look weird. Palms face the thighs, thumbs forward. Take fingers from recorded hands (`hero/hands.json`), never invent them.
@@ -36,7 +36,7 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 
 - **Real athletes beat invented moves.** Cut from recordings (`library/motion/recordings.py`). Trained people hold the end of a kick, which is why those are the best poses in the game.
 - **Three pictures:** wind-up, contact 0.125 s after the blow starts, follow-through. Hips lead, then chest, then arm.
-- Bring him to where the blow lands, and draw him there at once. Then steer the fist or foot the last few centimetres onto the body (`painting/meet.js`), and count them (`painting/contact.cjs`).
+- Bring him to where the blow lands, and draw him there at once. Then steer the fist or foot the last few centimetres onto the body (`library/parts/meet.js`), and count them (`painting/contact.cjs`).
 - **On the ground, whoever is hit keeps his feet on it.** Poses drawn for the air float.
 - **The one who is hit sells it,** and must already be bent in the picture where time stands still. Straight blow: folds. From the side: the head goes first. From below: stretched off his feet.
 - Nothing on top of the contact: no word, no afterimage.

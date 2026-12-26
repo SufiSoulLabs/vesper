@@ -21,14 +21,23 @@ Only a new human hero needs the first line. A 2D game, or one without people, ca
 | 2. Look | `library/aesthetic/`, the owner's own works and favourites | Two or three real pictures side by side in the first hour | The owner points at one | "Messy", "unclear", "vague": three looks thrown away |
 | 3. Movement | `library/parts/` (keys, thumbs, camera, loop, sharpness), numbers in `craft.md` | Grey boxes. One way of moving that is a thrill | Thirty seconds of it are fun | Plumbing, written once and then cleaned. Here it is done |
 | 4. Hero, body | `hero/README.md`, `hero/body-heroic.npz`, `hero/hands.json` | Proportions first (`bodies-and-fights.md`, part 1), then clothes, hair and face | The face is liked close up **and** tiny, by the owner | Villain, then too cute, then a beard. Shoulders and hands wrong for days |
-| 5. Hero, moves | `library/motion/` (about 90 moves), `library/motion/look.py` for thousands more | Recorded people for walking, fighting and hands. Own drawings only for held poses | One sheet, four angles, nobody looks odd, and the standing foot does not slide (`Plant` in `painting/meet.js`) | Every blow drawn three times by hand, then replaced by recordings |
-| 6. Fights | `bodies-and-fights.md`, parts 3 and 4; `painting/shades.js` as the example | One weak enemy that is good to fight, before a second kind | A strip of stills shows wind-up, contact and answer, and `painting/contact.cjs` says a few centimetres (`painting/meet.js`) | Hits that froze two metres short, a boss too big to film |
-| 7. World | `library/procwright/`, `library/threejs-skills/`; `painting/look.js` for water, light and the spreading comic | One place at full quality, near, middle and far | Pictures from a real run hold up in grey | Plain roofs, borrowed cars, doors at the wrong height |
+| 5. Hero, moves | `library/motion/` (about 90 moves), `library/motion/look.py` for thousands more | Recorded people for walking, fighting and hands. Own drawings only for held poses | One sheet, four angles, nobody looks odd, and the standing foot does not slide (`Plant` in `library/parts/meet.js`). He sets off, stops and turns with weight and never runs backwards (`library/parts/footwork.js`) | Every blow drawn three times by hand, then replaced by recordings |
+| 6. Fights | `bodies-and-fights.md`, parts 3 and 4; `painting/shades.js` as the example | One weak enemy that is good to fight, before a second kind | A strip of stills shows wind-up, contact and answer, and `painting/contact.cjs` says a few centimetres (`library/parts/meet.js`) | Hits that froze two metres short, a boss too big to film |
+| 7. World | `library/procwright/`; `painting/look.js` for water, light and the spreading comic | One place at full quality, near, middle and far | Pictures from a real run hold up in grey | Plain roofs, borrowed cars, doors at the wrong height |
 | 8. Story | `painting/why.js`, `painting/cape-scene.js` as examples | A table of times, one idea in each shot, music cut to it (`painting/cape-music.mjs`) | It can be skipped, and ends inside play | The same scene moved three times and rebuilt twice |
 | 9. Sound | `library/cozy-tracker/`, `library/parts/sound.js` | A theme of four notes used everywhere, calm and fight as layers | A sound for every action, silence before the biggest | |
 | 10. Whole | `library/parts/keep.js`, `painting/play.cjs` as the example of a test player | Start, middle, end, again. Closing and coming back | It finishes from the start, several times, with different luck | "Fixed" after lucky runs |
 | 11. Smooth | `scripts/cost.cjs`, `library/parts/sharp.js`; for uneven movement `painting/smooth.cjs` | Draw every look once, unseen, on the first page. Count pixels before triangles | No freeze, on a phone as well | It lagged in the owner's hands and not in our tests |
 | 12. Judge | `critic.md`, `library/anti-slop/` | Fix the worst three, take the same pictures again | Nothing a player would mention | |
+
+**The body, in numbers.** Vesper reaches these, and three ready parts bring them to any skeleton. Start with them, do not end with them. `library/parts/check/body.html` is the short example of putting them on somebody else.
+
+| What | Vesper today | Before we measured |
+|---|---|---|
+| Fist or foot to the body it hits, blow on the ground | 2 cm in the middle, 7 at worst | 15 in the middle, 80 at worst |
+| The foot he runs on | slides 0 m/s | 8 m/s |
+| Pulled round from a full run | never runs backwards | backwards the whole way |
+| Height in heads | 7 | 6.4 |
 
 Three rules that hold for every row:
 

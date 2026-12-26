@@ -25,7 +25,7 @@ In Claude Code, in any folder:
 /plugin install game-floor@sufisoullabs
 ```
 
-Then say what you want to make: *"Use the game floor. I want a game about…"* It brings the whole library along, about 40 MB. To fetch newer lessons later: `/plugin marketplace update sufisoullabs`, then `/plugin update game-floor@sufisoullabs`.
+Then say what you want to make: *"Use the game floor. I want a game about…"* It brings the whole library along, about 50 MB. To fetch newer lessons later: `/plugin marketplace update sufisoullabs`, then `/plugin update game-floor@sufisoullabs`.
 
 ## Play Vesper
 

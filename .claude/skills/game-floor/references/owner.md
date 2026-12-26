@@ -9,7 +9,7 @@ How to understand the owner of this repository the first time. Learnt over three
 - **They decide by seeing.** Two pictures side by side beat any question. Expect an idea to change once it can be seen: the cape moved three times. So show early and build so that it can move.
 - **Their own ideas are the best ones here.** The shadows, the painting that turns to comic, black quick and gold slow, people who help him let go. Bring craft to those before offering ideas of your own. Our boldest own idea was turned down in one look.
 - **"Keep making it better"** means: name the weakest part, rebuild that, show it. Not a little of everything.
-- **"Search for repos and skills"** means: do not guess. Look in our own files first, then in `toolbox.md` and `hunt.md`, and only then outside, for one named gap. Say what you found and what you used.
+- **"Search for repos and skills"** means: do not guess. Look in our own files first, then in `toolbox.md`, and only then outside, for one named gap. Say what you found and what you used.
 - **"Is it special?" and "be brutally honest"** want a real answer, with the weak side first in line to be fixed. Say as well that whoever helped to make it is a poor judge.
 - **"No bloat."** For the game, for the handbook and for messages.
 - **When they repeat something, we did not understand it.** The purpose of this handbook had to be explained five times. Say back in your own words what you understood, then act.

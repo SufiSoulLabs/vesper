@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>The body parts, on somebody else's body</title><style>body{margin:0;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "../../../skyline/vendor/three.module.min.js" } }</script>
+<script type="module">
+// alive.js, meet.js and footwork.js on the free dummy of library/motion, whose bones have other names. The short example of how to put them on any body. Not a starting point for a look
+import * as THREE from 'three'; import { GLTFLoader } from '../../../skyline/vendor/GLTFLoader.js';
+import { Alive } from '../alive.js'; import { Meet, Plant, RH, HEAD, CHEST } from '../meet.js'; import { Footwork, face } from '../footwork.js';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), ease = (r, dt) => 1 - Math.exp(-r * dt), H = 1 / 60;
+const OURS = { Hip: 'hips', Spine1: 'spine001', Spine2: 'spine003', Neck: 'neck', Head: 'head' }; for (const s of 'LR') Object.assign(OURS, { [s + '_Upperarm']: 'upper_arm' + s, [s + '_Forearm']: 'forearm' + s, [s + '_Hand']: 'hand' + s, [s + '_Thigh']: 'thigh' + s, [s + '_Calf']: 'shin' + s, [s + '_Foot']: 'foot' + s });   // 1. our names for their bones
+const gl = new THREE.WebGLRenderer({ antialias: true }); gl.setSize(innerWidth, innerHeight); document.body.append(gl.domElement); const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, .1, 100); scene.background = new THREE.Color('#d9d4cc'); scene.add(new THREE.HemisphereLight('#fff', '#8a8078', 3)); { const g = new THREE.GridHelper(80, 80, '#998', '#bbb'); scene.add(g); }
+async function man() {
+  const g = await new GLTFLoader().loadAsync('../../motion/universal-1.glb'), group = new THREE.Group(), bones = {}, all = {}, acts = {}; g.scene.rotation.y = Math.PI / 2; group.add(g.scene); scene.add(group); g.scene.traverse(o => { all[o.name] = o; o.frustumCulled = false; });   // 2. the group faces along x
+  for (const k in OURS) if (!(bones[k] = all['DEF-' + OURS[k]])) throw Error('no bone ' + OURS[k]); const mixer = new THREE.AnimationMixer(g.scene); for (const c of g.animations) acts[c.name] = mixer.clipAction(c);
+  const alive = new Alive(group, bones), meet = new Meet(group, bones, { Punch_Cross: [RH, HEAD], Punch_Jab: [RH, CHEST] }), m = { body: group, group, bones, bone: n => bones[n], acts, mixer, alive, meet, plant: new Plant(meet, group, bones), now: '' };
+  m.play = (n, fade = .12, rate = 1) => { if (m.now !== n) { const a = acts[n]; a.reset().fadeIn(fade).play(); if (m.now) acts[m.now].fadeOut(fade); m.now = n; } acts[n].timeScale = rate; }; return m;
+}
+const a = await man(), b = await man(), lead = V(1, 0, 0), v = V(), wish = V(), p = V(), basis = new THREE.Matrix4(), feet = new Footwork(), at = (m, n) => { m.group.updateMatrixWorld(true); return V().setFromMatrixPosition(m.bones[n].matrixWorld); };
+let now = null; const turnTo = (m, d) => m.group.quaternion.setFromRotationMatrix(basis.makeBasis(d, V(0, 1, 0), V().crossVectors(d, V(0, 1, 0))));
+// 3. one step of somebody who runs
+function run(dt = H, plant = true) {
+  const r = feet.tick(dt, v, wish, now); if (r === 'end') now = null; else if (r) now = { ...r, t: .1, to: r.n === 'burst' ? .4 : 1.2, rate: 1 }; if (now && (now.t += dt * now.rate) > now.to) now = null; const go = wish.length() > .1;
+  v.lerp(V().copy(wish).multiplyScalar(8), ease(feet.grip(now, false, go ? 14 : 16), dt)); if (go && feet.free(now)) face(lead, wish, ease(now ? 9 : 16, dt), feet.side); p.addScaledVector(v, dt);
+  const s = v.length(); a.play(s > 1.5 ? 'Jog_Fwd_Loop' : 'Idle_Loop', .12, s > 1.5 ? Math.max(.7, s / 6) : 1); a.alive.before(); a.meet.before(); a.mixer.update(dt); a.alive.after(dt, a.group.quaternion, { look: V().copy(p).addScaledVector(lead, 9).setY(1.6), from: V().copy(p).setY(1.6) }); a.group.position.copy(p); turnTo(a, lead); a.group.updateMatrixWorld(true); if (plant) a.plant.tick(dt, a.now === 'Jog_Fwd_Loop');
+}
+const shot = (to = p, far = 5) => { cam.position.set(to.x + .4, 1.5, to.z + far); cam.lookAt(to.x + .4, .95, to.z); gl.render(scene, cam); };
+const slide = plant => { b.group.visible = false; v.set(0, 0, 0); p.set(0, 0, 0); lead.set(1, 0, 0); wish.set(1, 0, 0); const was = {}, all = [], low = {}; for (let i = 0; i < 150; i++) { run(H, plant); for (const s of 'LR') { const w = at(a, s + '_Foot'); if (was[s] && i > 60) all.push([s, w.y, Math.hypot(w.x - was[s].x, w.z - was[s].z) / H]); was[s] = w; low[s] = Math.min(low[s] ?? 9, w.y); } } const d = all.filter(q => q[1] < low[q[0]] + .035).map(q => q[2]).sort((x, y) => x - y); return +d[d.length >> 1].toFixed(1); };
+const back = () => { v.set(0, 0, 0); p.set(0, 0, 0); lead.set(1, 0, 0); wish.set(1, 0, 0); now = null; for (let i = 0; i < 80; i++) run(); wish.set(-1, 0, 0); let wrong = 0, moves = new Set(); for (let i = 0; i < 60; i++) { run(); if (now) moves.add(now.n); if (i > 27 && v.x < -4 && V(1, 0, 0).applyQuaternion(a.group.quaternion).x > -.5) wrong++; } return { wrong, moves: [...moves] }; };
+const reach = n => { const c = a.acts[n].getClip(); let best = [-9, 0]; a.mixer.stopAllAction(); a.now = ''; a.play(n, 0); a.acts[n].timeScale = 0; a.group.position.set(0, 0, 0); turnTo(a, V(1, 0, 0)); for (let t = 0; t < c.duration; t += .02) { a.acts[n].time = t; a.mixer.update(1e-4); const x = at(a, 'R_Hand').x; if (x > best[0]) best = [x, t]; } return best[1]; };   // when his fist is furthest out
+function hit(n, gap, side, help = true) {                              // 4. a blow that lands: how far the fist is from him, in centimetres
+  b.group.visible = true; const land = reach(n), to = V(1, 0, 0); a.meet.at = .125; a.meet.move = ''; b.mixer.stopAllAction(); b.now = ''; b.play('Idle_Loop', 0); let gone = 0;
+  for (let i = 0; i <= 8; i++) { const t = Math.min(.125, i / 60); a.alive.before(); a.meet.before(); b.alive.before(); a.acts[n].time = land - .125 + t; a.mixer.update(1e-4); b.mixer.update(H); b.group.position.set(gap, 0, side); turnTo(b, V(-1, 0, 0)); b.group.updateMatrixWorld(true); a.alive.after(H, a.group.quaternion); b.alive.after(H, b.group.quaternion); a.group.position.set(0, 0, 0); turnTo(a, to); a.group.updateMatrixWorld(true); if (help) a.meet.after(n, t, b, to, true); }
+  const end = V(); a.meet.end(RH, end); const part = a.meet.aims[n][1], [k, m, r, plus] = part, q = at(b, k), w = at(b, m), d = V().subVectors(w, q); d.multiplyScalar(1 + plus / d.length()); const s = Math.min(1, Math.max(0, V().subVectors(end, q).dot(d) / d.lengthSq())); return Math.round((end.distanceTo(q.addScaledVector(d, s)) - r - .05) * 100);
+}
+window.check = { slide, back, hit, shot, V };
+</script>

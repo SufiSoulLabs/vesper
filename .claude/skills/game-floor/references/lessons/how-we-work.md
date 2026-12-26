@@ -44,6 +44,8 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 - **Written down is not the same as ready to use.** The owner asked for a floor and got a list of files to borrow from. Trying to start a different game from it showed that the controls, camera and sound could not be lifted without Vesper, and that nothing said where the anatomy came from. Test a handbook by starting something else with it.
 - **Label what you store.** After a lot of collecting, nobody could say which guides had helped. Each one now says proven, read or barely used, with the reason.
 - **Never describe a project from its listing.** A search result was written down as a swinging game with its own skill. Opened, it was a quiet walking game with no skill at all.
+- **What nobody opens goes out.** The owner asked for the lowest-value things to be removed (26 December 2026). The labels made it quick: whatever had proved nothing in Vesper left, with one line saying how to fetch it back. A record of a search is worth keeping only as far as it saves the next one: what was good, and what is closed to us.
+- **A solved thing is finished when it works somewhere else.** Weight, contact and footwork became real parts only once a dummy with other bone names could use them.
 - **A handbook must travel.** It was only useful inside its own repository until it was packed as a plugin. Pack it from the same files, with no second copy to keep in step, and test it from a folder that knows nothing.
 
 ## Before inventing anything

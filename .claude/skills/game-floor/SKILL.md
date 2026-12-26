@@ -36,7 +36,6 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 - `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
 - `references/comic-look.md` how the printed look works
 - `references/toolbox.md` where everything came from, grouped by what you need: what it was good for, what was skipped, what was refused, and the reading
-- `references/hunt.md` 155 more game projects and skills, opened on 24 December 2026, one line each. Look here before searching again
 - `references/lessons.md` the index to `references/lessons/`: mistakes and bugs, one page for each subject, so nobody pays for them twice
 - `references/graveyard.md` every idea that was built and buried, why, and where it lies. Read it before proposing one
 - `references/bodies-and-fights.md` proportions, poses, blows and fights on one page
@@ -56,17 +55,13 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Controls, camera, main loop, sharpness, sound, a warning for danger out of sight, saving the player's progress, a test player | `library/parts/` |
 | Another part Vesper solved | `skyline/`, see *Borrowing code from Vesper* below |
 | A 3D game's structure, movement, shaders, worlds | `library/threejs-ops/SKILL.md` |
-| Water, glass, grass, weather, vehicles, a character camera | `library/threejs-skills/` |
 | A 2D game | the `pixijs` skill, and `earlier/city/` as an example |
 | Design, genre rules, pacing, balance | `library/game-designer/` |
 | Difficulty tuned for real people, sound judged without hearing it, layered effects, phone limits | `library/code-only-games/` |
 | The highest standard, and how to judge against it without fooling yourself | `library/highest-bar/` |
-| Sound effects with weight, and a page to judge them by ear | `library/sound-effects/` |
 | Judging one picture, or dressing an empty place | `library/picture-polish/SKILL.md`, part 10, then part 3 |
 | Judging sound without hearing it, and music that follows play | `library/game-audio/SKILL.md` |
 | Watching a real person play, or turning a talked-over recording into a list of fixes | `library/playtesting/`, with `skyline/PLAYTEST.md` as the example |
-| What famous developers said about fights, teaching and cameras | `library/developer-talks/` |
-| Menus and numbers on screen | `library/game-screens/` |
 | Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
 | Deciding what a view is about, before you build it | `library/aesthetic/` (taste-skill): the one aesthetic reference |
 | Finding what looks machine-made, once it is built | `library/anti-slop/` (Hallmark): the one anti-slop reference |
@@ -81,8 +76,10 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | A hero's body, a pose, a blow or a whole fight | `references/bodies-and-fights.md` first |
 | Poses that read as a hero | `painting/poses.py` (our own, loaded with `POSES_FILE`), `painting/pose-sheet.cjs` to compare them from four angles, `painting/pose-wall.cjs` for all of them at once, `painting/hits.cjs` for blows in the real game, `painting/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons/bodies.md` |
 | Taken over: a black lotus opens under him and folds shut, a red sun comes up behind it, gold comes through the cracks, he bursts it, the sun turns to dawn | `painting/surge.js`, `uLost` and `uTear` in `painting/look.js`, and *A second of power* in `references/lessons/bodies.md` |
-| A body with weight: sway, shudder, eyes that follow | `painting/alive.js`, for any skeleton with a spine and a head |
-| Blows that arrive, and feet that do not slide | `painting/meet.js` (`Meet` and `Plant`), for any skeleton. Name your bones and what each blow is meant for at its top. `painting/contact.cjs` measures it. Put it in with the first punch, not after the last |
+| A body with weight: sway, shudder, eyes that follow | `library/parts/alive.js`, for any skeleton with a spine and a head |
+| Blows that arrive, and feet that do not slide | `library/parts/meet.js` (`Meet` and `Plant`), for any skeleton. Say which bone is which and what each blow is meant for. `painting/contact.cjs` measures it. Put it in with the first punch, not after the last |
+| Setting off, stopping and turning round with weight, and never running backwards | `library/parts/footwork.js`. `library/parts/check/body.html` shows it, `meet.js` and `alive.js` on a body that is not Vesper's |
+| How large a hero's head is | `hero/head.py`: one number, no new modelling |
 | A cape that falls like cloth | `painting/cape.js` with `CLOTH` and `capeMaterial` in `painting/look.js`: a cheap net, and a fine pleated sheet drawn through it |
 | Somebody kicked into a wall, the crack, and sliding down it | `wallBy` and `combo` in `painting/game.js`, `J.slam` and `crack` in `painting/shades.js`, *The place fights too* in `references/lessons/fights.md` |
 | A dash that is a move, with copies that trail behind | `dash` and `ghost` in `painting/game.js`, `lance`, `blade` and `charge` in `painting/poses.py` |
@@ -108,7 +105,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Recorded people for any move, seen as stick figures before choosing | `library/motion/look.py`, then `library/motion/recordings.py` to cut it |
 | Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/even.cjs` for a heavy picture every so often, `painting/smooth.cjs` for uneven movement, `painting/scene-cost.cjs` for one big scene, then `references/lessons/speed.md` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
-| A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/`, `library/comic-paint/` |
+| A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
 | A world made by rules, or one without an end | `library/procwright/`, with `skyline/places.js` as the example |
 | Story pages | `skyline/comic.js`, `library/storyboarding/` |

@@ -84,7 +84,6 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 Good ideas the owner has put off ("We'll think of other ideas later"). Do not build one without asking. Do not think them up again either.
 
 - **Fighting with more of the place:** railings, windows, a parked car. Walls are done (`lessons/fights.md`).
-- **A smaller head for the hero,** 7 to 7.5 heads tall and not about 6.4. Two pictures, side by side, before anything is changed.
 - **Moves written as a sentence,** with [Kimodo](https://huggingface.co/spaces/hugging-apps/kimodo-motion). It needs a switch in the owner's Hugging Face settings.
 - **Five strangers, watched in silence.** Offered several times, not done. It would settle more than any search.
 

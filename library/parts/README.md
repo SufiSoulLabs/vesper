@@ -10,6 +10,9 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `sharp.js` | Keeps pictures coming evenly: a little softer when one in eight is late two seconds running, in steps too small to see, never under 1.2 on a phone that can hold 60, and a steady 30 before it goes softer than that. `loop.js` uses it. Ask `due(now)` before each picture. `painting/` uses this very file: `build.sh` copies it. Tried on seven pretend phones by `painting/sharp-check.mjs` |
 | `sound.js` | Effects made by code, and music in layers that change on the bar. Works with no sound files |
 | `warn.js` | Points at danger the player cannot see, and says when to move. The same file as `skyline/warn.js` |
+| `alive.js` | Weight: his chest carries on when he brakes, a hit body shudders, and he looks at whoever matters. Lies over any move |
+| `meet.js` | Blows that arrive: arm or leg is bent in the last twelfth of a second so it lands on the head, chest, belly or shin it was meant for. `Plant` holds the foot he runs on |
+| `footwork.js` | Setting off, skidding to a stop and turning round, and never running backwards |
 | `keep.js` | Closing the page and coming back. Old or broken records are left alone |
 | `play.cjs` | Plays the game with real keys and touches, on a computer screen and a phone, takes pictures, fails on any error |
 
@@ -22,4 +25,12 @@ python3 -m http.server 8125 &       # stop it when finished
 node library/parts/play.cjs library/parts/check/plan.cjs OUT
 ```
 
-Tested in Chromium without a graphics card, on 25 December 2026. Not yet on a real phone. Vesper still uses his own older versions of these, apart from `warn.js`, and `sharp.js` in the painting, which are these files.
+The three body parts have their own test, on the free dummy from `library/motion` whose bones have other names. `check/body.html` is also the example of how to put them on any body:
+
+```bash
+node library/parts/check/body.cjs 8125 picture.png
+```
+
+It should say: the foot slides 0 instead of 1.1 m/s, he never runs backwards, and six blows from six distances end within 6 cm.
+
+Tested in Chromium without a graphics card, on 25 and 26 December 2026. Not yet on a real phone. Vesper still uses his own older versions of these, apart from `warn.js`, and in the painting `sharp.js`, `alive.js`, `meet.js` and `footwork.js`, which are these files.

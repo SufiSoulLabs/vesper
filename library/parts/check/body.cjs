@@ -1,0 +1,8 @@
+// Do alive.js, meet.js and footwork.js work on a body that is not Vesper's? From the top of the repository:  python3 -m http.server 8125 &   then   node library/parts/check/body.cjs 8125 [picture.png]
+const { chromium } = require('playwright'), [,, port = 8125, pic] = process.argv; (async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 900, height: 560 } }); let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.stack.slice(0, 400)); });
+  await p.goto(`http://127.0.0.1:${port}/library/parts/check/body.html`); await p.waitForFunction(() => window.check, null, { timeout: 60000 });
+  const r = await p.evaluate(() => { const c = window.check, blows = []; for (const n of ['Punch_Cross', 'Punch_Jab']) for (const [gap, side] of [[.8, 0], [1, .2], [1.2, -.2]]) blows.push([c.hit(n, gap, side, false), c.hit(n, gap, side)]); return { bare: c.slide(false), held: c.slide(true), back: c.back(), blows }; });
+  console.log(`standing foot slides ${r.bare} m/s without plant, ${r.held} with it`); console.log(`pulled back: runs backwards in ${r.back.wrong} pictures, moves asked for: ${r.back.moves}`); console.log('fist to body in cm, without meet and with it:', r.blows.map(x => x.join(' -> ')).join('   '));
+  if (pic) { await p.evaluate(() => { window.check.hit('Punch_Cross', 1.2, -.2); window.check.shot(window.check.V(.5), 4); }); await p.screenshot({ path: pic }); }
+  const ok = !errs && r.held < 1 && r.held < r.bare && !r.back.wrong && r.back.moves.some(m => /skid/.test(m)) && r.blows.every(x => Math.abs(x[1]) < 6); console.log(ok ? 'ok' : 'NOT OK', 'errors', errs); if (!ok) process.exitCode = 1; await b.close(); })();

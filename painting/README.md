@@ -34,11 +34,11 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **The last suit.** When he lets go, the gold runs down out of him and leaves the night sky with its stars; the boots stay gold (`SPACE` in `look.js`, `uSpace`).
 
-**Weight.** `alive.js` lays over every recorded move what no recording has: his chest carries on when he brakes, a hit body shudders, and everybody looks at whoever matters.
+**Weight.** `library/parts/alive.js` lays over every recorded move what no recording has: his chest carries on when he brakes, a hit body shudders, and everybody looks at whoever matters.
 
 **Footwork.** `footwork` in `game.js`: he falls into a run, skids out of it side on, and pushes off the other way when you pull back. `moves.cjs` films it.
 
-**Contact.** `meet.js` bends the arm or the leg in the last twelfth of a second so that the blow lands on the body it was meant for, his and theirs, and holds the foot he runs on where it came down. `contact.cjs` counts the centimetres.
+**Contact.** `library/parts/meet.js` bends the arm or the leg in the last twelfth of a second so that the blow lands on the body it was meant for, his and theirs, and holds the foot he runs on where it came down. `contact.cjs` counts the centimetres.
 
 **The cape** is crimson with a gold hem, one pleated piece (`cape.js`). It comes straight after the last blow. `cape-scene.js` holds two films with one table of times, `CUT`. In the first Umbra kneels, the cape crosses the sky and lands on him, he rises in front of the moon, and the player has him back in the air, flying (hold Jump to climb). It is cut to its own music, `cape-music.mjs`, which makes `cape.mp3`. Any key jumps to the landing, and later to the end. Then the weight comes, and he has to let go. In the last film he looks up and leaves: up through two threads of lanterns that make way for him, until he is the evening star (`SKY`).
 

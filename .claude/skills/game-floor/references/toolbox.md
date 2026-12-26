@@ -7,7 +7,6 @@ The ones worth reusing are **stored in `library/`**, so there is no need to find
 Grouped by what you need, not by when it was found. All of it was gathered in December 2026.
 
 - **Read, skimmed, listed**: how far somebody got. Skimmed means the introduction and one or two guides. Listed means only the description.
-- **Lead, not a source**: blocked, or no clear record that it was read.
 - Some articles were read in full and some only as summaries, so open one again before leaning on a detail.
 
 ## Best starting points
@@ -35,7 +34,6 @@ Listed with sources and licences in `../../README.md`. How much each helped:
 - **create-game-assets**: "approve one hero at real size first" came from here.
 - **character-animation**: timing and weight.
 - **pixijs**: use it for a 2D game (`earlier/city/` is one).
-- **blender-…** (six): mostly unused, because we drove Blender from Python directly.
 
 ## Engines and programs
 
@@ -64,22 +62,17 @@ The two references for every screen come first.
 - **Anti-slop: [Hallmark](https://github.com/Nutlope/hallmark)** `04977e1`, MIT. Numbered checks with the fix beside each. Chosen because its rules can be answered yes or no. In `library/anti-slop/`.
 - **Aesthetic: [taste-skill](https://github.com/Leonxlnx/taste-skill)** `bada7b7`, MIT. Chosen for its guides to drawing, depth and light, which work for any picture. In `library/aesthetic/`. Not installed as a skill, because it runs a command whenever Claude stops.
 - [anime-game-builder](https://github.com/amirmushichge/anime-game-builder) `d3e30c9`: no licence, so only ideas in our own words. When a place feels empty, show one interrupted everyday scene before adding a crowd. Change something on the way back.
-- Seen in search, not opened: `madebymustafa/design-taste` (MIT), `pbakaus/impeccable`, `bitjaru/styleseed`, `agiwhitelist/auteur`.
 - **[Papertrails](https://github.com/xikhar/papertrails)** `5a284f7`, MIT. A walk through a paper pop-up world, and one of the best looking browser games we have seen. Its folding, wind, music and day-and-night files were read in part, and one picture looked at. It gave us the wind: a gust is worked out from place and time alone, so neighbours meet the same front one after another and nothing has to be stored. Also worth opening for things that spring up and wobble (`src/world/fold.js`), and for one settings file per system with the reason beside each number. An earlier note here said it was a swinging game with its own skill. Both were wrong: it had been listed without being opened.
 - [Summer Cycle](https://github.com/StarKnightt/summer-cycle) `7b0c25a`, MIT: a finished painted 3D game made with Claude, with its brief. Worth knowing: one small shader for each kind of surface instead of one for all doubled its speed, and it checks the screen's own refresh rate before lowering quality.
 - [inkwell](https://github.com/VelkinaStudio/inkwell) `8986176`, MIT. A ready comic finish: bands, ink, dots, misprint. Skimmed. Vesper already has these. **Take it first for a new comic game.**
 - [reference-to-game](https://github.com/gokayfem/reference-to-game) `6a00e49`, MIT. Skimmed. Start from a picture; build one small polished scene and fix its largest mismatch before making more. Some of its tools cost money.
 - [threejs-awesome-graphics-agent-skills](https://github.com/scottstts/threejs-awesome-graphics-agent-skills) `9384ecd`, MIT, 357 MB. Skimmed. Finished examples of water, cloth, plants and buildings. **Take it for a realistic look.** Not for a comic one.
 - [gd-skills](https://github.com/minh190902/gd-skills) `3e6bdee`, MIT. Its list of overused ideas includes purple and teal neon at night. Read `skills/gd-originality/references/game-defaults.md` before choosing a new game's look.
-- [00GameDevs VFX library](https://github.com/00vchannel/00GameDevs-VFX-Library) `d52b8c1`, MIT: effects. Not needed yet.
-- [Why AI-built games look generic](https://gameskit.ai/blog/ai-built-game-looks-generic): written rules for shape, material, colour and one signature moment. The site sells a kit.
 - [The look of Into the Spider-Verse](https://www.foundry.com/insights/film-tv/graphic-look-in-comp-spiderman): dots, misprints, no blur.
 - [Bringing the Spider-Verse into Unreal](https://80.lv/articles/bringing-the-spider-verse-into-unreal-engine-5): cyan and magenta edge light, ink lines from depth and surface direction. Read.
 - [Dead Cells' 3D to 2D characters](https://80.lv/articles/case-study-dead-cells-character-art-pipeline), read, and [a longer account](https://www.jikguard.com/news/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-dead-cells), seen only in search results.
-- **Lead, not a source.** Look and character: [rewriting the visual rule book](https://www.awn.com/print/animationworld/rewriting-visual-rule-book-spider-man-spider-verse), [a pencil effect in Three.js](https://tympanus.net/codrops/2022/11/29/sketchy-pencil-effect-with-three-js-post-processing/), [how Gris evolves](https://www.mcvuk.com/development/50-shades-of-gris-how-nomada-studio-created-a-game-that-evolves-visually-not-only-mechanically), [2D animation tips](https://gamedeveloper.com/art/5-tips-for-making-great-animations-for-2d-games), [relating to the heroine of Night in the Woods](https://www.gamedeveloper.com/design/helping-players-relate-to-the-heroine-of-i-night-in-the-woods-i-), [free 2D characters](https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d)
 - [Effects as a design language](https://media.gdcvault.com/GDC+2022/Speaker+Slides/VFXasagamedesignlanguage_Nguyen_An-Tim.pdf), An-Tim Nguyen. Shape says more than colour.
 - [The art director of Infamous: Second Son](https://www.vibe.com/news/movies-tv/interview-horia-dociu-talks-about-infamous-second-son-graffiti-games-art-and-attitude-213888/). Stencils, so that players know their own marks across the city.
-- **Lead, not a source.** [How Hi-Fi Rush draws in cartoon](https://80.lv/articles/the-making-of-hi-fi-rush-s-3d-toon-rendering-style), [the look of Orbitals](https://www.unrealengine.com/tech-blog/stepping-inside-a-retro-anime-inspired-game-a-look-into-the-rendering-of-orbitals), [six ingredients of a third-person camera](https://www.unrealengine.com/tech-blog/six-ingredients-for-a-dynamic-third-person-camera), [enemy design](https://gamedesignskills.com/game-design/enemy-design/).
 
 ## Bodies, poses and hands
 
@@ -87,13 +80,11 @@ No ready skill for hero poses was found, in nine searches. `bodies-and-fights.md
 
 - **Our own:** `painting/pose-wall.cjs` (every pose from every side in one picture, seconds), `painting/hits.cjs` (blows in the real game), `FINGERS=1`.
 - **[MengTo/skills](https://github.com/MengTo/skills)** `e822e1e`, MIT. The combat-animation skill has the limits we use: elbow 10 to 152 degrees and never locked in a blow, wrist under 50, hips lead, then chest, then arm.
-- **Copied but not yet read:** [claude-animation-skill](https://github.com/buildwithhanif/claude-animation-skill), licence not checked.
 - **Opened last, and the most useful of all:** [pose-contact-skill](https://github.com/motouchi6124-ship-it/pose-contact-skill) `89fca79`, MIT, for limbs that go through each other. Its order is the lesson: check that the pose is possible, measure the overlap in millimetres, repair the pose, and only then look. We wrote our own small version, `painting/touch.py`: every limb is a capsule as thick as the hero's own mesh, and all 35 moves are checked in under a second. Its soft-body baking (Blender, VRM) is not used.
 - **Opened later, with the owner's permission:** [pixel-motion](https://github.com/2MeterScale/pixel-motion) `1dabcfe`, MIT. Nine short skills for pixel art, and the best rules on posing we have met. What we use: every key states its line, one limb clear of the body, and how it differs from the pose before; no two sides alike; the drawing before a blow is held 100 ms or more, the blow 33 to 67, and the longest hold comes after; hips move first, the head last; four different hold lengths at least.
 - **Used:** `character-animation/references/principles.md`, already here: a readable outline, one line through the body, no twinning. [Three-Point Landing](https://tvtropes.org/pmwiki/pmwiki.php/Main/ThreePointLanding) on TV Tropes, seen only as a search summary: one hand down, feet wide, the other arm out and up.
 - **Read later:** a teaching sheet on the [golden pose](https://wendywang.myblog.arts.ac.uk/files/2025/10/Week-1-Golden-Pose.pdf) (clear as an outline; an S or C through the body; beware of twins, both arms or legs doing the same; the last test is a pose that works from all sides) and AnimSchool on the [line of action](https://blog.animschool.edu/tag/line-of-action/) (find the force and its direction first, then the pose; energy is a change of shape; push past the reference).
 - [Twelve principles of animation in games](https://www.gamedeveloper.com/production/the-12-principles-of-animation-in-video-games) and [idle animation](https://www.gamesradar.com/deceptively-complex-art-doing-nothing-standing-around/): drag, and rare habits.
-- [claude-3d-character-skill](https://github.com/droppedoutofcontext/claude-3d-character-skill) `0de56d1`, MIT, in Russian. Skimmed. One maker, one reviewer who sees only pictures and answers in numbers.
 - [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html), CC0: bodies that fit the movement library. Looked at, not used.
 - **Pages that turn machines away,** even when allowed: Animation Mentor, Adobe on dynamic poses. The University of Washington page on posing no longer gives the document.
 - **Turned us away:** gamedesignskills.com, dglatour.blogspot, the Lancashire university library.
@@ -102,9 +93,6 @@ No ready skill for hero poses was found, in nine searches. `bodies-and-fights.md
 
 - **What solved it: our own `library/motion`** (Universal Animation Library by Quaternius, CC0). Real finger poses in every clip. See `hero/hands.json`.
 - **[google/xrblocks](https://github.com/google/xrblocks)** `0248b1f`, Apache-2.0. Open `src/simulator/handPoses/`: joint angles for a relaxed hand, a fist, pinching and more, and the limits of every finger joint. We compared our angles with it and copied no code. Needed again for any hero with fingers.
-- Seen in searches, not opened: [handy.js](https://github.com/stewdio/handy.js) (over 100 hand poses, no longer looked after) and [handy-work](https://www.npmjs.com/package/handy-work) (relax, fist, flat, point). They recognise real hands in a headset.
-- Could not be reached: Neff and Seidel on the relaxed hand in animation (cs.ucdavis.edu).
-- Found in the second search, not opened: [hand-posing](https://github.com/SanjoSolutions/hand-posing) (GPL, lays a hand on a surface, needs Blender's Rigify), [fp_hand_studio](https://github.com/VioleGracex/fp_hand_studio) (20 poses, first-person hands), [WebXR input profiles](https://github.com/immersive-web/webxr-input-profiles) (MIT hand models). GripKit costs money.
 
 ## Recorded movement
 
@@ -133,9 +121,9 @@ Everything used here fits the skeleton we already have.
 - **Searched again for fights, throws and parkour (December 2026): the two sets above and ACCAD are still the best free ones.** Browse them as pictures with `library/motion/look.py`. New from them: straight, body, sweep, whirl, being felled, a dash vault, a cartwheel. Seen and left: [codepawl/rocketbox-motions-glb](https://huggingface.co/datasets/codepawl/rocketbox-motions-glb) (MIT, everyday gestures, no fights), YaojieShen/hhtools_parkour_mocap (not checked), SFU and Bandai (nothing we lack). Not reachable from the cloud session: ACCAD Open Motion at accad.osu.edu (CC BY 3.0, martial arts), haleytuffles.com (has a two-person throw). No free set of two-person takedowns was found; ours is two separate recordings timed together.
 - **Recordings, not used:** [Rokoko's 15 free superhero moves](https://rokoko.com/resources/rokoko-mocap-15-free-superhero-animations), licence not clear; [RancidMilk's library](https://rancidmilk.itch.io/free-character-animations) from the CMU recordings, free to use and change but not to sell as animations; other landings cost money.
 - **Not tried: [Kimodo](https://huggingface.co/spaces/hugging-apps/kimodo-motion)** by NVIDIA, a move from a written sentence. The owner's Hugging Face connection has Spaces switched off (`gradio=none`). Only they can change that.
-- **Searched a fifth time the same day, for two people fighting and for bodies that react:** no free two-person set (ReMoCap has Ninjutsu in pairs, terms not found). The Kyokushin set is free (CC0) but has only kicks and punches we already have. Reactions are done with springs over the recorded pose, as in the Unreal kits; no free part for three.js, so ours is `painting/alive.js`.
+- **Searched a fifth time the same day, for two people fighting and for bodies that react:** no free two-person set (ReMoCap has Ninjutsu in pairs, terms not found). The Kyokushin set is free (CC0) but has only kicks and punches we already have. Reactions are done with springs over the recorded pose, as in the Unreal kits; no free part for three.js, so ours is `library/parts/alive.js`.
 - **Searched a seventh time (26 December 2026), for climbing, turning and stopping.** Nothing free and better for climbing: CIMI4D is people on real climbing walls, no licence stated; the rest cannot be sold. No ready part for three.js. What we needed was in the Carnegie Mellon set all along: `127_05` run to quick stop (used, the best stop there is), `127_19` run, stop, run (used for setting off). Unused and good: `143_02` a plain hard stop, `127_15`/`127_16` running turns, `16_51` to `16_54` running corners.
-- **Searched a sixth time (26 December 2026), for contact and for bodies that are hit.** Read: [sendell-motion](https://github.com/sendell-corp/sendell-motion) (Apache-2.0; a palm that lands on skin, a foot that stays; aimed blows only planned; its notes are in Spanish), [tps-web](https://github.com/NandishwarSingh/tps-web) (GPL, so ideas only: measure the speed a recorded run was made at), [ARSA](https://github.com/thecapibara/ARSA) (Apache-2.0; a body that balances and falls by physics, for a game that needs real falling), Unreal on [motion warping](https://dev.epicgames.com/documentation/unreal-engine/motion-warping-in-unreal-engine) (seen as a summary). We wrote our own, `painting/meet.js`. No free recording of two people fighting was found.
+- **Searched a sixth time (26 December 2026), for contact and for bodies that are hit.** Read: [sendell-motion](https://github.com/sendell-corp/sendell-motion) (Apache-2.0; a palm that lands on skin, a foot that stays; aimed blows only planned; its notes are in Spanish), [tps-web](https://github.com/NandishwarSingh/tps-web) (GPL, so ideas only: measure the speed a recorded run was made at), [ARSA](https://github.com/thecapibara/ARSA) (Apache-2.0; a body that balances and falls by physics, for a game that needs real falling), Unreal on [motion warping](https://dev.epicgames.com/documentation/unreal-engine/motion-warping-in-unreal-engine) (seen as a summary). We wrote our own, `library/parts/meet.js`. No free recording of two people fighting was found.
 - **Searched a fourth time (26 December 2026), nothing better and free:** [KinemIQ](https://kinemiq.app/free-motion-capture-data/) only repacks ACCAD and 100STYLE. The SFU and NUS sets have parkour but forbid commercial use. `bones-studio/seed` on Hugging Face (142,000 moves) and the eyesjapan set need an account to accept terms: the owner would have to do that. No ready part for better joints in three.js.
 - **Do not use, wrong licence:** Bandai Namco and LAFAN1 (not for products), SFU (research only), HY-Motion (excludes the EU, UK and Korea). Bones SEED asks for contact details.
 - [three-procedural-locomotion](https://github.com/PabloMesquida/three-procedural-locomotion) (MIT): a person who walks, runs, turns, climbs stairs and balances on ledges with no recorded animation. For a hero on foot. Young and still changing, so pin a version. Only its description was read.
@@ -155,7 +143,6 @@ Everything used here fits the skeleton we already have.
 - [Enemy design in Death of a Wish](https://www.gamedeveloper.com/design/enemy-design-in-death-of-a-wish): enemies as questions.
 - [An ex-God of War developer](https://www.4gamer.net/games/991/G999104/20260314002/): try double or triple, not ten per cent.
 - [Enemy attacks and telegraphing](https://www.gamedeveloper.com/design/enemy-attacks-and-telegraphing), [consequences in Unsighted](https://www.gamedeveloper.com/design/exploring-meaningful-consequences-unsighted).
-- **Lead, not a source.** Fights and movement: [enemies with distinct functions](https://gamasutra.com/design/designing-enemies-with-distinct-functions), [making combat suck less](https://gamedeveloper.com/design/making-combat-suck-less), [the art of the platformer](https://www.gamedeveloper.com/design/the-art-of-the-platformer), [why Spider-Man's swing works](https://www.theringer.com/2018/09/24/video-games/marvels-spider-man-swing-success)
 - **[Swing City](https://github.com/gubs1888/swing-city)** `4592427`, MIT. Its swing and lens files read. Open `src/traversal.js` if a game ever needs a rope swing: it keeps the speed when the rope catches, and prefers anchors ahead that do not drag the player into the ground. Vesper glides, so nothing was taken.
 
 ## Moving fast, and the camera
@@ -167,8 +154,6 @@ Everything used here fits the skeleton we already have.
 - [Spider-Man 2 and fast travel](https://gamerant.com/marvels-spider-man-2-fast-travel-almost-cut-development/). They nearly cut it because players might skip the city. If people want to skip the way there, mend the way there.
 - [Insomniac's talk on rebuilding the Spider-Man 2 loop](https://www.gdcvault.com/play/1034218/): only its summary is open. They guide players by controlling and holding back information.
 - [Cities for high speed, Sunset Overdrive](https://gamedeveloper.com/design/video-designing-cities-for-high-speed-traversal-in-i-sunset-overdrive-i-), [how Infamous tricks an open world](https://www.gamedeveloper.com/game-platforms/gdc-i-infamous-i-open-world-trickery), [the particles of Second Son](https://www.gamedeveloper.com/programming/-i-infamous-second-son-i-particle-system-explained-at-gdc-2014).
-- [TPP-Orbit-Camera-Controller](https://github.com/SahilK-027/TPP-Orbit-Camera-Controller) `182094f`, MIT: a clean basic camera behind a hero. Vesper's already does more.
-- [godot-3d-player-controller-v2](https://github.com/kirbycope/godot-3d-player-controller-v2) `1339336`: its own author has retired it for a newer one. For Godot only. It carries Mixamo recordings, which may not be passed on as files. Nothing taken.
 
 ## Worlds, cities and crowds
 
@@ -177,15 +162,12 @@ Everything used here fits the skeleton we already have.
 - `library/threejs-ops/references/actors-and-steering.md` was here all along and was enough for the crowd. Read the library before searching.
 - [Hidden design decisions behind believable open-world cities](https://80.lv/articles/hidden-design-decisions-behind-believable-open-world-cities) and [the history and theory of sandbox play](https://gamedeveloper.com/design/the-history-and-theory-of-sandbox-gameplay): distinct places, and a world that answers whatever you try.
 - [On the oatmeal problem](https://ar5iv.labs.arxiv.org/html/2305.02131): a generator can make endless differences that nobody notices.
-- [city-tour](https://github.com/jstrait/city-tour) (MIT): a generated city in Three.js. Read, not used.
 - [Storylets](https://emshort.blog/2019/11/29/storylets-you-want-them/): small pieces of story unlocked by what has happened. Seen only as a search summary. The arrival lines in `skyline/places.js` follow the idea.
-- [open-world-car-game](https://github.com/blessedwanderrer-pixel/open-world-car-game) (MIT): only its description was read.
 - [Prototype's open world](https://gamedeveloper.com/game-platforms/q-a-creating-intrigue-in-i-prototype-i-s-open-worlds), [how Sunset Overdrive was built](https://gamedeveloper.com/design/how-insomniac-squeezed-last-gen-tech-to-build-the-open-world-i-sunset-overdrive-i-) and [Dying Light 2's navigation](https://www.gamedeveloper.com/design/here-s-why-dying-light-2-s-open-world-is-hypnotic-to-navigate). All read: events the player may ignore, simple jobs in open places, and hand-made spots inside a generated city.
 - [Building Watch Dogs 2's places](https://80.lv/articles/building-urban-playgrounds-for-video-games). Every prop must have a use in play or in the picture.
 - [Places in The Outer Worlds 2](https://media.gdcvault.com/gdc2026/Slides/Qiao_Dan_Designing+POIs+(Points+of+Interest)+for++%E2%80%98The+Outer+Worlds+2%E2%80%99.pdf), Dan Qiao, GDC 2026. Plan each place by who, what and where; show the prize before it can be reached.
 - [Rewarding exploration](https://media.gdcvault.com/gdc2019/presentations/Miller_Leah_Rewarding_Exploration_With.pdf), Leah Miller. If it looks interesting, something must be there.
 - [Bowls of oatmeal](https://emshort.blog/2016/09/21/bowls-of-oatmeal-and-text-generation/), Emily Short. Ten thousand bowls can all be different and nobody cares. A generated thing matters only when it is tied to what the player does or did. So: not more variety, but variety that remembers.
-- [SynthCity](https://discourse.threejs.org/t/synthcity-an-infinite-procedural-cyberpunk-city/59887), an endless city in Three.js; the thread leads to its code. Only the thread was read.
 
 ## Story, and people who talk
 
@@ -204,22 +186,14 @@ Everything used here fits the skeleton we already have.
 - **[Hidden help](https://www.gamedeveloper.com/design/behind-the-curtain-uncovering-secret-hidden-game-mechanics)**, half read. In BioShock and Assassin's Creed an enemy's first shot can miss on purpose. In others the last bit of health is worth more than it looks. A chase can wait for the player.
 - [Chicory](https://www.gamedeveloper.com/game-platforms/bringing-out-players-creativity-in-the-wondrous-i-chicory-a-colorful-tale-i-): "If the player has to be creative to make progress in the game, then the creativity is no fun anymore."
 - [the five best of 945 AI-made browser games](https://gamesbyai.win/blog/vibe-jam-2026-top-five/) and [what two years of such contests show](https://vbgnt.com/blog/can-you-vibe-code-a-game/), both read through a helper that reports on pages. Four of the five are played together online, four run on phones, and each is a familiar activity with one twist. The winner makes speed itself risky. [How Spider-Man paces its city](https://gamedeveloper.com/design/caught-in-a-web-the-sticky-progression-design-of-marvel-s-spider-man), one blogger's reading: districts turn a big goal into small ones, and progress gathers before you choose to chase it.
-- [Two years of games made with AI](https://vbgnt.com/blog/can-you-vibe-code-a-game/), read. 945 games entered the 2026 contest. The winners are "mostly one idea done well". The page also sells a tool.
-- [The top five of Vibe Jam 2026](https://gamesbyai.win/blog/vibe-jam-2026-top-five/): one idea, done well.
 - [What makes a high-quality browser game](https://poki.com/blog/what-makes-high-quality-browser-game) and [building web games in 2026](https://poki.com/blog/building-web-browser-games-2026), by a site with a very large audience. Read through their main points: each extra megabyte loses a couple of players in a hundred, text tutorials fail, phones are held upright, and the first ten seconds should show the wildest powers. One game went from 40 MB to 6 MB, and loading from 29.5 to 3.7 seconds.
 - [Rebuilding NieR's systems in a browser](https://github.com/iniGlowee/rebuilding-nier-browser) (MIT): an account, not code. Half read. A weapon that aims itself while you move is worth remembering.
 - [Trystero](https://dev.to/bandinopla/effortless-serverless-multiplayer-in-threejs-with-trystero-3551) (MIT): players see each other without a server of our own, free. It cannot remember anyone who has left.
 - [game-design-agent-skills](https://github.com/qiuaoru-coder/game-design-agent-skills) `29e8c75`, MIT: write down beforehand what result would prove the idea wrong.
 - [game-design-skills](https://github.com/Wilson520403/game-design-skills) `f7dfc00`, MIT, partly in Chinese: arenas with a safe lookout first and two or three ways in; guiding the eye with light.
-- [experience-engine-skill](https://github.com/Justin-sky/experience-engine-skill) `9bf1a6a`, MIT: checklists drawn from the book *Designing Games*. Linked, not copied, because the book belongs to its author.
 - [awesome-game-design](https://github.com/Roobyx/awesome-game-design) `bbb0a4f`, CC BY 4.0: the best list of free reading, with over a hundred postmortems.
-- [systemic-game-design-skill](https://github.com/pauloperrotta/systemic-game-design-skill) (MIT): long notes on one textbook. For games built from systems, such as an economy or an ecology. Two chapters read. Not stored, because it follows the book closely.
-- [indie-game-design](https://github.com/rhino-ty/indie-game-design) (MIT): short presets by genre. Only listed. [fourgames/resources](https://github.com/fourgames/resources) (MIT): a list of free tools for pictures and sound. Skimmed.
-- [game-design-skills-bundle](https://github.com/Stanestane/game-design-skills-bundle): about a hundred design checks, **non-commercial licence**, so nothing was taken. Only listed.
 - [GameDesignOS](https://github.com/DY-2026/gamedesignos) `ada4bf9` (MIT): mostly paperwork for teams, much of it in Chinese. Not stored. Its useful rule: when a game feels flat, change one thing at a time, and first make it easier to understand before adding more.
 - [indie-game-outcomes](https://github.com/theronjames-dev/indie-game-outcomes) `1917a7b` (MIT): how to judge a prototype. Not stored. Its useful rule: write down what you expect the owner to notice, in a separate file, before they play. Then compare.
-- [The Gamer's Brain](https://media.gdcvault.com/gdc2016/Presentations/Hodent_Celia_TheGamersBrain.pdf), Celia Hodent, Epic. Skimmed. The slides say little without the talk.
-- Looked for a project like ours on 24 December 2026: a handbook, a finished comic hero game and its parts together. Not found. [SpiderVerse](https://github.com/kutluhangil/SpiderVerse) is listed and not opened.
 
 ## Making games with AI
 
@@ -229,8 +203,6 @@ Everything used here fits the skeleton we already have.
 - [Claude Code best practices](https://www.anthropic.com/engineering/claude-code-best-practices): let it see its own work.
 - [A failed 40-hour metroidvania](https://forum.godotengine.org/t/post-mortem-of-my-failed-attempt-to-vibe-code-a-metroidvania-game/137567): stay small.
 - [Claude Code's current best practices](https://code.claude.com/docs/en/best-practices): give it a check that passes or fails, and ask for evidence. Mostly read.
-- [Tools behind the contest winner](https://gamedevaihub.com/claude-code-game-development/) and [their cost](https://gamesbuiltwithai.com/blog/how-to-make-a-game-with-ai).
-- **Lead, not a source.** Making games with AI: [lessons from four shipped browser games](https://community.deeplearning.ai/t/lessons-from-shipping-4-production-webgl2-html5-browser-games-with-heavy-claude-ai-assistance/896779), [five things](https://ashexplained.com/claude-code-game-5-things/), [can you vibe code a game?](https://vbgnt.com/blog/can-you-vibe-code-a-game/)
 - [Eleven games built with agents](https://nativefirst.ai/blog/agent-built-games-2026/). Where the makers published how they worked, people kept three jobs: what the player should feel, how it looks, whether it is fun.
 - [3D GameDev Arena](https://arxiv.org/html/2611.24073), opening read. 108 games built from nothing; code that passes its tests does not decide which game people prefer.
 - [Recursive Game Creator](https://arxiv.org/abs/2610.08621), only the summary. A designer, a builder, a player and a reviewer take turns, and a new version is kept only when it is better than the last. "Program correctness does not ensure an enjoyable experience." That is our own way of working, measured.
@@ -240,11 +212,10 @@ Everything used here fits the skeleton we already have.
 
 - [plinkfx](https://github.com/maximilianfeix/plinkfx): 303 sound effects written as code, CC0, with a player of about 3 kB. `npm i plinkfx`. It also stops thirty coins from sounding at once. The quickest free start for sound in a new game. Not used yet, and not heard.
 - [ZzFX](https://github.com/KilledByAPixel/ZzFX) `7e0cd48`, MIT: a whole sound maker in under 1 KB. Vesper's sounds are already made in code, so it was not added. **Take it first for a new small game.**
-- [sfx-skill](https://github.com/owoevan-dev/sfx-skill) `c28bc08` (MIT): stored in `library/sound-effects/`. Builds each effect from parts, checks loudness, and makes one page where the owner listens and comments. Its commands have not been run here yet.
+- [sfx-skill](https://github.com/owoevan-dev/sfx-skill) `c28bc08` (MIT): not stored; fetch it when effects need work. Builds each effect from parts, checks loudness, and makes one page where the owner listens and comments. Its commands have not been run here yet.
 - [music-skill](https://github.com/owoevan-dev/music-skill) `a1ac2f3` (MIT, three files GPL): writes and plays whole pieces on sampled instruments. Its introduction was read. Large downloads, so fetch it only when a game needs new music.
 - [la-sfx-skill](https://github.com/latentastronaut/la-sfx-skill) `e62c3e9`, MIT. Its `mistakes.md` comes from a person hearing 715 made sounds and keeping 392. No echo outdoors; never make human voices.
 - [Music in changeable sections](https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-), Winifred Phillips: music for exploring should ebb, even into silence.
-- [bytecode-soundtrack](https://github.com/Bytecode-Studio/bytecode-soundtrack) `3254bad`, MIT: its advice shaped the music of `earlier/city/`. A request to use its code was refused, so we took none.
 - [claude-gamedev-skills](https://github.com/cjdum/claude-gamedev-skills) `fcf1449`, MIT. The best project of this round: named tests and numbers from shipped games. Read: the picture and sound manuals, most of each, and the chapters on exploring, pacing and camera. In `library/picture-polish/` and `library/game-audio/`.
 
 ## Testing and judging
@@ -252,7 +223,6 @@ Everything used here fits the skeleton we already have.
 - [Playtesting for ultra small teams](https://media.gdcvault.com/gdc2026/Slides/Cronin_Brian_PlaytestingProcessForUltraSmallTeams.pdf), Brian Cronin, GDC 2026. One person at a time, three is usually enough, change something after each. Ask "What are you feeling now?" Do not defend the game.
 - [claude-game-playtest-skills](https://github.com/jrejaud/claude-game-playtest-skills) `90f6cfb`, MIT. The owner plays and talks, and the recording becomes a table: time, how bad, what, proposed fix. It has a KEEP row, so praise protects a thing from being changed. In `library/playtesting/recording-review.md`.
 - [novel-to-game](https://github.com/zenstory-ai/novel-to-game) `b5e05dd`, MIT, in Chinese: a blind playtest. Someone who has seen no code or plan plays from the title and scores every hesitation from 0 to 4. Its own tests had passed while new players still got stuck.
-- [gstack-game](https://github.com/fagemx/gstack-game) (MIT): `player-experience` walks through a game as one kind of player, second by second. That one was read.
 - [web-game-skills](https://github.com/eslamnegm010/web-game-skills) `589f538`, MIT. Its checks for browser games are good. `web-game-trailer` films a game one frame at a time under a false clock, so a slow machine still makes a smooth film. **Take it when a trailer is wanted.**
 
 ## Speed, phones and the screen
@@ -262,26 +232,14 @@ Everything used here fits the skeleton we already have.
 - [Phones and three.js](https://threejsresources.com/guides/mobile-performance): an iPhone closes a page that uses too much memory, without a warning. Change quality steps rarely.
 - [Touch controls](https://simplified.media/guides/mobile-touch-controls), first half read: a control that never hears the finger lift is the usual cause of a hero who keeps running. Vesper already handles this.
 - [Three.js advice, a hundred tips](https://www.utsubo.com/blog/threejs-best-practices-100-tips), the phone parts: about 100 drawing calls a frame, and low-precision numbers where they will do. [Browser graphics advice from Mozilla](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices), skimmed.
-- [game-ux-ui-skill](https://github.com/SillyToolValley/game-ux-ui-skill) `b13b9cb`, MIT: study one real game's screen closely instead of averaging twelve. In `game-screens/`.
-- **Lead, not a source.** Engines: [Pixi performance tips](https://pixijs.com/8.x/guides/concepts/performance-tips), [Phaser](https://docs.phaser.io/)
+- [game-ux-ui-skill](https://github.com/SillyToolValley/game-ux-ui-skill) `b13b9cb`, MIT: study one real game's screen closely instead of averaging twelve. Not stored; its `game-ui-tells.md` is the page to open.
 - Not worth it now: moving to WebGPU. Every hand-written shader in Vesper would have to be written again for no visible gain.
-- [openclothsim](https://github.com/ig-shadow-walker/openclothsim) `543e9c4`, Apache 2.0. Cloth for three.js. Listed, not read.
 
 ## Large collections of skills
 
-Mostly read in part. The library already covers what they are good at.
-
-- [webgl-game-skills](https://github.com/sanghuynhxuan/webgl-game-skills) `e50a7e2`, MIT, 2 stars: the best find. Makes games from pure code, as we do, and its numbers come with reasons. In `code-only-games/`.
-- [web-game-studio](https://github.com/miksmirnoff/web-game-studio) (MIT): eighteen skills for browser games from idea to release, written after a real project. Goals, testing, story, sound, speed and places were read in part. Good rules, heavy process.
-- [mixel-desktop](https://github.com/mixel-games/mixel-desktop) `2c2207e`, MIT: read four of its own guides (quality, depth, sound, feel). Used the ninety-second test. Its advice on feel, warnings and music matches what Vesper already does. Many of its other skills are for Godot and other engines.
+- [webgl-game-skills](https://github.com/sanghuynhxuan/webgl-game-skills) `e50a7e2`, MIT: the best find. Makes games from pure code, as we do, and its numbers come with reasons. In `library/code-only-games/`.
 - [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) `2edd54a`, Apache-2.0: 82 skills, three installed. Worth another look for a different kind of game.
-- [claude-code-game-studios](https://github.com/Donchitos/claude-code-game-studios) `abc0de7`, MIT: 49 agents. Too much for one small game.
-- Looked at and not stored, because the library already covers them: [open-game-skills](https://github.com/jammyfu/open-game-skills) `cdd133e` (about 170 short rule sheets, few numbers) and [game-dev-craft-skill](https://github.com/07shb7/game-dev-craft-skill) `117c3b5` (a good glossary). Both MIT.
-- [godogen](https://github.com/htdt/godogen) `07eaa1d`, [threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) `def2d5b`, [self-learning-skills](https://github.com/kulaxyz/self-learning-skills) `1304fce`, all MIT: skimmed, and the library covers them. [game-forge](https://github.com/efeislekel/game-forge-claude-skill) `881af0b` is partly MIT, partly Apache 2.0, and says it takes its three.js parts from the second. [compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `6119faf`, MIT, and [guizang-game-skill](https://github.com/op7418/guizang-game-skill) `6001e56`, AGPL: downloaded, not read.
-- [agentic-gamedev-toolkit](https://github.com/tchrlton/agentic-gamedev-toolkit) `a95e1fc` and [game-playtesting-skill](https://github.com/DynamicDevices/game-playtesting-skill) `974854c`, both MIT: sound, small, nothing new to us.
-- [game-superpowers](https://github.com/mike007jd/game-superpowers) `a1796f6`, MIT, two guides read. Sound and short, nothing new to us. Not stored.
-- Seen in search only: `bullish0x/GameStudio`, `AlterLab-IEU/AlterLab_GameForge`. Large sets of agents, like the studio pack we already found too much for one small game.
-- **Seen in search, not opened:** `CloudAI-X/threejs-skills`, `linegel/threejs-complete-set-of-skill`, `hsiang086/loopgent`, `SahilK-027/threejs-gamedev-template`, `aldegad/sprite-gen`, `mankidev/codixel`. Plugins: GameGene, MakeGames Studio (needs a Mac), Mojulo 3D Studio, Game UI Design.
+- About twenty more were opened and gave nothing new. Do not look for general game-making skills again.
 
 ## Paid, not used
 
@@ -298,12 +256,28 @@ What was refused is not to be fetched another way. Nothing here was learned from
 - Closed to us: gdcvault.com without `www`, the maker's own page about storylets, GameSpot.
 - The Nemesis talk needs a paid account.
 
+## The hunt of 24 December 2026
+
+About 40 searches on GitHub; 155 descriptions opened. These are the ones that gave us something.
+
+| Project | Read | What it taught | Where it went |
+| --- | --- | --- | --- |
+| [Shadow-Of-The-Wheel](https://github.com/ngoduchieu2007-cpu/Shadow-Of-The-Wheel) `58af9cd`, MIT | its description | A boss should learn how you fight, not grow a bigger health bar. Once he knows a move, he answers it | Umbra reads the dash: `slip()` in `skyline/rival.js` |
+| [wind-glider](https://github.com/big-dimple/wind-glider) `ec4511a`, no licence: ideas only | the numbers for flying low | Air close to the ground carries a glider. Best between 0.9 and 2.2 m, gone above 3.2 m | Skimming: `T.skim` and `T.ride` in `skyline/game.js` |
+| [twelve-frames](https://github.com/TodosievNikolay/twelve-frames) `ca058bf`, MIT | the skill and its page on reactions | Judge a button by the twelve pictures after it. Make loud things rare: if a common event is louder than a rare one, turn the common one down. Dust belongs to the thing hit | Read only. Its filming program was refused by the permission check here, so it is untested |
+| [opengame game-feel](https://github.com/opengamehq/game-feel) `5e4c97a`, Apache-2.0 | all rules | Find out which layer jitters before fixing any. Freeze the game, never the picture, and at most once every 0.6 s. Cap flashes near the camera. Judge motion on film, never on a still | Checklist for the next game |
+| [feel-bench](https://github.com/fangdididi/feel-bench) `e431282`, MIT | first half of the skill | Write feel down in metres and seconds. A smoothing that ignores the frame rate feels different on every machine. "Better" needs a blind vote | Checklist |
+| [interesting-decisions](https://github.com/Gazelle221B/interesting-decisions-agent-skills) `7a37eb8`, no licence: ideas only | three skills | A choice fails in four ways: one option always wins, nothing changes, nobody can tell the difference, or it is too much to weigh. A bot can show that something is possible, never that it is fun | How Umbra was judged: his dodge needs an answer the player can see |
+| [world-taste](https://github.com/StarKnightt/world-taste) `1b2dd55`, MIT | first half of the skill | Before building a world, write down place, hour, the one picture people will keep, camera height, and how real, how full and how alive it should be. Two or three real photos per camera | **Open it first for a new realistic world** |
+| [shinobi-duel](https://github.com/StarKnightt/shinobi-duel) `04ff14e`, own licence: look only | description | A sword duel where a good block fills the enemy's bar. Tested with a simulated learner who is 55 ms late | Open it for a duel game |
+
+**Used later the same day:** [moebius-core](https://github.com/Checkpoint-Forge/moebius-core), description read: shading that follows the light and not the brightness of the screen, now the pen strokes on dark walls. And world-taste's list of faults: water without reflections, and nothing to see near the camera.
+
+
+**First to open for a different game:** [awesome-opus-game-art-styles](https://github.com/homkathon/awesome-opus-game-art-styles) to choose a look, [ta-gallery](https://github.com/caogtaa/ta-gallery) to compare drawing techniques side by side, [Meta-open-sound](https://github.com/facebookincubator/Meta-open-sound) for free sounds, [free-animated-3d-characters](https://github.com/mintdotgg/free-animated-3d-characters) for free moving people, [awesome-fable-5.2](https://github.com/fengyiqicoder/awesome-fable-5.2) for games to play and learn from. Their claims are their own, not checked.
+
 ## Searching
 
-155 more projects have their own page: [hunt.md](hunt.md). Look there before searching.
+Search only for a gap that nothing here covers, and name the gap first. A web search limited to `media.gdcvault.com` finds studio slides directly, even when the video page is closed. Searches for sound libraries, crowds, dialogue and three.js speed found nothing better than what is stored here.
 
-Search only for a gap the library does not cover: "three.js Spider-Verse shader comic halftone hatching open source MIT", "Claude Code skill three.js game development SKILL.md github", "free CC0 humanoid animation library GLB parkour", "adaptive game music Web Audio vertical layering stems MIT", "action game enemy variety each enemy asks a different question", "AI coded game looks generic distinctive art style".
-
-A web search limited to `media.gdcvault.com` finds studio slides directly. That is where the studios publish their slides, even when the video page is closed.
-
-Searches for sound libraries, crowds, dialogue and three.js speed found nothing better than what is stored here.
+**Taken out on 26 December 2026,** because nothing in Vesper came from it: the one-line list of all 155 projects, six Blender skills, and five library folders (`threejs-skills`, `game-screens`, `sound-effects`, `developer-talks`, `comic-paint`). If a new game needs one, it comes back in a second: `git checkout e2bb8bf -- library/threejs-skills`. The folder names are in `library/README.md` at that commit.
