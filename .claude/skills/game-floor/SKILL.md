@@ -148,6 +148,22 @@ Each step ends with something the owner can play or see. Do not start the next w
 
 When the owner says "better", name the weakest part of the game out loud and rebuild that. Do not add a little to everything.
 
+## Is it one of the best yet? Five things, all of them
+
+The owner asks this often and wants the true answer. Judge a game by these five, in this order, and say which are strong, weak or unknown. "One of the best" needs all five. Never call something good that nobody has checked: write *unknown*.
+
+| | Strong means | Who can say |
+|---|---|---|
+| **Look and character** | One picture of it is recognised among a hundred others. A hero with his own face and story | Pictures beside the best games, then the owner |
+| **Movement and fights** | Every move reads at a glance and feels good in the hand | Pictures and tests for the first half. For the second, only someone who plays |
+| **Sound** | Music and blows please on real speakers and on a phone | Only ears. We can measure loudness, not beauty |
+| **Reasons to come back** | Something new tomorrow: a friend, a rival, a day that differs | Whether people do come back |
+| **Proof** | Strangers play to the end without help, and tell someone | Five strangers, watched in silence |
+
+- When the first two are strong, more polish is no longer the biggest step. The weakest row is.
+- We cannot give ourselves proof. Do not answer a missing row with more work on a strong one. Offer the test.
+- Where Vesper stands is in `references/lessons/how-we-work.md`, under *Not solved yet*. Write the new standing there after every large change.
+
 ## Borrowing code from Vesper
 
 Optional. Start the new game in its own empty folder. For controls, camera, loop and sound take the clean versions in `library/parts/`, not the ones here. If it happens to need something else Vesper already solved, such as traffic or a crowd, lift that one part and restyle it. Do not copy the whole folder, and do not offer a sequel or a reskin.

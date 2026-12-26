@@ -36,7 +36,7 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
 - Never measured on a real graphics card, and never heard by the one who wrote the music.
-- **Vesper against the highest bar, 24 December 2026, judged from its own pictures.** Holds up: the city, the comic look, one great verb. Falls short, worst first: (1) the opening was a nearly blank page and then a hero standing still under an instruction (rebuilt the same day, see below); (2) nothing grows, so the second evening plays like the first (built the same day, see below); (3) the player is alone, while four of the five best contest games are shared; (4) large plain roofs right under the camera; (5) distance markers cover the score labels.
+- **Is Vesper one of the best? Not yet (26 December 2026), by the five things in `SKILL.md`.** Look and character: strong. Movement and fights: good in pictures and tests, feel unknown. Sound: unknown, never judged on real speakers. Reasons to come back: weak, the player is alone and little is left after the story, while four of the five best contest games are shared. Proof: missing, as far as we know only the owner has played it. Smaller things seen on 24 December and not looked at since: large plain roofs right under the camera, and distance markers over the score labels.
 - Next ideas: a tuning panel so the owner can shape the feel, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
 
 ## Keeping this handbook useful
