@@ -65,7 +65,18 @@ Train again: `pip install jax optax numpy`, then `python fighters/train.py model
 
 ## Exam
 
-**The model saved here is an early one: training on the style book is still running, and this one has not seen it.** `node fighters/exam.mjs` gives the numbers for whichever model is in the folder. An earlier checkpoint (about round 100 of 1500): same body and same favourites, three cards, one bout watched, a computer matched 83% to the right card, 33% by chance. Weak then: answering a miss hardly showed, and most bouts ran to the time limit.
+`node fighters/exam.mjs` gives the numbers for the model in the folder. This one, 26 December 2026, trained on the style book:
+
+| Question | Answer |
+|---|---|
+| Does behaviour follow the card? (1 is perfectly) | blows a second .94, chains .95, feints .97, blocks not ducks .97, answers .83, distance .60 |
+| Does it throw its favourites? | 71%, by chance 14% |
+| Three bouts watched, which of the 217 styles is it? | right first 62%, among five 91%, among twenty 100% |
+| Against simple opponents | one blow over and over 66% won, block and poke 91%, pressing anything 71% |
+| Fair on average, with the edges? | 93% of styles win 40 to 60% of bouts; 34% before the edges |
+| Fair pair by pair? (40 styles, 780 pairs, 32 bouts each) | **not yet:** half the pairs are 7 to 3 or closer, 13% are 9 to 1 or worse |
+
+Weak: only 12% of bouts end in a knockout; `bak mei` still wins 80% and `cobra` 15% with their edges at the limit, 0.5 and 2; distance follows the card least. Fighters without a name in the book have no edge, so they are not balanced.
 
 ## Asked for by the owner, for later
 
