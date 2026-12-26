@@ -192,6 +192,36 @@
   "speed": 3.35,
   "recover": 0.5
  },
+ "elbow": {
+  "limb": "lowerarm_r",
+  "reach": 0.528,
+  "height": 1.53,
+  "windup": 0.2,
+  "speed": 3.28,
+  "recover": 0.333,
+  "dmg": 6.5,
+  "cost": 10
+ },
+ "knee": {
+  "limb": "calf_r",
+  "reach": 0.464,
+  "height": 1.03,
+  "windup": 0.3,
+  "speed": 1.47,
+  "recover": 0.25,
+  "dmg": 7,
+  "cost": 11
+ },
+ "legkick": {
+  "limb": "foot_l",
+  "reach": 0.677,
+  "height": 0.48,
+  "windup": 0.27,
+  "speed": 3.88,
+  "recover": 0.25,
+  "dmg": 5.5,
+  "cost": 11
+ },
  "tackle": {
   "limb": "grab",
   "reach": 0.95,

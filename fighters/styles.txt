@@ -14,17 +14,17 @@ rough and tumble|801125855|hook boot low
 jailhouse rock = 52 blocks, jailhouse|515472744|upper hook rise
 dirty boxing|616256654|body upper hook
 kickboxing = kickboxer|546352444|cross round low
-dutch kickboxing = dutch kickboxer|727261555|hook cross low
+dutch kickboxing = dutch kickboxer|727261555|hook legkick cross
 american kickboxing = american kickboxer|565344444|side high cross
-japanese kickboxing = japanese kickboxer|645353443|round low hook
-muay thai = thai boxing, thai boxer|544371555|round boot low
-muay boran|534462555|boot heel upper
+japanese kickboxing = japanese kickboxer|645353443|legkick cross knee
+muay thai = thai boxing, thai boxer|544371555|elbow knee round
+muay boran|534462555|elbow knee clinch
 muay chaiya|332753434|boot straight low
-lerdrit|812132755|boot low hook
-lethwei|803171756|upper boot low
-kun khmer|634352544|round low boot
-muay lao|624262544|round boot hook
-tomoi|544362555|boot round low
+lerdrit|812132755|elbow knee boot
+lethwei|803171756|elbow knee hook
+kun khmer|634352544|elbow knee clinch
+muay lao|624262544|knee elbow round
+tomoi|544362555|knee elbow round
 savate|466434324|side arc low
 chausson|475433434|side arc crescent
 sanda|645344544|side sweep hook
@@ -39,7 +39,7 @@ shito-ryu = shito ryu karate|453543443|straight round side
 uechi-ryu = uechi ryu karate|422572564|boot body straight
 shorin-ryu = shorin ryu karate|453533333|straight side lash
 isshin-ryu = isshin ryu karate|432552444|straight boot lash
-kyokushin = kyokushin karate|714270755|low body round
+kyokushin = kyokushin karate|714270755|legkick body round
 ashihara karate|535724454|low round sweep
 enshin karate|434724444|round low body
 shindo jinen ryu|535443444|straight side boot
@@ -114,7 +114,7 @@ li gar|364443445|straight cross boot
 fut gar|434452445|straight body lash
 ngo cho kun|425553454|straight upper lash
 tibetan white crane|476323535|hook lash upper
-bajiquan = baji|802232666|body upper boot
+bajiquan = baji|802232666|elbow body boot
 piguaquan|665323545|lash hook axe
 xingyiquan = xingyi|812251554|straight body rise
 baguazhang = bagua|246716333|lash sweep crescent
@@ -152,7 +152,7 @@ balintawak|628543433|lash straight hook
 modern arnis|446635434|lash straight low
 doce pares|557443434|lash straight side
 pekiti tirsia|738434434|lash cross low
-panantukan|527535433|straight upper hook
+panantukan|527535433|elbow straight legkick
 dumog|524334555|body hook sweep
 bokator|535443544|round boot lash
 krabi-krabong = krabi krabong|545353445|boot round straight
@@ -216,7 +216,7 @@ schwingen|412241588|body sweep boot
 lucha leonesa|412342466|sweep body boot
 lucha canaria|433532566|sweep body boot
 ringen|523434555|body boot sweep
-shin-kicking = purring|532150555|low boot sweep
+shin-kicking = purring|532150555|legkick sweep boot
 sambo = sombo|634343656|hook low sweep
 combat sambo|714333657|hook body sweep
 systema|232717244|body lash low
@@ -275,9 +275,9 @@ combat hopak|576315534|kick whirl sweep
 paranza corta|447727433|low lash straight
 # -- who somebody is, or a way inside a style. Not styles of their own, so not in the book
 old time boxer|354463344|straight cross body
-muay femur|364626434|high boot round
-muay mat|704261656|hook low cross
-muay khao|703271467|boot body round
+muay femur|364626434|high legkick boot
+muay mat|704261656|hook legkick cross
+muay khao|703271467|knee clinch round
 point karate|671623434|lash side straight
 olympic taekwondo|584624327|round axe high
 itf taekwondo|565443435|side spun cross
@@ -293,12 +293,12 @@ wrestler|702131666|tackle throw pin
 wrestle boxer|724242656|hook tackle cross
 karate mma|463826334|straight side spun
 striker|645433445|cross high hook
-leg kick specialist|543242454|low sweep round
+leg kick specialist|543242454|legkick low sweep
 head hunter|611222555|high arc hook
 body snatcher|625252454|body upper boot
 switch hitter|556626434|cross hook high
 southpaw|454634444|cross hook round
-clinch fighter|603161566|clinch upper body
+clinch fighter|603161566|clinch knee elbow
 pressure fighter|806251555|hook low body
 point fighter|372726234|side straight lash
 volume puncher|838232434|straight cross body
@@ -308,11 +308,11 @@ iron chin|701030876|hook upper boot
 stick and move|571517133|straight side lash
 turtle|121480145|straight boot low
 bully|703131166|clinch hook boot
-prison fighter|704241743|upper body straight
-street fighter|704234744|hook boot upper
+prison fighter|704241743|elbow upper body
+street fighter|704234744|hook elbow boot
 bar brawler|603123767|hook boot lash
-bouncer|313460478|waist boot straight
-soldier|524352444|boot straight upper
+bouncer|313460478|waist knee straight
+soldier|524352444|knee straight elbow
 marine|613351745|boot hook body
 royal guard|242571245|straight boot side
 bodyguard|223771456|boot cross straight

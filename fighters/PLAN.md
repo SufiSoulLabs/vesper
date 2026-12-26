@@ -36,23 +36,23 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 
 Working on **hand to hand**. Read this first if a chat was cut off.
 
-1. **In training:** the model learns six throws and holds (`tackle throw lift clinch waist pin`), on the branch `claude/friendly-goldberg-ca1cbl`. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
+1. **In training:** six throws and holds (`tackle throw lift clinch waist pin`) and three new blows (`elbow knee legkick`), on the branch `claude/friendly-goldberg-ca1cbl`. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
 2. **After it:** `odds.py`, `pack.py`, then `balance.py`, `check.py` with several seeds, `words-check.mjs`, `serve-check.mjs`, `exam.mjs`; then the page "Tell me a fighter".
-3. **Next round, trained together:** low kick (`w-low`), knee (`knee`) and knee while holding (`w-knee`), and the raised shin against kicks (`w-check`): found in Harmony4D's MMA files, already in the book. After changing `styles.py` for them, train. Still to find: elbows, headbutts, open hands. In the wrestling and in MMA files 12, 14 and one take of 15 there is no clear elbow or headbutt; MMA 13, 15, 16 and karate 9 to 11 not looked at yet.
+3. **Next round:** headbutts, open hands (palms, chops, fingers) and joint locks have no recording. The raised shin against kicks (`w-check`) is recorded but not yet a defence in the ring. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
 
 ## Where it stands
 
 | Part | State |
 |---|---|
 | Moves | Begun. Tools find and fetch them; **no move is ready for a game yet** |
-| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **411 of the moves can be watched**: 9 by a person of that style, 138 the same move by somebody else, 264 only an example |
-| Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **95 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
+| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **439 of the moves can be watched**: 9 by a person of that style, 139 the same move by somebody else, 291 only an example |
+| Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **89 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
 | Model | Before throws and holds: in three bouts the right one of 377 came first 52% of the time, among the first five 80%. To be measured again |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
 | Odds | Follow from the condition (`odds.py`). `words-check.mjs` tests them: drunk against calm, champion against rookie, and more |
-| Complete? | **No.** Of the 1,547 moves in the book, the ring can do 251 (16%): 4 by a person of that style, 84 the same move by somebody else, 163 only a close example. `styles.py` counts it every time. Stepping, blocking and ducking it does in its own way, not counted |
+| Complete? | **No.** Of the 1,547 moves in the book, the ring can do 339 (22%): 4 by a person of that style, 113 the same move by somebody else, 222 only a close example. `styles.py` counts it every time. Stepping, blocking and ducking it does in its own way, not counted |
 | Fairness | Before throws and holds: 85% of the 272 styles win 30 to 70% (`balance.py`), **not fair pair by pair**: about 12% of pairs were hopeless for one side, in a sample of 40 styles. To be measured again |
-| Style's own moves | **Only partly.** Each style has three favourites out of 28 shared moves. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own, and no elbows or knees |
+| Style's own moves | **Only partly.** Each style has three favourites out of 31 shared moves. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own |
 | API | A first version works, in the page (`fighter.js`) and over the web (`serve.mjs`, no password yet) |
 | Test page | "Tell me a fighter", private, among the owner's Claude pages |
 
@@ -67,13 +67,14 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 **2. The techniques.** Real recorded moves, one by one.
 - [x] The book of styles: which named moves belong to each style ([`book/`](book/README.md)). Asked for by the owner: "a compilation of all 200+ fighting styles with accurate moves".
 - [x] Link every move in the book to a recording: *own*, *same*, *like* or none ([how](book/README.md#the-movements)).
-- [ ] Fill the holes, biggest first: throws and holds (319 of 373 still empty; six movements from real wrestling are in), open-hand blows (most of the 170 missing hand blows), kicks (about 50), elbows (35), headbutts (19), knees (recorded, not yet in the ring).
+- [ ] Fill the holes, biggest first: throws and holds (319 of 373 still empty; six movements from real wrestling are in), open-hand blows (most of the 170 missing hand blows), kicks (about 50), headbutts (19), elbows (one of the many kinds is in).
 - [ ] Somebody who practises a style reads its page.
 - [ ] Better names (a roundhouse is called a front kick), then cleaning.
 - [ ] **20 sample moves for the owner to judge.** The karate set is the cleanest.
 - [ ] For each move: when it starts, lands and ends.
 - [ ] Throws and holds, from the two-person recordings: six are in, in training. Hip throws, joint locks and chokes have no recording.
-- [ ] Knees, elbows, headbutts, open hands, low kicks: the rest of hand to hand. Real knees in the clinch and kicks at the legs are in Harmony4D's MMA files.
+- [x] Knees, elbows and low kicks, from real sparring (Harmony4D, MMA files 12 to 15).
+- [ ] Headbutts, open hands, joint locks, chokes: nothing free found yet.
 - [ ] **Only after hand to hand is mastered:** weapons. The largest job: the sword recordings do not show the sword, and no free nunchuck recording has been found.
 
 **3. The styles.** Which techniques belong together.

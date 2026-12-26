@@ -31,7 +31,9 @@ hand: ^Gwa chui > ~backfist
 hand: ^(Direct|Straight:|Seiken|Choku-zuki|Tsuki: straight|Mitso|Punch: straight(,| English|$)|Boxing: straight|Fist: straight|Vertical fist|Fully extended|Beng:|Hand strikes: straight|Siu sup) > ~cross
 hand: ^(Body: many|Punches: to (body|the body)) > ~bodycross
 hand: ^(Punches: (basic|gloves|quick, boxing|karate|full contact|small gloves|to open|stays|with the|powerful|before)|Punch: with the hip|Punching: (closed|hard|to open|settles)) > ~cross
-elbow: . > -
+elbow: from the side > w-elbow
+elbow: from below|behind|long end|from above|favourite finish|drives forward|also to block > -
+elbow: . > ~w-elbow
 knee: holding|clinch|neck|grab > w-knee
 knee: close > ~w-knee
 knee: jump|spring knee|legs$|seven star|side knee > -

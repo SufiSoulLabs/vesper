@@ -5,7 +5,7 @@ M = json.loads((pathlib.Path(__file__).parent / 'moves.json').read_text()); NAME
 col = lambda k: jnp.array([M[n].get(k, 0) for n in NAMES], jnp.float32)
 REACH, HEIGHT, SPEED, REC = col('reach'), col('height'), col('speed'), col('recover')
 TELL = .12 + col('windup'); LEG = jnp.array([M[n]['limb'].startswith('foot') for n in NAMES], jnp.float32)
-DMG = 2 + .7 * SPEED * (.8 + .2 * LEG); COST = 5 + 1.5 * SPEED; GRAB, DOWN_S, HOLD_S, PIN = col('dmg') > 0, col('down'), col('hold'), NAMES.index('pin'); DMG, COST = jnp.where(GRAB, col('dmg'), DMG), jnp.where(GRAB, col('cost'), COST); LOW, HIGH = HEIGHT < 1.0, HEIGHT >= 1.45; BOOT = NAMES.index('boot')
+DMG = 2 + .7 * SPEED * (.8 + .2 * LEG); COST = 5 + 1.5 * SPEED; GRAB, DOWN_S, HOLD_S, PIN = jnp.array([M[n]['limb'] == 'grab' for n in NAMES]), col('down'), col('hold'), NAMES.index('pin'); DMG, COST = jnp.where(col('dmg') > 0, col('dmg'), DMG), jnp.where(col('dmg') > 0, col('cost'), COST); LOW, HIGH = HEIGHT < 1.0, HEIGHT >= 1.45; BOOT = NAMES.index('boot')
 KIND = jnp.stack([REACH, HEIGHT / 1.8, SPEED / 10, TELL * 2, LOW * 1., HIGH * 1., GRAB * 1.], 1)
 WAIT, IN, OUT, BLOCK, DUCK, PULL, HITS = 0, 1, 2, 3, 4, 5, 6; ACTS = HITS + K
 FREE, WIND, REST, STUN, GUARD, UNDER, DOWN, HOLD, HELD = range(9); DT = .1; WALL = 3.; LATE = 2          # sees the other one 0.2 s late, as a person does

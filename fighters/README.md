@@ -60,6 +60,8 @@ It sees the other fighter 0.2 seconds late, as a person does.
 | `pin` | holds down somebody who is on the ground | getting up in time |
 | `sweep` | the old leg sweep, now it fells | a blow in time, stepping back |
 
+`elbow`, `knee` and `legkick` come from the same recordings. They only touched each other lightly, so the harm these do is chosen by us too (`HARM`). A low kick goes under a block.
+
 A block does not stop a grab. Who is held can struggle (`out`): out sooner, but it costs breath. Nobody can be struck while on the ground, only pinned. The bodies come from two people really wrestling (Harmony4D); how strong and how long each one is was chosen by us (`GRABS` in `measure.py`), not measured. In the events: `throw`, `hold`, `release`; `poses.json` has both bodies for each under `duo`.
 
 ## Files
