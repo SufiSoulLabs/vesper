@@ -1,0 +1,8 @@
+// Does fight.js work on a body that is not Vesper's? From the top of the repository:  python3 -m http.server 8125 &   then   node library/parts/check/fight.cjs 8125 [picture.png]
+const { chromium } = require('playwright'), [,, port = 8125, pic] = process.argv; (async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); let bad = 0;
+  for (const [name, width, height] of [['computer', 900, 506], ['upright phone', 390, 700]]) { const p = await b.newPage({ viewport: { width, height } }); let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.stack.slice(0, 400)); }); p.on('console', m => { if (/THREE.*rror/.test(m.text())) { errs++; console.log(m.text().slice(0, 600)); } });
+    await p.goto(`http://127.0.0.1:${port}/library/parts/check/fight.html`); await p.waitForFunction(() => window.check, null, { timeout: 60000 });
+    const r = await p.evaluate(() => { const c = window.check; return { all: c.all(100), dark: c.still(false), light: c.still(true), taken: c.taken() }; }), q = r.all, ok = !errs && !q.me && q.foe / q.n < .03 && !q.inside && !q.behind && r.light > r.dark * 2 && Object.entries(r.taken).every(([k, v]) => v[0] === k && v[2]);
+    console.log(`${name}: 100 fights, ${q.n} pictures: he is outside ${q.me}, the other one ${q.foe}, camera behind the wall ${q.behind}, somebody inside him ${q.inside}. Wall against bodies in grey: ${r.dark} dark, ${r.light} lit. Taking a blow: ${JSON.stringify(r.taken)}. ${ok ? 'ok' : 'NOT OK'} errors ${errs}`); if (!ok) bad = 1; if (pic && width > height) { await p.evaluate(() => window.check.still(true)); await p.screenshot({ path: pic }); } await p.close(); }
+  await b.close(); process.exitCode = bad; })();

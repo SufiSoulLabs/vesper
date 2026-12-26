@@ -41,6 +41,7 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 
 ## Keeping this handbook useful
 
+- **Reading how is not the same as being able to take it.** The way he takes a blow, the view in a fight and the spacing were well described and still locked inside Vesper's code. Made into a part and tried a hundred times on strange bodies, the view at once showed a fault Vesper's tests had not: on an upright phone beside a wall it lost the hero. Taking a thing out is also the best test of it.
 - **Written down is not the same as ready to use.** The owner asked for a floor and got a list of files to borrow from. Trying to start a different game from it showed that the controls, camera and sound could not be lifted without Vesper, and that nothing said where the anatomy came from. Test a handbook by starting something else with it.
 - **Label what you store.** After a lot of collecting, nobody could say which guides had helped. Each one now says proven, read or barely used, with the reason.
 - **Never describe a project from its listing.** A search result was written down as a swinging game with its own skill. Opened, it was a quiet walking game with no skill at all.

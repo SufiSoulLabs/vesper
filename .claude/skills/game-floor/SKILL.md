@@ -17,6 +17,8 @@ description: The starting point for the owner's next project of any kind (game, 
 
 **What the owner means by the floor.** Where Vesper stands today is where the next game begins. The effort it took to get here is never spent twice: not the searching, not the tools, not the solved problems. All of the new effort goes into reaching somewhere Vesper did not. Looking for new things is welcome. Looking again for the same things is not.
 
+**How this handbook is judged** (the owner, 26 December 2026): *"any new agent would be able to create a game at least as good with just the reference of the handbook. That all our hard earned and won efforts are accessible. So that this is the floor for newer conquests."* So a fight is not won when it works in Vesper. It is won when somebody who knows nothing can take it: the reason on its page in `lessons/`, the code as a part in `library/parts/` wherever another game could use it, a test that passes on a body or place that is not ours, and a run from a fresh copy taken from GitHub.
+
 **So on day one a new game already has:**
 
 - **Controls, camera, sound, smooth pictures and a test player** that work on a computer and a phone: `library/parts/`. Do not write these again.
@@ -79,6 +81,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | A body with weight: sway, shudder, eyes that follow | `library/parts/alive.js`, for any skeleton with a spine and a head |
 | Blows that arrive, and feet that do not slide | `library/parts/meet.js` (`Meet` and `Plant`), for any skeleton. Say which bone is which and what each blow is meant for. `painting/contact.cjs` measures it. Put it in with the first punch, not after the last |
 | Setting off, stopping and turning round with weight, and never running backwards | `library/parts/footwork.js`. `library/parts/check/body.html` shows it, `meet.js` and `alive.js` on a body that is not Vesper's |
+| Seen from the side while they fight, both in the picture, nobody inside anybody, a blow taken on the feet, black figures on a light wall | `library/parts/fight.js`, any bodies. Example and test: `library/parts/check/fight.html`, `fight.cjs` |
 | How large a hero's head is | `hero/head.py`: one number, no new modelling |
 | A cape that falls like cloth | `painting/cape.js` with `CLOTH` and `capeMaterial` in `painting/look.js`: a cheap net, and a fine pleated sheet drawn through it |
 | Somebody kicked into a wall, the crack, and sliding down it | `wallBy` and `combo` in `painting/game.js`, `J.slam` and `crack` in `painting/shades.js`, *The place fights too* in `references/lessons/fights.md` |

@@ -12,6 +12,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `warn.js` | Points at danger the player cannot see, and says when to move. The same file as `skyline/warn.js` |
 | `alive.js` | Weight: his chest carries on when he brakes, a hit body shudders, and he looks at whoever matters. Lies over any move |
 | `meet.js` | Blows that arrive: arm or leg is bent in the last twelfth of a second so it lands on the head, chest, belly or shin it was meant for. `Plant` holds the foot he runs on |
+| `fight.js` | The view stands beside the two of them and loses neither, also on an upright phone. Bodies never inside each other, a blow taken on the feet, and a light wall behind dark figures |
 | `footwork.js` | Setting off, skidding to a stop and turning round, and never running backwards |
 | `keep.js` | Closing the page and coming back. Old or broken records are left alone |
 | `play.cjs` | Plays the game with real keys and touches, on a computer screen and a phone, takes pictures, fails on any error |
@@ -33,4 +34,12 @@ node library/parts/check/body.cjs 8125 picture.png
 
 It should say: the foot slides 0 instead of 1.1 m/s, he never runs backwards, and six blows from six distances end within 6 cm.
 
-Tested in Chromium without a graphics card, on 25 and 26 December 2026. Not yet on a real phone. Vesper still uses his own older versions of these, apart from `warn.js`, and in the painting `sharp.js`, `alive.js`, `meet.js` and `footwork.js`, which are these files.
+`fight.js` has its own, a hundred fights thrown about at random on a computer screen and on an upright phone:
+
+```bash
+node library/parts/check/fight.cjs 8125 picture.png
+```
+
+It should say: nobody outside the picture, nobody inside anybody, the camera never behind a wall. The last two numbers are how far the wall stands out from the bodies in grey.
+
+Tested in Chromium without a graphics card, on 25 and 26 December 2026. Not yet on a real phone. Vesper has his own `fight.js` ideas inside `painting/game.js`, and still uses older versions of the rest, apart from `warn.js`, and in the painting `sharp.js`, `alive.js`, `meet.js` and `footwork.js`, which are these files.
