@@ -79,6 +79,7 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 | Days of better poses in fights that still felt off | Looked at the poses, never at the gap between the two bodies. The middle blow missed by 15 cm, the worst by 80, and his foot slid when he ran | Where two things touch, measure it in centimetres: fist and body, hand and edge, foot and ground |
 | Every start, stop and turn, since the first version | Filmed the vaults and flips, never the dull moves. He ran backwards when pulled round, and nobody had seen it | Film everything he can do, the dull things first (`painting/moves.cjs`), and let a test count it (`painting/slide.cjs`) |
 | Good work locked inside one game | Contact, weight and footwork were written into Vesper with his bones and his names | Take a solved thing out as a part and prove it on another body the same week. That test found a fault Vesper had too: a straight arm at a high head falls short |
+| Half a second of a doll, for days | Filmed every blow he gives, never one he takes. The recordings that fixed it were already here | Film both sides of everything, and past the end of the move. Look in your own library before searching |
 | Two rounds of camera work | Filmed round a problem, a boss twice the hero's size | At the third repair, ask what makes it hard, and remove that |
 | Tools rebuilt or nearly lost | Left them on the machine that gets wiped | A tool used twice goes into the repository the same day |
 

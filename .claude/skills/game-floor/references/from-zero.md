@@ -37,6 +37,9 @@ Only a new human hero needs the first line. A 2D game, or one without people, ca
 | Fist or foot to the body it hits, blow on the ground | 2 cm in the middle, 7 at worst | 15 in the middle, 80 at worst |
 | The foot he runs on | slides 0 m/s in most pictures; about one in ten still moves, probably as it lifts off (not confirmed) | 8 m/s |
 | Pulled round from a full run | never runs backwards | backwards the whole way |
+| When he is hit on the ground | feet on the ground, in control again after about a second | hung in the air for half a second |
+| Bodies standing inside each other after a hit | 0 pictures | three in one heap |
+| Fighters outside the picture, chain that ends with his foot | Vesper 0 of 44, the other one 5 | 12 and 17 |
 | Height in heads | 7 | 6.4 |
 
 **Putting it on the owner's website** (`SufiSoulLabs/sufiSoulLabs.github.io`, branch `master`). Only after a clear yes for that very version.
@@ -66,7 +69,8 @@ Three rules that hold for every row:
 Do not take these as solved, because they are not:
 
 - **No second game has been made from this page yet.** The owner asked whether Vesper is now the minimum. For what can be reused, that is the aim: controls, camera, a body with weight, blows that land, smooth pictures, the tests. For the idea, the look, the face and the story, no: a page can stop an old mistake, but it cannot promise something new is good. After the first new game, write here what was missing.
-- **Some solved things are examples and not parts.** The cape, the painted look, the enemies and the boss, the takeover and the film scenes live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, and test it on another body or place.
+- **Some solved things are examples and not parts.** How he takes a blow (`struck` in `painting/game.js`), the view in a fight (`C.bout`, same file), the cape, the painted look, the enemies and the boss, the takeover and the film scenes live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, and test it on another body or place.
+- **"Better than any other browser game" is the owner's aim, not a finding.** Nobody has put it beside the others yet.
 - **No stranger has played it.** Fun, difficulty and the length of the fights rest on pretend players and on the owner.
 - **No real phone and no graphics card** was ever measured here, and nobody has judged the sound by ear.
 - **The hands do little.** The owner asked if it was special, and the honest answer was: the world, the body and the ending are; holding a button nine times is not. In the next game the meaning should be in what the player *does*. One worked-out idea for that waits in `graveyard.md`, *Not dead, waiting*.

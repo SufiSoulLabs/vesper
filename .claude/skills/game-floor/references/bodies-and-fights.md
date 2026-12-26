@@ -39,6 +39,7 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 - Bring him to where the blow lands, and draw him there at once. Then steer the fist or foot the last few centimetres onto the body (`library/parts/meet.js`), and count them (`painting/contact.cjs`).
 - **On the ground, whoever is hit keeps his feet on it.** Poses drawn for the air float.
 - **The one who is hit sells it,** and must already be bent in the picture where time stands still. Straight blow: folds. From the side: the head goes first. From below: stretched off his feet.
+- **The hero takes blows as well as he gives them.** Light: he stumbles back on real steps and gets his fists up. Heavy: over backwards on his hand and up. Never thrown into the air to hang there. The player can jump or dash out of both. How: `lessons/fights.md`.
 - Nothing on top of the contact: no word, no afterimage.
 - **On the ground, both feet stay on the ground.** In the air, take the legs from a jump and the fists from the boxer.
 - **Two people who touch must be recorded together,** and their hands locked while it plays.
@@ -46,7 +47,8 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 ## 4. The fight
 
 - **Blows come in chains of two or three,** each landing before the body has recovered from the last.
-- **Film it from the side of the two of them.** From behind, his back hides his fist. Pull back while he swings somebody, or the man flies through the camera.
+- **Film it from the side of the two of them.** From behind, his back hides his fist. Pull back while he swings somebody, or the man flies through the camera. Whoever is kicked away stays in the picture until he lands; if only one can stay, it is the hero.
+- **Nobody stands inside anybody.** Everyone keeps an arm's length, more while he reels, and the others make room while he holds one of them.
 - **Use the place.** *Sleeping Dogs*, the owner's reference, is remembered for three things: taking hold of people, using what stands around, and counters. We have the hold and throw, walls and other men to throw them into, the counter, and a push kick into a wall close behind him with a last blow there (`wallBy` in `painting/game.js`, `J.slam` in `painting/shades.js`). Not yet: objects such as railings, windows or a parked car. (Known from summaries of articles; the articles refused us.)
 - **A boss is what he does, not his size.** Umbra starts sooner, stops the blow, and hits further. A block must open something. Teach the way through on weaker men first.
 - **Nobody ever stands like a photograph.** Enemies get a new pose in every picture, and whoever waits for the next blow staggers. A freeze on a blow is counted in real time, or slow motion stretches it.
@@ -59,7 +61,7 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 |---|---|
 | Is the pose good? | `painting/pose-wall.cjs` (all, plain light), then `painting/pose-sheet.cjs` (the game's own paint, last word) |
 | Do limbs pass through each other? | `painting/touch.py` |
-| Does the blow land and read? | `painting/hits.cjs`, with `THROW=1`, `KICK=1`, `COUNTER=1`, `PARRY=1`, `DODGE=1` or `WALL=1` (a wall close behind him) |
+| Does the blow land and read? | `painting/hits.cjs`, with `THROW=1` (a throw), `KICK=1`, `COUNTER=1`, `PARRY=1`, `DODGE=1` or `WALL=1` (a wall close behind him) |
 | Does the fist reach the body, in centimetres? | `painting/contact.cjs` |
 | When he is hit: how does he take it, does he hang, does anybody stand inside him? | `painting/hurt.cjs` |
 | Does the foot he stands on slide? Does he face the way he runs? | `painting/slide.cjs` |
@@ -82,6 +84,7 @@ Look at still pictures in a row. At full speed every one of these faults hid. Ha
 - **Never the same way over twice in a row.** One hand, both hands, legs first, a cartwheel, a handspring.
 - **He goes over what he runs into.** Anything up to about two men high, without a button, but only if he is running at it.
 - **Somebody who falls while running falls head first,** stretched out, the steeper the faster. The roll then follows by itself. Falling straight down he comes feet first, for the landing.
+- **Along a wall he runs nearly upright,** leaning out about 45 degrees, and leaps off the corner where it ends.
 - **Off a wall he goes backwards,** and turns round in the second half. Flipping forwards away from a wall has no push in it.
 - **A kick may end with him kicking himself off.** His foot is on the enemy anyway: he goes backwards over from it and lands facing him. Only after a foot. After a throw there is nothing to push against.
 - **Whoever dodges goes over sideways,** not sliding.
