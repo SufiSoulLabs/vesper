@@ -1,0 +1,294 @@
+# real style | Wikipedia pages its moves are checked against
+# -- boxing and its ways
+boxing|Boxing;Boxing styles and techniques
+out-boxing|Boxing styles and technique
+swarming|Boxing styles and technique
+slugging|Boxing styles and technique
+counter punching|Counterpunch (boxing);Boxing styles and technique
+peek-a-boo|Peek-a-boo (boxing style);Boxing styles and technique
+philly shell|Crab Defense (boxing style);Boxing styles and technique
+bare-knuckle boxing|Bare-knuckle boxing
+pygmachia|Ancient Greek boxing
+bartitsu|Bartitsu
+rough and tumble|Gouging (fighting style)
+jailhouse rock|Jailhouse rock (fighting style)
+dirty boxing|Clinch fighting;Suntukan
+# -- kickboxing
+kickboxing|Kickboxing
+dutch kickboxing|Dutch kickboxing;Kickboxing
+american kickboxing|American Kickboxing;Kickboxing
+japanese kickboxing|Japanese kickboxing;Kickboxing
+muay thai|Muay Thai
+muay boran|Muay boran;Kickboxing
+lethwei|Lethwei
+kun khmer|Pradal serey
+muay lao|Muay Lao
+tomoi|Tomoi;Muay Thai
+savate|Savate
+chausson|Savate
+sanda|Sanda (sport)
+shootboxing|Shoot boxing
+yaw-yan|Yaw-Yan
+sikaran|Sikaran
+combat karate|Karate Combat;Full contact karate
+# -- Japan and Okinawa
+shotokan|Shotokan;Karate techniques
+goju-ryu|Gōjū-ryū
+wado-ryu|Wadō-ryū
+shito-ryu|Shitō-ryū
+uechi-ryu|Uechi-Ryū
+shorin-ryu|Shōrin-ryū
+isshin-ryu|Isshin-ryū
+kyokushin|Kyokushin;List of Kyokushin practitioners
+ashihara karate|Ashihara kaikan
+enshin karate|Enshin kaikan
+shindo jinen ryu|Shindō jinen-ryū
+shuri-ryu|Shuri-ryū
+motobu-ryu|Motobu-ryū
+chito-ryu|Chitō-ryū
+kudo|Kūdō
+nippon kempo|Nippon Kempo
+shorinji kempo|Shorinji Kempo
+taido|Taidō
+judo|Judo;List of judo techniques
+kosen judo|Kosen judo
+jujutsu|Jujutsu
+daito-ryu|Daitō-ryū Aiki-jūjutsu;Yoshokai
+aikido|Aikido;Aikido techniques
+yoshinkan aikido|Yoshinkan;Aikido
+sumo|Sumo;Kimarite;Glossary of sumo terms
+ninjutsu|Bujinkan;Ninjutsu
+shooto|Shooto
+shoot wrestling|Shoot wrestling
+kendo|Kendo;Chūdan-no-kamae
+kenjutsu|Kenjutsu;Chūdan-no-kamae;Katana
+iaido|Iaido
+battojutsu|Battōjutsu
+niten ichi-ryu|Niten Ichi-ryū
+katori shinto-ryu|Tenshin Shōden Katori Shintō-ryū
+jodo|Jōdō;Shintō Musō-ryū
+naginatajutsu|Naginatajutsu;Naginata
+sojutsu|Sōjutsu;Hōzōin-ryū
+bojutsu|Bōjutsu;Bō
+kobudo|Okinawan kobudō;Nunchaku
+nunchaku|Nunchaku
+sai|Sai (weapon)
+tonfa|Tonfa
+kusarigamajutsu|Kusarigamajutsu;Kusarigama
+tessenjutsu|Japanese war fan
+juttejutsu|Jitte
+jukendo|Jūkendō
+# -- Korea
+taekwondo|Taekwondo;Taekwondo stances;Kick
+taekkyon|Taekkyon
+tang soo do|Tang Soo Do
+hapkido|Hapkido
+hankido|Hankido
+kuk sool won|Kuk Sool Won
+hwa rang do|Hwa Rang Do
+ssireum|Ssireum
+kumdo|Kumdo
+haidong gumdo|Korean swordsmanship
+# -- China
+shaolin kung fu|Shaolin kung fu;Horse stance
+changquan|Changquan
+northern shaolin|Northern Shaolin (martial art);Bak Siu Lum
+nanquan|Nanquan (martial art);Horse stance
+hung ga|Hung Ga
+choy li fut|Choy Li Fut
+wing chun|Wing Chun
+white crane|Fujian White Crane;Sanchin
+southern praying mantis|Southern Praying Mantis;Phoenix eye fist
+northern praying mantis|Northern Praying Mantis
+chow gar|Chow Gar
+bak mei|Bak Mei
+dragon kung fu|Dragon Kung Fu;Southern Dragon Kung Fu
+snake kung fu|Snake Kung Fu
+fu jow pai|Fu Jow Pai
+black tiger kung fu|Black Tiger Kung Fu
+leopard kung fu|Leopard Kung Fu
+monkey kung fu|Monkey Kung Fu
+zui quan|Drunken boxing;Zui quan
+eagle claw|Eagle Claw
+mok gar|Mok Gar
+li gar|Li family kung fu
+fut gar|Fut Gar
+ngo cho kun|Five Ancestors
+tibetan white crane|Tibetan White Crane
+bajiquan|Bajiquan
+piguaquan|Piguaquan
+xingyiquan|Xingyiquan
+baguazhang|Baguazhang
+taijiquan|Tai chi;Tuishou
+chen taijiquan|Chen-style tai chi
+yang taijiquan|Yang-style tai chi
+wu taijiquan|Wu-style tai chi
+sun taijiquan|Sun-style tai chi
+liuhebafa|Liuhebafa
+tongbeiquan|Tongbeiquan
+fanziquan|Fanziquan
+chuojiao|Chuojiao
+mizongyi|Mizongyi
+tantui|Tan Tui;Tantui
+meihuaquan|Meihuaquan
+cha quan|Chaquan
+huaquan|Huaquan
+dachengquan|Yiquan
+luohan quan|Luohan quan
+emeiquan|Emeiquan
+shuai jiao|Shuai jiao
+chin na|Chin na
+jeet kune do|Jeet Kune Do;Strike (attack);Straight lead
+five animals|Five Animals;Hung Ga
+gun shu|Gun (staff)
+jian|Jian;Swordsmanship
+# -- South-East Asia
+pencak silat|Pencak silat;Silat
+silat melayu|Silat Melayu
+silat harimau|Pencak Silat Harimau
+silat gayong|Seni gayong
+bakti negara|Bakti Negara
+tarung derajat|Tarung Derajat
+arnis|Arnis
+balintawak|Balintawak Eskrima;Balintawak
+modern arnis|Modern Arnis
+doce pares|Doce Pares
+pekiti tirsia|Pekiti-Tirsia Kali
+panantukan|Panantukan;Suntukan
+dumog|Dumog
+bokator|Kun L'bokator;Bokator
+krabi-krabong|Krabi–krabong;Mai sok
+bando|Bando;Banshay
+banshay|Banshay
+naban|Naban
+vovinam|Vovinam
+binh dinh|Võ thuật Bình Định;Vietnamese martial arts
+# -- South Asia
+kalaripayattu|Kalaripayattu
+adimurai|Adimurai
+kuttu varisai|Kuttu Varisai
+varma kalai|Varma kalai
+silambam|Silambam;Urumi
+musti-yuddha|Musti yuddha
+vajra-mushti|Vajra-mushti
+malla-yuddha|Malla-yuddha
+pehlwani|Pehlwani
+mardani khel|Mardani khel
+gatka|Gatka
+thang-ta|Thang-ta;Huiyen langlon
+sarit sarak|Sarit Sarak
+mukna|Mukna
+inbuan|Inbuan wrestling
+lathi khela|Lathi khela
+paika akhada|Paika akhada
+angampora|Angampora
+# -- Central and West Asia
+kurash|Kurash
+kushti pahlavani|Wrestling in Iran;Pahlevani and zoorkhaneh rituals
+oil wrestling|Oil wrestling
+mongolian wrestling|Mongolian wrestling
+koresh|Köräş
+gulesh|Gulesh
+alysh|Alysh
+kazakh kures|Kazakh wrestling
+kokh|Kokh;Folk wrestling
+krav maga|Krav Maga
+kapap|Kapap
+tahtib|Tahtib;Stick-fighting
+# -- Africa
+dambe|Dambe
+laamb|Senegalese wrestling
+nuba wrestling|Nuba wrestling
+engolo|Engolo
+moraingy|Moraingy
+musangwe|Musangwe
+nguni stick fighting|Nguni stick-fighting
+istunka|Istunka
+donga|Surma people;Stick-fighting
+# -- Europe
+pankration|Pankration
+greek wrestling|Ancient Greek wrestling
+greco-roman wrestling|Greco-Roman wrestling
+freestyle wrestling|Freestyle wrestling
+catch wrestling|Catch wrestling
+collegiate wrestling|Collegiate wrestling
+collar-and-elbow|Collar-and-elbow
+cumberland wrestling|Cumberland and Westmorland wrestling
+cornish wrestling|Cornish wrestling
+devon wrestling|Devon wrestling
+lancashire wrestling|Lancashire wrestling
+gouren|Gouren
+glima|Glima
+schwingen|Schwingen
+ranggeln|Ranggeln
+lucha leonesa|Leonese wrestling
+lucha canaria|Lucha canaria
+trânta|Trântă
+ringen|Ringen;Kampfringen
+shin-kicking|Shin-kicking
+sambo|Sambo (martial art)
+combat sambo|Combat sambo;Sambo (martial art)
+systema|Systema
+defendu|Defendu;Get Tough!;Chinlock;William E. Fairbairn
+combatives|Modern Army Combatives;Hand-to-hand combat
+marine martial arts|Marine Corps Martial Arts Program
+unifight|Unifight
+longsword|German school of fencing;Italian school of swordsmanship
+sword and buckler|Royal Armouries Ms. I.33;Buckler
+half-sword|Half-sword
+rapier|Rapier;Destreza
+destreza|Destreza
+sabre|Sabre (fencing)
+foil and epee|Fencing;Épée
+messer|Messer (sword);Dussack
+quarterstaff|Quarterstaff
+singlestick|Singlestick
+canne de combat|Canne de combat
+baton francais|Bâton français
+bataireacht|Bataireacht
+jogo do pau|Jogo do pau
+juego del palo|Juego del palo
+paranza corta|Italian martial arts
+navaja|Navaja
+bayonet|Bayonet
+# -- The Americas and the Pacific
+capoeira|Capoeira;List of capoeira techniques
+capoeira angola|Capoeira Angola;Capoeira
+capoeira regional|Capoeira Regional;Capoeira;Manuel dos Reis Machado
+brazilian jiu-jitsu|Brazilian jiu-jitsu
+luta livre|Luta Livre
+vale tudo|Vale tudo
+huka-huka|Huka-huka
+esgrima criolla|Gaucho;Facón
+garrote larense|Juego del garrote
+calinda|Calinda;Stick-fighting
+ladja|Danmyé
+colombian grima|Colombian grima
+lucha libre|Lucha libre;Professional wrestling aerial techniques;Professional wrestling strikes
+professional wrestling|Professional wrestling holds;Professional wrestling throws
+american kenpo|American Kenpo
+kajukenbo|Kajukenbo
+okichitaw|Okichitaw
+shoot fighting|Shootfighting
+mixed martial arts|Mixed martial arts
+kapu kuialua|Kapu Kuialua
+limalama|Lima Lama
+mau rakau|Mau rākau;Taiaha
+tomahawk fighting|Tomahawk
+ground and pound|Ground and pound
+sprawl and brawl|Sprawl (grappling);Mixed martial arts
+# -- found by searching
+muay chaiya|Muay Chaiya;Muay boran
+lerdrit|Lerdrit
+kuntao|Kuntao
+combat hopak|Combat Hopak;Hopak
+capoeira carioca|Capoeira carioca
+batuque|Batuque (Brazil)
+tire machet|Tire machèt
+cocobale|Cocobalé
+bajan stick-licking|Bajan stick-licking
+tinku|Tinku
+takanakuy|Takanakuy
+hanbojutsu|Hanbō
+shurikenjutsu|Shurikenjutsu;Shuriken
+moringue|Moraingy
