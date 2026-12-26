@@ -82,6 +82,9 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Poses that read as a hero | `painting/poses.py` (our own, loaded with `POSES_FILE`), `painting/pose-sheet.cjs` to compare them from four angles, `painting/pose-wall.cjs` for all of them at once, `painting/hits.cjs` for blows in the real game, `painting/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons/bodies.md` |
 | Taken over: a red sun comes up behind him, a hand of ink strings him up, sixteen whips strike from every side until he is gone in the dark, gold comes through the cracks, he bursts it, the sun turns to dawn and goes into his hands | `painting/surge.js`, `uLost` and `uTear` in `painting/look.js`, and *A second of power* in `references/lessons/bodies.md` |
 | A cape that falls like cloth | `painting/cape.js` with `CLOTH` and `capeMaterial` in `painting/look.js`: a cheap net, and a fine pleated sheet drawn through it |
+| Somebody kicked into a wall, the crack, and sliding down it | `wallBy` and `combo` in `painting/game.js`, `J.slam` and `crack` in `painting/shades.js`, *The place fights too* in `references/lessons/fights.md` |
+| A dash that is a move, with copies that trail behind | `dash` and `ghost` in `painting/game.js`, `lance`, `blade` and `charge` in `painting/poses.py` |
+| Muscles that swell as they work | `strain` in `painting/game.js`, `flesh` in `painting/look.js` |
 | A throw, or anything where two people hold each other | `PAIR` in `library/motion/recordings.py`, `swing` in `painting/game.js`, `hold` in `painting/shades.js` |
 | A body with the night sky inside it | `SPACE` in `painting/look.js` |
 | A villain made from the hero | `DARK` in `painting/look.js`: the hero's material with its own numbers. `painting/umbra_face.py`: a handsome face, and a scar that spreads with every blow |
@@ -98,7 +101,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Neighbours, small jobs and a place that remembers | `skyline/life.js`, and `skyline/talk.js` for what they say |
 | Wind that moves everything loose, and air that follows the hero | `AIR` and `loosen` in `skyline/look.js` |
 | Something the player makes, remembered in a few letters | `skyline/paint.js` |
-| Vaults, wall flips, dives into a roll | `PARK` in `library/motion/recordings.py`, `TRICKS`, `vault` and `grab` in `painting/game.js` |
+| Vaults, a handspring, wall flips, dives into a roll | `PARK` in `library/motion/recordings.py`, `TRICKS`, `vault` and `grab` in `painting/game.js` |
 | Recorded people for any move, seen as stick figures before choosing | `library/motion/look.py`, then `library/motion/recordings.py` to cut it |
 | Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/even.cjs` for a heavy picture every so often, `painting/smooth.cjs` for uneven movement, `painting/scene-cost.cjs` for one big scene, then `references/lessons/speed.md` |
 | A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
@@ -192,7 +195,7 @@ python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png O
 
 For `painting/`: `bash painting/check.sh OUT` runs the whole set before a change goes out, in about two minutes. One at a time: `shades-check.cjs` for enemies that hang, `cape-check.cjs` for the cape, `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the takeover, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
 
-The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault.
+The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault: from Umbra to the end (`0 9` last) needs 200. When in doubt, run the last version beside it.
 
 - **Look at the pictures.** Most faults found in Vesper were in screenshots of tests that had passed.
 - **Look at them without colour as well:** `scripts/value.py OUT.png a.png b.png`. If you lose the hero in the grey or the tiny copy, the player will lose him in motion.

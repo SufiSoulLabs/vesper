@@ -17,6 +17,7 @@ A pose cannot rescue a body. Check these before posing anything.
 - How it was measured: chin and eye line from his own mesh; the eyes sit half way up a head, which gives the skull under the hair. So it can be off by about 0.3 of a head.
 - Shoulders 12% wider and hips 11% narrower improved every pose at once.
 - Hands: 17% too big was enough to look weird. Palms face the thighs, thumbs forward. Take fingers from recorded hands (`hero/hands.json`), never invent them.
+- **Muscles work:** the arm swells when it bends or strikes, the thigh when he crouches. Done while the game runs, so the hero's file does not grow (`strain`, `flesh`).
 - After changing a body, check its clothes for bumps, and limbs for passing through each other (`painting/touch.py`).
 
 Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [ImagineFX on heroic figures](https://www.pressreader.com/australia/imagine-fx/20160422/282368333813293).
@@ -45,7 +46,7 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 
 - **Blows come in chains of two or three,** each landing before the body has recovered from the last.
 - **Film it from the side of the two of them.** From behind, his back hides his fist. Pull back while he swings somebody, or the man flies through the camera.
-- **Use the place.** *Sleeping Dogs*, the owner's reference, is remembered for three things: taking hold of people, using what stands around, and counters. We have the hold and throw, walls and other men to throw them into, and the counter. Not yet: objects such as railings, windows or a parked car. (Known from summaries of articles; the articles refused us.)
+- **Use the place.** *Sleeping Dogs*, the owner's reference, is remembered for three things: taking hold of people, using what stands around, and counters. We have the hold and throw, walls and other men to throw them into, the counter, and a push kick into a wall close behind him with a last blow there (`wallBy` in `painting/game.js`, `J.slam` in `painting/shades.js`). Not yet: objects such as railings, windows or a parked car. (Known from summaries of articles; the articles refused us.)
 - **A boss is what he does, not his size.** Umbra starts sooner, stops the blow, and hits further. A block must open something. Teach the way through on weaker men first.
 - **Nobody ever stands like a photograph.** Enemies get a new pose in every picture, and whoever waits for the next blow staggers. A freeze on a blow is counted in real time, or slow motion stretches it.
 - Fighters keep their fists up when somebody is near, do not turn their backs, and get up after a fall.
@@ -57,8 +58,8 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 |---|---|
 | Is the pose good? | `painting/pose-wall.cjs` (all, plain light), then `painting/pose-sheet.cjs` (the game's own paint, last word) |
 | Do limbs pass through each other? | `painting/touch.py` |
-| Does the blow land and read? | `painting/hits.cjs`, with `THROW=1`, `KICK=1`, `COUNTER=1`, `PARRY=1` or `DODGE=1` |
-| Do his hands meet the edge? | `painting/moves.cjs`, with `NTH=1` or `2` for another way over and `CAPE=1` |
+| Does the blow land and read? | `painting/hits.cjs`, with `THROW=1`, `KICK=1`, `COUNTER=1`, `PARRY=1`, `DODGE=1` or `WALL=1` (a wall close behind him) |
+| Do his hands meet the edge? | `painting/moves.cjs`, with `NTH=1` to `5` for another way over and `CAPE=1`; `dash` and `roof` for the two dashes |
 | Can he get stuck or into a wall? | `painting/roam.cjs` |
 | How long and how hard is a duel? | `painting/duel.cjs` |
 | Do the enemies hang, jump or spin? | `painting/shades-check.cjs` |
@@ -73,10 +74,11 @@ Look at still pictures in a row. At full speed every one of these faults hid. Ha
 - **The game carries him, the recording only turns him.** Take the travel and the rise out of the clip. Keep its going down only for a roll.
 - **Line up one moment with the world:** the hand on the edge, the foot on the wall, the hands on the floor. Work out how long until he gets there and start the clip that much before it (`TRICKS` and `vault` in `painting/game.js`).
 - **Then lay the palm on the edge** by raising or lowering all of him by what is missing, in over the last fifth of a second and out over the next third (`grab`). Under a metre at this speed nobody sees it. A hand beside the edge everybody sees.
-- **Never the same way over twice in a row.** One hand, both hands, legs first.
+- **Never the same way over twice in a row.** One hand, both hands, legs first, a cartwheel, a handspring.
 - **He goes over what he runs into.** Anything up to about two men high, without a button, but only if he is running at it.
 - **Somebody who falls while running falls head first,** stretched out, the steeper the faster. The roll then follows by itself. Falling straight down he comes feet first, for the landing.
 - **Off a wall he goes backwards,** and turns round in the second half. Flipping forwards away from a wall has no push in it.
 - **A kick may end with him kicking himself off.** His foot is on the enemy anyway: he goes backwards over from it and lands facing him. Only after a foot. After a throw there is nothing to push against.
 - **Whoever dodges goes over sideways,** not sliding.
+- **A dash is a move with a beginning and an end,** not a speed with one flat pose. On the ground one low stride that runs on; in the air shut, one turn, thrown open; at an enemy the fist already back (`blade`, `lance`, `charge` in `painting/poses.py`). His copies stay behind him.
 - **End the clip facing the way he goes.** A side flip ends a quarter turn round. Take that out little by little over the whole clip.
