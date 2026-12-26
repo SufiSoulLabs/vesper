@@ -100,6 +100,10 @@
 "slip",
 "same"
 ],
+"1": [
+"cross",
+"like"
+],
 "2": [
 "cross",
 "like"
@@ -169,6 +173,12 @@
 "like"
 ]
 },
+"rough and tumble": {
+"2": [
+"hook",
+"like"
+]
+},
 "jailhouse rock": {
 "2": [
 "hook",
@@ -190,6 +200,10 @@
 "dirty boxing": {
 "0": [
 "w-tie",
+"like"
+],
+"1": [
+"cross",
 "like"
 ],
 "2": [
@@ -241,6 +255,10 @@
 "10": [
 "knee",
 "same"
+],
+"11": [
+"backfist",
+"like"
 ]
 },
 "dutch kickboxing": {
@@ -352,6 +370,10 @@
 "k-horse",
 "like"
 ],
+"1": [
+"hook",
+"like"
+],
 "2": [
 "cross",
 "like"
@@ -372,6 +394,10 @@
 ]
 },
 "lerdrit": {
+"0": [
+"g-chop",
+"like"
+],
 "1": [
 "w-elbow",
 "like"
@@ -390,6 +416,10 @@
 ]
 },
 "lethwei": {
+"2": [
+"cross",
+"like"
+],
 "3": [
 "w-elbow",
 "like"
@@ -538,6 +568,10 @@
 "axe",
 "like"
 ],
+"2": [
+"hook",
+"like"
+],
 "4": [
 "w-elbow",
 "like"
@@ -615,9 +649,17 @@
 "9": [
 "k-down",
 "own"
+],
+"10": [
+"g-chop",
+"same"
 ]
 },
 "goju-ryu": {
+"4": [
+"cross",
+"like"
+],
 "5": [
 "w-low",
 "same"
@@ -630,6 +672,10 @@
 "wado-ryu": {
 "0": [
 "slip",
+"like"
+],
+"1": [
+"cross",
 "like"
 ],
 "3": [
@@ -649,6 +695,10 @@
 "4": [
 "k-rise",
 "same"
+],
+"5": [
+"hook",
+"like"
 ],
 "6": [
 "backfist",
@@ -675,9 +725,17 @@
 "4": [
 "w-elbow",
 "like"
+],
+"5": [
+"g-spear",
+"like"
 ]
 },
 "shorin-ryu": {
+"1": [
+"cross",
+"like"
+],
 "2": [
 "blockmid",
 "like"
@@ -798,6 +856,14 @@
 "jumpkick",
 "like"
 ],
+"2": [
+"g-spear",
+"like"
+],
+"3": [
+"g-ridge",
+"same"
+],
 "4": [
 "k-shuto",
 "same"
@@ -808,6 +874,10 @@
 ]
 },
 "kudo": {
+"1": [
+"cross",
+"like"
+],
 "2": [
 "w-elbow",
 "like"
@@ -847,6 +917,10 @@
 "0": [
 "cross",
 "like"
+],
+"1": [
+"g-chop",
+"same"
 ],
 "4": [
 "slip",
@@ -958,6 +1032,14 @@
 ]
 },
 "sumo": {
+"1": [
+"t-push",
+"like"
+],
+"2": [
+"g-chop",
+"like"
+],
 "7": [
 "d-snap",
 "drawn"
@@ -976,6 +1058,10 @@
 ]
 },
 "ninjutsu": {
+"0": [
+"g-chop",
+"like"
+],
 "1": [
 "w-down",
 "like"
@@ -1022,6 +1108,10 @@
 "shoot wrestling": {
 "0": [
 "w-low",
+"like"
+],
+"1": [
+"g-chop",
 "like"
 ],
 "2": [
@@ -1134,6 +1224,10 @@
 "d-osoto",
 "like"
 ],
+"3": [
+"t-push",
+"like"
+],
 "6": [
 "w-elbow",
 "like"
@@ -1180,6 +1274,10 @@
 ]
 },
 "kuk sool won": {
+"0": [
+"g-chop",
+"like"
+],
 "1": [
 "blockmid",
 "like"
@@ -1194,6 +1292,10 @@
 ]
 },
 "hwa rang do": {
+"0": [
+"g-chop",
+"like"
+],
 "1": [
 "roundbody",
 "like"
@@ -1282,6 +1384,10 @@
 "k-horse",
 "same"
 ],
+"1": [
+"g-axe",
+"like"
+],
 "2": [
 "uppercut",
 "like"
@@ -1294,6 +1400,10 @@
 ]
 },
 "choy li fut": {
+"0": [
+"g-ridge",
+"like"
+],
 "1": [
 "backfist",
 "like"
@@ -1302,12 +1412,28 @@
 "uppercut",
 "like"
 ],
+"3": [
+"cross",
+"like"
+],
+"6": [
+"g-axe",
+"like"
+],
 "8": [
 "d-osoto",
 "like"
 ]
 },
 "wing chun": {
+"1": [
+"cross",
+"like"
+],
+"7": [
+"g-spear",
+"like"
+],
 "8": [
 "w-elbow",
 "like"
@@ -1322,6 +1448,10 @@
 ]
 },
 "white crane": {
+"1": [
+"g-spear",
+"like"
+],
 "5": [
 "w-low",
 "like"
@@ -1354,6 +1484,10 @@
 ]
 },
 "snake kung fu": {
+"0": [
+"t-push",
+"like"
+],
 "1": [
 "hook",
 "same"
@@ -1422,12 +1556,26 @@
 ]
 },
 "fut gar": {
+"0": [
+"cross",
+"like"
+],
 "2": [
 "w-low",
 "same"
 ]
 },
+"ngo cho kun": {
+"3": [
+"g-spear",
+"like"
+]
+},
 "tibetan white crane": {
+"0": [
+"g-axe",
+"like"
+],
 "1": [
 "cross",
 "like"
@@ -1446,12 +1594,34 @@
 "k-horse",
 "same"
 ],
+"4": [
+"cross",
+"like"
+],
 "5": [
 "w-knee",
 "like"
 ]
 },
+"piguaquan": {
+"1": [
+"g-axe",
+"same"
+],
+"2": [
+"g-ridge",
+"like"
+],
+"4": [
+"g-axe",
+"like"
+]
+},
 "xingyiquan": {
+"1": [
+"g-axe",
+"like"
+],
 "2": [
 "uppercut",
 "like"
@@ -1459,21 +1629,47 @@
 "3": [
 "cross",
 "like"
+],
+"4": [
+"cross",
+"like"
 ]
 },
 "baguazhang": {
+"1": [
+"g-spear",
+"like"
+],
 "6": [
 "w-low",
 "like"
 ]
 },
 "taijiquan": {
+"3": [
+"t-press",
+"own"
+],
+"4": [
+"t-push",
+"own"
+],
 "5": [
 "d-osoto",
 "like"
 ]
 },
+"tongbeiquan": {
+"0": [
+"g-axe",
+"like"
+]
+},
 "fanziquan": {
+"0": [
+"cross",
+"like"
+],
 "2": [
 "roll",
 "like"
@@ -1531,6 +1727,12 @@
 "like"
 ]
 },
+"five animals": {
+"3": [
+"g-spear",
+"like"
+]
+},
 "jian": {
 "2": [
 "swordside",
@@ -1542,8 +1744,16 @@
 "jab",
 "same"
 ],
+"1": [
+"cross",
+"like"
+],
 "4": [
 "side",
+"like"
+],
+"6": [
+"g-spear",
 "like"
 ]
 },
@@ -1627,9 +1837,21 @@
 "like"
 ]
 },
+"arnis": {
+"7": [
+"cross",
+"like"
+]
+},
 "balintawak": {
 "0": [
 "swordside",
+"like"
+]
+},
+"doce pares": {
+"2": [
+"cross",
 "like"
 ]
 },
@@ -1726,6 +1948,10 @@
 ]
 },
 "vovinam": {
+"1": [
+"g-chop",
+"like"
+],
 "2": [
 "w-elbow",
 "like"
@@ -1749,6 +1975,10 @@
 "0": [
 "cross",
 "like"
+],
+"1": [
+"g-chop",
+"like"
 ]
 },
 "silambam": {
@@ -1758,8 +1988,16 @@
 ]
 },
 "musti-yuddha": {
+"0": [
+"cross",
+"like"
+],
 "3": [
 "knee",
+"like"
+],
+"5": [
+"g-spear",
 "like"
 ]
 },
@@ -1906,6 +2144,10 @@
 "w-knee",
 "like"
 ],
+"3": [
+"g-spear",
+"like"
+],
 "4": [
 "w-down",
 "like"
@@ -1921,9 +2163,19 @@
 "like"
 ]
 },
+"dambe": {
+"1": [
+"cross",
+"like"
+]
+},
 "laamb": {
 "0": [
 "w-lift",
+"like"
+],
+"1": [
+"g-chop",
 "like"
 ]
 },
@@ -1959,6 +2211,10 @@
 "1": [
 "hook",
 "same"
+],
+"2": [
+"g-axe",
+"like"
 ],
 "3": [
 "uppercut",
@@ -2260,6 +2516,10 @@
 ]
 },
 "combat sambo": {
+"0": [
+"hook",
+"like"
+],
 "1": [
 "w-low",
 "same"
@@ -2288,6 +2548,10 @@
 ]
 },
 "defendu": {
+"0": [
+"g-chop",
+"same"
+],
 "3": [
 "knee",
 "like"
@@ -2312,6 +2576,10 @@
 ]
 },
 "marine martial arts": {
+"0": [
+"cross",
+"like"
+],
 "1": [
 "w-low",
 "same"
@@ -2456,6 +2724,10 @@
 "push",
 "like"
 ],
+"2": [
+"g-chop",
+"like"
+],
 "4": [
 "swordside",
 "like"
@@ -2525,6 +2797,10 @@
 "4": [
 "d-armbar",
 "like"
+],
+"5": [
+"cross",
+"like"
 ]
 },
 "huka-huka": {
@@ -2583,6 +2859,12 @@
 "like"
 ]
 },
+"tinku": {
+"1": [
+"hook",
+"like"
+]
+},
 "takanakuy": {
 "0": [
 "cross",
@@ -2617,9 +2899,21 @@
 "7": [
 "d-choke",
 "drawn"
+],
+"9": [
+"g-chop",
+"like"
 ]
 },
 "american kenpo": {
+"0": [
+"g-spear",
+"like"
+],
+"1": [
+"g-chop",
+"like"
+],
 "2": [
 "w-elbow",
 "like"
@@ -2630,6 +2924,10 @@
 ],
 "4": [
 "w-low",
+"like"
+],
+"5": [
+"cross",
 "like"
 ]
 },
@@ -2727,6 +3025,12 @@
 "like"
 ]
 },
+"kapu kuialua": {
+"4": [
+"g-chop",
+"like"
+]
+},
 "limalama": {
 "1": [
 "w-top",
@@ -2744,6 +3048,10 @@
 "combat hopak": {
 "2": [
 "jumpkick",
+"like"
+],
+"3": [
+"hook",
 "like"
 ],
 "5": [

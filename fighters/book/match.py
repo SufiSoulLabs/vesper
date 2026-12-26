@@ -9,7 +9,7 @@ rows = lambda f: [l for l in (here / f).read_text().splitlines() if l.strip() an
 C = {c[0]: c for c in ([x.strip() for x in l.split('|')] for l in rows('clips.txt'))}; R = []
 for l in rows('match.txt'):
     a, to = l.rsplit(' > ', 1); kind, pat = a.split(': ', 1); to = to.strip(); assert to == '-' or to.strip('~') in C, l; R.append([kind, re.compile(pat), to, l, 0])
-OWN = {'shotokan': 'k-'}      # who really is of the style. Nobody else says so of himself
+OWN = {'shotokan': 'k-', 'taijiquan': 't-'}      # who really is of the style. Nobody else says so of himself
 M, say = {}, collections.defaultdict(list)
 for s, b in B.items():
     for i, m in enumerate(b['moves']):
@@ -31,6 +31,10 @@ if len(sys.argv) > 1 and sys.argv[1] != '-v':
             S = np.stack([hip, core * .4 + neck * .6, neck, g(22), *map(g, (10, 12, 16, 11, 13, 17, 8, 6, 4, 0, 9, 7, 5, 1))], 2); q = Q[..., (0, 2)].reshape(-1, 2); v = np.linalg.svd(q - q.mean(0), full_matrices=False)[2][0]; o = Q[0].mean(1)[:, (0, 2)] @ v; v = -v if o[me] > o[1 - me] else v
             X, Z = S[..., 0] * v[0] + S[..., 2] * v[1], S[..., 2] * v[0] - S[..., 0] * v[1]; k = .85 / np.mean(np.linalg.norm(Q[0, me, 8] - Q[0, me, 6]) + np.linalg.norm(Q[0, me, 6] - Q[0, me, 4])); S = np.stack([X - X[0].mean(), S[..., 1], Z - Z[0].mean()], -1) * k
             out[c] = {k: np.round(S[:, m] * 100).astype(int).reshape(len(S), -1).tolist() for k, m in (('f', me), ('g', 1 - me))} | dict(what=what, drawn=1); continue
+        if take[:3] == 'g1:':      # turned so that the arm of the blow goes across the page
+            f, s = take[3:].split(); Q = np.load(w / 'g1' / f'{f}.npz'); n = list(Q['n']); g = lambda b: Q['X'][a:z + 1, n.index(b)].astype(float); S = np.stack([g(b) for b in 'Hips Spine1 Neck Head LeftArm LeftForeArm LeftHand RightArm RightForeArm RightHand LeftUpLeg LeftLeg LeftFoot LeftToeBase RightUpLeg RightLeg RightFoot RightToeBase'.split()], 1)
+            h = S[int(cam) - a, 6 if s == 'L' else 9] - S[int(cam) - a, 0]; y = np.arctan2(h[2], h[0]); co, si = np.cos(y), np.sin(y); S = S - S[:1, :1] * [1, 0, 1]; S = np.stack([S[..., 0] * co + S[..., 2] * si, S[..., 1] - S[..., [12, 13, 16, 17], 1].min() + .02, S[..., 2] * co - S[..., 0] * si], -1); k = 85 / (np.linalg.norm(S[0, 10] - S[0, 11]) + np.linalg.norm(S[0, 11] - S[0, 12]))
+            out[c] = dict(what=what, f=np.round(S * k).astype(int).reshape(len(S), -1).tolist()); continue
         if take[:4] == 'two:':     # 17 points of a photo reader: nose eyes ears shoulders elbows wrists hips knees ankles, z up. Put on our points, 20 -> 30 pictures a second
             take, who = take[4:].split(); f, k = take.split('/'); Q = np.load(w / 'two' / f'{f}.npz')[k].astype(float); at = np.arange(a, min(z, len(Q) - 1) + 1e-6, 2 / 3); i = at.astype(int); j = np.minimum(i + 1, len(Q) - 1); u = (at - i)[:, None, None, None]
             Q = Q[i] * (1 - u) + Q[j] * u; n = np.ones(5) / 5; Q = np.apply_along_axis(lambda c: np.convolve(np.pad(c, 2, 'edge'), n, 'valid'), 0, Q); Q = np.stack([Q[..., 0], Q[..., 2], -Q[..., 1]], -1)

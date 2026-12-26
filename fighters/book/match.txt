@@ -31,6 +31,19 @@ hand: ^Gwa chui > ~backfist
 hand: ^(Direct|Straight:|Seiken|Choku-zuki|Tsuki: straight|Mitso|Punch: straight(,| English|$)|Boxing: straight|Fist: straight|Vertical fist|Fully extended|Beng:|Hand strikes: straight|Siu sup) > ~cross
 hand: ^(Body: many|Punches: to (body|the body)) > ~bodycross
 hand: ^(Punches: (basic|gloves|quick, boxing|karate|full contact|small gloves|to open|stays|with the|powerful|before)|Punch: with the hip|Punching: (closed|hard|to open|settles)) > ~cross
+hand: ^An: push > t-push
+hand: ^Ji: press > t-press
+hand: ^(Buddha palms|Palm: push|Tsuppari) > ~t-push
+hand: ^(Shuto-uchi|Chops: edge|Edge of the hand) > g-chop
+hand: ^(Chop: open|Hands: heel and edge|Open-hand: chop|Strikes: fist, edge|Strik(es|ing): open hand|Hand strikes: fist, palm|Open hand blows|Harite|Avec) > ~g-chop
+hand: ^Chops: long arm > g-axe
+hand: ^(Pi: |Gua gai|Vangofary|Chopping: forearm|Long: swinging|Long-range|Arm techniques: long) > ~g-axe
+hand: ^Ridge hand > g-ridge
+hand: ^(Hanging: long arm|Sow chui) > ~g-ridge
+hand: ^(Nukite|Stabbing fingers|Finger (thrusts|jab|strikes|techniques)|Fingers: finger|Piercing palms|Snake: finger|Eyes: fingers) > ~g-spear
+hand: ^(Punch: wild|Wide angle|Bolo|Furi|Punches: big swings|Fist fighting|Fists: thrown) > ~hook
+hand: ^Spinning back fist > ~backfist
+hand: ^(Stop hits|Counter: hits|Tsuki: with|Head punches|Chain punch|Charp chui|Two fists|Strong-side|Pao:|Mano.mano|Punches: (bare|slightly|many|short|straight)|Close hand punches|Punch: short) > ~cross
 elbow: from the side > w-elbow
 elbow: from below|behind|long end|from above|favourite finish|drives forward|also to block > -
 elbow: . > ~w-elbow

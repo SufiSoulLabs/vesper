@@ -81,3 +81,11 @@ d-twister | turns neck and back, until he taps | map:1823+1824 1 | 0 84 | 0
 d-mount | sits on the chest | map:1444 1 | 0 48 | 0
 d-guillotine | arm round the neck from the front | map:1441 2 | 0 30 | 0
 d-scarf | sits beside him, arm round head, and holds him down | map:1143 1 | 0 24 | 0
+# t- = one person who does tai chi, Carnegie Mellon 12
+t-press | presses forward with both arms together | 12_04-tai-chi | 2944 3104 | 80
+t-push | sits back, then pushes with both hands | 12_04-tai-chi | 3390 3550 | 80
+# g1: = karate by Mike Gassaway, G1 Moves (Experiential Technologies, CC BY 4.0). File and hand, frames at 30 a second, the frame of the hit. The fingers never move in it
+g-chop | edge of the hand swings out from the ear | g1:M_ShortMove14 R | 78 122 | 103
+g-axe | long arm falls from above | g1:M_Move11 R | 30 62 | 53
+g-ridge | long arm swings up from below, thumb side first | g1:M_Move20 L | 562 602 | 585
+g-spear | straight thrust with a flat, straight hand | g1:M_Move6 R | 562 602 | 586

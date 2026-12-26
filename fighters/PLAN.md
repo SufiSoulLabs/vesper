@@ -24,7 +24,7 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 
 - **Every style gets a fair chance; who the person is changes the odds.** Boxing against karate starts even. Drunk against calm does not, nor beginner against master: the odds are skewed, but the weaker one can still win. Mixing styles may change the odds too. Not rock, paper, scissors. "If we don't give every fighting style a fair chance then why even consider it."
 - **The master is the test that the model is complete.** One fighter who holds every style and answers each opponent with the right one. "Not because I want the model to be the greatest fighter but because if he is, it means our model is complete." He gets no extra strength, so the fair chance of every style stays: he is ahead only because he knows more, and he can still lose. Winning alone proves nothing, one good trick could do it: he must also win with moves out of many styles, and lose the edge when styles are taken away from him.
-- **Hand to hand first, weapons after.** "Leave the weapons for now. Let it come next when hand to hand is mastered." Hand to hand is 1,293 of the 1,547 moves in the book.
+- **Hand to hand first, weapons after.** "Leave the weapons for now. Let it come next when hand to hand is mastered." Said again the same day: "I want the model to master all forms of hand to hand contact. Then only next step arrived." Hand to hand is 1,293 of the 1,547 moves in the book. What *mastered* means is in the list below, ring 2.
 - **Later, not now:** mix and match styles; let styles evolve; work out how two styles would fight each other, and why one wins.
 - **From inside to outside.** "Prioritize what forms first." The to-do list follows that: nothing outer is polished while something inside it is missing.
 - Search widely before building: repositories, best practices, materials.
@@ -38,14 +38,15 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 
 1. **In training:** six throws and holds (`tackle throw lift clinch waist pin`) and three new blows (`elbow knee legkick`), on the branch `claude/friendly-goldberg-ca1cbl`. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
 2. **After it:** `odds.py`, `pack.py`, then `balance.py`, `check.py` with several seeds, `words-check.mjs`, `serve-check.mjs`, `exam.mjs`; then the page "Tell me a fighter".
-3. **Next round:** headbutts, open hands (palms, chops, fingers) and joint locks have no recording. The raised shin against kicks (`w-check`) is recorded but not yet a defence in the ring. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
+3. **Next round in the ring, all in the book already:** hip throw, uchi mata, o-soto-gari, shoulder throw, inside trip, leg takedown, sprawl, snap down; choke from behind, arm bar, triangle, kimura, knee bar, heel hook, mount (all `d-`); knife-hand, falling arm, ridge hand, straight fingers (`g-`); the push (`t-`). Locks and chokes end in a tap, so the ring needs a **give up** beside the knock-out. The raised shin (`w-check`) and the sprawl should become defences.
+4. **Still nothing to watch for:** headbutts, true palm strikes (the wrist bends back), claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
 
 ## Where it stands
 
 | Part | State |
 |---|---|
 | Moves | Begun. Tools find and fetch them; **no move is ready for a game yet** |
-| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **439 of the moves can be watched**: 9 by a person of that style, 139 the same move by somebody else, 291 only an example |
+| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **663 of the moves can be watched**: 11 by a person of that style (Shotokan, tai chi), 144 the same move by somebody else, 48 the same move **drawn by hand after a teacher, not recorded**, 460 only an example |
 | Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **89 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
 | Model | Before throws and holds: in three bouts the right one of 377 came first 52% of the time, among the first five 80%. To be measured again |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
@@ -67,14 +68,16 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 **2. The techniques.** Real recorded moves, one by one.
 - [x] The book of styles: which named moves belong to each style ([`book/`](book/README.md)). Asked for by the owner: "a compilation of all 200+ fighting styles with accurate moves".
 - [x] Link every move in the book to a recording: *own*, *same*, *like* or none ([how](book/README.md#the-movements)).
-- [ ] Fill the holes, biggest first: throws and holds (319 of 373 still empty; six movements from real wrestling are in), open-hand blows (most of the 170 missing hand blows), kicks (about 50), headbutts (19), elbows (one of the many kinds is in).
+- [ ] Fill the holes, biggest first: holds (83 still empty, mostly wrist and other joint locks), throws (87), hand blows (98: palms, claws, single knuckles), kicks (about 50), headbutts (19), elbows (one of the many kinds is in).
 - [ ] Somebody who practises a style reads its page.
 - [ ] Better names (a roundhouse is called a front kick), then cleaning.
 - [ ] **20 sample moves for the owner to judge.** The karate set is the cleanest.
 - [ ] For each move: when it starts, lands and ends.
-- [ ] Throws and holds, from the two-person recordings: six are in, in training. Hip throws, joint locks and chokes have no recording.
+- [ ] Throws and holds: six from the two-person recordings are in training. 25 more are in the book, drawn by hand (GrappleMap), not yet in the ring.
+- [ ] **Hand to hand is mastered when:** every hand-to-hand move in the book has something to watch or is on a short list with the reason; the ring can do each *family* of them (blows with hand, elbow, knee, foot, head; throws; holds; locks and chokes with giving up; defences); every style uses its own; and the master test of ring 7 passes without weapons.
 - [x] Knees, elbows and low kicks, from real sparring (Harmony4D, MMA files 12 to 15).
-- [ ] Headbutts, open hands, joint locks, chokes: nothing free found yet.
+- [x] Chokes and arm, leg and shoulder locks (GrappleMap); knife-hand, ridge hand, falling arm (G1 Moves); tai chi push and press (Carnegie Mellon 12).
+- [ ] Headbutts, palm strikes, wrist locks: searched 26 December on Hugging Face, GitHub, Zenodo and the web, nothing free found. Perhaps someone has to record them.
 - [ ] **Only after hand to hand is mastered:** weapons. The largest job: the sword recordings do not show the sword, and no free nunchuck recording has been found.
 
 **3. The styles.** Which techniques belong together.
@@ -118,6 +121,12 @@ Styles left out of the book for lack of a source: [book/README.md](book/README.m
 | [Carnegie Mellon](http://mocap.cs.cmu.edu) | 60 fight recordings, in use | Yes. The raw recordings may not be resold |
 | [ACCAD, Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) | Martial arts, in use | Yes, CC BY 3.0, credit |
 | [Harmony4D](https://huggingface.co/datasets/Jyun-Ting/Harmony4D) ([code](https://github.com/jyuntins/harmony4d), [paper](https://arxiv.org/pdf/2410.20294)) | **Two people:** wrestling in use; MMA (5 files), karate (3), hugging, swords, ballroom | Marked MIT. 20 pictures a second. Take the 3D points, not the SMPL files. No hands, feet or swords |
+| [GrappleMap](https://github.com/Eelis/GrappleMap) (commit `032c8f9`; reader `moves/drawn.py`) | **Two people, drawn by hand** after named teachers: 1,485 throws, locks, chokes and escapes, joined like a map, 29 end in a tap. In use | Yes, public domain. Not a recording: the shapes are right, the speed is a guess. No jacket grips |
+| [G1 Moves](https://huggingface.co/datasets/exptech/g1-moves) (reader `moves/bvh.py`) | 27 karate recordings by Mike Gassaway. In use | Yes, CC BY 4.0, credit. The fingers never move, the wrist hardly bends |
+| Karate forms, Casa Paganini InfoMus (infomus.org/karate) | Bassai Dai and Heian Yondan, 7 people | Said to be CC BY 4.0 in [this paper](https://arxiv.org/pdf/2303.04244). The site is blocked from here; not seen yet |
+| [RTK Motion](https://huggingface.co/rtk-training) | Real two-person jiu-jitsu, hands included (kimura, de la riva, side control) | Costs 99 dollars for one recording; a free version is non-commercial. Not bought |
+| [judo_throws](https://huggingface.co/datasets/adenhaus/judo_throws), [BJJ positions](https://huggingface.co/datasets/carlosj934/BJJ_Positions_Submissions) | Videos and flat points of judo throws and jiu-jitsu | Marked MIT, but nobody says who filmed them. Not used |
+| [KungFu-Fiesta](https://huggingface.co/datasets/MingfuYAN/KungFu-Fiesta) | Two-person kung fu videos out of a game engine | **No**, non-commercial |
 | [Kyokushin karate](https://springernature.figshare.com/collections/Optical_motion_captured_dataset_of_selected_techniques_in_beginner_and_advanced_Kyokushin_karate_athletes/4981073) ([paper](https://www.nature.com/articles/s41597-021-00801-5)) | 37 people, 3,229 kicks and punches, four techniques | Yes, CC0 |
 | [UMONS-TAICHI](https://zenodo.org/records/2784581) | 2,200 tai chi recordings, 12 people | **No.** Its page says CC BY 4.0, but the licence inside its files and on its GitHub says non-commercial. Ask the makers first |
 | [Kinder-Gator 2.0](https://zenodo.org/records/4079507) | Adults and children, same moves, some punches and kicks | Yes, CC BY 4.0, credit |
@@ -165,5 +174,6 @@ All other projects that came up and touch this work, by name: [repos.md](repos.m
 - "No free recordings of two people exist." They do. **Open the good finds, not only the search results.**
 - The fighters floated: feet have to be put on the floor for each move.
 - The model was balanced with edges it had never practised with.
+- "Fingers are open, so it is a chop." The fingers in those files never move at all. **Check that a measurement can change before believing it.**
 - One test run said the game and the training agree. Five runs, with the edges on, found a rounding slip at exactly 0.6 seconds. **Test with several seeds, and with everything switched on.**
 - New moves were ignored in training, three times over, because the old ones already worked. **Look at how often each move is used after 100 rounds, not at the end** ([what fixed it](../.claude/skills/game-floor/references/lessons/fights.md)).
