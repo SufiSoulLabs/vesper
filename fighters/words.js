@@ -1,11 +1,12 @@
-// From plain words to a fighter: describe('a patient old boxer who fakes a lot and goes wild when hurt') -> { card, heard }
-// A list of words, no internet. heard says what it understood, so a game can show it. Words it does not know change nothing.
-// Give it school.styles as the third argument and it knows the whole style book: describe('an old sumo who fakes', 'Bo', school.styles)
+// From plain words to a fighter: describe('a boxer, but drunk and angry, with a history of guerrilla fighting', 'Bo', school.styles)
+//   -> { card, heard, missing }   heard: what it understood. missing: what it understood but cannot show yet, such as nunchucks
+// Put together in layers: the style, then the past (it colours the style), then the nature (how), then the condition (how well: this moves the odds).
+// A list of words, no internet. Words it does not know change nothing. Without school.styles it knows only the common styles.
 const PUNCH = ['cross', 'hook', 'upper'], R = (re, set, say) => ({ re, set, say })
 const HURT = /\b(when|once|if|after|while)\b[^,.;]*\b(hurt|losing|loses|behind|weak|tired|wounded|cornered|bleeding|beaten|low)\b|\b(hurt|losing|wounded|cornered)\b/
 const LIST = [
   R(/kick ?box\w*|muay thai/, { favourites: ['cross', 'round', 'low'], combos: .7 }, 'kickboxer'), R(/(?<!kick ?)\bbox(er|es|ing)\b/, { favourites: PUNCH, distance: .25, combos: .75 }, 'boxer'), R(/karate|taekwondo|martial art\w*/, { favourites: ['side', 'round', 'straight'], distance: .75, combos: .2 }, 'karate'),
-  R(/capoeira|danc\w+/, { favourites: ['wheel', 'crescent', 'sweep'], guard: .1, distance: .7 }, 'moves like a dancer'), R(/brawl\w*|street ?fight\w*|thug/, { favourites: ['hook', 'boot', 'body'], aggression: .85, distance: .1 }, 'brawler'), R(/drunk\w*/, { favourites: ['lash', 'sweep', 'boot'], trick: .8, guard: .15 }, 'drunk'), R(/ninja|assassin/, { favourites: ['spun', 'sweep', 'heel'], trick: .8, counter: .85, weight: -.7 }, 'ninja'),
+  R(/capoeira|danc\w+/, { favourites: ['wheel', 'crescent', 'sweep'], guard: .1, distance: .7 }, 'moves like a dancer'), R(/brawl\w*|street ?fight\w*|thug/, { favourites: ['hook', 'boot', 'body'], aggression: .85, distance: .1 }, 'brawler'), R(/ninja|assassin/, { favourites: ['spun', 'sweep', 'heel'], trick: .8, counter: .85, weight: -.7 }, 'ninja'),
   R(/aggressive|angry|furious|fierce|relentless|never stops|attacks?\b|hot.?headed|reckless|impatient|wild|brutal|savage/, { aggression: .95, counter: .15 }, 'attacks a lot'), R(/(?<!im)patient\w*|calm|waits?|waiting|quiet|careful|cautious|defensive|shy|gentle|lazy|slow to/, { aggression: .12, counter: .8 }, 'waits'),
   R(/counter\w*|punish\w*|mistakes?|strikes? back/, { counter: 1 }, 'answers mistakes'), R(/keeps? (his |her |their |its )?distance|stays? (far|away|back)|from (far|a distance)|long range|runs? away|coward\w*|afraid|scared/, { distance: 1 }, 'stays far'), R(/gets? close|up close|in (your|the) face|chest to chest|close range|stays? close/, { distance: 0 }, 'comes close'),
   R(/combos?|chains?|flurr\w+|combinations?|many (blows|punches|hits)/, { combos: 1 }, 'blows in chains'), R(/one (blow|punch|hit|kick|strike)|single (blow|punch|hit|kick|strike)s?|one at a time/, { combos: 0 }, 'one blow at a time'), R(/blocks?\b|blocking|shield\w*|guards?\b|sturdy/, { guard: 1 }, 'blocks'), R(/ducks?\b|dodg\w+|slipper\w+|evasive|evades?|nimble|agile/, { guard: 0 }, 'ducks'),
@@ -14,15 +15,35 @@ const LIST = [
   R(/kick(s|er|ing)?\b(?! ?box)/, { favourites: ['round', 'side', 'arc'] }, 'kicks'), R(/punch\w*|fists?/, { favourites: PUNCH }, 'punches'), R(/sweep\w*|trips?\b/, { add: 'sweep' }, 'sweeps'), R(/uppercuts?/, { add: 'upper' }, 'uppercuts'), R(/spin\w*/, { add: 'spun' }, 'spins'), R(/back ?fist\w*/, { add: 'lash' }, 'backfists'), R(/jump\w*|flying/, { add: 'kick' }, 'jump kicks'), R(/head ?kicks?/, { add: 'high' }, 'kicks to the head')]
 const WILD = /wild|crazy|angry|angrier|furious|rage|berserk|reckless|attacks?|faster|harder|aggressive|desperate|dangerous|explodes?/, QUIET = /quiet|calm\w*|careful|cautious|runs?|hides?|back|defen\w+|scared|panics?|gives? up|slow\w*|patient/
 const NOT = /\b(not|never|no|isn'?t|doesn'?t|don'?t|without|hardly|rarely|stops?)\s+(\w+\s+){0,1}$/
+// Condition. level moves the odds: 0 is a fair chance, against somebody at 0 one point down wins 27%, two 12%, three 5%. slip: how often it hesitates or stumbles
+const STATE = [[/\b(very |totally |completely |dead )drunk\b|hammered|wasted|blackout/, -2.1, .3, 'very drunk'], [/\b(slightly|a (little|bit)|half) (drunk|tipsy)\b|tipsy/, -.9, .15, 'a little drunk'], [/\bdrunk\b|intoxicated|\bboozed?\b/, -1.3, .3, 'drunk'], [/hung ?over/, -1, .15, 'hung over'],
+  [/exhausted|worn out|sleepless/, -1.6, .25, 'exhausted'], [/\btired\b|sleepy/, -.8, .1, 'tired'], [/injured|wounded|broken (arm|leg|ribs?|hand)|limp(s|ing)\b/, -1.1, .1, 'injured'], [/\bsick\b|\bill\b|poisoned|feverish/, -1.3, .2, 'sick'], [/starving|hungry/, -.6, .05, 'hungry'],
+  [/terrified|panick\w+/, -1.2, .2, 'terrified'], [/scared|afraid|nervous|unsure/, -.5, .1, 'scared'], [/distracted|confused|dizzy/, -.9, .2, 'not all there'],
+  [/angry|furious|enraged|hot.?headed|loses (his|her|their) temper/, -.4, .03, 'angry'], [/(?<!not )impatient|reckless/, -.3, 0, 'impatient'], [/overconfident|arrogant|cocky/, -.3, 0, 'too sure of it'],
+  [/\bcalm\b|composed|cool.?headed|relaxed/, .5, 0, 'calm'], [/focus+ed|disciplined|concentrated/, .5, 0, 'focused'],
+  [/untrained|beginner|novice|never fought|rookie|amateur/, -.9, .1, 'new to it'], [/experienced|veteran|seasoned|\bpro\b|professional/, .7, 0, 'experienced'], [/champion|\bexpert\b|world.?class|elite/, .9, 0, 'a champion'], [/\bmaster\b|grandmaster|legendary?/, 1.2, 0, 'a master']]
+// The past, when it is not a style in the book. add: one blow it still uses
+const PAST = [[/guerr?illa/, { trick: .85, counter: .8, distance: .6, aggression: .45, add: 'sweep' }, 'guerrilla'], [/\b(army|military|war|commando|special forces)\b/, { aggression: .7, guard: .6, trick: .4, add: 'boot' }, 'army'], [/\b(street|streets|gang)\b/, { aggression: .8, distance: .15, trick: .6, add: 'hook' }, 'street'], [/\bprison|\bjail/, { aggression: .8, distance: .05, combos: .8, add: 'upper' }, 'prison'], [/\b(ballet|dance|dancing)\b/, { distance: .75, guard: .1, add: 'crescent' }, 'dance'], [/\b(circus|gymnastics|acrobatics)\b/, { distance: .7, guard: .1, trick: .6, add: 'whirl' }, 'gymnastics']]
+const BEFORE = /\b(history (of|in|as)|background (in|of|as)|past (in|as|of)|used to (be|do|fight)|once (was|a)|formerly|former|ex-|grew up|trained (in|as|with)|years (of|in)|learn(ed|t))\b/
+const ARMS = /\b(nunchucks?|nunchaku|swords?|katana|knife|knives|daggers?|staff|spear|axe|sticks?|clubs?|whip|shield|chains?(?= weapon)|guns?|bow|sai|tonfa|machete)\b/g, HOLDS = /\b(throws|holds|grapples?|grappling|wrestles?|chokes?|joint locks?|takedowns?|elbows?|knees)\b/
+const SOFT = /^(champion|veteran|grandmaster|prodigy|rookie|coward|bodybuilder|heavyweight|featherweight|flyweight|showman|giant|soldier|marine|thief|pirate|bandit|gangster|hooligan|bully|assassin|monk|dancer|acrobat|gymnast|clown|striker|duelist|southpaw)$/   // who somebody is, more than how they fight: gives way to a real style
+const find = (t, styles) => Object.keys(styles).filter(n => new RegExp(`\\b${n}\\b`).test(t)).sort((a, b) => SOFT.test(a) - SOFT.test(b) || b.length - a.length)[0]
 export function describe(text, name = 'fighter', styles = {}) {
-  const card = { name }, heard = []; let add = [], t = String(text).toLowerCase().replace(/’/g, "'")
-  const style = Object.keys(styles).filter(n => new RegExp(`\\b${n}\\b`).test(t)).sort((a, b) => b.length - a.length)[0]   // a style by name first, then what is said about this one
-  if (style) { Object.assign(card, styles[style]); heard.push(style); t = t.replace(style, ' ') }
+  let t = ' ' + String(text).toLowerCase().replace(/’/g, "'") + ' '; const card = { name }, heard = [], missing = [], add = []; let level = 0, slip = 0
+  // the past is one piece of the sentence: from "history of" to the next comma or "and"
+  const cut = BEFORE.exec(t); let past = ''; if (cut) { const rest = t.slice(cut.index), end = /[,.;!?\n]| but | and |(?<=\w{3} )who | with /.exec(rest.slice(cut[0].length)); past = rest.slice(0, end ? cut[0].length + end.index : undefined); t = t.replace(past, ' , ') }
+  t = t.replace(ARMS, w => { missing.push(w); return ' ' }).replace(/\b(likes? to |loves? to )?(uses?|fights? with|carries|with) +(a |an |two |his |her |their )?(?=[,.;]| and |$)/g, ' ')
+  const style = find(t, styles); if (style) { Object.assign(card, styles[style]); delete card.edge; heard.push(style); t = t.replace(style, ' ') }
   for (const part of t.split(/[,.;!?\n]| but | and (?=(?:he|she|they|it|when|if|once|goes|gets|then)\b)/)) {
     if (HURT.test(part)) { const w = WILD.exec(part), q = QUIET.exec(part); if (w && !NOT.test(part.slice(0, w.index))) { card.temper = 1; heard.push('wild when badly hurt') } else if (q || w) { card.temper = -1; heard.push('quiet when badly hurt') } continue }
+    let left = part; for (const [re, up, s, say] of STATE) { const m = re.exec(left); if (!m || NOT.test(left.slice(0, m.index))) continue; level += up; slip = Math.max(slip, s); if (!heard.includes(say)) heard.push(say); if (/drunk/.test(say)) left = left.replace(m[0], ' ') }
     for (const { re, set, say } of LIST) { const m = re.exec(part); if (!m) continue; const no = NOT.test(part.slice(0, m.index)); if (no && !('trick' in set || 'aggression' in set || 'guard' in set || 'combos' in set || 'distance' in set)) continue
-      for (const [k, v] of Object.entries(set)) if (k === 'add') add.push(v); else if (k === 'favourites') { if (!no) card.favourites = v } else card[k] = no ? (k === 'weight' || k === 'size' ? -v : 1 - v) : v
+      for (const [k, v] of Object.entries(set)) if (k === 'add') add.push(v); else if (k === 'favourites') { if (!no && !style) card.favourites = v } else card[k] = no ? (k === 'weight' || k === 'size' ? -v : 1 - v) : v
       heard.push(no ? `not: ${say}` : say) } }
-  if (add.length) card.favourites = [...new Set([...add, ...(card.favourites ?? ['cross', 'round', 'hook'])])].slice(0, 3)
-  return { card, heard: [...new Set(heard)] }
+  if (past) { const was = find(past, styles), p = was ? [0, { ...styles[was], add: styles[was].favourites[0] }, was] : PAST.find(([re]) => re.test(past)); if (p) { for (const [k, v] of Object.entries(p[1])) if (typeof v === 'number' && k !== 'edge' && k !== 'weight' && k !== 'size') { const base = card[k] ?? (k === 'temper' ? 0 : .5); card[k] = +(base + .35 * (v - base)).toFixed(3) } add.push(p[1].add); level += .4; heard.push(`${p[2]} in the past`) } else missing.push('that past') }
+  if (/drunk/.test(heard.join()) && !/drunken/.test(style ?? '')) card.guard = Math.min(card.guard ?? .5, .3)
+  const hold = HOLDS.exec(t); if (hold) missing.push(hold[0])
+  if (add.length) { const own = card.favourites ?? ['cross', 'round', 'hook'], more = [...new Set(add)].filter(x => !own.includes(x)); card.favourites = [...more.slice(0, 2), ...own].slice(0, 3) }
+  if (level) card.level = +Math.max(-5, Math.min(5, level)).toFixed(2); if (slip) card.slip = slip
+  return { card, heard: [...new Set(heard)], missing: [...new Set(missing)] }
 }

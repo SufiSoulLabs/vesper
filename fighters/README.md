@@ -58,7 +58,8 @@ It sees the other fighter 0.2 seconds late, as a person does.
 | `measure.py` | recorded blows to `moves.json` |
 | `ring.py`, `train.py`, `pack.py` | rules, training, `model.json` |
 | `fighter.js`, `serve.mjs` | the model for games, and over the web |
-| `balance.py`, `edges.json` | how fair the styles are, and what makes them fair |
+| `odds.py`, `odds.json` | the odds: fair by nature, skewed by condition. Run it after training, before `pack.py` |
+| `balance.py`, `edges.json` | the older way, style by style; still used in training |
 | `check.py`, `check.mjs`, `serve-check.mjs` | do the game's rules equal the training's; does the web side answer |
 | `exam.mjs` | does the card show in the fight |
 | `index.html`, `shadow.js`, `poses.json` | the test page: who is who |
@@ -73,16 +74,18 @@ Train again: `pip install jax optax numpy`, then `python fighters/train.py model
 |---|---|
 | Does behaviour follow the card? (1 is perfectly) | blows a second .94, chains .95, feints .97, blocks not ducks .97, answers .83, distance .60 |
 | Does it throw its favourites? | 71%, by chance 14% |
-| Three bouts watched, which of the 217 styles is it? | right first 62%, among five 91%, among twenty 100% |
-| Against simple opponents | one blow over and over 66% won, block and poke 91%, pressing anything 71% |
-| Fair on average, with the edges? | 93% of styles win 40 to 60% of bouts; 34% before the edges |
-| Fair pair by pair? (40 styles, 780 pairs, 32 bouts each) | **not yet:** half the pairs are 7 to 3 or closer, 13% are 9 to 1 or worse |
+| Three bouts watched, which of the 225 styles is it? | right first 65%, among five 92%, among twenty 99% |
+| Against simple opponents | one blow over and over 77% won, block and poke 95%, pressing anything 78% |
+| Fair on average? | 78% of styles win 30 to 70%, counted in the game itself, only 16 bouts each |
+| Odds as asked? (`odds.py`, cards it never met) | asked 73%, won 72%; asked 88%, won 85%; asked 95%, won 90% |
+| Drunk against calm, both boxers | the drunk wins 25% |
+| Fair pair by pair? (40 styles, 780 pairs, 32 bouts each) | **not yet:** 54% of pairs are 7 to 3 or closer, 12% are 9 to 1 or worse |
 
-Weak: only 12% of bouts end in a knockout; `bak mei` still wins 80% and `cobra` 15% with their edges at the limit, 0.5 and 2; distance follows the card least. Fighters without a name in the book have no edge, so they are not balanced.
+Weak: distance follows the card least; some pairs of styles are hopeless for one side. `odds.py` gives every card its balance, also one without a name in the book. The words for a condition (`STATE` in `words.js`) and how much each weighs are our own guesses, not measured from real people.
 
 ## Asked for by the owner, for later
 
-**The rule for fairness (owner, 26 December 2026):** every style starts with a fair chance, and mixing is what changes the odds. `balance.py` measures it and gives each style of the book an `edge`, a small factor on its blows. Mend the rules first and use the edge for what is left.
+**The rule for fairness (owner, 26 December 2026):** every style starts with a fair chance; the person's condition skews the odds, and mixing styles may too. `odds.py` learns how much a card wins by its nature alone and cancels that, then adds the `level` that was asked for. `level` 0 is a fair chance; `slip` is how often the fighter hesitates; both can be set on a card. Each bout also has good and bad days, so the weaker one can win.
 
 1. **Mix and match:** two or more styles become one fighter.
 2. **Evolve:** styles change over generations of fights, and good ones carry on.

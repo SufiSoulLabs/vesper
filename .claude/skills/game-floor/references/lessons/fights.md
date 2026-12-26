@@ -76,10 +76,16 @@ With a wall within six metres behind the enemy, the last blow becomes a push kic
 
 Ask which shadows are meant when somebody says "the shadows": on the ground, or the enemies. We measured the wrong ones first.
 
-## Every style gets a fair chance
+## Every style gets a fair chance, not every person
 
-The owner, about fighters with hundreds of styles: "If we don't give every fighting style a fair chance then why even consider it." Not rock, paper, scissors: each style on its own wins about half its fights against the others, and mixing styles is what changes the odds.
+The owner, about fighters with hundreds of styles: "If we don't give every fighting style a fair chance then why even consider it." And later the same day: "The odds are the way it's supposed to be. Like a drunk person cannot win in comparison to a calm person."
 
-- **Measure all of them before guessing why one loses.** One pair said "kicks are too strong". All 217 said something else: patience and trickery did not pay.
-- **Mend the rules first, then the numbers.** A bonus for losers hides that a whole way of fighting is useless. A fake has to open the other one, an answer to a miss has to hurt, and attacking without end has to tire.
-- How: `fighters/balance.py`.
+So two things, kept apart: the **style** starts even with every other style; the **condition** (drunk, hurt, tired, calm, new to it, a master) moves the odds, in the direction everybody expects. Skewed, never decided: "I'm not saying the drunk can never win. The odds get skewed." We had read "cannot win" as nought.
+
+- **Try the owner's own example first.** Theirs, a drunk and angry boxer, showed in a minute that a drunk beat a calm one 96% of the time. All our tests had passed.
+- **A word must not wipe out another.** "Drunk" had replaced his boxing. Style, past, nature and condition are layers: each colours the one below.
+- **Say what cannot be shown yet.** Nunchucks were ignored in silence. Now it says so.
+- **Take away the odds a character has by chance, then add the odds that were asked for.** A patient card lost only because patience is weak in our rules. `fighters/odds.py` learns that and cancels it.
+- **Leave room for a surprise.** Without good and bad days an injured fighter lost every single time.
+- **Measure all styles before guessing why one loses**, and pair by pair, not only on average.
+- **Mend the rules first, then the numbers.** A fake has to open the other one, an answer to a miss has to hurt, and attacking without end has to tire.

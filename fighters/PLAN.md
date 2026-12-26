@@ -8,7 +8,9 @@ Last changed: 26 December 2026.
 
 > A model that game makers can tell which fighter they want, and it fights that way, knowing hundreds of styles, using real recorded moves, and easy to plug into any indie game (API).
 
-Agreed with the owner. For small game makers everywhere, not for one hero. Vesper is one person; this is for thousands of fighters.
+The owner's own picture of it: a game maker takes our API, links it to their character and says, "he boxes, but he's drunk, impatient and angry, he has a history of guerrilla fighting, and he likes nunchucks". The model puts together the fighting style for him. When two such characters fight, each fights as described, **and the odds are what they are supposed to be: a drunk is less likely to beat a calm one.** Skewed, not impossible: "I'm not saying the drunk can never win. The odds get skewed."
+
+For small game makers everywhere, not for one hero. Vesper is one person; this is for thousands of fighters.
 
 1. **Moves:** real recorded fight moves, cut, cleaned, named, ready for any character, so that nobody has to dig through raw recordings.
 2. **Fight cards:** one for each style.
@@ -20,8 +22,9 @@ Agreed with the owner. For small game makers everywhere, not for one hero. Vespe
 
 ## Decided by the owner
 
-- **Every style gets a fair chance.** Not rock, paper, scissors. Mixing styles is what changes the odds. "If we don't give every fighting style a fair chance then why even consider it."
+- **Every style gets a fair chance; who the person is changes the odds.** Boxing against karate starts even. Drunk against calm does not, nor beginner against master: the odds are skewed, but the weaker one can still win. Mixing styles may change the odds too. Not rock, paper, scissors. "If we don't give every fighting style a fair chance then why even consider it."
 - **Later, not now:** mix and match styles; let styles evolve; work out how two styles would fight each other, and why one wins.
+- **From inside to outside.** "Prioritize what forms first." The to-do list follows that: nothing outer is polished while something inside it is missing.
 - Search widely before building: repositories, best practices, materials.
 - Free tools only, unless the owner agrees to a cost. Nothing private in this repository.
 - The owner judges 20 finished sample moves before the rest are made.
@@ -33,27 +36,51 @@ Agreed with the owner. For small game makers everywhere, not for one hero. Vespe
 |---|---|
 | Moves | Begun. Tools find and fetch them; **no move is ready for a game yet** |
 | Fight cards | 225 styles, written from general knowledge, not measured from real fighters |
-| Model | Works. In three bouts it shows its style clearly: the right one of 217 came first 62% of the time, among the first five 91% |
-| Fairness | Fair on average (93% of styles win 40 to 60%), **not pair by pair**: between 13 and 22% of pairs are hopeless for one side, depending on which styles are drawn. Being trained |
+| Model | Works. In three bouts it shows its style clearly: the right one of 225 came first 65% of the time, among the first five 92% |
+| Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
+| Odds | Follow from the condition (`odds.py`). `words-check.mjs` tests them: drunk against calm, champion against rookie, and more |
+| Fairness | Fair on average (93% of styles win 40 to 60%), **not pair by pair**: after the new training 12% of pairs in one sample of 40 styles are hopeless for one side (another sample gave 22% before it). Sumo against capoeira is one to look at |
 | Style's own moves | **Only partly.** Each style has three favourite blows out of 22 shared ones. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own, and no elbows or knees |
 | API | A first version works, in the page (`fighter.js`) and over the web (`serve.mjs`, no password yet) |
 | Test page | "Tell me a fighter", private, among the owner's Claude pages |
 
-## To do, in this order
+## To do, from the inside out
 
-1. [ ] **Unfair pairs.** Train with the edges on, against older selves, with rematches of lopsided fights (running). Good and bad days help too: with a strength that differs by a quarter from bout to bout, hopeless pairs fell from 22 to 10%.
-2. [ ] **Hard test:** train a fresh attacker only to beat our model, and see how badly it loses.
-3. [ ] Update the exam table and the test page with the new model.
-4. [ ] **20 sample moves to judge.** Better names first (a roundhouse is called a front kick), then cleaning. The karate set is the cleanest.
-5. [ ] **A move set for every style**, for the model and for a player: stance, step, guard, quick blow, heavy blow, low, high, special, answer to a miss, and later throws. Every recording says which style it was really recorded in, and the set says honestly whether a move is *from this style*, *borrowed from a close one* or *missing*. Then a player can choose a style and fight at once.
-6. [ ] The rest of the moves, then files for Unity, Unreal, Godot and the web: one standard skeleton, and for each move when it starts, lands and ends.
-7. [ ] **Throws and holds** from the two-person recordings, so that judo, sumo and wrestling are real. Then add the wrestling styles.
-8. [ ] **Weapons.** The largest job: the sword recordings do not show the sword. Then add the weapon styles.
-9. [ ] Check the cards against numbers from real matches, and with people who know the styles.
-10. [ ] A person plays against it by hand, and people try the "Who is who?" test. Nobody has yet.
-11. [ ] Try it inside a real Unity, Unreal or Godot game.
-12. [ ] Password and limits before the web API is offered to anyone.
-13. [ ] Later: mix, evolve, style against style. Perhaps learn a player's own style from a few matches, as Killer Instinct does.
+Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borrowed moves; they work, and have to be fed again once rings 1 and 2 are real.
+
+**1. The body.** What every fighter stands on.
+- [ ] One standard skeleton that every recording is put on, and that fits other characters.
+- [ ] Stance, step, guard, being hit, falling, getting up.
+
+**2. The techniques.** Real recorded moves, one by one.
+- [ ] Better names (a roundhouse is called a front kick), then cleaning.
+- [ ] **20 sample moves for the owner to judge.** The karate set is the cleanest.
+- [ ] The rest of the punches and kicks, then elbows and knees. For each move: when it starts, lands and ends.
+- [ ] Throws and holds, from the two-person recordings.
+- [ ] Weapons. The largest job: the sword recordings do not show the sword, and no free nunchuck recording has been found.
+
+**3. The styles.** Which techniques belong together.
+- [ ] A move set for every style: stance, step, guard, quick, heavy, low, high, special, answer to a miss. Every move marked *from this style*, *borrowed from a close one* or *missing*.
+- [ ] Check them against real matches and with people who know the styles.
+- [ ] Then add the wrestling and weapon styles.
+
+**4. The person.** Past, nature, condition.
+- [x] Layers from plain words, a first version.
+- [ ] Understand unusual sentences.
+- [ ] Condition must be seen as well as counted: a drunk sways, a tired one drops the hands.
+
+**5. Two people meet.** The odds.
+- [x] Odds follow from the condition, a first version.
+- [ ] Pairs of styles that are hopeless for one side.
+- [ ] Train again on the real move sets. Then the hard test: a fresh attacker trained only to beat our model.
+
+**6. Into a game.**
+- [ ] Files for Unity, Unreal, Godot and the web; try it in a real game.
+- [ ] A player picks a style and fights in it at once.
+- [ ] A person plays against it; people try "Who is who?". Nobody has yet.
+- [ ] Password and limits before the web API is offered to anyone.
+
+**7. Later.** Mix, evolve, style against style and why. Perhaps learn a player's own style from a few matches, as Killer Instinct does.
 
 **Waiting for others:** permission to use the 22 named Chinese styles (HKMALA-Motion). A letter is written; the owner sends it. Nothing may depend on it before a yes in writing.
 
