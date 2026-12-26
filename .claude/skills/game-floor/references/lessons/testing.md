@@ -73,3 +73,15 @@ The owner asked for it after the game was finished: "make the game continuable i
 - Name things by where they stand, not by their number in a list, and give the record a version. If it does not fit any more, start from the beginning without an error.
 - Test by really closing the page, in every stage of the story, and once with storage blocked and once with a broken record.
 - It lives in one browser on one device.
+
+## A test player has to learn every new rule
+A new rule that waits for the player stops a test that does not know it, and "not finished" then looks like a slow machine. Teach `play.cjs` the rule the same day, with both answers (`HOLD=1` holds the darkness back, without it he lets it out).
+
+## A lost number gives no error (26 December 2026)
+"After I cleanse the building, all buildings become dark." With the tendrils one value was deleted from `takeover()` that three other places still used. Half of nothing is NaN, NaN stays for good in anything that eases towards a goal, and in a shader it is black. The page reported no error, all seven checks passed, and it went to the website.
+
+- **When something is taken out, search for everything that read from it** before the build, not only for its name.
+- **Test the thing the player does, all the way through, and look at the ordinary world afterwards.** The tests had photographed the takeover itself and the fights, and jumped over the street that came after.
+- `painting/cleanse.cjs` does one real cleanse, watches every shared number for NaN and compares the same wall before and after. It is in `check.sh`.
+- **A player's second report beats a theory about the first.** Missing graffiti had been explained by a picture that failed to load. "After I cleanse" found the cause of the darkness in one run. Ask what they did just before.
+- **Measure every line on an upright phone too** (390x780, 360x640, 320x568), in the films as well as in play. The opening ran off both sides of an upright phone while the check, which only knew sideways phones, said "all fit".
