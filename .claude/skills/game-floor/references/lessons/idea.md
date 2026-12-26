@@ -68,7 +68,8 @@ The owner agreed with two faults: the game asked for the same thing nine times, 
 **Showing evil**
 - **By something beautiful, never by something ugly,** and never over the hands of the player. A line of fire that follows his outline, a reflection that becomes somebody else.
 - **Turn a thing the world already has instead of adding one,** then check that the player's own camera ever sees it. The reflection was always out of the picture, so he stops and looks down.
-- **A strong picture is shown one time.**
+- **A strong picture is shown one time, and it is earned.** The reflection first came after a single yes. The owner moved it: only when his choices keep siding with the dark.
+- **One colour, one meaning.** Black stood for the darkness he takes in and also for the light he owes, so neither could be read. The owner: *"Gold as the darkness he has mastered. Black as the darkness he has consumed to save people. Red as the darkness that he has let win over him."* Write such a table before colouring anything, and keep the last step (all red) for the last act.
 - It starts at the first yes, never before, and goes back when he mends. Check what else could set it off: holding on too long also drained light.
 
 **The end**

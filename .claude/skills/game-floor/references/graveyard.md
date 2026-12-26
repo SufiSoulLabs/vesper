@@ -53,7 +53,8 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 | **The prices for saying yes to the darkness**, all built and buried on 26 December 2026: | | |
 | Music bent out of tune, more with every yes | "Isn't aesthetic" | His reflection becomes Umbra, once |
 | The comic world widening round him with every yes, then a small patch on his belly | "It impacts the game"; then it did not follow his shape | A thin line of fire round his whole body |
-| Three looks into the water | "Once is enough" | One look, where he changes all the way |
+| His body blacker for every home left dark | "Black already stands for something else" | Red cloth, from the hands and feet inwards (`uOwe`) |
+| Three looks into the water | "Once is enough", and not at the first yes | One look, after he has kept saying yes, where he changes all the way |
 | People who blame him, a darkness that takes him without asking, an ending where he is lost for good | "The story is becoming way too dark" | The people light their windows and call him home |
 | Umbra all black, without a face | The owner wanted to see him: own face, red eyes, red clothes, black boots | `uUmbra` in `painting/look.js` |
 | The painting drying up although the player fought it | "That shouldn't happen" | One press saves it |
