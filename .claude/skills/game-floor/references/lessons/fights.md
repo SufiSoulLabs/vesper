@@ -101,7 +101,7 @@ I was drawing one big strike that he calls down from the sky. The owner's idea w
 - **Keep the comic open while it lasts.** Opening and closing with every blow turned the whole picture from blue to orange four times a second. Held open it is calm behind him. Measure it: no more than three big flashes in any second. We have two.
 - **Letters and rings are for one blow, not for ten.** During the storm only the last one gets its word.
 - **Draw a bolt with ink round it.** Pure light vanishes against an evening sky. A line keeps its width on the screen, fades near the lens, and only the last 34 metres of a long one are drawn, or it is as straight as a beam.
-- **Two things on one key need an order.** The darkness made its offer at the moment the lightning was ready, on the same key. Now it waits until the storm is over, or seven seconds.
+- **Two things on one key need an order.** The darkness made its offer at the moment the lightning was ready, on the same key. First I let the darkness win the key, and the owner found it at once: "I can't use storm when the darkness is pulling". The strongest thing the player has must work in his worst moment. Now the storm is the answer: one press calls it and breaks the hold (`w.lit` in `painting/will.js`). When two things want one key, ask what the player means by pressing it just then.
 - **The strongest enemy learns.** Umbra lost six of nine lives in one storm. He is caught six times, which costs him three, and turns away the rest.
 - **Search for a name before giving it.** Two new functions, `pour` and `finish`, were already names in the ending of the game. One crashed, the other quietly started the ending in the middle of a fight. `grep` first.
 
