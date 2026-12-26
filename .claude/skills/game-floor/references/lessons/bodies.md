@@ -66,6 +66,9 @@ Said on 25 December 2026. The aim: no browser game with better fights, bodies, p
 - **The best material used the skeleton we already had.** Nine new moves went from a downloaded file to his body in under an hour, because the cutter, the exporter and the picture sheets were already here.
 - **A random runner finds what a player test does not.** The scripted player goes from house to house. Somebody just roaming found that 26 of 175 cables ran straight through buildings, and he rode them through the walls. It had been so since the first version.
 - **Deeper muscle only where nothing overlaps.** Arms and back took it (`MUSCLE=.7` in `painting/pack-hero.sh`). Shoulder, belt and boots tore, thighs grew knobs, and the whole body at once only looked puffed up. Thicker arms press into the chest in poses that were clear before, so run `painting/touch.py` again afterwards.
+- **Muscles that work.** A bent elbow swells the front of the arm, a straight one under load the back of it, a bent knee the thigh (`strain` in `painting/game.js`, `flesh` in `painting/look.js`). It costs no file size. Two centimetres at his size could not be seen, four could.
+- **A dash needs an idea, not a speed.** Owner: "his dash could be better? As in, what he does in it". It was the same flat pose every time. Now it says where he is: on a roof one long low stride and straight on running; in the air shut like a drill, one turn, then thrown open; at somebody, the fist already back. A dash along the ground must not climb.
+- **A recorded roll goes through a heavier body.** A shoulder roll over a box put his calf 10 cm into his chest. `painting/touch.py` found it, the pictures did not. Left out.
 - **Never change his proportions unasked.** His head is about a sixth of his height. Real is a seventh or more, heroic an eighth. Shown to the owner as three pictures side by side.
 
 ## A second of power

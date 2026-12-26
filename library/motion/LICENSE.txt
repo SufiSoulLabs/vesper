@@ -10,3 +10,6 @@ We cut eight blows, a block, a guard, a get-up and a two-person throw out of the
 parkour.json: vaults, a dive into a roll and flips by real people, from the hhtools Parkour Mocap by YaojieShen (Roboparty, human-humanoid-tools), as repacked at
 https://huggingface.co/datasets/codepawl/parkour-mocap-glb. Apache License 2.0, see LICENSE-APACHE-2.0.txt. Changed by us: cut short, resampled to 24 pictures a second, turned to face one way, travel removed (recordings.py).
 The running leap in it (bound, boundR) is from the Carnegie Mellon database above.
+The handspring in it (over) too.
+
+fights.json also holds four kicks (boot, axe, spun, wheel) from the Open Motion Project by ACCAD / The Ohio State University, https://accad.osu.edu/research/motion-lab/mocap-system-and-data, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Changed by us: fitted to our skeleton, cut short (recordings.py).

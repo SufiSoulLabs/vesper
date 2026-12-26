@@ -44,7 +44,15 @@ A chase camera puts the hero exactly in front of whoever he fights. Turn the vie
 To make it longer the owner asked for new kinds of enemy in a climbing order, not more of the same. Let the last fight of each kind bring in the next.
 
 ## A trail must travel with him
-Coloured copies left standing after a dash end up behind a chase camera, where nobody sees them. Let them chase him at a little less than his speed and drift to the sides.
+Coloured copies left standing after a dash end up behind a chase camera, where nobody sees them. Let them chase him at a little less than his speed (.80) and drift to the sides. Do not move a copy in the picture it was made in, or it runs ahead of him. Draw them before him without writing depth, so they never cover him.
+
+## The place fights too
+
+With a wall within six metres behind the enemy, the last blow becomes a push kick into it. He hits it, it cracks, Vesper follows with one more, and he slides down to sit.
+- Not twice in a row, and the word for the wall must be gone before the word for the blow.
+- Cracks are ink with a thin pale edge. Ink alone cannot be seen on a dark wall. Never gold: the building is not the kintsugi, he is.
+- Whoever sits against a wall gets up from sitting. Our recording starts flat on the back, and he lay down into the wall first.
+- Film it with `WALL=1 node painting/hits.cjs`.
 
 ## Fair fights
 

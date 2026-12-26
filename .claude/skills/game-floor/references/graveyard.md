@@ -70,7 +70,7 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 Good ideas the owner has put off ("We'll think of other ideas later"). Do not build one without asking. Do not think them up again either.
 
 - **How much of himself does he give?** The answer to "is the game special?": the meaning should be in the playing. Let go of a building early and he stays more himself, but the top floors stay dark. Hold to the end and everybody has light, but he takes in more than he has mastered: his dash pulls towards the nearest enemy, the comic stays longer, his shadows are stronger. Gold is what he can carry. He may come back for the dark floors. At the end, the people he lit are the voices that help him; Umbra is the hero who took everything and had nobody. The danger: the pull must never feel like broken controls. Test it on three buildings. If the player never hesitates, bury it.
-- **Fighting with the place:** railings, windows, a parked car. The last thing we have not taken from *Sleeping Dogs*.
+- **Fighting with more of the place:** railings, windows, a parked car. Walls are done (`lessons/fights.md`).
 - **A smaller head for the hero,** 7 to 7.5 heads tall and not about 6.4. Two pictures, side by side, before anything is changed.
 - **Moves written as a sentence,** with [Kimodo](https://huggingface.co/spaces/hugging-apps/kimodo-motion). It needs a switch in the owner's Hugging Face settings.
 - **Five strangers, watched in silence.** Offered several times, not done. It would settle more than any search.

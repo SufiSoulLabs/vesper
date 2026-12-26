@@ -64,6 +64,10 @@ P.update({
 })
 # it is over, and he stands there: feet wide, chest open, fists low and away from him, looking up over his shoulder at what he has just won back
 P["won"] = dict(hip=(-.008, -.010, -.022), lean=-5, curl=-14, hips=(-3, -16), chest=(4, 22), head=(-10, -26, 0), foot_r=F(-.075, -.110, .06, 0), foot_l=F(.080, .100, .06, 0), hand_r=(-.030, -.085, -.145), hand_l=(.020, .092, -.140), elbows=.8, shoulder_l=(-3, 6), shoulder_r=(-5, 6), roll_l=25, roll_r=25, **FIST)
+# THE DASH, three ways. In the air: arms in and spinning like a drill, then thrown open, which is also what stops a body that spins. From the ground: as low as a long step goes. At somebody: the fist is already back
+P["lance"] = dict(hip=(0, 0, .04), lean=78, curl=-6, hips=(0, 0), chest=(0, 0), head=(-40, 0, 0), foot_r=F(-.54, -.020, .40, -84), foot_l=F(-.52, .024, .42, -84), hand_r=(.072, .070, -.030), hand_l=(.082, -.066, -.052), elbows=.7, roll_l=20, roll_r=20, **FIST)
+P["blade"] = dict(hang=0, hip=(.030, 0, -.170), lean=50, curl=10, hips=(0, 10), chest=(0, 12), head=(-42, -8, 0), foot_r=F(-.36, -.055, .11, -52), foot_l=F(.200, .060, .06, 0), hand_r=(-.170, -.105, .030), hand_l=(-.150, .130, .060), elbows=.3, roll_l=0, roll_r=0, **FIST)
+P["charge"] = dict(hip=(0, 0, .02), lean=34, curl=4, hips=(0, -22), chest=(0, -40), head=(-26, 34, 0), foot_r=F(-.36, -.045, .24, -70), foot_l=F(.06, .055, .25, -48), hand_r=(-.105, -.075, -.010), hand_l=(.175, .030, .000), elbows=.7, roll_l=0, roll_r=0, grip_l=.55, grip_r=1)
 P["ascend"] = dict(hip=(0, 0, .04), lean=-7, curl=-20, hips=(-6, -14), chest=(7, 20), head=(6, -10, 0), foot_r=F(.10, -.024, .21, -64), foot_l=F(-.06, .022, .01, -78), hand_r=(-.050, -.095, -.135), hand_l=(-.030, .100, -.130), elbows=.7, shoulder_l=(-4, 6), shoulder_r=(-4, 6), roll_l=20, roll_r=20, **FIST)   # he stands on nothing: one knee up, chest out, fists low and away from him
 GONE = ("land", "touch", "run", "jump", "slide")                                                  # not wanted here, so not carried in hero.js
 FLUNG = {**P["surge"], "hip": (-.02, 0, -.040), "lean": -10, "curl": -20, "chest": (3, 14), "head": (-30, 0, 4), "hand_r": (-.050, -.165, -.050), "hand_l": (-.015, .170, -.020), "elbows": .8}
@@ -91,11 +95,15 @@ RECORDED["hookG"] = dict(of="hook", grip=1, rise=1, stand=1, bend=14, apart=5, l
 RECORDED["upperG"] = dict(of="upper", grip=1, rise=1, stand=1, bend=10, apart=5)
 RECORDED["roundG"] = dict(of="round", grip=1, rise=1, stand=1, arms=8)
 RECORDED["sideG"] = dict(of="side", grip=1, rise=1, stand=1)
+RECORDED["bootG"] = dict(of="boot", grip=1, rise=1, stand=1)                                 # these four: one trained fighter, Ohio State
+RECORDED["axeG"] = dict(of="axe", grip=1, rise=1, stand=1)
+RECORDED["backG"] = dict(of="spun", grip=1, rise=1, stand=1)
+RECORDED["wheelG"] = dict(of="wheel", grip=.6, rise=1, stand=1)
 RECORDED["blockG"] = dict(of="block", grip=1, rise=1, stand=1, bend=12, apart=5, arms=14)
 RECORDED["swing"] = dict(grip=1, rise=1, stand=1, bend=6, apart=9)                          # two real people: one has the other by the wrist and swings him round
 RECORDED["swung"] = dict(grip=.4, rise=1)
 # over things and through the air. The game carries him, so nothing here rises. A hand that meets an edge is open
-for n_, g_ in dict(kong=.12, hand=.12, legs=.12, front=.7, turn=.6, back=.6, off=.55, dash=.12, cart=.12, bound=.7, boundR=.7).items():
+for n_, g_ in dict(kong=.12, over=.12, hand=.12, legs=.12, front=.7, turn=.6, back=.6, off=.55, dash=.12, cart=.12, bound=.7, boundR=.7).items():
     RECORDED[n_] = dict(grip=g_, rise=0)
 RECORDED["dive"] = dict(grip=.2, rise=1, sink=1)
 STRIKE_AT = 3
@@ -118,7 +126,12 @@ WHIP = (dict(hip=(-.01, .02, .01), lean=6, curl=4, hips=(6, -30), chest=(-16, -6
         dict(hip=(-.02, .03, .01), lean=22, curl=18, hips=(8, -44), chest=(-12, -86), head=(12, -40, -26), hand_r=(-.110, -.090, -.030), hand_l=(.070, -.020, -.130), elbows=.6, foot_r=F(-.15, -.040, .10, -40), foot_l=F(.10, .050, .12, -20), grip_l=.4, grip_r=.3, roll_l=0, roll_r=0))
 LIFTED = (dict(hip=(-.01, 0, .06), lean=-10, curl=-26, hips=(4, 8), chest=(-6, -14), head=(-46, 8, 6), hand_r=(.010, -.110, -.125), hand_l=(.030, .095, -.135), elbows=.4, foot_r=F(-.03, -.035, .04, -72), foot_l=F(-.10, .040, .08, -70), grip_l=.2, grip_r=.2, roll_l=30, roll_r=30),
           dict(hip=(-.03, 0, .06), lean=-30, curl=-22, hips=(6, 12), chest=(-8, -18), head=(-40, 10, 8), hand_r=(.060, -.120, .040), hand_l=(.040, .130, .010), elbows=.4, foot_r=F(.12, -.040, .14, -40), foot_l=F(.02, .050, .06, -62), grip_l=.2, grip_r=.2, roll_l=0, roll_r=0))
-TAKEN = {"hit": HIT, "whip": WHIP, "lifted": LIFTED}
+# His back meets a wall: everything goes flat against it, the head last. Then his knees go, and he slides down it until he sits
+SLAM = (dict(hip=(-.030, 0, -.030), lean=-4, curl=-14, hips=(0, 4), chest=(-6, 6), head=(-34, 10, 6), hand_r=(-.045, -.190, .010), hand_l=(-.045, .185, -.055), elbows=.3, foot_r=F(.10, -.075, .07, -20), foot_l=F(.03, .080, .06, -8), grip_l=.1, grip_r=.1, roll_l=0, roll_r=0),
+        dict(hip=(-.020, 0, -.070), lean=8, curl=22, hips=(0, -4), chest=(4, -10), head=(30, -12, -8), hand_r=(-.030, -.120, -.120), hand_l=(-.020, .125, -.130), elbows=.4, foot_r=F(.13, -.075, .06, 0), foot_l=F(.08, .085, .06, 0), grip_l=.2, grip_r=.2, roll_l=0, roll_r=0))
+SLID = (dict(hip=(-.030, 0, -.090), lean=0, curl=30, hips=(0, 6), chest=(-4, 14), head=(-20, 20, 8), hand_r=(.050, -.120, -.070), hand_l=(.040, .130, -.080), elbows=.4, foot_r=F(.16, -.070, .06, 0), foot_l=F(.11, .080, .06, 0), grip_l=.2, grip_r=.2, roll_l=0, roll_r=0),
+        dict(hip=(-.030, 0, -.405), lean=-6, curl=26, hips=(0, 4), chest=(0, 8), head=(38, 16, 8), hand_r=(.030, -.120, -.150), hand_l=(.040, .125, -.145), elbows=.4, foot_r=F(.40, -.090, .06, 0), foot_l=F(.27, .100, .06, 0), grip_l=.3, grip_r=.3, roll_l=0, roll_r=0))
+TAKEN = {"hit": HIT, "whip": WHIP, "lifted": LIFTED, "slam": SLAM, "slid": SLID}
 for n_, w_ in STRIKES.items():
     P[n_] = w_[1]
 for n_, w_ in TAKEN.items():
@@ -157,6 +170,8 @@ def keys(name):
         return {0: a, STRIKE_AT: b, STRIKE_AT + 2: {**b, "lean": b["lean"] + 2}, 10: c, 20: {**c, "lean": c["lean"] * .5, "curl": 0, "hand_r": (.040, -.050, -.110), "hand_l": (.080, .040, -.080)}}, 20
     if name in TAKEN:
         a, b = TAKEN[name]
+        if name == "slid":                                              # held up for a moment, then all the way down, and the head falls last
+            return {0: a, 4: a, 9: {**a, "hip": (-.030, 0, -.20), "foot_r": F(.24, -.075, .06, 0), "foot_l": F(.17, .085, .06, 0)}, 15: {**b, "head": (-6, 18, 4)}, 21: b, 30: b}, 30
         return {0: a, 3: a, 9: b, 20: {**b, "lean": b["lean"] * .5, "curl": 8, "head": (6, b["head"][1] * .4, 0)}}, 20
     if name == "coil":                                                  # he goes on sinking into it: a hold that is alive
         return {0: k, 24: {**k, "hip": (-.045, 0, -.135), "curl": 40}, 48: {**k, "hip": (-.045, 0, -.135), "curl": 40}}, 48
@@ -169,6 +184,12 @@ def keys(name):
     if name == "torn":                                                  # his feet find the ground, it drags him back once, and then he goes through it
         b = {**k, "hip": (.005, 0, -.070), "lean": 14, "chest": (4, 0), "head": (24, 4, 0), "hand_r": (-.080, -.135, .040)}; e = {**k, "hip": (.020, 0, -.165), "lean": 36, "curl": 20, "chest": (2, 0), "head": (-26, 0, 0), "hand_r": (.120, .075, -.030), "hand_l": (.128, -.070, -.055)}
         return {0: b, 7: k, 11: {**k, "chest": (4, 24), "hand_r": (.095, .015, -.030)}, 18: e, 21: {**e, "hip": (.020, 0, -.172)}, 24: e, 27: {**e, "hip": (.020, 0, -.174)}, 30: e}, 30
+    if name == "lance":                                                 # gathered, shut, and thrown open
+        g = {**k, "lean": 52, "curl": 18, "hand_r": (.105, .062, -.040), "hand_l": (.112, -.060, -.062), "foot_r": F(-.12, -.050, .30, -60), "foot_l": F(-.22, .050, .26, -66), "head": (-20, 0, 0)}
+        o = {**k, "lean": 26, "curl": -22, "hips": (0, -10), "chest": (0, 12), "head": (-24, 0, 0), "foot_r": F(-.34, -.070, .26, -74), "foot_l": F(.05, .075, .27, -54), "hand_r": (-.085, -.170, .040), "hand_l": (-.060, .175, .055), "elbows": .6}
+        return {0: g, 2: k, 7: k, 10: o, 13: {**o, "lean": 22, "curl": -16}, 18: {**o, "lean": 16, "curl": -8, "hand_r": (-.040, -.150, -.040), "hand_l": (-.030, .155, -.030)}}, 18
+    if name == "blade":
+        return {0: {**k, "hip": (-.01, 0, -.190), "lean": 40, "curl": 20}, 2: k, 9: {**k, "hip": (.034, 0, -.176)}, 14: {**k, "hip": (.02, 0, -.06), "lean": 30, "foot_l": F(.05, .055, .10, -30), "hand_r": (.040, -.085, -.080)}}, 14
     if name in ("rest", "loom", "won"):                                      # breathing
         return {0: k, 30: {**k, "curl": k["curl"] - 3, "shoulder_l": (0, 3), "shoulder_r": (0, 3), "head": (k["head"][0] + 2, *k["head"][1:])}, 72: k}, 72
     if name not in AIR:

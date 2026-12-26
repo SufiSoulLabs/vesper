@@ -1,6 +1,7 @@
 """Real recorded moves, cut to the second that matters: python recordings.py WORK_FOLDER > writes fights.json and parkour.json beside this file.
 From the Carnegie Mellon motion capture database (mocap.cs.cmu.edu), as repacked on the same skeleton as our universal-2.glb: huggingface.co/datasets/codepawl/cmu-mocap-glb
 Parkour and flips (PARK) from the hhtools Parkour Mocap by YaojieShen (Roboparty), Apache-2.0: huggingface.co/datasets/codepawl/parkour-mocap-glb
+Martial arts (names with osu:) from the Open Motion Project by ACCAD, The Ohio State University, CC BY 3.0: accad.osu.edu/research/motion-lab/mocap-system-and-data
 Each cut is (recording, the frame of the hit at 60 a second, limb that hits). The hit lies on frame HIT of the cut, which is 24 a second, and points along x."""
 import json,struct,sys,urllib.request,subprocess,os
 import numpy as np
@@ -39,6 +40,44 @@ def load(path,out):
         d[i]=M; return M
     np.savez_compressed(out,m=np.stack([W(name[b],1) for b in B],1).astype('f4'),rest=np.stack([W(name[b],0)[0] for b in B]).astype('f4'))
     return len(ts)
+def fit(d,name,zr,out):
+    """A BVH take of the Ohio State fighter on our own skeleton. Trunk: turned from how he stands at ease. Limbs: the way they point, and round it the way the knee or elbow folds, taken from the picture where it is bent most"""
+    ax={'X':(1,2),'Y':(2,0),'Z':(0,1)}; nz=lambda v:v/np.maximum(1e-9,np.linalg.norm(v,axis=-1,keepdims=True))
+    def read(p):
+        a,b=open(p,errors='ignore').read().split('MOTION'); N=[]; st=[]
+        for l in a.splitlines():
+            q=l.split()
+            if not q: continue
+            if q[0] in ('ROOT','JOINT','End'): N.append([q[1] if q[0]!='End' else N[st[-1]][0]+'_end',st[-1] if st else -1,None,[]]); cur=len(N)-1
+            elif q[0]=='{': st.append(cur)
+            elif q[0]=='}': st.pop()
+            elif q[0]=='OFFSET': N[st[-1]][2]=np.array(q[1:4],float)
+            elif q[0]=='CHANNELS': N[st[-1]][3]=q[2:]
+        X=np.array([l.split() for l in b.split('\n') if len(l.split())>10],float); n=len(X); k=0; P={}; Q={}; G=[]
+        for nm,par,o,ch in N:
+            t=np.tile(o,(n,1)); r=np.tile(np.eye(3),(n,1,1)); t=t*0 if any('pos' in c for c in ch) else t
+            for c in ch:
+                v=X[:,k]; k+=1
+                if 'pos' in c: t[:,'XYZ'.index(c[0])]=v; continue
+                i,j=ax[c[0]]; M=np.tile(np.eye(3),(n,1,1)); v=np.radians(v); M[:,i,i]=M[:,j,j]=np.cos(v); M[:,j,i]=np.sin(v); M[:,i,j]=-np.sin(v); r=r@M
+            if par>=0: R,T=G[par]; t=T+np.einsum('fij,fj->fi',R,t); r=R@r
+            G.append((r,t)); P[nm]=t/100; Q[nm]=r
+        return P,Q
+    P,Q=read(f'{d}/{name}.bvh'); SP,SQ=read(f'{d}/{name.split("_")[0]}_A1_Stand.bvh'); I={b:i for i,b in enumerate(B)}; n=len(P['Hips'])
+    h=(SP['LeftUpLeg']-SP['RightUpLeg'])[20]; f=np.cross(h,[0,1,0]); w=-np.arctan2(f[0],f[2]); Y=np.array([[np.cos(w),0,np.sin(w)],[0,1,0],[-np.sin(w),0,np.cos(w)]])
+    m=np.zeros((n,len(B),4,4)); m[...,3,3]=1; RR=lambda b:(lambda u:u[0]@u[2])(np.linalg.svd(zr[I[b],:3,:3])); RP=lambda b:zr[I[b],:3,3]
+    def frame(a,b): a=nz(a); b=nz(b-(a*b).sum(-1,keepdims=True)*a); return np.stack([a,b,np.cross(a,b)],-1)
+    size=RP('pelvis')[1]/(SP['Hips'][20,1]-SP['LeftToeBase'][20,1]); low=min(P[k][:,1].min() for k in P)
+    def put(b,D,p): m[:,I[b],:3,:3]=D@RR(b); m[:,I[b],:3,3]=(p-[0,low,0])*size
+    for b,q in zip("pelvis spine_01 spine_02 spine_03 neck_01 Head clavicle_l clavicle_r".split(),"Hips ToSpine Spine Spine1 Neck Head LeftShoulder RightShoulder".split()): put(b,Q[q]@SQ[q][20].T@Y.T,P[q])
+    for s,S in (('_l','Left'),('_r','Right')):
+        for up,lo,end,tip,a,b,c in (('upperarm','lowerarm','hand',None,'Arm','ForeArm','Hand'),('thigh','calf','foot','ball','UpLeg','Leg','Foot')):
+            u=nz(P[S+b]-P[S+a]); v=nz(P[S+c]-P[S+b]); fold=np.cross(u,v); k=int(np.argmax(np.linalg.norm(fold,axis=1))); ru=RP(lo+s)-RP(up+s); rv=RP(end+s)-RP(lo+s)
+            rest_=np.array([1.,0,0]) if tip else np.cross(ru,[0,0,1.]); hu=Q[S+a]@Q[S+a][k].T@fold[k]; hv=Q[S+b]@Q[S+b][k].T@fold[k]
+            put(up+s,frame(u,hu)@frame(ru,rest_).T,P[S+a]); put(lo+s,frame(v,hv)@frame(rv,rest_).T,P[S+b])
+            if tip: D=frame(P[S+'ToeBase']-P[S+c],hv)@frame(RP('ball'+s)-RP('foot'+s),rest_).T; put('foot'+s,D,P[S+c]); put('ball'+s,D,P[S+'ToeBase'])
+            else: put('hand'+s,frame(nz(P[S+'Hand_end']-P[S+c]),hv)@frame(rv,rest_).T,P[S+c])
+    i=np.arange(0,n-1,.5); j=i.astype(int); w=(i-j)[:,None,None,None]; np.savez_compressed(out,m=(m[j]*(1-w)+m[j+1]*w).astype('f4'),rest=zr.astype('f4'))
 CUTS={   # name: recording, frame of the hit, what hits, seconds of the recording before it that are squeezed into the wind-up
     "kick":("75_16-jump-kick",240,"foot_r",.20),
     "heel":("88_06-jump-and-spin-kick",78,"foot_l",.30),
@@ -52,6 +91,10 @@ CUTS={   # name: recording, frame of the hit, what hits, seconds of the recordin
     "straight":("144_20-punch-sequence",192,"hand_r",.18),              # one foot well before the other, all of him behind the fist
     "body":("144_20-punch-sequence",552,"hand_r",.22),                  # down on bent knees, and into the ribs
     "sweep":("90_07-jump-kick",371,"foot_l",.22),                       # the end of a high kick: the leg comes down and round, low, and takes a man's feet away
+    "boot":("osu:Male2_G18_PushKickRight",53,"foot_r",.24),             # the sole of the foot, straight out: it does not hurt him, it sends him away
+    "axe":("osu:Male2_G6_AxeKick",114,"foot_r",.26),                    # the heel goes up over the head and comes down
+    "spun":("osu:Male2_G4_SpinningBackKick",75,"foot_l",.30),           # turns his back on him, and the heel is already there
+    "wheel":("osu:Male2_G7_Capoeira",51,"foot_l",.36),                  # hands to the floor, the legs go over
     "whirl":("87_01-jump-with-kick-and-spin",254,"foot_r",.26),         # lying flat in the air, and the legs go round
 }
 WHOLE={  # not a blow but a stretch of time: recording, first frame, last frame, seconds it should take, 1 if it must join up with its own beginning
@@ -71,6 +114,7 @@ PARK={   # getting over things and through the air, from people who do it for a 
     "dive":("box-vault-high-042",330,428,373,0),                        # stretched out, down onto the hands, over the shoulder, up on his feet
     "dash":("trapezoid-vault-high-068",211,281,246,0),                  # feet first, sitting in the air, both hands behind him
     "cart":("88_07-cartwheel",14,104,44,0),                             # a cartwheel across the edge
+    "over":("90_14-front-hand-flip",236,312,260,0),                      # a handspring: both hands on it, the legs go over the top
     "front":("front-flip-148",256,308,256,0),
     "turn":("side-flip-144",288,336,288,0),                             # a side flip: the shoulder goes first
     "back":("back-flip-146",243,292,243,0),
@@ -124,7 +168,12 @@ def park(m,rest,a,z,at,flip):
 if __name__=='__main__':
     here=os.path.dirname(os.path.abspath(__file__)); w=sys.argv[1]; made={"bones":B,"moves":{}}
     def got(c):
-        o=f'{w}/{c}.npz'
+        o=f'{w}/{c.replace("osu:","")}.npz'
+        if c.startswith('osu:') and not os.path.exists(o):
+            import zipfile; who=c[4:].split('_')[0]; g=f'{w}/{who}_bvh.zip'
+            if not os.path.exists(g): subprocess.run(['curl','-sSLf','-m','120','-A','Mozilla/5.0','-o',g,f'https://accad.osu.edu/sites/accad.osu.edu/files/{who}_bvh.zip'],check=True)
+            os.makedirs(f'{w}/{who}',exist_ok=True); Z=zipfile.ZipFile(g); [open(f'{w}/{who}/{os.path.basename(i)}','wb').write(Z.read(i)) for i in Z.namelist() if i.endswith('.bvh')]
+            fit(f'{w}/{who}',c[4:],got("13_17-boxing")["rest"],o)
         if not os.path.exists(o):
             g=f'{w}/{c}.glb'; src=f'cmu-mocap-glb/resolve/main/engine/{c}/{c}.glb' if c[0].isdigit() else f'parkour-mocap-glb/resolve/main/motion/{c}/{c}_motion.glb'
             subprocess.run(['curl','-sSLf','-m','80','-o',g,f'https://huggingface.co/datasets/codepawl/{src}'],check=True); load(g,o); os.remove(g)
