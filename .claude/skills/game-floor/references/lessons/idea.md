@@ -69,7 +69,9 @@ The owner agreed with two faults: the game asked for the same thing nine times, 
 - **By something beautiful, never by something ugly,** and never over the hands of the player. A line of fire that follows his outline, a reflection that becomes somebody else.
 - **Turn a thing the world already has instead of adding one,** then check that the player's own camera ever sees it. The reflection was always out of the picture, so he stops and looks down.
 - **A strong picture is shown one time, and it is earned.** The reflection first came after a single yes. The owner moved it: only when his choices keep siding with the dark.
-- **One colour, one meaning.** Black stood for the darkness he takes in and also for the light he owes, so neither could be read. The owner: *"Gold as the darkness he has mastered. Black as the darkness he has consumed to save people. Red as the darkness that he has let win over him."* Write such a table before colouring anything, and keep the last step (all red) for the last act.
+- **Work backwards from the last costume.** *"That's why his final costume is the same."* Everything he wears before must lead there; check each step beside the final picture.
+- **One colour, one meaning.** Black stood for the darkness he takes in and also for the light he owes, so neither could be read. The owner: *"Gold as the darkness he has mastered. Black as the darkness he has consumed to save people. Red as the darkness that he has let win over him."* Write such a table before colouring anything, and keep the last step (all red) for the last act. Then give each colour its own place, so they never fight: gold his boots and seams, black his body, red a thin line round him.
+- **Not everything needs a sign on the hero.** What he owes was drawn on him three ways in one day (black skin, red cloth, a thick red outline) and each spoiled the costume. The dark windows and the dead painting had said it all along. Before adding a sign, look whether the world already shows it.
 - It starts at the first yes, never before, and goes back when he mends. Check what else could set it off: holding on too long also drained light.
 
 **The end**

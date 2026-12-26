@@ -53,7 +53,9 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 | **The prices for saying yes to the darkness**, all built and buried on 26 December 2026: | | |
 | Music bent out of tune, more with every yes | "Isn't aesthetic" | His reflection becomes Umbra, once |
 | The comic world widening round him with every yes, then a small patch on his belly | "It impacts the game"; then it did not follow his shape | A thin line of fire round his whole body |
-| His body blacker for every home left dark | "Black already stands for something else" | Red cloth, from the hands and feet inwards (`uOwe`) |
+| His body blacker for every home left dark | "Black already stands for something else" | Red cloth, for an hour (`aa6d3b0:painting/look.js`): it cut through the black above his gold boots. See the next line |
+| The red line round him growing thicker with what he owes | "The red doesn't look good as the silhouette as well. Just the amount we already use" | The thin line stays thin. Dark windows and a dead painting already say what he owes |
+| Gold climbing over his whole body with every win | The owner loves gold boots with black above; by the eighth building the trousers were gold | Gold stops at the boots, and the seams burn brighter |
 | Three looks into the water | "Once is enough", and not at the first yes | One look, after he has kept saying yes, where he changes all the way |
 | People who blame him, a darkness that takes him without asking, an ending where he is lost for good | "The story is becoming way too dark" | The people light their windows and call him home |
 | Umbra all black, without a face | The owner wanted to see him: own face, red eyes, red clothes, black boots | `uUmbra` in `painting/look.js` |
