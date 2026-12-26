@@ -38,13 +38,14 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 
 1. **In training since 26 December, 06:10 UTC:** 47 moves: the 22 first blows, elbow, knee, low kick, five open-hand blows (`chop hammer ridge spear push`), eight throws (`tackle throw lift hip reap shoulder trip snap`), three plain holds (`clinch waist pin`), six chokes and locks (`choke guillotine armbar triangle armlock leglock`), and two new defences: `shin` (stops kicks at the legs) and `sprawl` (stops takedowns that need the hips). In a choke or lock somebody with 18 health or less **gives up**. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
 2. **After it:** `odds.py`, `pack.py`, then `balance.py`, `check.py` with several seeds, `words-check.mjs`, `serve-check.mjs`, `exam.mjs`; then the page "Tell me a fighter".
-3. **Then:** the master test without weapons (ring 7). It shows what is still missing.
-4. **The way to the master (the owner asked "how long?", 26 December):**
+3. **Merge into main** (the owner asked on 26 December to consolidate the branch): main is already merged into the branch. The way back waits for a working model, and for the owner's yes.
+4. **Then:** the master test without weapons (ring 7). It shows what is still missing.
+5. **The way to the master (the owner asked "how long?", 26 December):**
    - *First master:* this training (about 3.3 s a round, 1,000 rounds, done about 07:05 UTC), then odds, checks and `master.py`. The same day.
    - *A master who passes the three checks:* a guess of three to six more rounds of "see what he lacks, add it, train again", about an hour of training each.
    - *A master who holds every hand-to-hand move:* no date. It waits for recordings nobody has given away yet (headbutts, palms, wrist locks), and for people who practise a style to say whether it is right.
-5. **Next round, from [science.md](science.md):** headbutt and palm strike into the ring; harm by measured force; a tired man loses less force and more speed; a drunk reacts later. Then build the foot sweep and the first wrist lock.
-6. **Still nothing to watch for:** claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
+6. **Next round, from [science.md](science.md):** headbutt and palm strike into the ring; harm by measured force; a tired man loses less force and more speed; a drunk reacts later. One round kick becomes three (Muay Thai, karate, taekwondo) from measured numbers. Then build the foot sweep and the first wrist lock (shihonage, nikyo, sankyo have recipes).
+7. **Still nothing to watch for:** claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
 
 ## Where it stands
 
