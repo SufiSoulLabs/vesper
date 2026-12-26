@@ -35,9 +35,15 @@ Only a new human hero needs the first line. A 2D game, or one without people, ca
 | What | Vesper today | Before we measured |
 |---|---|---|
 | Fist or foot to the body it hits, blow on the ground | 2 cm in the middle, 7 at worst | 15 in the middle, 80 at worst |
-| The foot he runs on | slides 0 m/s | 8 m/s |
+| The foot he runs on | slides 0 m/s in most pictures; about one in ten still moves, probably as it lifts off (not confirmed) | 8 m/s |
 | Pulled round from a full run | never runs backwards | backwards the whole way |
 | Height in heads | 7 | 6.4 |
+
+**Putting it on the owner's website** (`SufiSoulLabs/sufiSoulLabs.github.io`, branch `master`). Only after a clear yes for that very version.
+
+1. Copy the built folder into a folder of its own, as `vesper/` is. The first time, add what only the website needs: a description, a share picture (1200 by 630) and its lines at the top of `index.html`, a card on the front page and a line in `sitemap.xml`.
+2. Later, copy only the files that changed. Leave the website's own `index.html` lines, `card.webp` and `share.jpg` alone.
+3. It takes a minute or two to appear. Compare every changed file with ours, run one or two tests against the real address, and only then say it is there.
 
 Three rules that hold for every row:
 
@@ -59,6 +65,8 @@ Three rules that hold for every row:
 
 Do not take these as solved, because they are not:
 
+- **No second game has been made from this page yet.** The owner asked whether Vesper is now the minimum. For what can be reused, that is the aim: controls, camera, a body with weight, blows that land, smooth pictures, the tests. For the idea, the look, the face and the story, no: a page can stop an old mistake, but it cannot promise something new is good. After the first new game, write here what was missing.
+- **Some solved things are examples and not parts.** The cape, the painted look, the enemies and the boss, the takeover and the film scenes live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, and test it on another body or place.
 - **No stranger has played it.** Fun, difficulty and the length of the fights rest on pretend players and on the owner.
 - **No real phone and no graphics card** was ever measured here, and nobody has judged the sound by ear.
 - **The hands do little.** The owner asked if it was special, and the honest answer was: the world, the body and the ending are; holding a button nine times is not. In the next game the meaning should be in what the player *does*. One worked-out idea for that waits in `graveyard.md`, *Not dead, waiting*.
