@@ -24,6 +24,7 @@ One page for the first hour of any new project: a game, a picture, a page, a sho
 | Music and sound | `library/cozy-tracker/` to write it, `library/sound-effects/` and `library/game-audio/` to shape and judge it | `skyline/score/` |
 | Story pages, a storyboard | `library/storyboarding/`, `skyline/comic.js` | `skyline/` |
 | A website or an app screen | `library/aesthetic/` before, `library/anti-slop/` after. Nothing of this kind has been built here yet, so expect to learn | none |
+| Something that learns by playing against itself; real recordings, counts and numbers of any kind | [START.md of the fighter model](https://github.com/SufiSoulLabs/fighter-model/blob/main/fighters/START.md): recipes, tools and which data sites let us in. Zenodo and figshare often hold the raw data that a paper only sums up | its own repository |
 
 Anything else: say which part is missing, look in `toolbox.md` and `hunt.md`, and only then search, for that one thing.
 
@@ -77,7 +78,11 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 | Days of "something is off" | Polished poses on a body with narrow shoulders, big stiff hands and no punch | List what the body cannot do, and measure it, before posing it |
 | Every blow, three times | Invented moves and fingers | Recorded people. They were in our own files |
 | Two rounds of camera work | Filmed round a problem, a boss twice the hero's size | At the third repair, ask what makes it hard, and remove that |
-| Tools rebuilt or nearly lost | Left them on the machine that gets wiped | A tool used twice goes into the repository the same day |
+| Tools rebuilt or nearly lost | Left them on the machine that gets wiped | A tool used twice goes into the repository the same day. So does a trained model in full, not only the small file the game loads |
+| Trust | Our own exam said 83%, while our boxers kicked | Compare with real people or real things, not with our own numbers |
+| 27 stances | Made them up from words | A recording, a measured photo, a drawing by somebody who does it, or a published number. Nothing found: leave the gap and say so |
+| Three failing checks, not seen | Read only the last lines of the output | Print the failing lines alone. A check cut off by the clock did not pass |
+| A whole training | Began it while the list of what to learn still grew | Finish the list, then train once. Try a change of rules on the old model first: minutes instead of an hour |
 
 ## Before showing it
 
