@@ -38,6 +38,29 @@ def legs(p, J, k=1.):
     n = p.n.copy(); n[:, 2] *= .3; n = unit(n); p.a[:, :3] += n * (move * k)[:, None]; p.a[:, 3:6] = normals(p.v, p.f); return p
 
 
+def torso(p, J, k=1.):
+    """Chest, back and sleeves of the coat: cloth drawn tight over somebody who trains. The coat was ironed smooth, and with it went everything under it. Heights are along the surface, so what is wide stays wide and only the edges show"""
+    v, n = p.v, p.n; x, y, z = v[:, 0], np.abs(v[:, 1]), v[:, 2]; G = lambda q, at, wide: np.exp(-((q - at) / wide) ** 2 * 1.4); up = lambda q, a, b: ease((q - a) / (b - a))  # noqa: E731
+    arms = p.a[:, [10 + BONES.index(f"{s}_{b}") for s in "LR" for b in ("Upperarm", "Forearm", "Hand")]].sum(1); trunk = 1 - up(arms, .25, .75); fr, bk = up(n[:, 0], -.05, .35), up(-n[:, 0], -.05, .35)
+    low = .872 - .13 * np.clip(y, 0, .085) + 1.1 * np.clip(y - .085, 0, 1)                                                    # the lower edge of the chest is nearly straight, a little lower outside, with a corner there and then steeply up into the armpit. Round, it is a breast
+    front = .0092 * up(z, low - .008, low + .014) * (1 - up(z, .888, .958)) * up(y, .002, .024) * (1 - up(y, .112, .142)) - .0034 * G(z, low - .016, .012) * up(y, .010, .03) * (1 - up(y, .085, .11))
+    front += -.0035 * G(y, 0, .010) * up(z, .755, .78) * (1 - up(z, .93, .95)) + .0040 * G(y, .024, .016) * up(z, .745, .77) * (1 - up(z, .835, .855)) - .0045 * G(y, .052, .013) * up(z, .75, .78) * (1 - up(z, .825, .85))   # the line down the middle, the long muscles beside it, the hollow outside those
+    front += .0050 * G(z, .826 - .30 * np.clip(y - .05, 0, 1), .016) * up(y, .050, .075)                                        # the lowest ribs
+    edge = .035 + .085 * up(z, .765, .875); lat = .0095 * up(z, .765, .84) * (1 - up(z, .885, .925)) * up(y, edge - .022, edge + .012)
+    back = lat - .0085 * G(y, 0, .013) * up(z, .735, .77) * (1 - up(z, .925, .95)) + .0065 * G(y, .030, .016) * (1 - up(z, .80, .865)) * up(z, .735, .755)      # the furrow of the spine and the two cords beside it
+    back += .0090 * G(z, .903, .034) * G(y, .078 - .25 * (z - .903), .030) - .0045 * G(z, .862 + .25 * (y - .07), .010) * G(y, .070, .030) - .0040 * G(y, .040, .012) * G(z, .905, .035)     # shoulder blade, the edge under it, the hollow between it and the spine
+    d = (front * fr + back * bk) * trunk
+    for s, sg in (("l", 1), ("r", -1)):                               # the arm: how far down it is (0 shoulder, 1 elbow, 2 wrist) and where round it (0 in front, a quarter turn is outside, half a turn is behind)
+        a, b, c = J[f"{s}-shoulder"], J[f"{s}-elbow"], J[f"{s}-hand"]; t = ((v - a) @ (b - a)) / ((b - a) @ (b - a)); u = ((v - b) @ (c - b)) / ((c - b) @ (c - b)); low_ = u > 0; ax = np.where(low_[:, None], unit(c - b), unit(b - a)); r = v - np.where(low_[:, None], b, a); r = r - (r * ax).sum(1)[:, None] * ax
+        side = np.cross(ax, [1, 0, 0]); side *= np.sign(side[:, 2:3] + 1e-9); face = np.cross(side, ax); face *= np.sign(face[:, :1] + 1e-9); th = np.arctan2((r * side).sum(1), (r * face).sum(1)); t = np.where(low_, 1 + u, np.minimum(t, 1)); e = np.zeros(len(v))
+        for at, long, ang, wide, much in ((.20, .24, 1.45, 1.10, .0085), (.53, .10, 1.45, .75, -.0060),                        # the cap of the shoulder, and the notch where it ends
+                                          (.60, .24, .05, .70, .0085), (.92, .10, .05, .70, -.0030), (.46, .26, 2.75, .70, .0090), (.80, .12, 3.0, .50, -.0045), (.60, .28, 1.45, .26, -.0035),      # biceps, triceps, the flat above the elbow, the line between the two
+                                          (1.18, .20, .95, .65, .0070), (1.22, .22, -.90, .75, .0060), (1.60, .20, 0, 9., -.0030)):
+            w = (th - ang + math.pi) % (2 * math.pi) - math.pi; e += much * np.exp(-((t - at) / long) ** 2 * 1.4 - (w / wide) ** 2 * 1.4)
+        d = d + e * np.where(v[:, 1] * sg > 0, np.clip(arms * 1.3, 0, 1), 0)
+    d *= (1 - ease((z - .955) / .03)) * ease((z - .722) / .025) + (arms > .5) * (1 - ease((z - .722) / .025)); p.a[:, :3] += n * (d * k)[:, None]; p.a[:, 3:6] = normals(p.v, p.f); return p
+
+
 def pieces(path):
     P, J = human(path); body = legs(P["body"], J); g = lambda n: J[n]  # noqa: E731
     w = lambda p, *b: p.a[:, [10 + BONES.index(x) for x in b]].sum(1)  # noqa: E731
@@ -69,7 +92,7 @@ def pieces(path):
     out.append(lit.paint(veins, (PALE, 1))); cuff = lit.cut(near(lambda p: arm(p, "r")[0] - 1.80, .085))[0].push(.0060); cuff.a[:, 6:10] = rgb(BLACK); cuff = cuff.paint(lambda p: .062 - np.abs(arm(p, "r")[0] - 1.80), METAL); out.append(cuff.hem(.004, BLACK))
     suit = suit.paint(lambda p: np.where(w(p, "L_Hand") > .4, -1., 1.), BLACK)
     # ---- the coat: one loose layer, smoothed from the body
-    keep = 1 - ease((body.v[:, 2] - 1.0) / .02); seat = ease((.80 - body.v[:, 2]) / .06); U = relax(body.v, body.f, 10 if V.MUSCLE else 34, .55 * keep); U = V.iron(U, body.f) if V.SMOOTH > 14 else U; loose = Piece(body.a.copy(), body.f); loose.a[:, :3] = U; loose.a[:, 3:6] = normals(U, body.f)
+    keep = 1 - ease((body.v[:, 2] - 1.0) / .02); seat = ease((.80 - body.v[:, 2]) / .06); U = relax(body.v, body.f, 10 if V.MUSCLE else 34, .55 * keep); U = V.iron(U, body.f) if V.SMOOTH > 14 else U; loose = Piece(body.a.copy(), body.f); loose.a[:, :3] = U; loose.a[:, 3:6] = normals(U, body.f); loose = torso(loose, J)
     waist = .726; slant = lambda z: -.034 + .066 * np.clip((.985 - z) / (.985 - waist), 0, 1.0) ** 1.15  # noqa: E731
     tail = lambda p: .700 + 0 * p.v[:, 0]  # noqa: E731
 

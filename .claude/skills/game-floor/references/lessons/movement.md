@@ -43,3 +43,4 @@ The owner wants a hero who starts as an ordinary person. Take away everything fi
   - Two choices, two kinds of growth. Giving back lends reach. Keeping makes him drink faster and dash more, and never gets him to a star. Neither can buy the other.
   - Test with the limits the player has. The first measurement tilted the view further than a mouse can.
 - **Cut a recording half a second before the hand touches.** The game starts a vault as early as the way there is long. With less than a third of a second before the touch the hand came down in thin air.
+- **The best air move is a butterfly** (`wing`, from `87_01`): he lies flat in the air and both legs sweep round. One leg up and one leg low reads from any distance.

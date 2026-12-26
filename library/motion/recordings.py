@@ -153,6 +153,7 @@ PARK={   # getting over things and through the air, from people who do it for a 
     "back":("back-flip-146",243,292,243,0),
     "off":("incline-flip-044",352,408,361,0),                           # a foot against the wall, and backwards over
     "moon":("parc:143",262,328,278,0),                                  # a kick at the moon: one leg goes up and the body turns over after it
+    "wing":("87_01-jump-with-kick-and-spin",226,290,226,0),              # a butterfly: he lies flat in the air and both legs sweep round after him
     "pass":("parc:141",250,318,279,0),                                  # one hand, side on, both legs past: the quickest way over
     "bound":("49_05-run-leap",24,60,26,0),                              # a running leap, one leg out in front
     "boundR":("49_05-run-leap",24,60,26,1),

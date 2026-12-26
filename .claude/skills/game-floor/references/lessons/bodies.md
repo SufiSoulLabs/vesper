@@ -67,6 +67,8 @@ Said on 25 December 2026. The aim: no browser game with better fights, bodies, p
 - **A random runner finds what a player test does not.** The scripted player goes from house to house. Somebody just roaming found that 26 of 175 cables ran straight through buildings, and he rode them through the walls. It had been so since the first version.
 - **Deeper muscle only where nothing overlaps.** Arms and back took it (`MUSCLE=.7` in `painting/pack-hero.sh`). Shoulder, belt and boots tore, thighs grew knobs, and the whole body at once only looked puffed up. Thicker arms press into the chest in poses that were clear before, so run `painting/touch.py` again afterwards.
 - **Legs are drawn muscle by muscle, not made deeper.** Making the scan's own muscle deeper gave knobs. `legs()` in `hero/evening.py` lays each one on by hand: how far down, how long, where round the leg, how far out. Kneecap, the drop above it, calf (inside lower and bigger, outside higher), shin, ankle. A boot is still a leg.
+- **The coat too.** It was ironed smooth to get rid of bumps, and the chest went with them: a pillow. `torso()` in `hero/evening.py` puts chest, ribs, shoulder blades, spine, shoulder cap, biceps and triceps back by hand, as tight cloth. The lower edge of a man's chest is nearly straight, with a corner under the armpit. Drawn round, it is a breast.
+- **What no recording has in it** is in `painting/alive.js`: the chest carries on when he brakes, folds when he lands, shudders after a blow, and the head looks at whoever matters. Springs laid over every pose, for everybody. Off while a hand or a foot has to land on something. The mixer only writes what has changed, so take your own turn off again before it runs, or it adds up. Measured: eyes on the target from every pose, a push moves the head 8 cm and is gone in half a second.
 - **Cut an edge last.** A boot top cut first and smoothed after was in tatters. A boot ends under the knee, lower behind, so that the knee can bend.
 - **Poses that follow each other in the air must be opposites:** up is one long line, coming down is wide and gathered. On a wall his soles are on it and he looks back over his shoulder. After every new pose run `touch.py` and `cape-check.cjs`: a deep crouch in the air put his knee 43 mm into his chest and his cape in front of him.
 - **Muscles that work.** A bent elbow swells the front of the arm, a straight one under load the back of it, a bent knee the thigh (`strain` in `painting/game.js`, `flesh` in `painting/look.js`). It costs no file size. Two centimetres at his size could not be seen, four could.
@@ -76,7 +78,7 @@ Said on 25 December 2026. The aim: no browser game with better fights, bodies, p
 
 ## A second of power
 
-The great moment of `painting/`: the dark he took in takes him, and he breaks out of it. It was built five times. The scene is `painting/surge.js`, its times are in `takeover()`, its poses are `coil`, `taken`, `torn` and `surge` in `painting/poses.py`.
+The great moment of `painting/`: the dark he took in takes him, and he breaks out of it. It was built six times. The scene is `painting/surge.js`, its times are in `takeover()`, its poses are `coil`, `taken`, `torn` and `surge` in `painting/poses.py`.
 
 | Round | What it was | The owner | What it taught |
 |---|---|---|---|
@@ -85,6 +87,7 @@ The great moment of `painting/`: the dark he took in takes him, and he breaks ou
 | 3 | Strung up by the wrists in a hand of ink, on red | "It's the right direction but it can be more visually delightful" | One big simple shape, and strong contrast |
 | 4 | A red sun behind him, whips from every side until he is gone, gold cracks, dawn | "Awesome", about the sun. The whips were the owner's own idea | He has to lose before he wins |
 | 5 | A black lotus opens on the lake under him and folds shut. Then the sun and the rest as before | The owner's idea: "It's perfect but the very beginning could be better. How about something similar to a black lotus consuming him then the sun shot and rest". Seen, and sent to main and the website | Beauty that closes frightens more than a monster's hand. Keep what is called perfect, change only what was named |
+| 6 | The same without the whips | "When the lotus enclosed him, the tendrils are not needed. Rest is same" | The shut flower alone in front of the sun |
 
 **Who has the power decides every sign.** If the hero is the one it happens to, turn each of them round:
 
@@ -100,10 +103,10 @@ The great moment of `painting/`: the dark he took in takes him, and he breaks ou
 
 - **One big simple shape beats many effects.** He was black on muddy red, and the gold burst was gold on orange. A black figure needs something bright behind him, a bright moment needs something dark around it. The fifth finger, the haze and half the size of the sparks went out.
 - **Let the shape carry the story.** The same sun rises red, turns to dawn when he tears free, then shrinks into his hands: that is what he gives back.
-- **He has to lose before he wins:** *"Let the tendrils snap at him from all directions till he vanishes in it."* Sixteen strike one after another, each sooner than the last. Then nothing moves in. The break is strong because of that quiet second.
-- **The trap must be beautiful and slow, then quick.** The lotus: rise, one still moment wide open, each petal draws back a little and shuts, the inner ones first. The last thing seen is his hand. From then on the shut flower is the shape: whips tie it, the gold cracks run through its petals, and it bursts open again when he does. An old dark shape in front of it looked like a hole.
+- **He has to lose before he wins:** until he is gone completely, nothing may help him. Then nothing moves but the sun. The break is strong because of that quiet second.
+- **The trap must be beautiful and slow, then quick.** The lotus: rise, one still moment wide open, each petal draws back a little and shuts, the inner ones first. The last thing seen is his hand. From then on the shut flower is the shape: nothing else touches it, the gold cracks run through its petals, and it bursts open again when he does. An old dark shape in front of it looked like a hole.
 - **Open, it must not hide him:** petals flat, a quarter shorter, and the camera a metre and a half higher until it shuts. Petals lie over each other like tiles, or they cut through each other.
-- **A tendril is a whip, not a pipe:** thick at the root, thin at the tip, two bends, uneven edge. Even tubes look like plumbing, and wound round him, like a mummy.
+- **One big shape, not two.** Whips from every side were right while the dark had no shape of its own. Round a flower that had already shut they were too much: "the tendrils are not needed". When something new does the work, take out what did it before. (If you do need tendrils: a whip, not a pipe. Thick at the root, thin at the tip, two bends. `130c7fa:painting/surge.js`)
 - **Red sun and straight even rays make a war flag.** Uneven leaning flames instead. Flat yellow rings made it a child's sticker: soft paint and bars of cloud.
 - **Few big shapes with thin dull lines.** Many outlined arms looked like a neon tent. Cords wound round the body looked like tangled wire; straight, tight, tapering ones look like force, and their ends must sit on something.
 - **Do not end a style in the middle of a shape.** The comic look drained away while the sun was still there and left a dotted patch on it. It now stays until the sun is gone.

@@ -60,3 +60,8 @@ A still-water mirror looked too expensive to keep, but most of its cost was the 
 
 - **Standing legs in the air look nailed to a floor that is not there.** The whole ending had them. In the air he hangs from his chest: one leg long, the other knee a little up, toes down (`hover`, `open`, `slump` in `painting/poses.py`).
 - **Sharpen fine things, never the outline.** Where the picture is drawn smaller than the screen, the last step in `painting/look.js` tightens windows, clouds and faces. Done everywhere, it gave his outline stairs. It costs about 2% of a picture without a graphics card.
+
+## A file that does not come
+"I'm unable to see the graffiti now." The code was right on all 55 buildings. One picture had failed to load once, was never asked for again, and nobody was told. Now `pic` in `painting/look.js` asks again until it comes, and the moment that needs it waits up to twelve seconds.
+- When something is missing for the owner and there for us, block each file once and look (`page.route(..., r => r.abort())`).
+- Whoever opens the page while a new version is being laid out can get such a hole. So everything that is loaded needs a second try.
