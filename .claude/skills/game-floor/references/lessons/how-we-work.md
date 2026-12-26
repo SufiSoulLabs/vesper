@@ -36,7 +36,7 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
 - Never measured on a real graphics card, and never heard by the one who wrote the music.
-- **Is Vesper one of the best? Not yet (26 December 2026), by the five things in `SKILL.md`.** Look and character: strong. Movement and fights: good in pictures and tests, feel unknown. Sound: unknown, never judged on real speakers. Reasons to come back: weak, the player is alone and little is left after the story, while four of the five best contest games are shared. Proof: missing, as far as we know only the owner has played it. Smaller things seen on 24 December and not looked at since: large plain roofs right under the camera, and distance markers over the score labels.
+- **Is Vesper one of the best? Not yet (26 December 2026), by the five things in `SKILL.md`.** Look and character: strong. Movement and fights: good in pictures and tests, feel unknown. Sound: unknown, never judged on real speakers. Reasons to come back: there is one since 26 December, a new evening and one lantern each day after the story (`painting/home.js`). Nobody has come back yet to prove it, and the player is still alone, while four of the five best contest games are shared. Proof: missing, as far as we know only the owner has played it. Smaller things seen on 24 December and not looked at since: large plain roofs right under the camera, and distance markers over the score labels.
 - Next ideas: a tuning panel so the owner can shape the feel, things the player can build or change in a district, music for each kind of district, addresses that friends can share.
 
 ## Keeping this handbook useful

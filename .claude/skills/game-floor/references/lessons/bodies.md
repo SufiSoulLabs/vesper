@@ -131,7 +131,9 @@ The great moment of `painting/`: the dark he took in takes him, and he breaks ou
 ## The cape goes on his back, whichever way up he is
 "When he launches into the sky at the end, the cape is on the front." Up to three quarters of the cloth was on his chest side. The rule that keeps it behind him used the direction he faces, which is right for somebody standing. Head first, "behind him" is where his feet point, so nothing guarded his chest.
 
-- Take his back from his own bones: spine crossed with shoulders. Only in head-first flight. Used while he ran as well, it made the cape narrow.
+- Take his back from his own bones: spine crossed with shoulders. In every flight, head first or gliding at a slant; only on his feet not, because there it made the cape narrow. (The owner saw it again on 26 December: "The cape is below him in some scenes." A glide leans about 40 degrees, and the rule took him for standing.)
+- Begin the cloth along his back, not straight down: laid down under a flying man, it stays there. And cloth that is right through to his chest goes back at once, not gently.
+- **Test cloth at 30 and 15 pictures a second.** At 60 it was perfect; at 30, as on many phones, it hung under his chest in 12 of 100 pictures. `painting/cape-air.cjs` flies at random and counts, pose by pose: now 0 to 1.4 of 100, only in the middle of a somersault.
 - Keep the cloth out by moving it, without giving it speed. Otherwise the push throws it over his head.
 - At the start he is still slow, so give the cloth its own wind for a second, or it hangs beside him.
 - The film had been looked at many times, from cameras where it seemed fine. `painting/cape-check.cjs` counts instead.

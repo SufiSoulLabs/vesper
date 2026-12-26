@@ -103,3 +103,11 @@ The owner's rule for anything ported or added: it must make the picture more bea
 - **Let the player make something with the move they already have.** Painting needed no new screen and no brush tool: running paints, jumping changes the colour. Repeating every stroke round the middle makes a careless run look designed.
 - **Shapes that cross must merge.** Outlining every stroke gave scribbles. Keep the ink of one colour on a sheet under its paint, and crossing lines become one bold shape with one clean edge.
 - **Never wipe the old one until the new one exists.** Starting to repaint and walking off first erased the painting. The old one now stays until the new one has more than thirty steps in it.
+
+## After the end
+
+- **The ending must be remembered.** Vesper gave everything for the city, and the page then forgot it: next day the same first page, as if nothing had happened. Now the last page keeps his city, the first page shows him as the star, and one press brings him down (`painting/home.js`, test `painting/home.cjs`).
+- **One small new thing each real day, and it stays.** One lantern, one sentence, one kind of weather, all chosen from the number of the day, so no server is needed. What he finds hangs in his sky for good. After sixty evenings the first page itself shows sixty. It asks for a minute, never for a streak: a missed day costs nothing.
+- **Build it from what is there.** City, people, paintings, rain, cape and star already existed. New were one lantern, its thread of light and fourteen sentences.
+- **Reward in his hand, not beside his path.** He flew past the lantern so fast that nobody saw it. Now coming within nine metres is enough, and it flies along at his shoulder while they speak.
+- **An effect has a reason, and the reason can end.** Light puffed from his hands because he had no cape yet. With the cape they went on and hid the city. When a power changes, look what its old signs still do.

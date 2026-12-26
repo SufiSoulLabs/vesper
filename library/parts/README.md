@@ -14,7 +14,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `meet.js` | Blows that arrive: arm or leg is bent in the last twelfth of a second so it lands on the head, chest, belly or shin it was meant for. `Plant` holds the foot he runs on |
 | `fight.js` | The view stands beside the two of them and loses neither, also on an upright phone. Bodies never inside each other, a blow taken on the feet, and a light wall behind dark figures |
 | `footwork.js` | Setting off, skidding to a stop and turning round, and never running backwards |
-| `keep.js` | Closing the page and coming back. Old or broken records are left alone |
+| `keep.js` | Closing the page and coming back, and one new thing each real day (`today`, `ofDay`). Old or broken records are left alone |
 | `play.cjs` | Plays the game with real keys and touches, on a computer screen and a phone, takes pictures, fails on any error |
 
 `input.js` and `sound.js` also suit a 2D game. The numbers in `camera.js` suit a runner on foot: change them.

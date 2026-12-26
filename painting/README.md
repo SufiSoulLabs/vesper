@@ -24,7 +24,9 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **The walls.** After each of the nine fights the game goes still for a few seconds: paint arrives on the wall of the building he freed, and candle boats go out over the water. Nine paintings that say nothing about the game: flowers, fish, a feather, a moth, birds, and more. Any key moves on. `graffiti.py` makes them, `seat` in `shades.js` picks the wall you can best stand back from.
 
-**It remembers.** From the first building on, the evening is kept in the browser (`keep.js`), and the first page offers to continue. A fight or film that was cut off begins again. The record is cleared when he becomes the star.
+**It remembers.** From the first building on, the evening is kept in the browser (`keep.js`), and the first page offers to continue. A fight or film that was cut off begins again. When he becomes the star, the story's record is cleared and his city is kept.
+
+**The star comes home** (`home.js`). After the ending the first page shows the evening star, and calling him brings him down in his last suit over the finished city: no enemies, no tasks. Every real day has its own weather and one lantern on another roof, with one sentence from the person who lit it. Each lantern he finds stays in his sky. The record is `vesper-star`, separate from the story, so starting again never costs it. `home.cjs` plays three visits.
 
 **The night moves on.** Three homes in the last of the sun, three in the rain, three in the hour before dawn, and the ending under a low moon. One number, `uHour`, turns the colours (`hour()` in `look.js`); `hours.js` holds the clock, the rain and its sound.
 
@@ -54,6 +56,7 @@ It holds only the files that differ from `skyline/`. The main game is untouched.
     node shades-check.cjs 8171     # do the enemies hang, jump, spin or flicker between poses? stuck, jumps and spins should be 0
     node will-check.cjs 8171       # what a yes to the darkness costs, and that one tap saves the painting
     node words.cjs 8171            # does every line fit on every screen, phones upright too?
+    node cape-air.cjs 8171 30      # and does it stay there when he flies, dives and flips, on a slow phone too?
     node cape-check.cjs 8171       # does the cape stay on his back when he leaves for the sky?
     node play.cjs 60 300           # a pretend player with real keys; the first lines of the file explain the options
 
