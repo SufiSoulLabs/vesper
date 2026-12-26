@@ -34,4 +34,5 @@ assert set(BOOK) <= set(out), set(BOOK) - set(out)
 v = lambda c: [c[t] * (1 if i < 6 else .5) for i, t in enumerate(T)]; far = lambda a, b: sum((x - y) ** 2 for x, y in zip(v(a), v(b))) ** .5 + .15 * (3 - len({*a['favourites']} & {*b['favourites']}))
 P = sorted((far(out[a], out[b]), a, b) for a, b in itertools.combinations(out, 2)); print(len(out), 'fighters,', len(BOOK), 'of them styles of the book. Closest pairs:', [(round(d, 2), a, b) for d, a, b in P[:8]]); assert P[0][0] > 0
 k = [len(out[n]['names']) for n in BOOK]; print('styles with 3, 2, 1, 0 favourites out of the book:', [k.count(i) for i in (3, 2, 1, 0)])
+does = {how: sum(h2 == how and (c in BLOW or c in HOLD) for d in CLIP.values() for c, h2 in d.values()) for how in ('own', 'same', 'like')}; all_ = sum(len(b['moves']) for b in BOOK.values()); print(f"how complete: the ring can do {sum(does.values())} of the {all_} moves in the book ({sum(does.values()) / all_:.0%})", does)
 (h / 'styles.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))

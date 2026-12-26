@@ -89,3 +89,5 @@ So two things, kept apart: the **style** starts even with every other style; the
 - **Leave room for a surprise.** Without good and bad days an injured fighter lost every single time.
 - **Measure all styles before guessing why one loses**, and pair by pair, not only on average.
 - **Mend the rules first, then the numbers.** A fake has to open the other one, an answer to a miss has to hurt, and attacking without end has to tire.
+
+**Adding a new kind of move to a trained fighter (26 December 2026).** The new moves were ignored: old ones already worked, so the fighter had no reason to try. Three things together fixed it, none alone did: pay a little for landing its own new favourite, charge a little for leaving any favourite unused, and give the net a ready-made wire from "this is my favourite" to the new move. Look at how often each move is used after 100 rounds, not after the whole training.

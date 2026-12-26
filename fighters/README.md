@@ -50,6 +50,18 @@ It is a list of words, not a language model: it says what it understood and igno
 
 It sees the other fighter 0.2 seconds late, as a person does.
 
+## Throws and holds
+
+| Move | What happens | Stopped by |
+|---|---|---|
+| `tackle` | dives at the legs from a distance, the other one goes down | a blow in time, stepping back |
+| `throw`, `lift` | puts the other one on the ground | the same, or ducking |
+| `clinch`, `waist` | holds; it hurts little by little | the same; ducking against `clinch` |
+| `pin` | holds down somebody who is on the ground | getting up in time |
+| `sweep` | the old leg sweep, now it fells | a blow in time, stepping back |
+
+A block does not stop a grab. Who is held can struggle (`out`): out sooner, but it costs breath. Nobody can be struck while on the ground, only pinned. The bodies come from two people really wrestling (Harmony4D); how strong and how long each one is was chosen by us (`GRABS` in `measure.py`), not measured. In the events: `throw`, `hold`, `release`; `poses.json` has both bodies for each under `duo`.
+
 ## Files
 
 | File | What it does |
@@ -95,12 +107,9 @@ A card is only numbers and favourite blows, so mixing and changing cards needs n
 
 ## Not there yet
 
-**Styles missing from the book** (checked 26 December 2026 against a list from memory; there is no complete list anywhere):
-- Needs throws and holds first: Brazilian jiu-jitsu, catch, Greco-Roman and freestyle wrestling, luta livre, shuai jiao, ssireum, kushti, Mongolian bökh, kurash, Turkish oil wrestling, coreeda, Senegalese wrestling.
-- Needs weapons first: kendo, kenjutsu, iaido, naginata, longsword, rapier, gatka, silambam, jogo do pau, canne de combat, mau rakau, Zulu stick fighting, spear, staff, knife. `samurai`, `fencer`, `viking` and `kali` are in the book but fight with empty hands.
-
+- Weapons: kendo, arnis, longsword and the other weapon styles are in the book but fight with empty hands. The model says so.
 - It picks from recorded blows. It does not invent movements.
-- One against one, on a line. No throws, no walls to use, no groups.
+- One against one, on a line. No walls to use, no groups.
 - Nobody has played against it by hand, and no person has done the guessing test yet.
 
-Recordings: Carnegie Mellon University motion capture database (mocap.cs.cmu.edu, funded by NSF EIA-0196217) and the Open Motion Project by ACCAD, The Ohio State University (CC BY 3.0). See `library/motion/LICENSE.txt`.
+Recordings: Carnegie Mellon University motion capture database (mocap.cs.cmu.edu, funded by NSF EIA-0196217) and the Open Motion Project by ACCAD, The Ohio State University (CC BY 3.0). See `library/motion/LICENSE.txt`. Two people wrestling: Harmony4D by Khirodkar, Song, Cao, Luo and Kitani (MIT).
