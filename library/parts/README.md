@@ -9,6 +9,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `loop.js` | Equal steps for the rules, smooth pictures on any screen, freezing and slow motion |
 | `sharp.js` | Keeps pictures coming evenly: a little softer when one in eight is late two seconds running, in steps too small to see, never under 1.2 on a phone that can hold 60, and a steady 30 before it goes softer than that. `loop.js` uses it. Ask `due(now)` before each picture. `painting/` uses this very file: `build.sh` copies it. Tried on seven pretend phones by `painting/sharp-check.mjs` |
 | `sound.js` | Effects made by code, and music in layers that change on the bar. Works with no sound files |
+| `painting/taint.js` (not here, copy it from there) | Bends any music live from fine to wrong with one number, 0 to 1. Needs the sound context, the music's own volume, one gain after it, and the way out |
 | `warn.js` | Points at danger the player cannot see, and says when to move. The same file as `skyline/warn.js` |
 | `keep.js` | Closing the page and coming back. Old or broken records are left alone |
 | `play.cjs` | Plays the game with real keys and touches, on a computer screen and a phone, takes pictures, fails on any error |
