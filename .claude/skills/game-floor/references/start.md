@@ -18,6 +18,7 @@ One page for the first hour of any new project: a game, a picture, a page, a sho
 | Light let go into the sky; light that flies home as birds | `painting/lanterns.js`, `painting/swallows.js` | the ending and the cleansing of `painting/` |
 | A pose that looks heroic | `painting/making/poses.py` and `painting/check/pose-sheet.cjs`: several versions, four angles, pick by the outline | the landing in `painting/` |
 | A great moment: something takes him, he vanishes, he breaks out | *A second of power* in `lessons/bodies.md`, then `painting/surge.js`: a painted sun, a flower that opens and shuts, a dark that cracks | `painting/` |
+| A power that makes people say "wow" | *How about 5 second electric teleports* in `lessons/fights.md`, then `painting/storm.js` | `painting/`, after the fifth win |
 | A fight, a throw, a counter | `bodies-and-fights.md`; `library/motion/look.py` to look through thousands of recorded people | `painting/` |
 | Cloth, a cape | `library/parts/cape.js`, for any body: a cheap net, a fine pleated sheet drawn through it | `painting/` |
 | Closing the page and coming back | `library/parts/keep.js` | `painting/keep.js` |

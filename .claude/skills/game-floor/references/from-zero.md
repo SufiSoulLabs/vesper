@@ -55,6 +55,7 @@ Three rules that hold for every row:
 
 - **What is felt comes from what it means.** The best parts of Vesper (enemies who are his own shadows, a painting that turns to comic only when there is action, a body that shows what it carried, winning by letting go) came from one idea followed all the way. None came from a repository.
 - **Recorded beats invented, measured beats guessed, and our own files come before the web.** Hands, walks and blows were all lying in `library/motion/` while we searched.
+- **Give the player one spectacle he steers himself, about halfway.** Films and great moments are watched. Until the lightning came, after the fifth win, nothing in Vesper was both the biggest picture and in the player's hands. Plan it with the powers: one line for what he can do now that he could not before (`lessons/movement.md`, `lessons/fights.md`).
 - **Beauty, body and fights are one budget.** Do not finish the world before the body: every fault people named in the last days was in the body.
 
 ## 2. When the new thing is different
@@ -72,7 +73,7 @@ Three rules that hold for every row:
 Do not take these as solved, because they are not:
 
 - **No second game has been made from this page yet.** The owner asked whether Vesper is now the minimum. For what can be reused, that is the aim: controls, camera, a body with weight, blows that land, smooth pictures, the tests. For the idea, the look, the face and the story, no: a page can stop an old mistake, but it cannot promise something new is good. After the first new game, write here what was missing.
-- **Some solved things are examples and not parts.** The painted look, the enemies and the boss, the takeover, the lamp that shows the way and the film scenes live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
+- **Some solved things are examples and not parts.** The painted look, the enemies and the boss, the takeover, the lightning, the lamp that shows the way and the film scenes live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
 - **"Better than any other browser game" is the owner's aim, not a finding.** Nobody has put it beside the others yet.
 - **No stranger has played it.** Fun, difficulty and the length of the fights rest on pretend players and on the owner.
 - **No real phone and no graphics card** was ever measured here, and nobody has judged the sound by ear.
