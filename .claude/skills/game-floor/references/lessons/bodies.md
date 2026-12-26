@@ -65,6 +65,7 @@ Said on 25 December 2026. The aim: no browser game with better fights, bodies, p
 - **He had one flip for everything.** Dashes, vents, rails, wall jumps and hops all spun the same curled pose. It passed every fight review because we only ever filmed the blows. Film how he moves about, too (`painting/moves.cjs`).
 - **The best material used the skeleton we already had.** Nine new moves went from a downloaded file to his body in under an hour, because the cutter, the exporter and the picture sheets were already here.
 - **A random runner finds what a player test does not.** The scripted player goes from house to house. Somebody just roaming found that 26 of 175 cables ran straight through buildings, and he rode them through the walls. It had been so since the first version.
+- **Deeper muscle only where nothing overlaps.** Arms and back took it (`MUSCLE=.7` in `painting/pack-hero.sh`). Shoulder, belt and boots tore, thighs grew knobs, and the whole body at once only looked puffed up. Thicker arms press into the chest in poses that were clear before, so run `painting/touch.py` again afterwards.
 - **Never change his proportions unasked.** His head is about a sixth of his height. Real is a seventh or more, heroic an eighth. Shown to the owner as three pictures side by side.
 
 ## A second of power

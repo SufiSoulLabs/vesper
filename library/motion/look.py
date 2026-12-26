@@ -1,6 +1,6 @@
 """Look at recorded people before choosing a move: python3 look.py WORK_FOLDER OUT.png 135_07-mawashigeri:0,300 21_10-...+20_10-...:137,241
 One row for each: name:first frame,last frame (60 a second), 13 stick figures from the side. Two names with + are two people recorded together, red and blue, with the distance between their nearest hands printed.
-Names are the folder names at huggingface.co/datasets/codepawl/cmu-mocap-glb (engine/). What is missing is downloaded once into WORK_FOLDER. Needs numpy and pillow. Then cut the move with recordings.py."""
+Names are the folder names at huggingface.co/datasets/codepawl/cmu-mocap-glb (engine/), or parkour-mocap-glb (motion/). What is missing is downloaded once into WORK_FOLDER. Needs numpy and pillow. Then cut the move with recordings.py."""
 import sys, os, urllib.request, numpy as np
 from PIL import Image, ImageDraw
 here = os.path.dirname(os.path.abspath(__file__)); exec(open(os.path.join(here, 'recordings.py')).read().split('CUTS={')[0])   # its bone list B and its load()
@@ -9,7 +9,7 @@ C = [("pelvis", "spine_03"), ("spine_03", "neck_01"), ("neck_01", "Head"), ("upp
 def get(n):
     z = os.path.join(work, n + '.npz')
     if not os.path.exists(z):
-        g = z[:-4] + '.glb'; urllib.request.urlretrieve(f'https://huggingface.co/datasets/codepawl/cmu-mocap-glb/resolve/main/engine/{n}/{n}.glb', g); load(g, z); os.remove(g)
+        g = z[:-4] + '.glb'; urllib.request.urlretrieve('https://huggingface.co/datasets/codepawl/' + (f'cmu-mocap-glb/resolve/main/engine/{n}/{n}.glb' if n[0].isdigit() else f'parkour-mocap-glb/resolve/main/motion/{n}/{n}_motion.glb'), g); load(g, z); os.remove(g)
     return np.load(z)['m'][..., :3, 3]
 W = 170; im = Image.new('RGB', (W * 13, W * len(rows)), 'white'); d = ImageDraw.Draw(im)
 for r, row in enumerate(rows):

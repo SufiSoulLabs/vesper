@@ -49,9 +49,14 @@ CUTS={   # name: recording, frame of the hit, what hits, seconds of the recordin
     "round":("135_07-mawashigeri",386,"foot_r",.24),                    # karate: the kick that comes round
     "side":("135_11-yokogeri",304,"foot_r",.24),                        # karate: the edge of the foot, straight out
     "block":("135_01-bassai",839,"hand_l",.16),                         # karate: the forearm that turns a blow away
+    "straight":("144_20-punch-sequence",192,"hand_r",.18),              # one foot well before the other, all of him behind the fist
+    "body":("144_20-punch-sequence",552,"hand_r",.22),                  # down on bent knees, and into the ribs
+    "sweep":("90_07-jump-kick",371,"foot_l",.22),                       # the end of a high kick: the leg comes down and round, low, and takes a man's feet away
+    "whirl":("87_01-jump-with-kick-and-spin",254,"foot_r",.26),         # lying flat in the air, and the legs go round
 }
 WHOLE={  # not a blow but a stretch of time: recording, first frame, last frame, seconds it should take, 1 if it must join up with its own beginning
     "guard":("15_13-boxing",660,748,1.5,1),
+    "felled":("90_18-rugpullfall",36,92,.80,0),                         # his feet are pulled away and he lands flat on his back. "getup" goes on from there
     "getup":("140_08-get-up-from-ground-laying-on-back",84,350,1.25,0),
 }
 PAIR={   # two people recorded together: whose move, the other one, first frame, last frame, seconds. Which way they stand to each other is taken out, so the game can turn them as far as it likes
@@ -64,6 +69,8 @@ PARK={   # getting over things and through the air, from people who do it for a 
     "hand":("box-vault-high-028",284,350,310,0),                        # one hand, legs past the side
     "legs":("box-vault-high-034",286,346,318,0),                        # legs first, a hand behind him
     "dive":("box-vault-high-042",330,428,373,0),                        # stretched out, down onto the hands, over the shoulder, up on his feet
+    "dash":("trapezoid-vault-high-068",211,281,246,0),                  # feet first, sitting in the air, both hands behind him
+    "cart":("88_07-cartwheel",14,104,44,0),                             # a cartwheel across the edge
     "front":("front-flip-148",256,308,256,0),
     "turn":("side-flip-144",288,336,288,0),                             # a side flip: the shoulder goes first
     "back":("back-flip-146",243,292,243,0),

@@ -8,6 +8,11 @@ The owner named *Sleeping Dogs* as the fights to learn from. What we took: blows
 - **A boxer's legs stand on a floor.** Put him in the air and they look parked. Take the legs from a jump, the fists from the boxer, and tip the whole body into it.
 - **The one who is hit sells the blow.** Straight blow: folds. From the side: the head goes first and drags the shoulders. From below: stretched off his feet.
 - **Two or three blows, not one.** Each lands before the body has recovered from the last.
+- **End a chain in the way it was going.** The last blow used to turn into the same overhead smash every time. Now a sweep ends with him on his back and a fist into the floor beside him, a hook ends as a hook.
+- **The takedown is the strongest moment on foot:** punch, leg swept away, flat on his back, fist down. The fist stays down for .62 s, or it was never seen. Only against a figure on two legs.
+- **On the ground, punch from a planted back foot.** Recorded straight and low body punches did more than any flying one.
+- **What falls once must rise once.** A clip that plays in a loop laid Umbra down a second time. Falling and getting up play once and stop on their last picture (`shades.js`). Look at whoever *survives* the new blow, not only at the last one beaten.
+- **Give him a moment after winning.** Feet wide, chest open, fists low, a look over the shoulder, until the player moves.
 - **Move the camera to the side of the two of them.** From behind his back he hides his own fist. Not when reduced motion is asked for.
 - **Nothing on top of the contact.** The word KRAK! and the afterimages covered the very moment they were for.
 - **Fix the body before the pose.** His shoulders were too narrow and his hips too wide for a hero, so every pose looked weak. Shoulders 12% wider and hips 11% narrower improved all of them at once, and took half the depth off two of the overlaps.

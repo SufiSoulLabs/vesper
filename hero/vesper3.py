@@ -156,6 +156,9 @@ def warp(p, J):
 
 SMOOTH = int(__import__('os').environ.get('SMOOTH', 14))             # above 14 the front of the chest is ironed: for a tailored coat on the heroic body
 
+MUSCLE = float(__import__('os').environ.get('MUSCLE', 0)); TIMES = int(__import__('os').environ.get('TIMES', 20))
+hands_ = lambda W, src: W[:, [i for i, b in enumerate(src) if b.split('_')[0] in ('hand', 'thumb', 'index', 'middle', 'ring', 'pinky')]].sum(1)  # noqa: E731
+
 
 def iron(V, F, low=.775, high=.985, wide=.150, size=.022):
     """Smooths the front of the chest by distance, not from point to point: the mesh is far denser at the nipples, so relax() leaves them standing as two little points."""
@@ -203,6 +206,8 @@ def human(path):
                         for j in (1, 2, 3):
                             o = J[f"{s}-finger-{f}-{j}"]; R, T = base[src.index(f"{name}_0{j}_{s}")]; o = R @ o + T; fingers[f"{s}{name}{j}"] = warp((o + (o - hand) * grow)[None], J)[0]
                     fingers[f"{s}on"] = {f"{name}{j}": W[:, src.index(f"{name}_0{j}_{s}")] for name in ("thumb", "index", "middle", "ring", "pinky") for j in (1, 2, 3)}; fingers[f"{s}all"] = big[:, 0]
+            if MUSCLE:                                               # what makes a muscle, its rise and the furrow beside it, a good deal deeper: painted in flat tones, a real one is too shallow to be seen
+                z = V[:, 2]; arm_ = W[:, [i for i, b in enumerate(src) if b.split('_')[0] in ('upperarm', 'lowerarm')]].sum(1); on = np.maximum(np.clip(arm_ * 1.5, 0, 1) * ease((.965 - z) / .07), .4 * ease((z - .78) / .05) * ease((.955 - z) / .05)) * (1 - np.clip(hands_(W, src) * 2, 0, 1)); V = V + (V - relax(V, d['body_f'], TIMES, .6 * on)) * (MUSCLE * on)[:, None]   # arms and back. At the shoulder, the belt and the boots the coat tears
             V = plain_chest(V, d['body_f'], 1 if SMOOTH == 14 else 1.25)
         w = W @ M; w /= w.sum(1, keepdims=True) + 1e-9; Q = warp(V, J)
         if k == "body" and fingers is not None: fingers["at"] = Q

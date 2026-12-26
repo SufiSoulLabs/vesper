@@ -62,6 +62,8 @@ P.update({
     # spent: it hangs him from the shoulders, and one arm holds the other
     "slump": dict(hip=(-.012, -.018, -.028), lean=8, curl=26, hips=(-7, -6), chest=(-4, 6), head=(34, 8, 5), foot_r=F(-.07, -.024, .03, -74), foot_l=F(-.01, .028, .11, -66), hand_r=(.030, -.012, -.170), hand_l=(.085, -.050, -.100), elbows=.4, grip_l=.55, grip_r=.3, roll_l=30, roll_r=55),
 })
+# it is over, and he stands there: feet wide, chest open, fists low and away from him, looking up over his shoulder at what he has just won back
+P["won"] = dict(hip=(-.008, -.010, -.022), lean=-5, curl=-14, hips=(-3, -16), chest=(4, 22), head=(-10, -26, 0), foot_r=F(-.075, -.110, .06, 0), foot_l=F(.080, .100, .06, 0), hand_r=(-.030, -.085, -.145), hand_l=(.020, .092, -.140), elbows=.8, shoulder_l=(-3, 6), shoulder_r=(-5, 6), roll_l=25, roll_r=25, **FIST)
 P["ascend"] = dict(hip=(0, 0, .04), lean=-7, curl=-20, hips=(-6, -14), chest=(7, 20), head=(6, -10, 0), foot_r=F(.10, -.024, .21, -64), foot_l=F(-.06, .022, .01, -78), hand_r=(-.050, -.095, -.135), hand_l=(-.030, .100, -.130), elbows=.7, shoulder_l=(-4, 6), shoulder_r=(-4, 6), roll_l=20, roll_r=20, **FIST)   # he stands on nothing: one knee up, chest out, fists low and away from him
 GONE = ("land", "touch", "run", "jump", "slide")                                                  # not wanted here, so not carried in hero.js
 FLUNG = {**P["surge"], "hip": (-.02, 0, -.040), "lean": -10, "curl": -20, "chest": (3, 14), "head": (-30, 0, 4), "hand_r": (-.050, -.165, -.050), "hand_l": (-.015, .170, -.020), "elbows": .8}
@@ -80,7 +82,11 @@ RECORDED["block"] = dict(grip=1, rise=.3, lean=8, arms=14, legs=("kick", 0, 1, 0
 RECORDED["guard"] = dict(grip=1, rise=1, stand=1, bend=20, apart=6)                         # how he stands when somebody may come for him
 RECORDED["getup"] = dict(grip=.6, rise=1)
 # the same blows with his feet on the floor, for a fight where both of them stand: name + "G", the move it comes from
-RECORDED["crossG"] = dict(of="cross", grip=1, rise=1, stand=1, bend=14, apart=5, lean=8)
+RECORDED["crossG"] = dict(of="straight", grip=1, rise=1, stand=1, bend=6, apart=3, lean=8, arms=-20)       # a man who stands deep, one foot well behind him
+RECORDED["bodyG"] = dict(of="body", grip=1, rise=1, stand=1, apart=3, lean=6, arms=-20)
+RECORDED["sweepG"] = dict(of="sweep", grip=1, rise=1, stand=1)
+RECORDED["whirl"] = dict(grip=1, rise=.3)
+RECORDED["felled"] = dict(grip=.3, rise=1)
 RECORDED["hookG"] = dict(of="hook", grip=1, rise=1, stand=1, bend=14, apart=5, lean=5)
 RECORDED["upperG"] = dict(of="upper", grip=1, rise=1, stand=1, bend=10, apart=5)
 RECORDED["roundG"] = dict(of="round", grip=1, rise=1, stand=1, arms=8)
@@ -89,7 +95,7 @@ RECORDED["blockG"] = dict(of="block", grip=1, rise=1, stand=1, bend=12, apart=5,
 RECORDED["swing"] = dict(grip=1, rise=1, stand=1, bend=6, apart=9)                          # two real people: one has the other by the wrist and swings him round
 RECORDED["swung"] = dict(grip=.4, rise=1)
 # over things and through the air. The game carries him, so nothing here rises. A hand that meets an edge is open
-for n_, g_ in dict(kong=.12, hand=.12, legs=.12, front=.7, turn=.6, back=.6, off=.55, bound=.7, boundR=.7).items():
+for n_, g_ in dict(kong=.12, hand=.12, legs=.12, front=.7, turn=.6, back=.6, off=.55, dash=.12, cart=.12, bound=.7, boundR=.7).items():
     RECORDED[n_] = dict(grip=g_, rise=0)
 RECORDED["dive"] = dict(grip=.2, rise=1, sink=1)
 STRIKE_AT = 3
@@ -99,6 +105,11 @@ STRIKES = {
                dict(hip=(.02, 0, .04), lean=40, curl=30, hips=(0, 4), chest=(0, -4), head=(-20, 0, 0), hand_r=(.150, .045, -.060), hand_l=(.150, -.035, -.050), elbows=.5, foot_r=F(.02, -.050, .19, -50), foot_l=F(-.12, .050, .24, -62)),
                dict(hip=(.02, 0, .02), lean=52, curl=42, hips=(0, 6), chest=(0, -6), head=(-14, 0, 0), hand_r=(.075, .045, -.150), hand_l=(.075, -.030, -.146), elbows=.5, foot_r=F(.00, -.050, .16, -50), foot_l=F(-.16, .050, .22, -66))),
 }
+# The end of a takedown: the other one lies on his back, and he drops into it with his whole weight, one knee down, the fist going through the floor. On both his feet and never on his hand
+STRIKES["pound"] = (
+    dict(hip=(-.02, 0, .03), lean=-10, curl=-22, hips=(-4, -20), chest=(4, -34), head=(14, 24, 0), hand_r=(-.090, -.060, .130), hand_l=(.130, .040, -.030), elbows=.6, foot_r=F(-.13, -.075, .10, -40), foot_l=F(.13, .070, .16, -10)),
+    dict(hip=(.03, 0, -.205), lean=44, curl=10, hips=(0, 14), chest=(-4, 30), head=(-20, -20, 0), hand_r=(.085, .020, -.150), hand_l=(-.110, .120, -.010), elbows=.4, knees=.3, foot_r=F(-.20, -.080, .08, -46), foot_l=F(.19, .095, .06, 0)),
+    dict(hip=(.03, 0, -.212), lean=46, curl=12, hips=(0, 14), chest=(-4, 34), head=(-24, -22, 0), hand_r=(.080, .025, -.155), hand_l=(-.120, .125, .000), elbows=.4, knees=.3, foot_r=F(-.20, -.080, .08, -46), foot_l=F(.19, .095, .06, 0)))
 # what a blow does: the middle goes back first, and arms, legs and head are left behind it, like a bracket. Then he is thrown open
 HIT = (dict(hip=(-.05, 0, .02), lean=20, curl=44, hips=(-6, -10), chest=(8, -22), head=(-4, 14, 8), hand_r=(.130, -.040, -.060), hand_l=(.115, .060, -.030), elbows=.6, foot_r=F(.12, -.040, .12, -10), foot_l=F(.05, .055, .10, -20), grip_l=.15, grip_r=.15, roll_l=0, roll_r=0),
        dict(hip=(-.02, 0, .03), lean=-22, curl=-10, hips=(8, 10), chest=(-10, 22), head=(-20, -14, -8), hand_r=(.060, -.120, .020), hand_l=(-.020, .130, -.050), elbows=.6, foot_r=F(.16, -.045, .15, -20), foot_l=F(-.02, .060, .06, -50), grip_l=.2, grip_r=.2, roll_l=0, roll_r=0))
@@ -158,7 +169,7 @@ def keys(name):
     if name == "torn":                                                  # his feet find the ground, it drags him back once, and then he goes through it
         b = {**k, "hip": (.005, 0, -.070), "lean": 14, "chest": (4, 0), "head": (24, 4, 0), "hand_r": (-.080, -.135, .040)}; e = {**k, "hip": (.020, 0, -.165), "lean": 36, "curl": 20, "chest": (2, 0), "head": (-26, 0, 0), "hand_r": (.120, .075, -.030), "hand_l": (.128, -.070, -.055)}
         return {0: b, 7: k, 11: {**k, "chest": (4, 24), "hand_r": (.095, .015, -.030)}, 18: e, 21: {**e, "hip": (.020, 0, -.172)}, 24: e, 27: {**e, "hip": (.020, 0, -.174)}, 30: e}, 30
-    if name in ("rest", "loom"):                                        # breathing
+    if name in ("rest", "loom", "won"):                                      # breathing
         return {0: k, 30: {**k, "curl": k["curl"] - 3, "shoulder_l": (0, 3), "shoulder_r": (0, 3), "head": (k["head"][0] + 2, *k["head"][1:])}, 72: k}, 72
     if name not in AIR:
         return {0: k, 24: {**k, "curl": k.get("curl", 0) + 2}, 48: k}, 48

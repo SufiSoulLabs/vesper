@@ -54,7 +54,7 @@ def pieces(path):
     out.append(lit.paint(veins, (PALE, 1))); cuff = lit.cut(near(lambda p: arm(p, "r")[0] - 1.80, .085))[0].push(.0060); cuff.a[:, 6:10] = rgb(BLACK); cuff = cuff.paint(lambda p: .062 - np.abs(arm(p, "r")[0] - 1.80), METAL); out.append(cuff.hem(.004, BLACK))
     suit = suit.paint(lambda p: np.where(w(p, "L_Hand") > .4, -1., 1.), BLACK)
     # ---- the coat: one loose layer, smoothed from the body
-    keep = 1 - ease((body.v[:, 2] - 1.0) / .02); seat = ease((.80 - body.v[:, 2]) / .06); U = relax(body.v, body.f, 34, .55 * keep); U = V.iron(U, body.f) if V.SMOOTH > 14 else U; loose = Piece(body.a.copy(), body.f); loose.a[:, :3] = U; loose.a[:, 3:6] = normals(U, body.f)
+    keep = 1 - ease((body.v[:, 2] - 1.0) / .02); seat = ease((.80 - body.v[:, 2]) / .06); U = relax(body.v, body.f, 10 if V.MUSCLE else 34, .55 * keep); U = V.iron(U, body.f) if V.SMOOTH > 14 else U; loose = Piece(body.a.copy(), body.f); loose.a[:, :3] = U; loose.a[:, 3:6] = normals(U, body.f)
     waist = .726; slant = lambda z: -.034 + .066 * np.clip((.985 - z) / (.985 - waist), 0, 1.0) ** 1.15  # noqa: E731
     tail = lambda p: .700 + 0 * p.v[:, 0]  # noqa: E731
 
