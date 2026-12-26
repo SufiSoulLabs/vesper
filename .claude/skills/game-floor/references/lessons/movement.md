@@ -49,3 +49,13 @@ The owner wants a hero who starts as an ordinary person. Take away everything fi
 
 - **He had the fault we had cured in the enemies.** His legs were drawn 14 times a second on a body that glides 60 times, so the standing foot slid at 8 metres a second. Drawing on twos is for somebody who stands still. When a fault is found in one figure, look for it in all the others.
 - **Hold the foot where it came down** until the leg is stretched or the recorded move lifts it (`Plant` in `painting/meet.js`). It slides 0 now, and the stride got longer and stronger by itself.
+
+## Film the moves in between (26 December 2026)
+
+Asked again for the highest level in fights, bodies, poses and parkour. The vaults and flips were good, because we had filmed them. The fault was in what nobody films: setting off, stopping, turning round, landing.
+
+- **He ran backwards.** Run ahead, press back: his direction was *mixed* from ahead to behind, and two opposite directions cancel out, so he never turned. It had been so since the first version. Turn by the angle, never by mixing directions (`face` in `painting/game.js`).
+- **He stopped like a post.** From 16 metres a second to standing straight in a tenth of a second. Now a real athlete does it: body side on, one leg far out, low (`skid`, from `127_05`). Pull back and he pushes off that leg the other way. Left and right in turn.
+- **Setting off, he falls forward first** (`burst`, from `127_19`). **After a landing he gets up,** a third of a second, and does not pop up.
+- **The player loses almost nothing.** The turn takes a twelfth of a second longer to come through, and any key takes over at once. Near an edge he brakes as hard as before.
+- **`painting/moves.cjs` now films `climb`, `wall`, `turn`, `stop`, `start`, `land` and `rail` too.** Before looking for new material, film every single thing he can do, the dull ones first.

@@ -155,6 +155,9 @@ PARK={   # getting over things and through the air, from people who do it for a 
     "moon":("parc:143",262,328,278,0),                                  # a kick at the moon: one leg goes up and the body turns over after it
     "wing":("87_01-jump-with-kick-and-spin",226,290,226,0),              # a butterfly: he lies flat in the air and both legs sweep round after him
     "pass":("parc:141",250,318,279,0),                                  # one hand, side on, both legs past: the quickest way over
+    "skid":("127_05-run-to-quick-stop",32,112,60,0),                     # from a full run: his body thrown side on, one leg far out, and everything goes into the ground
+    "skidR":("127_05-run-to-quick-stop",32,112,60,1),
+    "burst":("127_19-run-quick-stop-run",180,219,200,0),                # out of standing: falls forward and pushes himself after it
     "bound":("49_05-run-leap",24,60,26,0),                              # a running leap, one leg out in front
     "boundR":("49_05-run-leap",24,60,26,1),
 }

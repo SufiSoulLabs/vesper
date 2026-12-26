@@ -111,6 +111,9 @@ RECORDED["swung"] = dict(grip=.4, rise=1)
 for n_, g_ in dict(kong=.12, over=.12, hand=.12, legs=.12, front=.7, turn=.6, back=.6, moon=.6, wing=.6, off=.55, dash=.12, cart=.12, **{"pass": .12}, bound=.7, boundR=.7).items():
     RECORDED[n_] = dict(grip=g_, rise=0)
 RECORDED["dive"] = dict(grip=.2, rise=1, sink=1)
+for n_ in ("skid", "skidR"):
+    RECORDED[n_] = dict(grip=.35, rise=1, stand=1, apart=3)
+RECORDED["burst"] = dict(grip=.8, rise=1, stand=1, apart=3)
 STRIKE_AT = 3
 STRIKES = {
     # from above, and at the end of a fight: both fists over his head, and down

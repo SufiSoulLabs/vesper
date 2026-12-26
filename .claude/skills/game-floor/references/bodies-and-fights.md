@@ -13,7 +13,7 @@ A pose cannot rescue a body. Check these before posing anything.
 | Hip joint, share of height | about half | the extra length goes into chest and legs | 54% |
 | Hand, share of height | near 11% | the same | 10.4% |
 
-- **His head is large for a hero.** That keeps his face readable from far away, and it is also part of what once made him "too cute". It was never decided on purpose. **Open question for the owner:** try 7 to 7.5 heads side by side with today's and let them choose from the picture.
+- **His head is large for a hero.** That keeps his face readable from far away, and it is also part of what once made him "too cute". It was never decided on purpose. **Open question for the owner:** 7 and 7.5 heads were put beside today's in the real game on 26 December 2026; the choice is theirs. It only takes the size of the `Head` bone (.91 or .85).
 - How it was measured: chin and eye line from his own mesh; the eyes sit half way up a head, which gives the skull under the hair. So it can be off by about 0.3 of a head.
 - Shoulders 12% wider and hips 11% narrower improved every pose at once.
 - Hands: 17% too big was enough to look weird. Palms face the thighs, thumbs forward. Take fingers from recorded hands (`hero/hands.json`), never invent them.
@@ -61,8 +61,8 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 | Do limbs pass through each other? | `painting/touch.py` |
 | Does the blow land and read? | `painting/hits.cjs`, with `THROW=1`, `KICK=1`, `COUNTER=1`, `PARRY=1`, `DODGE=1` or `WALL=1` (a wall close behind him) |
 | Does the fist reach the body, in centimetres? | `painting/contact.cjs` |
-| Does the foot he stands on slide? | `painting/slide.cjs` |
-| Do his hands meet the edge? | `painting/moves.cjs`, with `NTH=1` to `5` for another way over and `CAPE=1`; `dash` and `roof` for the two dashes |
+| Does the foot he stands on slide? Does he face the way he runs? | `painting/slide.cjs` |
+| Do his hands meet the edge? | `painting/moves.cjs`, with `NTH=1` to `5` for another way over and `CAPE=1`; `dash` and `roof` for the two dashes; `turn`, `stop`, `start`, `land` for his footwork |
 | Can he get stuck or into a wall? | `painting/roam.cjs` |
 | How long and how hard is a duel? | `painting/duel.cjs` |
 | Do the enemies hang, jump or spin? | `painting/shades-check.cjs` |
@@ -77,6 +77,7 @@ Look at still pictures in a row. At full speed every one of these faults hid. Ha
 - **The game carries him, the recording only turns him.** Take the travel and the rise out of the clip. Keep its going down only for a roll.
 - **Line up one moment with the world:** the hand on the edge, the foot on the wall, the hands on the floor. Work out how long until he gets there and start the clip that much before it (`TRICKS` and `vault` in `painting/game.js`).
 - **Then lay the palm on the edge** by raising or lowering all of him by what is missing, in over the last fifth of a second and out over the next third (`grab`). Under a metre at this speed nobody sees it. A hand beside the edge everybody sees.
+- **The moves in between are half of parkour:** setting off, stopping, turning round, getting up. Each needs a body, not only a speed (`footwork` in `painting/game.js`).
 - **Never the same way over twice in a row.** One hand, both hands, legs first, a cartwheel, a handspring.
 - **He goes over what he runs into.** Anything up to about two men high, without a button, but only if he is running at it.
 - **Somebody who falls while running falls head first,** stretched out, the steeper the faster. The roll then follows by itself. Falling straight down he comes feet first, for the landing.
