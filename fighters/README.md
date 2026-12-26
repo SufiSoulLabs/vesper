@@ -1,5 +1,7 @@
 # Fighters
 
+**Mission, to-do list and all links: [PLAN.md](PLAN.md).**
+
 One small model that gives any number of game fighters a style of their own. It decides what a fighter does ten times a second. A **card** says who the fighter is: no new training for a new fighter.
 
 It was trained here, from nothing, by fighting itself. It has seen no film. The reach, height and speed of its 22 blows were measured from recorded people in `library/motion/fights.json`.
@@ -30,7 +32,7 @@ const { card, heard } = describe('an old sumo who fakes a lot', 'Bo', school.sty
 const viking = school.style('viking')                                                  // or straight from the style book
 ```
 
-It is a list of words, not a language model: it says what it understood and ignores the rest. The style book, `styles.txt`, holds 217 named styles, written from general knowledge and not measured from footage. Throws and holds are missing, so sumo, judo and wrestling are only rough. After changing it: `python3 fighters/styles.py`, then `pack.py`.
+It is a list of words, not a language model: it says what it understood and ignores the rest. The style book, `styles.txt`, holds 225 named styles, written from general knowledge and not measured from footage. Throws and holds are missing, so sumo, judo and wrestling are only rough. After changing it: `python3 fighters/styles.py`, then `pack.py`.
 
 ## The card
 
@@ -91,7 +93,6 @@ A card is only numbers and favourite blows, so mixing and changing cards needs n
 ## Not there yet
 
 **Styles missing from the book** (checked 26 December 2026 against a list from memory; there is no complete list anywhere):
-- Fighting by hand and foot, can be added now: muay boran, bando, tarung derajat, musti yuddha, varma kalai, bartitsu, rough and tumble, 52 blocks.
 - Needs throws and holds first: Brazilian jiu-jitsu, catch, Greco-Roman and freestyle wrestling, luta livre, shuai jiao, ssireum, kushti, Mongolian bökh, kurash, Turkish oil wrestling, coreeda, Senegalese wrestling.
 - Needs weapons first: kendo, kenjutsu, iaido, naginata, longsword, rapier, gatka, silambam, jogo do pau, canne de combat, mau rakau, Zulu stick fighting, spear, staff, knife. `samurai`, `fencer`, `viking` and `kali` are in the book but fight with empty hands.
 

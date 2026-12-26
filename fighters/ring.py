@@ -12,11 +12,12 @@ FREE, WIND, REST, STUN, GUARD, UNDER = range(6); DT = .1; WALL = 3.; LATE = 2   
 # A card: aggression distance combos counter guard trick (0..1), temper (-1..1), weight size (-1..1), then a 1 for each favourite blow
 TRAITS = 'aggression distance combos counter guard trick temper weight size'.split(); CARD = 9 + K; NEMA = 7; OBS = 6 + 6 + 6 + 6 + 6 + 3 + NEMA + 7 + NEMA + CARD + 1
 
+_e = pathlib.Path(__file__).parent / 'edges.json'; _e = json.loads(_e.read_text()) if _e.exists() else {}; EDGE = jnp.array([_e.get(n, 1.) for n in json.loads((pathlib.Path(__file__).parent / 'styles.json').read_text())], jnp.float32)
 BOOK = jnp.array([[s[t] for t in TRAITS] + [float(n in s['favourites']) for n in NAMES] for s in json.loads((pathlib.Path(__file__).parent / 'styles.json').read_text()).values()], jnp.float32)
 def cards(key, shape):
     """Six of ten fighters come from the style book, each a little different from its teacher; the others are nobody's style, so that the model can also fight like a card it never met"""
-    a, b, c, d = jax.random.split(key, 4); s = BOOK[jax.random.randint(a, shape, 0, len(BOOK))]; t = s[..., :9] + .1 * jax.random.normal(b, (*shape, 9)); s = jnp.concatenate([jnp.clip(t[..., :6], 0, 1), jnp.clip(t[..., 6:], -1, 1), s[..., 9:]], -1)
-    return jnp.where(jax.random.uniform(c, (*shape, 1)) < .6, s, strangers(d, shape))
+    a, b, c, d = jax.random.split(key, 4); who = jax.random.randint(a, shape, 0, len(BOOK)); s = BOOK[who]; t = s[..., :9] + .1 * jax.random.normal(b, (*shape, 9)); s = jnp.concatenate([jnp.clip(t[..., :6], 0, 1), jnp.clip(t[..., 6:], -1, 1), s[..., 9:]], -1)
+    u = jax.random.uniform(c, (*shape, 1)) < .6; return jnp.where(u, s, strangers(d, shape)), jnp.where(u[..., 0], EDGE[who], 1.)
 def strangers(key, shape):
     a, b, c, d = jax.random.split(key, 4); r = jax.random.beta(a, .8, .8, (*shape, 6)); t = jax.random.uniform(b, (*shape, 3), minval=-1, maxval=1)
     rank = jnp.argsort(jnp.argsort(jax.random.uniform(c, (*shape, K)), -1), -1); return jnp.concatenate([r, t, (rank < 3) * 1.], -1)
@@ -26,8 +27,8 @@ def wants(c, hp):
     hurt = (hp < 40) * c[..., 6]; return jnp.stack([(.15 + .85 * c[..., 0]) * (1 + .8 * hurt), .6 + 1.2 * c[..., 1] - .4 * hurt, .75 * c[..., 2], .1 + .7 * c[..., 3], c[..., 4], .4 * c[..., 5], jnp.full(hp.shape, .7)], -1)
 def seen(s): return jnp.concatenate([jax.nn.one_hot(s['phase'], 6), KIND[s['move']] * (s['phase'] == WIND)[..., None] ], -1)
 def start(key, n):
-    k1, k2 = jax.random.split(key); z = jnp.zeros((n, 2)); g = jax.random.uniform(k2, (n, 1), minval=.7, maxval=1.5); c = cards(k1, (n, 2)); zi = z.astype(int)
-    s = dict(x=jnp.concatenate([-g, g], 1), phase=zi, timer=z, move=zi, hp=z + 100, stam=z + 100, since=z + 2, danger=z + 2, card=c, edge=z + 1, bluff=z + 2, sly=z > 1, ans=z > 1, t=z[:, 0])
+    k1, k2 = jax.random.split(key); z = jnp.zeros((n, 2)); g = jax.random.uniform(k2, (n, 1), minval=.7, maxval=1.5); c, e = cards(k1, (n, 2)); zi = z.astype(int)
+    s = dict(x=jnp.concatenate([-g, g], 1), phase=zi, timer=z, move=zi, hp=z + 100, stam=z + 100, since=z + 2, danger=z + 2, card=c, edge=e, bluff=z + 2, sly=z > 1, ans=z > 1, t=z[:, 0])
     s['ema'] = jnp.stack([z + .5, z + 1.2, z + .35, z + .4, z + .5, z + .2, z + .5], -1); s['late'] = jnp.stack([seen(s)] * LATE); return s
 flip = lambda a: a[:, ::-1]
 def look(s):

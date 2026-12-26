@@ -10,7 +10,7 @@ Small browser games, each better than the last, and what was learned making them
 |---|---|
 | [`painting/`](painting/README.md) | **Vesper, the painting**, the newest game. The world is a painting, fights spread the comic. He begins as a man, cleanses nine buildings, faces nine packs of his own shadows and then Umbra, and has to let the darkness go. With each building the night moves on and people come home; at the end he becomes the evening star |
 | [`skyline/`](skyline/README.md) | **Vesper**, the original game. A 3D comic-book city: climb, glide, drink the light, choose who gets it back, in a city without an end |
-| [`fighters/`](fighters/README.md) | A small model, trained here, that gives any number of game fighters a style of their own. Still in training |
+| [`fighters/`](fighters/README.md) | A small model, trained here, that gives any number of game fighters a style of their own. Still in training. [Mission, to-do list and all links](fighters/PLAN.md) |
 | [`art/`](art/README.md) | Two quiet pieces: *One window* and *What the water kept* |
 | [`library/`](library/README.md) | Skills, tools and recorded movement for the next game, with licences |
 | [`hero/`](hero/README.md) | How Vesper is modelled, from code |
