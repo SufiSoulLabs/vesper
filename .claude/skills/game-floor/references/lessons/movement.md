@@ -59,3 +59,4 @@ Asked again for the highest level in fights, bodies, poses and parkour. The vaul
 - **Setting off, he falls forward first** (`burst`, from `127_19`). **After a landing he gets up,** a third of a second, and does not pop up.
 - **The player loses almost nothing.** The turn takes a twelfth of a second longer to come through, and any key takes over at once. Near an edge he brakes as hard as before.
 - **`painting/moves.cjs` now films `climb`, `wall`, `turn`, `stop`, `start`, `land` and `rail` too.** Before looking for new material, film every single thing he can do, the dull ones first.
+- **A wall runner stands up; he does not lie on the wall.** About 45 degrees from it, not 60 (`1.05` in `painting/game.js`). And a corner is a leap: when the wall ends he pushes off with a recorded running leap (`bound`), where he used to hang with his arms out for half a second. What looks like a stiff pose in one move is often the empty moment after it: film past the end.
