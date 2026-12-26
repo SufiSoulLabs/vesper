@@ -415,7 +415,7 @@ function effects(dt) {
 }
 
 // ---------------------------------------------------------------- teach by doing: a line stays until you have done it
-const LESSON = () => [['walk', touch ? 'Left thumb to move, right thumb to look.' : 'WASD to move, mouse to look.'], ['drain', touch ? 'Nine buildings need you. In a dark one, somebody holds up a lamp. Go to that wall and hold CLEANSE.' : 'Nine buildings need you. In a dark one, somebody holds up a lamp. Go to that wall and hold E.'], ['smash', '']]; let quietT = 0, skimT = 0;
+const LESSON = () => [['walk', touch ? 'Left thumb to move, right thumb to look.' : 'WASD to move, mouse to look.'], ['drain', touch ? 'Nine buildings need you. Go to the lamp in the dark wall and hold CLEANSE.' : 'Nine buildings need you. Go to the lamp in the dark wall and hold E.'], ['smash', '']]; let quietT = 0, skimT = 0;
 function teach(dt) {
   if (later && !will.speaks() && sayT <= 0) { const [t, s] = later; later = null; say(t, s); }
   if (sayT > 0 && (sayT -= dt) <= 0) $('say').classList.remove('on'); quietT = sayT > 0 ? 0 : quietT + dt;

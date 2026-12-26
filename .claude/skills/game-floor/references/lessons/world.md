@@ -93,3 +93,15 @@ Nine small windows with shapes under them, in a corner, were meant to show the w
 ## Make the world move because the player moved
 
 - **Make the world move because the player moved.** Wind alone is a screensaver. Washing that whips after Vesper as he passes tells the player how fast he is, without a number on the screen.
+
+## "Let the city guide the player. A very gentle signal, and nothing that's not aesthetic"
+
+The owner's words, 26 December 2026. The answer is `painting/calls.js`: one person in the nearest dark building holds a lamp to the window.
+
+- **Do not point at the goal. Let somebody there want him to come.** An arrow says "objective". A child with a bear and a lamp says why. Look for the guide among the people, light and music the world already has.
+- **It is found by contrast, not by size.** One gold window in a wall of black glass needs no blinking. It keeps the game's own colour meaning (gold is light, red is the darkness that won).
+- **It must belong to the drawing.** The first lamp lay across two windows. Work out the same grid the wall is drawn with and fill one real window.
+- **A guide has to work when it is hidden.** Behind a corner a few small lights drift the way he could go, chosen from the directions that are open. And it must still be in the picture when he stands below it: the lamp first hung eight metres up and left the view on arrival.
+- **Prefer the one he can see** to a slightly nearer one behind a corner.
+- **A sound that repeats must be music.** It waits for the score's own bar, uses a note that lies in all the chords it can fall on (D here), and sits about 8 dB under the music.
+- **Measured:** 12 of 12 pretend strangers from different streets found the first building after 15 to 80 seconds, middle 27, without pressing at an empty wall. Before: 21 to 152, with 2 to 10 empty presses.
