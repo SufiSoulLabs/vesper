@@ -9,7 +9,7 @@
 | Quality never changes suddenly. Steps of .08, and never under 1.2 on a phone while 60 can be held | "It didn't stutter but the quality suffers sharply suddenly", then "still diminishes more than I'd want" | `painting/sharp-check.mjs` |
 | Draw every look once, unseen, on the first page | Umbra's arrival froze the game for 0.9 s | `scripts/cost.cjs` |
 | Pixels cost, triangles rarely. The game's own thinking hardly at all | Under a tenth of the time | `scripts/cost.cjs` |
-| A big scene may cost more, but know how much | The takeover: a quarter to 40% over normal play without a graphics card | `painting/scene-cost.cjs` |
+| A big scene may cost more, but know how much | The takeover: 14% over normal play without a graphics card. It was 25 to 40% while the hand was a picture filled by the pixel; petals are shapes | `painting/scene-cost.cjs` |
 
 ## "The game is lagging. Why?"
 

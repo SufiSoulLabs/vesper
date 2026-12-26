@@ -23,8 +23,23 @@ def fine(p, times=2):
     return p
 
 
+def legs(p, J, k=1.):
+    """The legs of somebody who runs up walls, under the cloth and the leather: the scan has them as smooth as tubes. Each line is one muscle or bone: how far down (0 hip, 1 knee, 2 ankle), how long, the angle round the leg (0 in front, half a turn behind, plus is outside), how wide, how far out"""
+    v = p.v; move = np.zeros(len(v)); arms = p.a[:, [10 + BONES.index(f"{s}_{b}") for s in "LR" for b in ("Upperarm", "Forearm", "Hand")]].sum(1) > .3
+    for s, sg in (("l", 1), ("r", -1)):
+        a, b, c = J[f"{s}-upper-leg"], J[f"{s}-knee"], J[f"{s}-ankle"]; z = v[:, 2]; t = np.where(z > b[2], (a[2] - z) / (a[2] - b[2]), 1 + (b[2] - z) / (b[2] - c[2])); q = np.clip(t, 0, 2)[:, None]
+        r = v - np.where(q < 1, a + (b - a) * q, b + (c - b) * (q - 1)); th = np.arctan2(r[:, 1] * sg, r[:, 0] + .006); d = np.zeros(len(v))
+        for at, long, ang, wide, much in ((.50, .30, .75, .60, .0070), (.74, .14, -.62, .42, .0085), (.70, .15, .55, .36, .0040), (.48, .30, 2.70, .60, .0050),      # outside of the thigh; the drop above the knee, inside; the smaller one outside; behind
+                                          (.99, .050, 0, .48, .0075), (1.10, .05, 0, .30, .0035), (.98, .085, .95, .30, -.0045), (.98, .085, -.95, .30, -.0045), (.86, .05, 0, .5, -.0030),      # kneecap, the knob under it, a hollow on each side of it and above it
+                                          (1.02, .10, 3.14, .55, -.0040), (1.34, .17, -2.45, .62, .0125), (1.28, .15, 2.35, .60, .0100), (1.32, .16, 3.14, .22, -.0030),      # the hollow behind the knee; calf inside, lower and bigger; calf outside, higher; the line between them
+                                          (1.36, .26, .62, .34, .0045), (1.42, .28, 0, .20, .0020), (1.72, .17, 1.9, .6, -.0050), (1.72, .17, -1.9, .6, -.0050), (1.70, .16, 3.14, .5, -.0040)):      # beside the shin, the shin; the leg goes in above the ankle
+            w = (th - ang + math.pi) % (2 * math.pi) - math.pi; h = (t - at) / long; h = np.where((at > 1.2) & (at < 1.4) & (abs(ang) > 2) & (h > 0), h * 1.35, h); d += much * np.exp(-h * h * 1.4 - (w / wide) ** 2 * 1.4)
+        move = np.where((v[:, 1] * sg > 0) & ~arms, d * ease((t - .12) / .2) * ease((1.93 - t) / .12), move)
+    n = p.n.copy(); n[:, 2] *= .3; n = unit(n); p.a[:, :3] += n * (move * k)[:, None]; p.a[:, 3:6] = normals(p.v, p.f); return p
+
+
 def pieces(path):
-    P, J = human(path); body = P["body"]; g = lambda n: J[n]  # noqa: E731
+    P, J = human(path); body = legs(P["body"], J); g = lambda n: J[n]  # noqa: E731
     w = lambda p, *b: p.a[:, [10 + BONES.index(x) for x in b]].sum(1)  # noqa: E731
 
     def arm(p, s):                                                    # how far down the arm: 0 shoulder, 1 elbow, 2 wrist; and the angle around it
@@ -109,12 +124,12 @@ def pieces(path):
     yoke = loose.cut(lambda p: np.maximum(np.maximum(top(p) - p.v[:, 2], p.v[:, 2] - .995), np.maximum(np.abs(p.v[:, 1]) - .108, p.v[:, 0] - .014)))[0]; yoke.push(.0190); yoke.a[:, 3:6] = normals(yoke.v, yoke.f); yoke.a[:, 6:10] = rgb(NIGHT); yoke = fine(yoke, 1).paint(lambda p: p.v[:, 2] - top(p) - .0040, METAL); out.append(yoke.hem(.005, GOLD))
     # ---- a slim belt over the coat
     bl = jk.cut(lambda p: np.where(trunk(p), np.abs(p.v[:, 2] - .737 + .05 * p.v[:, 1]) - .0072, 1))[0].push(.0040); bl.a[:, 6:10] = rgb(BLACK); out.append(bl.hem(.005, BLACK)); o, n = on(slant(.737) - .004, .737, .0065); n = unit(n * [1, 1, 0]); out += [disc(o, n, .0128, METAL, "Hip", dome=.002, k=28), disc(o, n, .0092, BLACK, "Hip", lift=.0022, dome=.001, shift=(.0019, .0014), k=28)]
-    # ---- tall boots, plain, with a small heel
+    # ---- tall boots, plain, with a small heel. They end under the knee, lower behind, so that it can bend. The top edge is cut last: smoothed after the cut it was in tatters
     for s, sg in (("l", 1), ("r", -1)):
-        S_ = s.upper(); an, kn = g(f"{s}-ankle"), g(f"{s}-knee"); cut_ = lambda p: kn[2] - .030 + .016 * ease((p.v[:, 0] - kn[0]) / .03) - .010 * ease((kn[0] - p.v[:, 0]) / .03)  # noqa: E731
-        ft = copy().cut(lambda p: np.where((p.v[:, 1] * sg > 0) & notarm(p), p.v[:, 2] - cut_(p), 1))[0]; Q = relax(ft.v, ft.f, 16, .5 * ease((.085 - ft.v[:, 2]) / .04) + .14); Q[:, 2] = np.maximum(Q[:, 2], .012); ft.a[:, :3] = Q; ft.a[:, 3:6] = normals(Q, ft.f); toe = ease((Q[:, 0] - .06) / .06)
-        ft.a[:, :3] += ft.n * (.0095 + .003 * toe + .0045 * ease((Q[:, 2] - cut_(ft) + .05) / .05))[:, None]; ft.a[:, 2] = np.maximum(ft.a[:, 2], .014); ft.a[:, 3:6] = normals(ft.v, ft.f); ft.a[:, 6:10] = rgb(BLACK); ft = ft.tidy()
-        high, low_b = ft.cut(lambda p: cut_(p) - .04 - p.v[:, 2]); b = join(fine(high, 1).paint(lambda p: cut_(p) - .0075 - p.v[:, 2], METAL), low_b).paint(near(lambda p: np.where(p.v[:, 0] > an[0] - .01, p.v[:, 2] - .098 + (p.v[:, 0] - an[0]) * .35, 1), .0013), "#3a3768").cut(lambda p: .021 - p.v[:, 2])[0]; out.append(b.hem(.009, BLACK))
+        S_ = s.upper(); an, kn = g(f"{s}-ankle"), g(f"{s}-knee"); cut_ = lambda p: kn[2] - .062 + .026 * ease((p.v[:, 0] - kn[0]) / .035) - .012 * ease((kn[0] - p.v[:, 0]) / .03)  # noqa: E731
+        ft = copy().cut(lambda p: np.where((p.v[:, 1] * sg > 0) & notarm(p), p.v[:, 2] - cut_(p) - .022, 1))[0]; Q = relax(ft.v, ft.f, 16, .5 * ease((.085 - ft.v[:, 2]) / .04) + .05 + .09 * ease((.10 - ft.v[:, 2]) / .04)); Q[:, 2] = np.maximum(Q[:, 2], .012); ft.a[:, :3] = Q; ft.a[:, 3:6] = normals(Q, ft.f); toe = ease((Q[:, 0] - .06) / .06)
+        ft.a[:, :3] += ft.n * (.0078 + .0030 * toe + .0017 * ease((.11 - Q[:, 2]) / .05) + .0014 * ease((Q[:, 2] - cut_(ft) + .012) / .012))[:, None]; ft.a[:, 2] = np.maximum(ft.a[:, 2], .014); ft.a[:, 3:6] = normals(ft.v, ft.f); ft.a[:, 6:10] = rgb(BLACK); ft = ft.tidy()
+        high, low_b = ft.cut(lambda p: cut_(p) - .04 - p.v[:, 2]); b = join(fine(high, 2).cut(lambda p: p.v[:, 2] - cut_(p))[0].paint(lambda p: cut_(p) - .0062 - p.v[:, 2], METAL), low_b).paint(near(lambda p: np.where(p.v[:, 0] > an[0] - .01, p.v[:, 2] - .098 + (p.v[:, 0] - an[0]) * .35, 1), .0013), "#3a3768").cut(lambda p: .021 - p.v[:, 2])[0]; out.append(b.hem(.009, BLACK))
         low_ = b.v[b.v[:, 2] < .040][:, :2]; c = low_.mean(0); a = np.linspace(0, 2 * math.pi, 48, endpoint=False); D = np.stack([np.cos(a), np.sin(a)], 1); sup = (low_ @ D.T).max(0); H = np.array([np.linalg.solve(np.stack([D[i], D[(i + 1) % 48]]), [sup[i], sup[(i + 1) % 48]]) for i in range(48)]); H = (H + np.roll(H, 1, 0) + np.roll(H, -1, 0)) / 3
         lv = [(0, .97, BLACK), (.012, 1.01, BLACK), (.0121, 1.02, METAL), (.0165, 1.02, METAL), (.0166, 1.01, BLACK), (.030, .96, BLACK)]; n = 48; arch = lambda x: ease((x - c[0] + .020) / .02) * (1 - ease((x - c[0] - .030) / .04))  # noqa: E731
         R = np.array([[*(c + (h - c) * k), z + .010 * arch(h[0]) * (z < .012) + .010 * ease((h[0] - c[0] - .055) / .04) * (z < .012)] for z, k, _ in lv for h in H] + [[*c, .008], [*c, .032]]); F = [t for j in range(len(lv) - 1) for i in range(n) for t in ((j * n + i, j * n + (i + 1) % n, (j + 1) * n + i), (j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i))] + [(len(R) - 2, (i + 1) % n, i) for i in range(n)] + [(len(R) - 1, (len(lv) - 1) * n + i, (len(lv) - 1) * n + (i + 1) % n) for i in range(n)]

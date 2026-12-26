@@ -60,6 +60,12 @@ With a wall within six metres behind the enemy, the last blow becomes a push kic
 - **Easing the attacks after two hits did nothing.** Longer warnings and fewer attacks for a while: 156 hits against 150 without, 24 games each. Taken out again.
 - **The first shot from out of sight goes wide.** The idea is from BioShock. Beginners were hit from out of sight 28 times instead of 45, twenty games each. All hits together stayed the same, 98 and 95. So it is probably fairer, and not easier.
 
+## The body that is hit must be where the blow is
+- **A last kick to the head turned nobody's head:** every last blow folded him forward, so the foot went over his back. Now a blow to the head turns the head first (`TOOK` in `painting/shades.js`), and only then he flies.
+- **Every blow has its own distance** (`FAR` in `painting/game.js`). A high kick needs a third of a metre less than a low one with the same leg.
+- **Two answers to an attack, by turns:** turned away with the forearm, or it goes over him and he comes up out of his knees into an uppercut. Two kicks on one leg, ribs then head, are worth more than two different kicks: the foot does not come down between them.
+- Look at one chain: `START=5 node painting/hits.cjs PORT OUT 1 man 1 0`. The numbers are the order of `STANDS`.
+
 ## An enemy must never hang
 "The enemies I meant. They hang." Five causes, all found by following every enemy picture by picture (`painting/shades-check.cjs`):
 - **Poses 14 times a second on a body that glides 60 times a second.** In nearly half of all pictures the body moved and the arms and legs did not. Drawing on twos needs the body to step too. Now enemies are posed in every picture; it cost nothing we could measure.

@@ -10,6 +10,7 @@ const step=async k=>{ for(;k>0;k-=12) await p.evaluate(k=>{window.__dark=true;if
 const skip=k=>p.evaluate(k=>{window.__dark=true;window.__step(k);},k);
 await p.evaluate(who=>{const V=vesper,J=V.job,G=V.world.groups.filter(g=>J.can(g)&&g.h>45&&Math.hypot(g.x,g.z-100)<200),n=who==='umbra'?9:6,k=n>8?9:n+1; for(let i=0;i<k;i++){J.take(G[i]);J.taken=i+1} J.beaten=n;J.read=n; if(n>8)J.umbra();
  window.shot=cam=>{ const F=window.__F; if(!window.__side||!F||!window.__go)return; const a=V.P.show,b=F.p,m=a.clone().add(b).multiplyScalar(.5); m.y+=1; const d=b.clone().sub(a).setY(0); if(!window.__ax){d.normalize();window.__ax=d.clone().set(-d.z,0,d.x);} const w=Math.max(3.4,a.distanceTo(b)*.75+1.6); cam.position.copy(m).addScaledVector(window.__ax,w).y+=.3; cam.up.set(0,1,0); cam.lookAt(m); cam.fov=50; cam.updateProjectionMatrix(); V.U.uCam.value.copy(cam.position); }; },who);
+if(process.env.START) await p.evaluate(n=>{vesper.P.chains=n;vesper.P.throws=n;},+process.env.START);   // START=5: begin with that chain of STANDS
 if(process.env.THROW) await p.evaluate(()=>{vesper.P.chains=2;vesper.P.throws=-9;});   // THROW=1: the first chain ends in a throw
 if(process.env.KICK) await p.evaluate(()=>{vesper.P.chains=3;vesper.P.throws=3;});   // KICK=1: the first chain ends with his foot, and he kicks himself off
 if(process.env.DOWN) await p.evaluate(()=>{vesper.P.chains=1;});   // DOWN=1: the first chain takes him to the ground
