@@ -57,6 +57,8 @@ How to understand the owner of this repository the first time. Learnt over three
 | "it's technically the opposite" | The picture showed him gaining power while something took him | Say who does what to whom, turn every sign round | *A second of power* |
 | "the cape is on the front" | The code took "behind him" for "towards his feet" once he flew head first | His real back, from spine and shoulders | *The cape goes on his back* |
 | "could be better? As in, what he does in it" (the dash) | One flat pose for every dash, and copies in front of him | A move with a beginning and an end, different on a roof, in the air and at an enemy | *"Superhero poses, anatomy, parkour"* |
+| "way too dark" (the story) | Prices, blame and a lost hero, each fair alone, a horror story together | A price may hurt; the story ends in light | *The best idea must be in the hands* |
+| "isn't aesthetic" (evil) | Showing evil with something ugly | Evil shown by something beautiful | *The best idea must be in the hands* |
 | "lagging" | Too many pixels, and looks met for the first time | Sharpness that adapts, everything drawn once beforehand | *"The game is lagging. Why?"* |
 | "silhouettes repeat" | The same few figures side by side | A rule that keeps twins apart | *Repeats are seen at once* |
 | "aesthetic graffiti", "not related to the game" | Every wall explained the story | Some things are only there to be beautiful | *Not everything has to point at the story* |

@@ -50,6 +50,14 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 | A way up through lanterns hung at random | They went through him and through the camera: "a bit glitchy" | Two threads of lanterns wound round his path, and the shader pushes every one aside as he passes (`uPart` in `lanterns.js`) |
 | An opening flight for the painting | A misunderstanding: the owner meant the title page | The loud title page and a short film |
 
+| **The prices for saying yes to the darkness**, all built and buried on 26 December 2026: | | |
+| Music bent out of tune, more with every yes | "Isn't aesthetic" | His reflection becomes Umbra, once |
+| The comic world widening round him with every yes, then a small patch on his belly | "It impacts the game"; then it did not follow his shape | A thin line of fire round his whole body |
+| Three looks into the water | "Once is enough" | One look, where he changes all the way |
+| People who blame him, a darkness that takes him without asking, an ending where he is lost for good | "The story is becoming way too dark" | The people light their windows and call him home |
+| Umbra all black, without a face | The owner wanted to see him: own face, red eyes, red clothes, black boots | `uUmbra` in `painting/look.js` |
+| The painting drying up although the player fought it | "That shouldn't happen" | One press saves it |
+
 ## Signs, words and extras
 
 | Buried | Why it died | What replaced it |
@@ -64,6 +72,7 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 ## Turned down before being built
 
 - **A city shared by many players.** The owner said no: "A new way of doing something" was the wish.
+- **Silence as a no** when the darkness asks. The owner: "The power should have a side effect", and giving in is fun in a fight.
 - **A sequel, a reskin or a starter game.** The floor is knowledge, not a template.
 - **Paid makers of models, music and voices.** Free only, unless the owner agrees. The list is in `toolbox.md`.
 

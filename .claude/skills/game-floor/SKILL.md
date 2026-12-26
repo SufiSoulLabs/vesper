@@ -93,6 +93,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | The same hero in other clothes | `hero/evening.py`, then `painting/pack-hero.sh`. `painting/lite.mjs` makes the cheaper body without tearing the clothes |
 | Many figures from few drawings, with no twins side by side | the lattice rule in `lamplit`, `painting/look.js` |
 | Kinds of enemy in a climbing order, taking turns, and a boss with an entrance | `painting/shades.js`, `painting/beasts.js` |
+| A temptation with a price, a power that wants something, a fall that ends in a rescue | `painting/will.js`, `J.ask`, `GAZE` and `RESCUE` in `painting/shades.js`, and *The best idea must be in the hands* in `references/lessons/idea.md` |
 | Powers that arrive one at a time | `S.has` and `S.able` in `painting/shades.js` |
 | People, with no small 3D people | `painting/shadows.py`: posed bodies turned into outlines behind lit glass |
 | Street paintings on walls | `painting/graffiti.py` (a pretend spray can: overspray, runs, a line that softens with distance), `mural` in `painting/world.js` |
@@ -194,7 +195,7 @@ node soundlevels.mjs                              # every effect: loud enough, a
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 
-For `painting/`: `bash painting/check.sh OUT` runs the whole set before a change goes out, in about two minutes. One at a time: `shades-check.cjs` for enemies that hang, `cape-check.cjs` for the cape, `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the takeover, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
+For `painting/`: `bash painting/check.sh OUT` runs the whole set before a change goes out, in about three minutes. One at a time: `words.cjs` for text that does not fit, `will-check.cjs` for what each choice costs, `shades-check.cjs` for enemies that hang, `cape-check.cjs` for the cape, `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the takeover, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
 
 The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault: from Umbra to the end (`0 9` last) needs 200. When in doubt, run the last version beside it.
 

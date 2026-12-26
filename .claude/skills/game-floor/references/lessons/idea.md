@@ -49,23 +49,33 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 
 ## The best idea must be in the hands (26 December 2026)
 
-The owner agreed with two faults: the game asked for the same thing nine times, and its best idea, a darkness slowly taking the hero, was only watched. What was done (`painting/will.js`, all numbers in `WILL`):
-- **Make the theme disobey.** The darkness wakes by itself, offers to fight for him, and afterwards goes for the light of people he saved. The player holds the same key that takes darkness in to hold it back. One key, one meaning.
+The owner agreed with two faults: the game asked for the same thing nine times, and its best idea, a darkness slowly taking the hero, was only watched. What was done is in `painting/will.js`; what was tried and thrown out is in `graveyard.md`.
+
+**Putting it in the hands**
+- **Make the theme disobey.** The darkness wakes by itself, offers to fight for him, and afterwards goes for the light of people he saved. The key that takes darkness in is the key that holds it back. One key, one meaning.
 - **It must never feel like broken controls.** It always calls first (a sound, black arms, one line that names the key), holding on always works, and it never flies him through a wall or cuts into a film.
-- **Give both answers a thrill.** Letting go: double blows, nothing hurts him, the fight ends sooner. Holding: a golden pulse knocks everybody off balance. The price comes later, is seen in windows and not in numbers, and can be paid back.
 - **When a round repeats, change what the hand does, not only what comes after it.** One to three: hold on. Four to six: it escapes and is chased. Seven to nine: it holds him, and he has to let go in time. Three groups of three can be learned; nine different rules cannot.
-- **What runs away must be seen going.** It first flew through the building, so the player looked at a blank wall with a ring on it. It goes round the corners now, the first place is in view, and the camera looks after it. Black birds on black glass were invisible until they burned.
-- **A choice the ending does not answer is not a choice.** The owner asked "What happens if we listen to the darkness?", and the honest answer was: hardly anything. Now a player who let it drink over a third of the light (`S.owes`) meets another last act. Before adding a choice, write down what the last scene does with each answer.
-- **The price must land at once, on something the player loves.** The owner asked "Is the consequences stark enough?" Before the last scene it was not: a few dark rooms you could walk away from, so listening was simply the smart move. Now the painting he earned there burns to cracked ash beside his hand, and his body stays blacker for every home left dark. List what each choice costs in the fight, right after, for the rest of the game and at the end; an empty row is a hole.
-- **Evil is shown by something beautiful, never by something ugly.** The chaos round him widened with every yes: beautiful, but it covered the fight, and the owner had it cut to a thin line of fire round his whole body (a patch in the middle of him was refused: follow the outline). Beauty never gets in the way of the hands. Music bent out of tune was tried the same day and thrown out: "isn't aesthetic". In its place the man in the water changes: first his eyes, then red from the heart outward, until Umbra looks up at him. Turn a thing the world already has instead of adding one, then check that the player's own camera ever sees it: the reflection was always out of the picture, so he now stops and looks down, once. Three times was too many: a strong picture is shown one time. It all starts at the first yes, never before, and goes back when he refuses and mends. Check what else could set it off: holding on too long also drained light, and would have started it with no yes.
+- **What runs away must be seen going.** Round the corners, never through the building, with the first place in view and the camera looking after it. Black birds on black glass were invisible until they burned.
+
+**A temptation and its price**
+- **Give both answers a thrill.** Letting go: double blows, nothing hurts him. Holding: a golden pulse knocks everybody off balance.
 - **Do not make a temptation safe.** I offered to let silence mean no; the owner refused: *"The power should have a side effect"*, and giving in is fun in a fight. Saying nothing for two seconds stays a yes.
-- **An effort must save something, at once.** The painting used to dry up even when the player stopped the darkness: *"that shouldn't happen"*. Now any press, however short, saves the painting, and only the lights are the price. Power keeps its side effect (the owner wants it, and likes giving in during a fight), but the worst loss is only for doing nothing.
-- **The fallen hero keeps his face.** The owner took the all-black figure back: his own face, red eyes, red clothes, black boots, and he turns round to look at you. You must see that it is still him.
-- **The player always chooses.** The darkness always asks, with a sign you see and hear and one key that always wins. Taking him without asking was tried and thrown out the same day.
+- **The price lands at once, on something the player loves.** *"Is the consequences stark enough?"* It was not: a few dark rooms you could walk away from. Now the painting he earned there can burn to ash beside his hand. List what each choice costs in the fight, right after, for the rest of the game and at the end; an empty row is a hole.
+- **An effort must save something, at once.** Any press, however short, saves the painting; only the lights are the price. The worst loss is for doing nothing.
 - **Judge by what can be seen and mended.** Only the dark windows count, not how often he said yes. A room lit again is forgiven, so there is always a way back.
-- **Turn the player's own lesson against him, once, and fairly.** Buildings 7 to 9 teach "let go in time". At the end the darkness says "Let go of E" when he must hold. The game warns first in its own voice, the lie is red and in quotes, and he has a second and a half to take it back.
-- **The fall becomes a rescue.** The owner, after one evening of adding prices: "The story is becoming way too dark and I'm not liking it." Every price was asked for or fair alone; together they made a horror story. Thrown out: an ending where he is lost for good, people who blame him, and a darkness that takes him without asking. Now he still falls, and the people he helped light their windows and call him home. A price may hurt, but the story ends in light. After each new dark thing, read the whole story from the start, not only the new part.
 - **Measure a limit with a player before choosing it.** One who took the power nine times but guarded the windows lost about 0.2 of the light; the first limit had been a guess.
+
+**Showing evil**
+- **By something beautiful, never by something ugly,** and never over the hands of the player. A line of fire that follows his outline, a reflection that becomes somebody else.
+- **Turn a thing the world already has instead of adding one,** then check that the player's own camera ever sees it. The reflection was always out of the picture, so he stops and looks down.
+- **A strong picture is shown one time.**
+- It starts at the first yes, never before, and goes back when he mends. Check what else could set it off: holding on too long also drained light.
+
+**The end**
+- **A choice the ending does not answer is not a choice.** *"What happens if we listen to the darkness?"* The honest answer was: hardly anything. Before adding a choice, write down what the last scene does with each answer.
+- **Turn the player's own lesson against him, once, and fairly.** Buildings 7 to 9 teach "let go in time". At the end the darkness says "Let go of E" when he must hold. The game warns first in its own voice, the lie is red and in quotes, and he has a second and a half to take it back.
+- **The fall becomes a rescue.** *"The story is becoming way too dark and I'm not liking it."* Every price was fair alone; together they made a horror story. He still falls, and the people he helped light their windows and call him home. A price may hurt, but the story ends in light. After each new dark thing, read the whole story from the start, not only the new part.
+- **The fallen hero keeps his face,** and turns round to look at you. You must see that it is still him.
 - Not proven yet: whether a stranger hesitates. If nobody ever does, bury it.
 
 ## Do not call a concept a game
