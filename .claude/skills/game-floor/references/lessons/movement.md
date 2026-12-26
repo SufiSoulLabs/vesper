@@ -61,3 +61,10 @@ Asked again for the highest level in fights, bodies, poses and parkour. The vaul
 - **`painting/check/moves.cjs` now films `climb`, `wall`, `turn`, `stop`, `start`, `land` and `rail` too.** Before looking for new material, film every single thing he can do, the dull ones first.
 - **A wall runner stands up; he does not lie on the wall.** About 45 degrees from it, not 60 (`1.05` in `painting/game.js`). And a corner is a leap: when the wall ends he pushes off with a recorded running leap (`bound`), where he used to hang with his arms out for half a second. What looks like a stiff pose in one move is often the empty moment after it: film past the end.
 - **A flyer must be able to come down.** With only "hold to climb" he sank a metre a second, and circled over the lantern without ever reaching it. Now he dives where you look (`C.pitch` in the glide of `painting/game.js`). Let a test pilot fly to a point low down, and count the seconds: 5 to 7.
+
+## "Isn't glide and ride low over the water the same thing?"
+
+The owner, 26 December 2026, on the list of Vesper's powers. Yes: same button, same pose, a small difference in the numbers, announced as a gift of its own after the fifth win.
+
+- **A power is something the player can do that he could not do before.** Judge it by the button and by what changes in the world, not by its name. A better version of an old power belongs inside the old one, to be found. Say what it is when the player finds it, not before.
+- **Write the whole list before adding to it.** One table, when he gets it and what it is for, shows doubles and gaps at once: here nearly everything was movement.
