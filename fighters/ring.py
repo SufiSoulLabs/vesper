@@ -28,7 +28,7 @@ def wants(c, hp):
 def seen(s): return jnp.concatenate([jax.nn.one_hot(s['phase'], 9), KIND[s['move']] * (s['phase'] == WIND)[..., None] ], -1)
 def start(key, n):
     k1, k2 = jax.random.split(key); z = jnp.zeros((n, 2)); g = jax.random.uniform(k2, (n, 1), minval=.7, maxval=1.5); c, e = cards(k1, (n, 2)); zi = z.astype(int)
-    s = dict(x=jnp.concatenate([-g, g], 1), phase=zi, timer=z, move=zi, hp=z + 100, stam=z + 100, since=z + 2, danger=z + 2, card=c, edge=e, bluff=z + 2, grip=z, sly=z > 1, ans=z > 1, t=z[:, 0])
+    s = dict(x=jnp.concatenate([-g, g], 1), phase=zi, timer=z, move=zi, hp=z + 100, stam=z + 100, since=z + 2, danger=z + 2, card=c, edge=e, bluff=z + 2, grip=z, use=jnp.full((n, 2, K), .18), sly=z > 1, ans=z > 1, t=z[:, 0])
     s['ema'] = jnp.stack([z + .5, z + 1.2, z + .35, z + .4, z + .5, z + .2, z + .5], -1); s['late'] = jnp.stack([seen(s)] * LATE); return s
 flip = lambda a: a[:, ::-1]
 def look(s):
@@ -64,7 +64,7 @@ def step(s, a):
     r = DT / 4; ended = land | pull
     e = jnp.stack([e[..., 0] * (1 - r) + hit * r / DT, e[..., 1] * (1 - DT / 3) + (x[:, 1] - x[:, 0])[:, None] * DT / 3, mix(2, hit, chain, .15), mix(3, hit, answer, .15), mix(4, blk | dck, blk, .2), mix(5, ended, pull, .15), mix(6, hit, fav, .15)], -1); apart = ((ph >= DOWN).any(1) | (s['phase'] >= DOWN).any(1))[:, None, None] & (jnp.arange(NEMA) < 2); e = jnp.where(apart, s['ema'], e)     # on the ground nobody can keep a rhythm or a distance
     since = jnp.where(ph == WIND, 0, jnp.where((s['phase'] == WIND) | (ph == REST) | (ph == HOLD), 0, s['since'] + DT)); danger = jnp.where(flip(land), 0, s['danger'] + DT)
-    n = dict(x=x, phase=ph, timer=jnp.where(ph == FREE, 0, t), move=m, hp=hp, stam=st, since=since, danger=danger, card=s['card'], edge=s['edge'], bluff=jnp.where(pull, 0, s['bluff'] + DT), sly=sly, ans=ans, grip=grip, t=s['t'] + DT, ema=e); n['late'] = jnp.concatenate([s['late'][1:], seen(n)[None]])
+    n = dict(x=x, phase=ph, timer=jnp.where(ph == FREE, 0, t), move=m, hp=hp, stam=st, since=since, danger=danger, card=s['card'], edge=s['edge'], bluff=jnp.where(pull, 0, s['bluff'] + DT), sly=sly, ans=ans, grip=grip, use=jnp.where(hit[..., None], s['use'] * .9 + .1 * jax.nn.one_hot(m, K), s['use']), t=s['t'] + DT, ema=e); n['late'] = jnp.concatenate([s['late'][1:], seen(n)[None]])
     done = (hp <= 0).any(1) | (n['t'] > 45); lead = (hp - flip(hp)); won = jnp.where(done[:, None], jnp.sign(lead), 0)
     scale = jnp.array([1., 1., 2., 2., .6, 2., 1.]); off = (jnp.minimum(jnp.abs(e - wants(s['card'], hp)), 1) * scale)
-    return n, dict(done=done, won=won, dealt=dealt, off=off, hit=hit, clean=clean, stopped=stopped, under=under, pull=pull, blk=blk, dck=dck, chain=hit & chain, answer=hit & answer, land=land, throws=throws, holds=holds, fav=hit * fav)
+    return n, dict(done=done, won=won, dealt=dealt, off=off, hit=hit, clean=clean, stopped=stopped, under=under, pull=pull, blk=blk, dck=dck, chain=hit & chain, answer=hit & answer, land=land, throws=throws, holds=holds, proud=clean * g * fav, unused=(s['card'][..., 9:] * jnp.maximum(0, .18 - n['use'])).sum(-1) / .54, fav=hit * fav)

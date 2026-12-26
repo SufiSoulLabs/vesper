@@ -1,8 +1,10 @@
 """Teaches one model to fight in any style: python fighters/train.py OUT.npz [rounds] [START.npz]. Needs jax and optax (pip, free, no graphics card).
 Two copies with different cards fight each other. Each is paid for winning and for moving the way its card says. A quarter of the fights are against simple stand-ins for bad habits of human players, a quarter against older selves.
-Before a lopsided fight is forgotten, the same two meet again half the time. The edges (balance.py) and a good or bad day (FORM) are on, unseen."""
+Before a lopsided fight is forgotten, the same two meet again half the time. Landing a throw or hold that is its own favourite pays a little extra (PRIDE): without it wrestlers learn to box, which is easier to learn.
+Leaving one of its three favourites unused costs a little (VARY): without it each fighter has one move.
+The edges (balance.py) and a good or bad day (FORM) are on, unseen."""
 import sys, time, functools, jax, jax.numpy as jnp, numpy as np, optax, ring as R
-N, T, EPOCHS, PARTS, GAMMA, LAM, FORM, STYLE = 1024, 64, 3, 8, .98, .95, .2, float(__import__("os").environ.get("STYLE", .2))
+N, T, EPOCHS, PARTS, GAMMA, LAM, FORM, PRIDE, VARY, STYLE = 1024, 64, 3, 8, .98, .95, .2, .25, .15, float(__import__("os").environ.get("STYLE", .2))
 def layers(key, sizes, last): ks = jax.random.split(key, len(sizes)); return [(jax.nn.initializers.orthogonal(last if i == len(sizes) - 2 else 1.4)(ks[i], (a, b)), jnp.zeros(b)) for i, (a, b) in enumerate(zip(sizes, sizes[1:]))]
 def run(p, x):
     for w, b in p[:-1]: x = jnp.tanh(x @ w + b)
@@ -24,7 +26,7 @@ def main(out, rounds, begin=None):
         def f(s, k):
             k1, k2, k3, k4, k5 = jax.random.split(k, 5); o, ok = R.look(s), R.can(s); l = logits(P[0], o, ok); a = jax.random.categorical(k1, l); lp = jnp.take_along_axis(jax.nn.log_softmax(l), a[..., None], -1)[..., 0]
             pet = jnp.argmax(s['card'][:, 1, 9:], -1); a = a.at[:, 1].set(jnp.where(bot, bots(k2, s, kind, pet), a[:, 1])); a = a.at[:, 1].set(jnp.where(past, jax.random.categorical(k4, logits(Q, o[:, 1], ok[:, 1])), a[:, 1])); n, i = R.step(s, a)
-            r = (i['dealt'] - i['dealt'][:, ::-1]) / 50 + i['won'] * 1. - STYLE * i['off'].sum(-1); new = fresh(k3); d = i['done']; again = d & (jnp.abs(n['hp'][:, 0] - n['hp'][:, 1]) > 35) & (jax.random.uniform(k5, (N,)) < .5); new['card'] = jnp.where(again[:, None, None], s['card'], new['card']); new['edge'] = jnp.where(again[:, None], s['edge'], new['edge'])
+            r = (i['dealt'] - i['dealt'][:, ::-1]) / 50 + i['won'] * 1. - STYLE * i['off'].sum(-1) + PRIDE * i['proud'] - VARY * i['unused']; new = fresh(k3); d = i['done']; again = d & (jnp.abs(n['hp'][:, 0] - n['hp'][:, 1]) > 35) & (jax.random.uniform(k5, (N,)) < .5); new['card'] = jnp.where(again[:, None, None], s['card'], new['card']); new['edge'] = jnp.where(again[:, None], s['edge'], new['edge'])
             n = {q: jnp.where(d.reshape((1, N, 1, 1) if q == 'late' else (N,) + (1,) * (n[q].ndim - 1)), new[q], n[q]) for q in n}
             return n, (o, ok, a, lp, r, d, run(P[1], o)[..., 0], i['off'], i['won'][:, 0])
         s, tr = jax.lax.scan(f, s, jax.random.split(key, T)); return s, tr, run(P[1], R.look(s))[..., 0]

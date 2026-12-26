@@ -17,8 +17,8 @@ def places(move, ground=False):
     return P
 # Throws and holds. The movement is recorded (book/clips.json); these numbers are chosen by us for a fair game, not measured. dmg = harm, down = seconds on the ground, hold = seconds held, if nobody struggles
 GRABS = {n: dict(zip('limb reach height windup speed recover cost dmg down hold clip'.split(), v)) for n, v in dict(
-    tackle=('grab', .95, .6, .33, 3, .6, 14, 6, 1.1, 0, 'w-legs'), throw=('grab', .6, 1.5, .23, 3, .5, 14, 10, 1.4, 0, 'w-down'), lift=('grab', .55, 1.5, .38, 3, .6, 18, 14, 1.6, 0, 'w-lift'),
-    clinch=('grab', .65, 1.5, .18, 3, .35, 9, 5, 0, 1., 'w-tie'), waist=('grab', .6, 1.1, .28, 3, .45, 10, 7, 0, 1.2, 'w-waist'), pin=('grab', 1.05, .5, .13, 3, .4, 10, 9, 0, 1.6, 'w-top')).items()}
+    tackle=('grab', .95, .6, .33, 3, .6, 14, 6, 1.1, 0, 'w-legs'), throw=('grab', .7, 1.5, .2, 3, .5, 14, 10, 1.4, 0, 'w-down'), lift=('grab', .66, 1.5, .3, 3, .6, 18, 14, 1.6, 0, 'w-lift'),
+    clinch=('grab', .75, 1.5, .15, 3, .35, 9, 5, 0, 1., 'w-tie'), waist=('grab', .7, 1.1, .22, 3, .45, 10, 7, 0, 1.2, 'w-waist'), pin=('grab', 1.05, .5, .13, 3, .4, 10, 9, 0, 1.6, 'w-top')).items()}
 if __name__ == '__main__':
     out = {}
     for n, (take, at, limb, before) in CUTS.items():
