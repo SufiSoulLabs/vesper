@@ -1,0 +1,64 @@
+# Fighters
+
+One small model that gives any number of game fighters a style of their own. It decides what a fighter does ten times a second. A **card** says who the fighter is: no new training for a new fighter.
+
+It was trained here, from nothing, by fighting itself. It has seen no film. The reach, height and speed of its 22 blows were measured from recorded people in `library/motion/fights.json`.
+
+## Use it in a game
+
+Copy `fighter.js` and `model.json`. No packages, no internet.
+
+```js
+import { load } from './fighter.js'
+const school = await load('./model.json')
+const marrow = school.card('Old Marrow')                                  // a name gives a fighter, always the same one
+const heron  = school.card({ name: 'The Heron', distance: 1, trick: .8, favourites: ['side', 'crescent', 'boot'] })
+const bout   = school.bout(marrow, heron, 'any seed')
+const events = bout.step()                                                // every 0.1 s: start, feint, hit, blocked, ducked, miss, over
+const events2 = bout.step({ 0: 'cross' })                                 // a person plays side 0; leave it out and the model does
+```
+
+`bout.fighters[i]` has `x` (metres), `hp`, `stam` and `phase`. `start` says in how many seconds the blow `lands`: play the animation to meet it. `shadow.js` is a working example.
+
+For a game in another language: `node fighters/serve.mjs`, then the four addresses at the top of that file. It has no password, so keep it on your own machine or put one in front of it.
+
+## The card
+
+| Trait | Low | High |
+|---|---|---|
+| `aggression` 0..1 | waits | attacks |
+| `distance` 0..1 | chest to chest | far |
+| `combos` 0..1 | single blows | chains |
+| `counter` 0..1 | takes the lead | answers a miss |
+| `guard` 0..1 | ducks | blocks |
+| `trick` 0..1 | honest | feints |
+| `temper` -1..1 | quiet when badly hurt | wild when badly hurt |
+| `weight`, `size` -1..1 | light, small | heavy, tall |
+| `favourites` | one to three blows, names in `school.moves` | |
+
+It sees the other fighter 0.2 seconds late, as a person does.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `measure.py` | recorded blows to `moves.json` |
+| `ring.py`, `train.py`, `pack.py` | rules, training, `model.json` |
+| `fighter.js`, `serve.mjs` | the model for games, and over the web |
+| `check.py`, `check.mjs`, `serve-check.mjs` | do the game's rules equal the training's; does the web side answer |
+| `exam.mjs` | does the card show in the fight |
+| `index.html`, `shadow.js`, `poses.json` | the test page: who is who |
+
+Train again: `pip install jax optax numpy`, then `python fighters/train.py model.npz 1500` and `python fighters/pack.py model.npz`. Free, no graphics card.
+
+## Exam
+
+**The model saved here is an early one: training is still running.** `node fighters/exam.mjs` gives the numbers for whichever model is in the folder. An earlier checkpoint (about round 100 of 1500): same body and same favourites, three cards, one bout watched, a computer matched 83% to the right card, 33% by chance. Weak then: answering a miss hardly showed, and most bouts ran to the time limit.
+
+## Not there yet
+
+- It picks from recorded blows. It does not invent movements.
+- One against one, on a line. No throws, no walls to use, no groups.
+- Nobody has played against it by hand, and no person has done the guessing test yet.
+
+Recordings: Carnegie Mellon University motion capture database (mocap.cs.cmu.edu, funded by NSF EIA-0196217) and the Open Motion Project by ACCAD, The Ohio State University (CC BY 3.0). See `library/motion/LICENSE.txt`.

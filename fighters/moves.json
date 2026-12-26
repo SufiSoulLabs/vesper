@@ -1,0 +1,194 @@
+{
+ "kick": {
+  "limb": "foot_r",
+  "reach": 0.948,
+  "height": 1.482,
+  "windup": 0.2,
+  "speed": 4.35,
+  "recover": 0.458
+ },
+ "heel": {
+  "limb": "foot_l",
+  "reach": 0.626,
+  "height": 1.726,
+  "windup": 0.3,
+  "speed": 6.7,
+  "recover": 0.458
+ },
+ "scythe": {
+  "limb": "foot_l",
+  "reach": 0.512,
+  "height": 1.888,
+  "windup": 0.2,
+  "speed": 9.44,
+  "recover": 0.333
+ },
+ "cross": {
+  "limb": "hand_r",
+  "reach": 0.69,
+  "height": 1.48,
+  "windup": 0.2,
+  "speed": 3.96,
+  "recover": 0.417
+ },
+ "hook": {
+  "limb": "hand_l",
+  "reach": 0.503,
+  "height": 1.549,
+  "windup": 0.22,
+  "speed": 5.36,
+  "recover": 0.583
+ },
+ "upper": {
+  "limb": "hand_l",
+  "reach": 0.595,
+  "height": 1.512,
+  "windup": 0.25,
+  "speed": 5.22,
+  "recover": 0.542
+ },
+ "round": {
+  "limb": "foot_r",
+  "reach": 0.866,
+  "height": 1.441,
+  "windup": 0.24,
+  "speed": 6.08,
+  "recover": 0.333
+ },
+ "side": {
+  "limb": "foot_r",
+  "reach": 0.908,
+  "height": 1.354,
+  "windup": 0.24,
+  "speed": 5.33,
+  "recover": 0.458
+ },
+ "block": {
+  "limb": "hand_l",
+  "reach": 0.528,
+  "height": 1.341,
+  "windup": 0.16,
+  "speed": 2.25,
+  "recover": 0.208
+ },
+ "straight": {
+  "limb": "hand_r",
+  "reach": 0.649,
+  "height": 1.47,
+  "windup": 0.18,
+  "speed": 2.1,
+  "recover": 0.208
+ },
+ "body": {
+  "limb": "hand_r",
+  "reach": 0.752,
+  "height": 0.789,
+  "windup": 0.22,
+  "speed": 2.3,
+  "recover": 0.5
+ },
+ "sweep": {
+  "limb": "foot_l",
+  "reach": 0.651,
+  "height": 0.251,
+  "windup": 0.22,
+  "speed": 7.24,
+  "recover": 0.25
+ },
+ "boot": {
+  "limb": "foot_r",
+  "reach": 0.948,
+  "height": 0.879,
+  "windup": 0.24,
+  "speed": 1.17,
+  "recover": 0.333
+ },
+ "axe": {
+  "limb": "foot_r",
+  "reach": 0.918,
+  "height": 1.267,
+  "windup": 0.26,
+  "speed": 5.35,
+  "recover": 0.208
+ },
+ "spun": {
+  "limb": "foot_l",
+  "reach": 0.888,
+  "height": 1.324,
+  "windup": 0.3,
+  "speed": 5.6,
+  "recover": 0.375
+ },
+ "wheel": {
+  "limb": "foot_l",
+  "reach": 0.753,
+  "height": 1.314,
+  "windup": 0.36,
+  "speed": 8.55,
+  "recover": 0.375
+ },
+ "arc": {
+  "limb": "foot_r",
+  "reach": 0.793,
+  "height": 1.552,
+  "windup": 0.26,
+  "speed": 6.9,
+  "recover": 0.417
+ },
+ "low": {
+  "limb": "foot_r",
+  "reach": 0.939,
+  "height": 0.995,
+  "windup": 0.22,
+  "speed": 5.44,
+  "recover": 0.667
+ },
+ "high": {
+  "limb": "foot_r",
+  "reach": 0.646,
+  "height": 1.729,
+  "windup": 0.2,
+  "speed": 4.14,
+  "recover": 0.458
+ },
+ "crescent": {
+  "limb": "foot_l",
+  "reach": 0.85,
+  "height": 1.41,
+  "windup": 0.34,
+  "speed": 8.02,
+  "recover": 0.25
+ },
+ "lash": {
+  "limb": "hand_r",
+  "reach": 0.497,
+  "height": 1.592,
+  "windup": 0.22,
+  "speed": 2.8,
+  "recover": 0.167
+ },
+ "duck": {
+  "limb": "hand_l",
+  "reach": 0.504,
+  "height": 1.161,
+  "windup": 0.24,
+  "speed": 0.89,
+  "recover": 0.458
+ },
+ "rise": {
+  "limb": "hand_r",
+  "reach": 0.405,
+  "height": 1.731,
+  "windup": 0.24,
+  "speed": 3.8,
+  "recover": 0.625
+ },
+ "whirl": {
+  "limb": "foot_r",
+  "reach": 0.824,
+  "height": 1.537,
+  "windup": 0.26,
+  "speed": 3.35,
+  "recover": 0.5
+ }
+}
