@@ -41,7 +41,7 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 | Model | Works. In three bouts it shows its style clearly: the right one of 377 came first 52% of the time, among the first five 80% |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
 | Odds | Follow from the condition (`odds.py`). `words-check.mjs` tests them: drunk against calm, champion against rookie, and more |
-| **Complete?** | **No.** Of the 1,547 moves in the book, the model can do 189 in a fight (12%), most of them only as a close stand-in; 384 can be watched |
+| **Complete?** | **No.** Of the 1,547 moves in the book, the model can do 189 in a fight (12%), 107 of them only as a close example. Punches and kicks alone: stepping and blocking it does in its own way, not counted; 384 can be watched |
 | Fairness | 85% of the 272 styles win 30 to 70% (`balance.py`), **not fair pair by pair**: before the styles were joined 12% of pairs in one sample of 40 styles are hopeless for one side (another sample gave 22% before it). Sumo against capoeira is one to look at |
 | Style's own moves | **Only partly.** Each style has three favourite blows out of 22 shared ones. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own, and no elbows or knees |
 | API | A first version works, in the page (`fighter.js`) and over the web (`serve.mjs`, no password yet) |
