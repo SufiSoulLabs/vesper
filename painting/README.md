@@ -10,7 +10,7 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **What a yes costs before the end.** The painting on a drunk home dies (`W.wither`), and relighting the home brings it back. The black stays on his body for as long as homes are dark (`J.mark`). Every yes makes the next no harder to hold, and from the fourth the darkness takes him without asking (`WILL.takes`, `w.yes`); every no wins a step back.
 
-**What you hear and see of it.** `J.sway` (0 to 1, from the yeses and the drunk light, and 0 until the first yes) bends the music in `taint.js` and widens the chaos that stays round him (`J.aura`). `uUmbra` dresses him in red for the bad ending.
+**What you see of it.** `J.sway` (0 to 1, from the yeses and the drunk light, and 0 until the first yes) widens the chaos that stays round him (`J.aura`) and changes the man in the water (`uTwin`): his reflection becomes Umbra. After 1, 3 and 5 yeses he looks down at it for about three seconds (`GAZE`). `uUmbra` dresses him in red for the bad ending.
 
 **Two last acts** (`asked` and `ending` in `shades.js`). With less than a third of the light drunk, the people help him let go. With more, they are hurt, and the darkness asks him to let go of E, once to three times (`S.owes`, `S.asks`, `S.yes`). Keep holding and he gives every light back. Let go and he becomes the next Umbra, and may try that moment again. Test it: `YES=1 node play.cjs 860` always says yes until the last act.
 
