@@ -84,7 +84,7 @@ The great moment of `painting/`: the dark he took in takes him, and he breaks ou
 | 2 | Black, crouched, hands on his head, cords round his body | "Holding his head like a headache" | Give him something to pull against. Ask "what is this man doing?" of the outline alone |
 | 3 | Strung up by the wrists in a hand of ink, on red | "It's the right direction but it can be more visually delightful" | One big simple shape, and strong contrast |
 | 4 | A red sun behind him, whips from every side until he is gone, gold cracks, dawn | "Awesome", about the sun. The whips were the owner's own idea | He has to lose before he wins |
-| 5 | A black lotus opens on the lake under him and folds shut. Then the sun and the rest as before | The owner's idea: "It's perfect but the very beginning could be better. How about something similar to a black lotus consuming him then the sun shot and rest". Not yet seen by the owner | Beauty that closes frightens more than a monster's hand. Keep what is called perfect, change only what was named |
+| 5 | A black lotus opens on the lake under him and folds shut. Then the sun and the rest as before | The owner's idea: "It's perfect but the very beginning could be better. How about something similar to a black lotus consuming him then the sun shot and rest". Seen, and sent to main and the website | Beauty that closes frightens more than a monster's hand. Keep what is called perfect, change only what was named |
 
 **Who has the power decides every sign.** If the hero is the one it happens to, turn each of them round:
 
