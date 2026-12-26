@@ -4,4 +4,4 @@ const NAME = 'vesper-painting', V = 1; export const COUNT = ['', 'One', 'Two', '
 export const kept = () => { try { const s = JSON.parse(localStorage.getItem(NAME)); return s && s.v === V && Array.isArray(s.freed) && s.freed.length ? s : null; } catch { return null; } };
 export const keep = s => { try { localStorage.setItem(NAME, JSON.stringify({ v: V, ...s })); } catch {} };
 export const forget = () => { try { localStorage.removeItem(NAME); } catch {} };
-export const where = s => s.end ? 'The cape is his. Now he has to let the dark go.' : s.beaten > 9 ? 'Umbra has fallen.' : s.freed.length > 8 && s.beaten > 8 ? 'All nine buildings are lit. Umbra is coming.' : `${COUNT[Math.min(9, s.freed.length)]} of nine buildings ${s.freed.length > 1 ? 'are' : 'is'} lit again.`;
+export const where = s => s.end ? 'You have the cape. Now let the darkness go.' : s.beaten > 9 ? 'You beat Umbra.' : s.freed.length > 8 && s.beaten > 8 ? 'All nine buildings are lit. Now Umbra is coming.' : `${COUNT[Math.min(9, s.freed.length)]} of nine buildings ${s.freed.length > 1 ? 'are' : 'is'} lit again.`;

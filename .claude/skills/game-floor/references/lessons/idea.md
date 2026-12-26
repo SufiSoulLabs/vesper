@@ -47,6 +47,16 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 - Offer a new look as the same moment two ways, with a switch, so it can be judged by eye.
 - Print dots belong on open sky and water. On walls and people they read as messy.
 
+## The best idea must be in the hands (26 December 2026)
+
+The owner agreed with two faults: the game asked for the same thing nine times, and its best idea, a darkness slowly taking the hero, was only watched. What was done (`painting/will.js`, all numbers in `WILL`):
+- **Make the theme disobey.** The darkness wakes by itself, offers to fight for him, and afterwards goes for the light of people he saved. The player holds the same key that takes darkness in to hold it back. One key, one meaning.
+- **It must never feel like broken controls.** It always calls first (a sound, black arms, one line that names the key), holding on always works, and it never flies him through a wall or cuts into a film.
+- **Give both answers a thrill.** Letting go: double blows, nothing hurts him, the fight ends sooner. Holding: a golden pulse knocks everybody off balance. The price comes later, is seen in windows and not in numbers, and can be paid back.
+- **When a round repeats, change what the hand does, not only what comes after it.** One to three: hold on. Four to six: it escapes and is chased. Seven to nine: it holds him, and he has to let go in time. Three groups of three can be learned; nine different rules cannot.
+- **What runs away must be seen going.** It first flew through the building, so the player looked at a blank wall with a ring on it. It goes round the corners now, the first place is in view, and the camera looks after it. Black birds on black glass were invisible until they burned.
+- Not proven yet: whether a stranger hesitates. If nobody ever does, bury it.
+
 ## Do not call a concept a game
 The owner corrected this: the painting is a concept. Judge a concept by whether the idea lands, not by how much there is to do. Leave out everything that is only there because games have it.
 
