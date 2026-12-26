@@ -71,7 +71,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | A look that changes with what happens: calm painting, comic when there is action | `chaos` in `painting/shades.js`, `heatNow` in `painting/look.js` |
 | A story scene that feels big | `painting/cape-scene.js`: one table of times, a search for the best place to film |
 | Putting a finished game on a website without losing what only the website's page has | `painting/to-site.sh` |
-| After the ending: the page remembers, one new thing each day | `painting/home.js` |
+| After the ending: the page remembers, one new thing each day, and a door to the next story | `painting/home.js`, and *After the end* in `references/lessons/idea.md` |
 | Closing the page and coming back | `painting/keep.js`, with `pack` and `unpack` in `painting/shades.js` |
 | Music that lands on the picture | `painting/making/cape-music.mjs`: the piece is written to the film's table of times, and both share one tempo |
 | A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |

@@ -83,6 +83,7 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 
 Good ideas the owner has put off ("We'll think of other ideas later"). Do not build one without asking. Do not think them up again either.
 
+- ***The Morning Star*, a sequel with Umbra.** Proposed on 26 December 2026; the owner has only asked for the bridge to it, the second star (`painting/home.js`), and has not chosen this story. A game of its own, in cold blue that warms to gold. He walks home, without cape or powers, to the city he failed, where people shut their windows. He cannot take the darkness in, because that broke him: he carries a small light from one person to the next, and each has to trust him first. The darkness offers him his old strength back. Vesper's story runs from sunset to the hour before dawn; in this one the sun comes up at last. The evening star and the morning star are one star. Still open: who is behind the first closed window, and what did he once do to them?
 - **Fighting with more of the place:** railings, windows, a parked car. Walls are done (`lessons/fights.md`).
 - **Moves written as a sentence,** with [Kimodo](https://huggingface.co/spaces/hugging-apps/kimodo-motion). It needs a switch in the owner's Hugging Face settings.
 - **Five strangers, watched in silence.** Offered several times, not done. It would settle more than any search.
