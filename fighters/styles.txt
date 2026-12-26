@@ -289,8 +289,8 @@ tornado kicker|685214523|whirl heel spun
 pugilist|414262555|cross upper hook
 zendokai|625343545|low hook round
 koppojutsu|413554545|boot low body
-wrestler|702131666|body hook sweep
-wrestle boxer|724242656|hook body cross
+wrestler|702131666|tackle throw pin
+wrestle boxer|724242656|hook tackle cross
 karate mma|463826334|straight side spun
 striker|645433445|cross high hook
 leg kick specialist|543242454|low sweep round
@@ -298,7 +298,7 @@ head hunter|611222555|high arc hook
 body snatcher|625252454|body upper boot
 switch hitter|556626434|cross hook high
 southpaw|454634444|cross hook round
-clinch fighter|603161566|upper body boot
+clinch fighter|603161566|clinch upper body
 pressure fighter|806251555|hook low body
 point fighter|372726234|side straight lash
 volume puncher|838232434|straight cross body
@@ -307,16 +307,16 @@ glass cannon|876014712|cross heel upper
 iron chin|701030876|hook upper boot
 stick and move|571517133|straight side lash
 turtle|121480145|straight boot low
-bully|703131166|boot hook body
+bully|703131166|clinch hook boot
 prison fighter|704241743|upper body straight
 street fighter|704234744|hook boot upper
 bar brawler|603123767|hook boot lash
-bouncer|313460478|boot straight hook
+bouncer|313460478|waist boot straight
 soldier|524352444|boot straight upper
 marine|613351745|boot hook body
 royal guard|242571245|straight boot side
 bodyguard|223771456|boot cross straight
-police officer|233661345|boot straight low
+police officer|233661345|throw boot clinch
 gladiator|524353666|boot axe hook
 spartan|713360756|boot straight axe
 viking|802121876|axe hook boot
@@ -344,8 +344,8 @@ trickster|355608344|heel lash wheel
 clown|435308745|lash wheel boot
 fencer|363806234|straight side lash
 matador|252807344|lash sweep crescent
-bull|801010877|cross body boot
-bear|501141888|hook lash body
+bull|801010877|tackle body boot
+bear|501141888|waist hook lash
 wolf|557625434|low body hook
 tiger|713533766|body hook kick
 panther|355816533|kick body lash
@@ -359,9 +359,9 @@ monkey|547407422|wheel sweep lash
 scorpion|243815634|heel spun axe
 hawk|472624335|scythe kick axe
 bull terrier|816120821|low body hook
-giant|401242488|boot hook axe
-ogre|701010888|hook boot body
-golem|201180488|boot cross axe
+giant|401242488|lift hook boot
+ogre|701010888|lift hook body
+golem|201180488|lift boot cross
 goblin|636107211|low sweep lash
 duelist|364735334|straight spun side
 champion|545645555|cross high hook
@@ -370,7 +370,7 @@ grandmaster|141846245|straight sweep boot
 prodigy|666524433|high spun cross
 rookie|625113133|cross hook round
 coward|180408022|boot low side
-bodybuilder|512141377|hook cross upper
+bodybuilder|512141377|lift hook cross
 heavyweight|413343477|cross hook upper
 featherweight|667425411|straight cross high
 flyweight|768424501|straight round low

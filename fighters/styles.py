@@ -5,6 +5,9 @@ import json, pathlib, itertools, re, unicodedata
 h = pathlib.Path(__file__).parent; T = 'aggression distance combos counter guard trick temper weight size'.split(); M = [n for n in json.loads((h / 'moves.json').read_text()) if n not in ('block', 'duck')]; out, aka = {}, {}
 BOOK = json.loads((h / 'book/styles-book.json').read_text()); CLIP = json.loads((h / 'book/matched.json').read_text())
 BLOW = {k: v.split() for k, v in (x.split('=') for x in 'jab=straight,cross=cross,bodycross=body,hook=hook,bodyhook=body,uppercut=upper rise,backfist=lash,round=arc round high,roundbody=low round,side=side,front=boot,push=boot,spinback=spun,axe=axe,crescent=crescent,spincrescent=crescent,wheel=wheel,handkick=wheel,jumpkick=kick scythe,k-front=boot,k-round=round arc,k-side=side,k-lunge=straight'.split(','))}      # a movement in the book -> the blows in the ring that are it, the best first
+HOLD = {'w-legs': 'tackle', 'w-down': 'throw', 'w-lift': 'lift', 'w-tie': 'clinch', 'w-waist': 'waist', 'w-top': 'pin'}     # the same for throws and holds. Those without a movement go by their words, to the nearest thing the ring can do
+NEAR = [(k, re.compile(p, re.I), re.compile(r)) for k, p, r in (('sweep', 'throw', r'sweep|trip|reap|rasteira|sapuan|scissors|(hook|kick|heel|foot|crook|inner|outer).*(leg|heel|ankle|foot|feet|thigh)'), ('tackle', 'throw', r'(both|one|on the|to the|the|his|and) legs?\b|leg (or|grab)|double.leg'), ('lift', 'throw', r'lift|suplex|heave|off (his|the) feet|slam|pick|upside|over the (shoulder|back)'),
+    ('pin', 'hold', r'ground|\bpin|mount|holds down|shoulders down|side control|sits|scarf|submission|leg ?lock|kneebar|foot|arm ?bar|across the body|face down|crab'), ('waist', 'throw|hold', r'waist|belt|round the (chest|body)|body lock'), ('throw', 'throw', ''), ('clinch', 'hold', ''))]
 LACK = dict(throw='throws', hold='holds', weapon='weapons', thrust='weapons', elbow='elbows', knee='knees', head='headbutts')
 plain = lambda s: re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()).strip()
 for l in (h / 'styles.txt').read_text().splitlines():
@@ -16,8 +19,16 @@ for l in (h / 'styles.txt').read_text().splitlines():
         c, how = CLIP.get(n, {}).get(str(i), (None, '')); b = BLOW.get(c, [])
         for x in b: own.setdefault(x, m['name'])
         if b and how != 'like' and not set(b) & set(f): sure.add(b[0])
-    s['favourites'] = ([x for x in f if x in own] + [x for x in own if x in sure and x not in f] + [x for x in f if x not in own])[:3]
-    if n in BOOK: s |= {'names': {x: own[x] for x in s['favourites'] if x in own}, 'stand': [x for x in s['favourites'] if x not in own], 'lacks': list(dict.fromkeys(LACK[m['kind']] for m in BOOK[n]['moves'] if m['kind'] in LACK))}
+    grab, real, K = {}, set(), [m['kind'] for m in BOOK[n]['moves']] if n in BOOK else []
+    for i, m in enumerate(BOOK[n]['moves'] if n in BOOK else []):
+        x = HOLD.get(CLIP.get(n, {}).get(str(i), ' ')[0]); real |= {x}; x = x or next((k for k, p, r in NEAR if re.fullmatch(p, m['kind']) and r.search(f"{m['name']}: {m['what']}".lower())), None)
+        if x: grab.setdefault(x, []).append(m['name'])
+    pairs, blows = K.count('throw') + K.count('hold'), sum(K.count(k) for k in ('hand', 'kick', 'elbow', 'knee', 'head')); slots = min(len(grab), round(3 * pairs / max(1, pairs + blows)), 1 if blows > 1 else 3) if K else 0     # a style of blows keeps at most one grab
+    best = sorted(grab, key=lambda x: -len(grab[x])); up = [x for x in best if x not in ('pin', 'clinch', 'waist')]; best = list(dict.fromkeys([*up[:1], *best]))[:slots]     # somebody has to go down before he can be pinned
+    if pairs and not blows and len(best) < 3: best = (best + [x for x in ('throw', 'clinch', 'tackle') if x not in best])[:3]
+    s['favourites'] = ([x for x in f if x in own] + [x for x in own if x in sure and x not in f] + [x for x in f if x not in own])
+    s['favourites'] = list(dict.fromkeys(best + s['favourites']))[:3]; own |= {x: grab[x][0] for x in best if x in grab}
+    if n in BOOK: s |= {'names': {x: own[x] for x in s['favourites'] if x in own}, 'stand': [x for x in s['favourites'] if x not in own or x in best and x not in real], 'lacks': list(dict.fromkeys(LACK[m['kind']] for i, m in enumerate(BOOK[n]['moves']) if m['kind'] in LACK and CLIP.get(n, {}).get(str(i), ' ')[0] not in HOLD))}
     if a: s['aka'] = a
 assert set(BOOK) <= set(out), set(BOOK) - set(out)
 v = lambda c: [c[t] * (1 if i < 6 else .5) for i, t in enumerate(T)]; far = lambda a, b: sum((x - y) ** 2 for x, y in zip(v(a), v(b))) ** .5 + .15 * (3 - len({*a['favourites']} & {*b['favourites']}))

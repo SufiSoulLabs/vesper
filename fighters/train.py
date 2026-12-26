@@ -9,16 +9,17 @@ def run(p, x):
     return x @ p[-1][0] + p[-1][1]
 def logits(p, o, ok): return jnp.where(ok, run(p, o), -1e9)
 def bots(key, s, kind, pet):
-    """0 one blow over and over, 1 blocks and pokes, 2 runs and strikes back, 3 presses anything"""
+    """0 one blow over and over, 1 blocks and pokes, 2 runs and strikes back, 3 presses anything, 4 only grabs"""
     k1, k2, k3 = jax.random.split(key, 3); n = kind.shape[0]; u = jax.random.uniform(k1, (n,)); any_ = R.HITS + jax.random.randint(k2, (n,), 0, R.K); gap = s['x'][:, 1] - s['x'][:, 0]; pet = R.HITS + pet; far = gap > R.REACH[pet - R.HITS] + .2
-    a = jnp.select([kind == 0, kind == 1, kind == 2], [jnp.where(far, R.IN, jnp.where(u < .5, pet, R.WAIT)), jnp.where(u < .75, R.BLOCK, jnp.where(far, R.IN, pet)), jnp.where(gap < 1.1, jnp.where(u < .25, any_, R.OUT), R.WAIT)], jnp.where(u < .4, any_, jax.random.randint(k3, (n,), 0, 5)))
+    grab = R.HITS + jnp.array([R.NAMES.index(x) for x in ('tackle', 'throw', 'clinch', 'pin')])[jnp.where(s['phase'][:, 0] == R.DOWN, 3, any_ % 3)]
+    a = jnp.select([kind == 4, kind == 0, kind == 1, kind == 2], [jnp.where(gap > .85, R.IN, jnp.where(u < .5, grab, R.WAIT)), jnp.where(far, R.IN, jnp.where(u < .5, pet, R.WAIT)), jnp.where(u < .75, R.BLOCK, jnp.where(far, R.IN, pet)), jnp.where(gap < 1.1, jnp.where(u < .25, any_, R.OUT), R.WAIT)], jnp.where(u < .4, any_, jax.random.randint(k3, (n,), 0, 5)))
     ok = jnp.take_along_axis(R.can(s)[:, 1], a[:, None], 1)[:, 0]; return jnp.where(ok, a, R.WAIT)
 def main(out, rounds, begin=None):
     key = jax.random.PRNGKey(7); key, a, b, c = jax.random.split(key, 4); pi, v = layers(a, [R.OBS, 128, 128, R.ACTS], .01), layers(b, [R.OBS, 128, 128, 1], 1.)
     if begin: d = np.load(begin); pi = [(jnp.array(d[f'w{i}']), jnp.array(d[f'b{i}'])) for i in range(3)]; v = [(jnp.array(d[f'vw{i}']), jnp.array(d[f'vb{i}'])) for i in range(3)]
     P = (pi, v); opt = optax.chain(optax.clip_by_global_norm(.5), optax.adam(optax.linear_schedule(6e-4, 5e-5, rounds * EPOCHS * PARTS), eps=1e-5)); O = opt.init(P); s = R.start(c, N); bot = jnp.arange(N) < N // 4; past = ~bot & (jnp.arange(N) < N // 2)
     def fresh(key): a, b = jax.random.split(key); s = R.start(a, N); s['edge'] = s['edge'] * jnp.exp(FORM * jax.random.normal(b, (N, 2))); return s
-    kind = jnp.arange(N) % 4
+    kind = jnp.arange(N) % 5
     def roll(P, Q, s, key):
         def f(s, k):
             k1, k2, k3, k4, k5 = jax.random.split(k, 5); o, ok = R.look(s), R.can(s); l = logits(P[0], o, ok); a = jax.random.categorical(k1, l); lp = jnp.take_along_axis(jax.nn.log_softmax(l), a[..., None], -1)[..., 0]

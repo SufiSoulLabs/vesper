@@ -93,7 +93,8 @@
   "height": 0.251,
   "windup": 0.22,
   "speed": 7.24,
-  "recover": 0.25
+  "recover": 0.25,
+  "down": 0.8
  },
  "boot": {
   "limb": "foot_r",
@@ -190,5 +191,83 @@
   "windup": 0.26,
   "speed": 3.35,
   "recover": 0.5
+ },
+ "tackle": {
+  "limb": "grab",
+  "reach": 0.95,
+  "height": 0.6,
+  "windup": 0.33,
+  "speed": 3,
+  "recover": 0.6,
+  "cost": 14,
+  "dmg": 6,
+  "down": 1.1,
+  "hold": 0,
+  "clip": "w-legs"
+ },
+ "throw": {
+  "limb": "grab",
+  "reach": 0.6,
+  "height": 1.5,
+  "windup": 0.23,
+  "speed": 3,
+  "recover": 0.5,
+  "cost": 14,
+  "dmg": 10,
+  "down": 1.4,
+  "hold": 0,
+  "clip": "w-down"
+ },
+ "lift": {
+  "limb": "grab",
+  "reach": 0.55,
+  "height": 1.5,
+  "windup": 0.38,
+  "speed": 3,
+  "recover": 0.6,
+  "cost": 18,
+  "dmg": 14,
+  "down": 1.6,
+  "hold": 0,
+  "clip": "w-lift"
+ },
+ "clinch": {
+  "limb": "grab",
+  "reach": 0.65,
+  "height": 1.5,
+  "windup": 0.18,
+  "speed": 3,
+  "recover": 0.35,
+  "cost": 9,
+  "dmg": 5,
+  "down": 0,
+  "hold": 1.0,
+  "clip": "w-tie"
+ },
+ "waist": {
+  "limb": "grab",
+  "reach": 0.6,
+  "height": 1.1,
+  "windup": 0.28,
+  "speed": 3,
+  "recover": 0.45,
+  "cost": 10,
+  "dmg": 7,
+  "down": 0,
+  "hold": 1.2,
+  "clip": "w-waist"
+ },
+ "pin": {
+  "limb": "grab",
+  "reach": 1.05,
+  "height": 0.5,
+  "windup": 0.13,
+  "speed": 3,
+  "recover": 0.4,
+  "cost": 10,
+  "dmg": 9,
+  "down": 0,
+  "hold": 1.6,
+  "clip": "w-top"
  }
 }
