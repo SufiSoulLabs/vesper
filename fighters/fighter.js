@@ -53,6 +53,6 @@ export function open(model) {
       } }
     return B
   }
-  return { moves: names, actions: ACTS, card, bout, wants }
+  return { styles: model.styles ?? {}, style: n => { if (!model.styles?.[n]) throw new Error(`no style called ${n}`); return card({ name: n, ...model.styles[n] }) }, moves: names, actions: ACTS, card, bout, wants }
 }
 const PULLED = 5

@@ -3,10 +3,10 @@ const S = [['upperarm', 'lowerarm', .058, .043], ['lowerarm', 'hand', .045, .034
 const ease = k => k * k * (3 - 2 * k), clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 export function theatre(canvas, book) {
   const g = canvas.getContext('2d'), I = Object.fromEntries(book.bones.map((b, i) => [b, i])), n = book.bones.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  let W = 0, H = 0, u = 1, ground = 0, paper, raf = 0, show = null, glow = { x: 0, y: 0, k: 0 }
+  let W = 0, H = 0, u = 1, wide = 1, cam = 0, ground = 0, paper, raf = 0, show = null, glow = { x: 0, y: 0, k: 0 }
   const at = (clip, f, out) => { const m = book.moves[clip], q = clamp(f, 0, m.length - 1), i = Math.floor(q), a = m[i], b = m[Math.min(i + 1, m.length - 1)], w = q - i; for (let k = 0; k < n * 3; k++) out[k] = (a[k] * (1 - w) + b[k] * w) / 100; return out }
   function paint() {
-    const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); u = Math.min(W / 4.3, H / 2.55); ground = H * .86
+    const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); u = wide = Math.min(W / 4.3, H / 2.55); ground = H * .86
     paper = document.createElement('canvas'); paper.width = canvas.width; paper.height = canvas.height; const p = paper.getContext('2d'); p.scale(d, d); let q = p.createRadialGradient(W * .5, H * .42, 0, W * .5, H * .5, Math.max(W, H) * .72)
     for (const [k, c] of [[0, '#ffe3a1'], [.24, '#ffc368'], [.52, '#f28a45'], [.8, '#c44a37'], [1, '#7c2436']]) q.addColorStop(k, c); p.fillStyle = q; p.fillRect(0, 0, W, H)
     let a = 7; const r = () => (a = a * 16807 % 2147483647) / 2147483647
@@ -35,7 +35,7 @@ export function theatre(canvas, book) {
       for (const f of this.feet) { const j = I['foot_' + f.s] * 3, home = this.x + this.dir * q[j]; let up = 0; if (f.t < 1) { f.t = Math.min(1, f.t + dt / .17); f.w = f.a + (home - f.a) * ease(f.t); up = Math.sin(f.t * Math.PI) * .07 } const X = this.dir * (f.w - this.x), b = I['ball_' + f.s] * 3, h = I['thigh_' + f.s] * 3, c = I['calf_' + f.s] * 3, bx = q[b] - q[j], l1 = Math.hypot(q[h] - q[c], q[h + 1] - q[c + 1]), l2 = Math.hypot(q[j] - q[c], q[j + 1] - q[c + 1])
         q[j] = X; q[j + 1] += up; q[b] = X + bx; q[b + 1] += up * .7; const dx = q[j] - q[h], dy = q[j + 1] - q[h + 1], d = Math.min(Math.hypot(dx, dy), l1 + l2 - .002) || .01, a = (l1 * l1 - l2 * l2 + d * d) / 2 / d, e = Math.sqrt(Math.max(0, l1 * l1 - a * a)); q[c] = q[h] + dx / d * a - dy / d * e; q[c + 1] = q[h + 1] + dy / d * a + dx / d * e }
     }
-    place(j) { const p = this.p, hipY = p[1], a = -this.lean * clamp((p[j * 3 + 1] - hipY + .05) / .35, 0, 1), c = Math.cos(a), s = Math.sin(a), z = p[j * 3], y = p[j * 3 + 1] - hipY; return [W / 2 + (this.x + this.dir * (this.shift + (z * c + y * s) * this.tall + p[j * 3 + 2] * .1)) * u, ground - (hipY + y * c - z * s) * this.tall * u] }
+    place(j) { const p = this.p, hipY = p[1], a = -this.lean * clamp((p[j * 3 + 1] - hipY + .05) / .35, 0, 1), c = Math.cos(a), s = Math.sin(a), z = p[j * 3], y = p[j * 3 + 1] - hipY; return [W / 2 + (this.x - cam + this.dir * (this.shift + (z * c + y * s) * this.tall + p[j * 3 + 2] * .1)) * u, ground - (hipY + y * c - z * s) * this.tall * u] }
     draw(dt) {
       const P = book.bones.map((_, j) => this.place(j)), J = b => P[I[b]], k = u * this.tall, f = k * this.fat; g.fillStyle = '#21091c'; const T = J('spine_03'), hl = J('thigh_l'), hr = J('thigh_r'), sl = J('upperarm_l'), sr = J('upperarm_r'), nk = J('neck_01'), hd = J('Head'), wa = J('spine_01')
       for (const s of ['_l', '_r']) for (const [a, b, r1, r2] of S) { const A = J(a + s), C = J(b + s); limb(...A, ...C, r1 * f, r2 * f) } for (const s of ['l', 'r']) { const h = J('hand_' + s), e = J('lowerarm_' + s), d = Math.hypot(h[0] - e[0], h[1] - e[1]) || 1; limb(...h, h[0] + (h[0] - e[0]) / d * .07 * k, h[1] + (h[1] - e[1]) / d * .07 * k, .043 * k, .045 * k) }
@@ -54,10 +54,10 @@ export function theatre(canvas, book) {
           else if (e.what === 'hit' || e.what === 'blocked') { const hard = e.what === 'hit' ? e.damage : 2.5; o.leanV -= hard * .75; if (e.what === 'hit') { if (o.clip !== 'guard') o.play('guard'); hold = still ? 0 : .035 + hard * .004 } const p = b.at?.(moves[e.move].limb); if (p) glow = { x: p[0], y: p[1], k: Math.min(1, hard / 12) } }
           else if (e.what === 'over' && e.winner !== null && bout.fighters[1 - e.winner].hp <= 0) bodies[1 - e.winner].play('felled') } onTick?.(bout, ev); if (bout.over) { clock = .1; break } } }
       else if (!told && (end += dt) > 1.3) { told = true; onOver?.(bout) }
-      const k = clamp(clock / .1, 0, 1); bodies.forEach((b, i) => b.update(dt, X[i] + (Y[i] - X[i]) * k)); draw(dt) } }
-    onTick?.(bout, []); if (!raf) loop()
+      const k = clamp(clock / .1, 0, 1); bodies.forEach((b, i) => b.update(dt, X[i] + (Y[i] - X[i]) * k)); const [a, b] = bodies, k2 = 1 - Math.exp(-dt * 5); cam += ((a.x + b.x) / 2 - cam) * k2; u += (Math.min(wide, W / (b.x - a.x + 2)) - u) * k2; draw(dt) } }   // the view follows both of them
+    cam = 0; onTick?.(bout, []); if (!raf) loop()
   }
   function draw(dt) { g.drawImage(paper, 0, 0, W, H); if (glow.k > .02 && !still) { const q = g.createRadialGradient(glow.x, glow.y, 0, glow.x, glow.y, u * .75); q.addColorStop(0, `rgba(255,250,225,${.85 * glow.k})`); q.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = q; g.fillRect(0, 0, W, ground); glow.k *= Math.exp(-dt * 9) }
-    for (const b of show.bodies) { g.fillStyle = 'rgba(20,5,18,.5)'; g.beginPath(); g.ellipse(W / 2 + b.x * u, ground + 5, .42 * u, .05 * u, 0, 0, 7); g.fill() } for (const b of [...show.bodies].reverse()) b.draw(dt || .001) }
+    for (const b of show.bodies) { g.fillStyle = 'rgba(20,5,18,.5)'; g.beginPath(); g.ellipse(W / 2 + (b.x - cam) * u, ground + 5, .42 * u, .05 * u, 0, 0, 7); g.fill() } for (const b of [...show.bodies].reverse()) b.draw(dt || .001) }
   const loop = now => { raf = requestAnimationFrame(loop); if (now && show) show.frame(now) }; const size = new ResizeObserver(paint); size.observe(canvas); paint(); return { play }
 }

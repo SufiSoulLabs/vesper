@@ -1,0 +1,219 @@
+# The style book. name | aggression distance combos counter guard trick temper weight size, each 0 to 8 (4 is the middle) | favourite blows
+# Written from general knowledge of each art, not measured from footage. Throws and holds are missing: there are no such blows yet.
+boxer|536442444|cross hook upper
+out boxer|472537344|cross straight lash
+swarmer|807130645|hook body upper
+slugger|702121777|hook cross upper
+counter puncher|255816344|cross straight hook
+peek a boo boxer|716502643|hook upper rise
+philly shell boxer|344838344|straight hook cross
+bare knuckle boxer|624252454|cross body straight
+old time boxer|354463344|straight cross body
+kickboxer|546352444|cross round low
+dutch kickboxer|727261555|hook cross low
+american kickboxer|565344444|side high cross
+japanese kickboxer|645353443|round low hook
+muay thai|544371555|round boot low
+muay femur|364626434|high boot round
+muay mat|704261656|hook low cross
+muay khao|703271467|boot body round
+lethwei|803171756|upper boot low
+kun khmer|634352544|round low boot
+muay lao|624262544|round boot hook
+savate|466434324|side arc low
+sanda|645344544|side sweep hook
+kyokushin karate|714270755|low body round
+shotokan karate|471541444|straight side round
+goju ryu karate|323673554|body boot straight
+wado ryu karate|362714334|straight side round
+shito ryu karate|453543443|straight round side
+uechi ryu karate|422572564|boot body straight
+shorin ryu karate|453533333|straight side lash
+isshin ryu karate|432552444|straight boot lash
+point karate|671623434|lash side straight
+ashihara karate|535724454|low round sweep
+taekwondo|575433336|round axe spun
+olympic taekwondo|584624327|round axe high
+itf taekwondo|565443435|side spun cross
+taekkyon|355525334|sweep crescent low
+tang soo do|464543444|side crescent spun
+hapkido|343725444|sweep spun low
+kuk sool won|354634434|spun sweep crescent
+capoeira|456516434|wheel crescent sweep
+capoeira angola|233718344|sweep wheel boot
+capoeira regional|667415533|wheel crescent whirl
+wing chun|627453433|straight body low
+jeet kune do|565715433|straight side lash
+jun fan|556624433|side straight lash
+shaolin|546444444|side sweep straight
+long fist|576433434|side crescent kick
+northern shaolin|675333534|kick side crescent
+southern fist|515362554|body straight upper
+hung gar|313371555|straight body boot
+choy li fut|747242654|lash hook upper
+white crane|264726344|lash straight boot
+tiger claw|714351655|body upper boot
+dragon style|435544454|straight upper lash
+snake style|356727323|straight lash body
+leopard style|717533522|body straight hook
+praying mantis|627635433|lash straight sweep
+southern mantis|516553543|body straight upper
+monkey style|536508532|sweep wheel lash
+drunken fist|435608543|lash sweep boot
+drunken master|336817634|lash sweep wheel
+eagle claw|445543434|straight crescent side
+lau gar|434452444|round straight boot
+baji|802232666|body upper boot
+xingyi|812251554|straight body rise
+bagua|246716333|lash sweep crescent
+tai chi|131834244|boot straight sweep
+chen tai chi|223743454|upper boot straight
+piguaquan|665323545|lash hook axe
+tongbei|575333435|lash straight cross
+bak mei|604352533|straight body upper
+wushu|586325423|whirl kick crescent
+tornado kicker|685214523|whirl heel spun
+systema|232717244|body lash low
+krav maga|713343734|boot straight upper
+combatives|713252755|boot body hook
+defendu|802143734|upper boot straight
+sambo|634343656|hook low sweep
+combat sambo|714333657|hook body sweep
+silat|325716533|sweep lash low
+silat harimau|314807632|sweep low body
+pencak silat|436626433|sweep boot lash
+kali|547534433|straight lash low
+panantukan|527535433|straight upper hook
+sikaran|565334534|axe crescent spun
+yaw yan|676324534|spun low axe
+bokator|535443544|round boot lash
+krabi krabong|545353445|boot round straight
+vovinam|666323533|scythe sweep spun
+binh dinh|545544433|straight sweep side
+kalaripayattu|446425434|kick crescent boot
+mardani|535243544|body boot hook
+thang ta|556424433|crescent straight sweep
+dambe|712361665|cross hook boot
+laamb|513242777|hook cross body
+nuba fighter|624232567|cross hook sweep
+engolo|355517434|wheel sweep crescent
+moraingy|714232634|cross hook boot
+tahtib|354553445|lash straight side
+pankration|613242656|boot hook upper
+pugilist|414262555|cross upper hook
+glima|323542555|sweep boot body
+purring|532150555|low boot sweep
+okichitaw|525343555|boot lash body
+limalama|426443555|lash upper body
+kapu kuialua|514433666|body sweep upper
+huka huka|413332666|sweep body boot
+esgrima criolla|354625343|lash straight side
+american kenpo|718343544|lash straight upper
+kenpo|627343444|straight lash boot
+shorinji kempo|343734434|straight boot round
+nippon kempo|633353555|straight boot body
+kudo|634343555|hook round low
+shootboxing|636342545|hook low cross
+zendokai|625343545|low hook round
+taido|476516434|wheel spun scythe
+ninjutsu|256817333|sweep spun lash
+koppojutsu|413554545|boot low body
+aikido|141825144|sweep straight boot
+jujutsu|232734344|body sweep boot
+judo|322642455|sweep body boot
+sumo|801060688|boot straight body
+wrestler|702131666|body hook sweep
+luchador|675205524|scythe kick whirl
+pro wrestler|523135867|boot scythe hook
+mma fighter|535443545|cross low hook
+ground and pound|703131656|body hook cross
+sprawl and brawl|635633555|hook cross low
+wrestle boxer|724242656|hook body cross
+karate mma|463826334|straight side spun
+striker|645433445|cross high hook
+leg kick specialist|543242454|low sweep round
+head hunter|611222555|high arc hook
+body snatcher|625252454|body upper boot
+switch hitter|556626434|cross hook high
+southpaw|454634444|cross hook round
+clinch fighter|603161566|upper body boot
+pressure fighter|806251555|hook low body
+point fighter|372726234|side straight lash
+volume puncher|838232434|straight cross body
+one punch|131714576|cross rise hook
+glass cannon|876014712|cross heel upper
+iron chin|701030876|hook upper boot
+stick and move|571517133|straight side lash
+turtle|121480145|straight boot low
+bully|703131166|boot hook body
+prison fighter|704241743|upper body straight
+street fighter|704234744|hook boot upper
+bar brawler|603123767|hook boot lash
+bouncer|313460478|boot straight hook
+soldier|524352444|boot straight upper
+marine|613351745|boot hook body
+royal guard|242571245|straight boot side
+bodyguard|223771456|boot cross straight
+police officer|233661345|boot straight low
+gladiator|524353666|boot axe hook
+spartan|713360756|boot straight axe
+viking|802121876|axe hook boot
+berserker|807010877|axe hook upper
+knight|322571455|boot straight axe
+paladin|413570556|boot axe straight
+barbarian|802121777|axe boot hook
+samurai|141830344|straight side axe
+ronin|251825544|straight spun lash
+monk|242734244|side boot straight
+warrior monk|535543444|side sweep kick
+temple guardian|131780467|boot straight axe
+ninja|367818322|spun sweep heel
+assassin|155818423|lash spun heel
+thief|266508012|lash sweep low
+pirate|524225644|boot lash hook
+bandit|624226243|hook boot lash
+gangster|602232345|hook upper boot
+hooligan|715112643|boot hook low
+dancer|467416333|wheel crescent whirl
+breakdancer|537307533|wheel sweep whirl
+acrobat|577408322|scythe whirl kick
+gymnast|565415223|wheel kick axe
+trickster|355608344|heel lash wheel
+clown|435308745|lash wheel boot
+fencer|363806234|straight side lash
+matador|252807344|lash sweep crescent
+bull|801010877|cross body boot
+bear|501141888|hook lash body
+wolf|557625434|low body hook
+tiger|713533766|body hook kick
+panther|355816533|kick body lash
+leopard|747513523|body kick hook
+crane|162725236|axe boot lash
+heron|181716228|side crescent boot
+cobra|142805423|straight lash rise
+viper|255716522|straight low lash
+mantis|246735413|lash straight hook
+monkey|547407422|wheel sweep lash
+scorpion|243815634|heel spun axe
+hawk|472624335|scythe kick axe
+bull terrier|816120821|low body hook
+giant|401242488|boot hook axe
+ogre|701010888|hook boot body
+golem|201180488|boot cross axe
+goblin|636107211|low sweep lash
+duelist|364735334|straight spun side
+champion|545645555|cross high hook
+veteran|243745344|straight low hook
+grandmaster|141846245|straight sweep boot
+prodigy|666524433|high spun cross
+rookie|625113133|cross hook round
+coward|180408022|boot low side
+bodybuilder|512141377|hook cross upper
+heavyweight|413343477|cross hook upper
+featherweight|667425411|straight cross high
+flyweight|768424501|straight round low
+showman|556117445|spun wheel heel
+street dancer|456307334|wheel sweep crescent
+sleeping giant|111340888|hook boot upper
+mad monk|626315844|spun lash body
+blind swordsman|031822344|straight lash sweep

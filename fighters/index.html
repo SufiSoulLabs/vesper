@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Who is who</title>
-<meta name="claude:search" content="A guessing game with three nameless shadow fighters behind lit paper. Watch each one fight, then match them to three descriptions. Below, type any name to make a fighter with its own style, tune it with sliders and watch it fight. Shadow play, fighting game, fighter generator, AI model test.">
+<html lang="en"><head><meta charset="utf-8"><title>Tell me a fighter</title>
+<meta name="claude:search" content="Describe a fighter in plain words and watch it fight that way, as shadows behind lit paper. Write a second one to fight against. Below, a guessing game: three nameless fighters to match to three descriptions. Shadow play, fighting game, fighter generator, AI model demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
@@ -13,20 +13,22 @@ button{font:500 16px/1.2 inherit;font-family:inherit;color:var(--text);backgroun
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.who{display:grid;gap:4px;margin:20px 0}.who>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:14px 0;border-top:1px solid #5a1f41}.who p{margin:0;color:var(--text)}.who .row{flex-wrap:nowrap}.who button{width:48px;padding:0}.right{color:#ffd08a}.wrong{color:#ff9a8c}
 #said{min-height:1.5em;color:var(--text);font-weight:500}
 .make{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;margin:20px 0}label{display:grid;gap:2px;font-weight:500}label span{display:flex;justify-content:space-between;color:var(--soft);font-weight:400;font-size:14px}
-input[type=text],select{font:inherit;color:var(--text);background:var(--plum);border:1px solid #7a3557;border-radius:6px;min-height:44px;padding:8px 12px;width:100%}input[type=range]{width:100%;height:32px;accent-color:var(--red)}
+textarea,select{font:inherit;color:var(--text);background:var(--plum);border:1px solid #7a3557;border-radius:6px;min-height:44px;padding:8px 12px;width:100%}textarea{resize:vertical;display:block}small{font-size:14px;font-weight:400;color:var(--soft);min-height:3em}.try{margin:16px 0}.try button{font-size:14px;text-align:start}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}input[type=range]{width:100%;height:32px;accent-color:var(--red)}
 @media(max-width:640px){.who>div,.make{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <div class="stage"><canvas id="c" role="img" aria-label="Two shadow fighters behind lit paper"></canvas><div class="life" aria-hidden="true"><i><b id="h0"></b></i><i><b id="h1"></b></i></div></div>
 <main>
-<h1>Who is who?</h1><p>Three fighters with the same body and the same favourite blows. Only their character differs. Watch each one, the one with the red sash, and match them to the words.</p>
-<div class="row" id="tabs"></div><div class="who" id="who"></div><p id="said" aria-live="polite"></p><div class="row"><button class="go" id="tell" disabled>Tell me</button><button id="again">Three new ones</button></div>
-<h2>Make a fighter</h2><p>Any name gives a fighter, and the same name always gives the same one. Change what you like.</p>
-<div class="make"><label for="name">Name<input type="text" id="name" value="Old Marrow" maxlength="40" autocomplete="off"></label><label for="against">Fights against<input type="text" id="against" value="The Heron" maxlength="40" autocomplete="off"></label></div>
-<p id="words" style="color:var(--text)"></p><div class="make" id="sliders"></div><div class="make" id="favs"></div>
-<div class="row"><button class="go" id="fight">Watch them fight</button><button id="copy">Copy the card for a game</button></div>
+<h1>Tell me a fighter</h1><p>Write who they are and how they fight. The one with the red sash is yours.</p>
+<div class="make"><label for="mine">Your fighter<textarea id="mine" rows="3" maxlength="300">A patient old boxer who fakes a lot and goes wild when hurt</textarea><small id="heard0" aria-live="polite"></small></label><label for="other">Fights against<textarea id="other" rows="3" maxlength="300">A huge angry brawler who never blocks</textarea><small id="heard1" aria-live="polite"></small></label></div>
+<div class="row"><button class="go" id="fight">Fight</button><button id="copy">Copy my fighter for a game</button></div>
+<div class="row try" id="tries"></div>
+<div class="make"><label for="book">Or pick from the style book<select id="book"></select></label></div>
+<details><summary>Change the details of my fighter</summary><div class="make" id="sliders"></div><div class="make" id="favs"></div></details>
+<h2>Who is who?</h2><p>Three fighters with the same body and the same favourite blows. Only their character differs. Watch each one, the one with the red sash, and match them to the words.</p>
+<div class="row" id="tabs"></div><div class="who" id="who"></div><p id="said" aria-live="polite"></p><div class="row"><button class="go" id="tell" disabled>Check my guess</button><button id="again">Three new ones</button></div>
 </main>
 <script type="module">
-import { load } from './fighter.js'; import { theatre } from './shadow.js'
+import { load } from './fighter.js'; import { theatre } from './shadow.js'; import { describe } from './words.js'
 const $ = i => document.getElementById(i), get = async u => (await fetch(u)).json(), [S, book, raw] = await Promise.all([load('./model.json'), get('./poses.json'), get('./model.json')]), T = theatre($('c'), book)
 const BLOWS = { kick: 'Jump kick', heel: 'Spinning heel', scythe: 'Flying scythe', cross: 'Cross', hook: 'Hook', upper: 'Uppercut', round: 'Roundhouse', side: 'Side kick', straight: 'Straight', body: 'Body blow', sweep: 'Leg sweep', boot: 'Push kick', axe: 'Axe kick', spun: 'Spinning back kick', wheel: 'Wheel kick', arc: 'High roundhouse', low: 'Rib kick', high: 'Head kick', crescent: 'Reverse crescent', lash: 'Backfist', rise: 'Rising uppercut', whirl: 'Whirl kick' }
 const SAY = { aggression: ['Lets the other one come', 'Never stops hitting'], distance: ['Fights chest to chest', 'Stays far away'], combos: ['Throws one blow at a time', 'Throws blows in chains'], counter: ['Does not wait for a mistake', 'Strikes when the other one has just missed'], guard: ['Ducks under blows', 'Takes blows on the arms'], trick: ['Always means it', 'Starts blows and pulls them back'], temper: ['When badly hurt, goes quiet', 'When badly hurt, goes wild'] }
@@ -37,26 +39,34 @@ let game
 function deal(seed) {
   let three, k = 0; const far = (a, b) => ['aggression', 'distance', 'combos', 'guard', 'trick'].reduce((s, t) => s + (a[t] - b[t]) ** 2, 0)
   do three = [0, 1, 2].map(i => S.card({ ...S.card(`${seed}/${k}/${i}`), weight: 0, size: 0, favourites: ['cross', 'round', 'hook'] })); while (++k < 400 && Math.min(far(three[0], three[1]), far(three[1], three[2]), far(three[0], three[2])) < 1.1)
-  game = { three, order: [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [2, 1, 0], [1, 0, 2]][k % 6], guess: [null, null, null], now: 0, told: false, run: 0, seed }; $('said').textContent = ''; draw(); watch(0)
+  game = { three, order: [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [2, 1, 0], [1, 0, 2]][k % 6], guess: [null, null, null], now: null, told: false, run: 0, seed }; $('said').textContent = ''; draw()
 }
-function watch(i) { game.now = i; draw(); show(game.three[i], S.card('partner'), `${game.seed}${i}${game.run++}`, () => { if (!game.told && game.now === i && document.activeElement?.id !== 'name') watch((i + 1) % 3) }) }
+function watch(i) { game.now = i; draw(); show(game.three[i], S.card('partner'), `${game.seed}${i}${game.run++}`, () => { if (!game.told && game.now === i) watch((i + 1) % 3) }) }
 function draw() {
   $('tabs').innerHTML = [0, 1, 2].map(i => `<button data-w="${i}" aria-pressed="${game.now === i}">Fighter ${i + 1}</button>`).join('')
   $('who').innerHTML = game.order.map((f, r) => `<div><p>${words(game.three[f])}${game.told ? ` <b class="${game.guess[r] === f ? 'right' : 'wrong'}">Fighter ${f + 1}${game.guess[r] === f ? ', as you said' : ''}</b>` : ''}</p><span class="row" role="group" aria-label="Which fighter is this?">${[0, 1, 2].map(i => `<button data-r="${r}" data-i="${i}" aria-pressed="${game.guess[r] === i}" ${game.told ? 'disabled' : ''}>${i + 1}</button>`).join('')}</span></div>`).join(''); $('tell').disabled = game.told || game.guess.includes(null)
 }
-$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) watch(+b.dataset.w) }
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { watch(+b.dataset.w); up() } }
 $('who').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = +b.dataset.r, i = +b.dataset.i; game.guess = game.guess.map((g, k) => k === r ? i : g === i ? null : g); draw(); $('who').querySelector(`[data-r="${r}"][data-i="${i}"]`).focus() }
 $('tell').onclick = () => { game.told = true; const n = game.guess.filter((g, r) => g === game.order[r]).length; draw(); $('said').textContent = n === 3 ? 'All three. Their characters show.' : n ? 'One right. Two were mixed up.' : 'None right. These three did not show their characters clearly enough.' }
 $('again').onclick = () => deal(Math.random().toString(36).slice(2))
+const up = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 let card; const id = t => 's-' + t
 $('sliders').innerHTML = Object.entries(ASK).map(([t, [a, b]]) => `<label for="${id(t)}"><span><b>${a}</b><b>${b}</b></span><input type="range" id="${id(t)}" aria-label="${a} to ${b}" min="${t === 'temper' || t === 'weight' || t === 'size' ? -1 : 0}" max="1" step=".01"></label>`).join('')
 $('favs').innerHTML = [0, 1, 2].map(i => `<label for="f${i}">${['Favourite blow', 'Second', 'Third'][i]}<select id="f${i}">${S.moves.map(m => `<option value="${m}">${BLOWS[m] ?? m}</option>`).join('')}</select></label>`).join('')
-const fill = () => { card = S.card($('name').value.trim() || 'Nobody'); for (const t in ASK) $(id(t)).value = card[t]; card.favourites.forEach((f, i) => { $('f' + i).value = f }); $('words').textContent = words(card) }
-const read = () => { card = S.card({ name: $('name').value.trim() || 'Nobody', ...Object.fromEntries(Object.keys(ASK).map(t => [t, +$(id(t)).value])), favourites: [0, 1, 2].map(i => $('f' + i).value) }); $('words').textContent = words(card) }
-$('name').oninput = fill; $('sliders').oninput = $('favs').onchange = read
-$('fight').onclick = () => { game.now = null; draw(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); show(card, S.card($('against').value.trim() || 'Somebody'), Math.random()) }
-$('copy').onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(card, null, 2)); $('copy').textContent = 'Copied' } catch { $('copy').textContent = 'Could not copy' } setTimeout(() => { $('copy').textContent = 'Copy the card for a game' }, 1600) }
-const put = c => { $('name').value = c.name; for (const t in ASK) $(id(t)).value = c[t]; c.favourites.forEach((f, i) => { $('f' + i).value = f }); read() }
-const hot = window.claude?.hot; hot?.snapshot?.(() => ({ card, against: $('against').value })); hot?.ready?.(d => { if (d?.card) { try { put(S.card(d.card)); $('against').value = d.against } catch { fill() } } })
-fill(); deal('first'); window.test = { S, get game() { return game } }
+const TRY = ['A sneaky ninja who stays far away', 'A drunk giant, never gives up, wild when hurt', 'A tiny quick kickboxer with fast combos', 'A calm karate master who waits for mistakes', 'A scared young boxer. Runs when hurt']
+$('tries').innerHTML = TRY.map(t => `<button>${t}</button>`).join('')
+const hear = i => { const { card: c, heard } = describe($(['mine', 'other'][i]).value, i ? 'Other' : 'Mine', S.styles); $('heard' + i).textContent = heard.length ? 'I understood: ' + heard.join(', ') + '.' : 'I did not understand any of this yet. Try words like patient, angry, boxer, sneaky, heavy, stays far, wild when hurt.'; return S.card(c) }
+const put = c => { card = c; for (const t in ASK) $(id(t)).value = c[t]; [0, 1, 2].forEach(i => { $('f' + i).value = c.favourites[i] ?? c.favourites[0] }) }
+const read = () => { card = S.card({ name: 'Mine', ...Object.fromEntries(Object.keys(ASK).map(t => [t, +$(id(t)).value])), favourites: [0, 1, 2].map(i => $('f' + i).value) }) }
+$('mine').oninput = () => put(hear(0)); $('other').oninput = () => hear(1); $('sliders').oninput = $('favs').onchange = read
+const fight = () => { game.now = null; draw(); show(card, hear(1), Math.random()) }
+$('book').innerHTML = '<option value="">' + Object.keys(S.styles).length + ' styles</option>' + Object.keys(S.styles).sort().map(n => `<option>${n[0].toUpperCase() + n.slice(1)}</option>`).join('')
+$('book').onchange = e => { if (!e.target.value) return; $('mine').value = e.target.value; put(hear(0)); fight(); up() }
+$('fight').onclick = () => { fight(); up() }
+$('tries').onclick = e => { const b = e.target.closest('button'); if (b) { $('mine').value = b.textContent; put(hear(0)); fight(); up() } }
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(card, null, 2)); $('copy').textContent = 'Copied' } catch { $('copy').textContent = 'Could not copy' } setTimeout(() => { $('copy').textContent = 'Copy my fighter for a game' }, 1600) }
+const start = d => { if (typeof d?.mine === 'string') { $('mine').value = d.mine; $('other').value = d.other } put(hear(0)); hear(1); if (d?.card) { try { put(S.card(d.card)) } catch {} } deal('first'); fight() }
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ card, mine: $('mine').value, other: $('other').value })); if (hot?.ready) hot.ready(start); else start(hot?.data)
+window.test = { S, get game() { return game } }
 </script></body></html>

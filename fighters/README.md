@@ -22,6 +22,16 @@ const events2 = bout.step({ 0: 'cross' })                                 // a p
 
 For a game in another language: `node fighters/serve.mjs`, then the four addresses at the top of that file. It has no password, so keep it on your own machine or put one in front of it.
 
+## Tell it who the fighter is
+
+```js
+import { describe } from './words.js'
+const { card, heard } = describe('an old sumo who fakes a lot', 'Bo', school.styles)   // heard: what it understood
+const viking = school.style('viking')                                                  // or straight from the style book
+```
+
+It is a list of words, not a language model: it says what it understood and ignores the rest. The style book, `styles.txt`, holds 217 named styles, written from general knowledge and not measured from footage. Throws and holds are missing, so sumo, judo and wrestling are only rough. After changing it: `python3 fighters/styles.py`, then `pack.py`.
+
 ## The card
 
 | Trait | Low | High |
@@ -42,6 +52,7 @@ It sees the other fighter 0.2 seconds late, as a person does.
 
 | File | What it does |
 |---|---|
+| `styles.txt`, `styles.py`, `words.js`, `words-check.mjs` | the style book, and plain words to a card |
 | `measure.py` | recorded blows to `moves.json` |
 | `ring.py`, `train.py`, `pack.py` | rules, training, `model.json` |
 | `fighter.js`, `serve.mjs` | the model for games, and over the web |
@@ -53,7 +64,7 @@ Train again: `pip install jax optax numpy`, then `python fighters/train.py model
 
 ## Exam
 
-**The model saved here is an early one: training is still running.** `node fighters/exam.mjs` gives the numbers for whichever model is in the folder. An earlier checkpoint (about round 100 of 1500): same body and same favourites, three cards, one bout watched, a computer matched 83% to the right card, 33% by chance. Weak then: answering a miss hardly showed, and most bouts ran to the time limit.
+**The model saved here is an early one: training on the style book is still running, and this one has not seen it.** `node fighters/exam.mjs` gives the numbers for whichever model is in the folder. An earlier checkpoint (about round 100 of 1500): same body and same favourites, three cards, one bout watched, a computer matched 83% to the right card, 33% by chance. Weak then: answering a miss hardly showed, and most bouts ran to the time limit.
 
 ## Not there yet
 
