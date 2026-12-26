@@ -43,14 +43,15 @@ Working on **hand to hand**. Read this first if a chat was cut off.
    - *First master:* this training (about 3.3 s a round, 1,000 rounds, done about 07:05 UTC), then odds, checks and `master.py`. The same day.
    - *A master who passes the three checks:* a guess of three to six more rounds of "see what he lacks, add it, train again", about an hour of training each.
    - *A master who holds every hand-to-hand move:* no date. It waits for recordings nobody has given away yet (headbutts, palms, wrist locks), and for people who practise a style to say whether it is right.
-5. **Still nothing to watch for:** headbutts, true palm strikes (the wrist bends back), claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
+5. **Next round, from [science.md](science.md):** headbutt and palm strike into the ring; harm by measured force; a tired man loses less force and more speed; a drunk reacts later. Then build the foot sweep and the first wrist lock.
+6. **Still nothing to watch for:** claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
 
 ## Where it stands
 
 | Part | State |
 |---|---|
 | Moves | Begun. Tools find and fetch them; **no move is ready for a game yet** |
-| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **663 of the moves can be watched**: 11 by a person of that style (Shotokan, tai chi), 144 the same move by somebody else, 48 the same move **drawn by hand after a teacher, not recorded**, 460 only an example |
+| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **696 of the moves can be watched**: 11 by a person of that style (Shotokan, tai chi), 144 the same move by somebody else, 48 the same move **drawn by hand after a teacher, not recorded**, 26 **built by us from research, because nobody recorded them** (headbutt, palm strike), 467 only an example |
 | Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **70 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
 | Model | Before throws and holds: in three bouts the right one of 377 came first 52% of the time, among the first five 80%. To be measured again |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
@@ -81,7 +82,8 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 - [ ] **Hand to hand is mastered when:** every hand-to-hand move in the book has something to watch or is on a short list with the reason; the ring can do each *family* of them (blows with hand, elbow, knee, foot, head; throws; holds; locks and chokes with giving up; defences); every style uses its own; and the master test of ring 7 passes without weapons.
 - [x] Knees, elbows and low kicks, from real sparring (Harmony4D, MMA files 12 to 15).
 - [x] Chokes and arm, leg and shoulder locks (GrappleMap); knife-hand, ridge hand, falling arm (G1 Moves); tai chi push and press (Carnegie Mellon 12).
-- [ ] Headbutts, palm strikes, wrist locks: searched 26 December on Hugging Face, GitHub, Zenodo and the web, nothing free found. Perhaps someone has to record them.
+- [x] **Science where there is no recording** ([science.md](science.md)). The owner: "Even if we cannot watch live videos in some stuff, the science applies and we can get closer." The headbutt and the palm strike are built that way, on a recorded body, and marked *built*.
+- [ ] Build the same way: foot sweep, wrist locks, claw, suplex backwards. Somebody who knows them has to look at them.
 - [ ] **Only after hand to hand is mastered:** weapons. The largest job: the sword recordings do not show the sword, and no free nunchuck recording has been found.
 
 **3. The styles.** Which techniques belong together.

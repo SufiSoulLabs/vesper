@@ -33,6 +33,8 @@ hand: ^(Body: many|Punches: to (body|the body)) > ~bodycross
 hand: ^(Punches: (basic|gloves|quick, boxing|karate|full contact|small gloves|to open|stays|with the|powerful|before)|Punch: with the hip|Punching: (closed|hard|to open|settles)) > ~cross
 hand: ^An: push > t-push
 hand: ^Ji: press > t-press
+hand: ^(Palm strikes?:|Palms?: (open|heel|straight)|Iron palm|Palms: (?!shaking)|Teisho|Shotei) > s-palm
+hand: ^(Tiger claw|Palms: shaking|Hammerfist, palm|Slaps?|Open palm) > ~s-palm
 hand: ^(Buddha palms|Palm: push|Tsuppari) > ~t-push
 hand: ^(Shuto-uchi|Chops: edge|Edge of the hand) > g-chop
 hand: ^(Chop: open|Hands: heel and edge|Open-hand: chop|Strikes: fist, edge|Strik(es|ing): open hand|Hand strikes: fist, palm|Open hand blows|Harite|Avec) > ~g-chop
@@ -145,3 +147,4 @@ hold: ^(Holds: controls|Ground: holds) > ~w-top
 stance: ^Collar tie > w-tie
 stance: ^Grip: arms round > ~w-waist
 movement: ^(Clinch: (hold on|one hand|against)|Clinch fighting|Control ties) > ~w-tie
+head: ^(Cabeçada|Head|Skull|Forehead|Kopf)(?!.*bit) > s-head

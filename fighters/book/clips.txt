@@ -89,3 +89,6 @@ g-chop | edge of the hand swings out from the ear | g1:M_ShortMove14 R | 78 122 
 g-axe | long arm falls from above | g1:M_Move11 R | 30 62 | 53
 g-ridge | long arm swings up from below, thumb side first | g1:M_Move20 L | 562 602 | 585
 g-spear | straight thrust with a flat, straight hand | g1:M_Move6 R | 562 602 | 586
+# s- = not recorded. Built by us on a recorded body from what research measured, see ../science.md
+s-head | forehead into the face, trunk and neck fold together | osu:Male2_E8_Bounce | 100 190 | 70
+s-palm | straight blow with the heel of the hand | osu:Male2_E4_CrossRight | 24 88 | 65

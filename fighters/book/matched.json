@@ -213,6 +213,10 @@
 "3": [
 "knee",
 "same"
+],
+"4": [
+"s-head",
+"built"
 ]
 },
 "kickboxing": {
@@ -382,6 +386,10 @@
 "w-elbow",
 "like"
 ],
+"6": [
+"s-head",
+"built"
+],
 "7": [
 "w-tie",
 "like"
@@ -406,6 +414,10 @@
 "w-knee",
 "like"
 ],
+"3": [
+"s-head",
+"built"
+],
 "4": [
 "w-low",
 "like"
@@ -416,6 +428,10 @@
 ]
 },
 "lethwei": {
+"1": [
+"s-head",
+"built"
+],
 "2": [
 "cross",
 "like"
@@ -856,6 +872,10 @@
 "jumpkick",
 "like"
 ],
+"1": [
+"s-palm",
+"built"
+],
 "2": [
 "g-spear",
 "like"
@@ -881,6 +901,10 @@
 "2": [
 "w-elbow",
 "like"
+],
+"3": [
+"s-head",
+"built"
 ],
 "4": [
 "d-hip",
@@ -1228,6 +1252,10 @@
 "t-push",
 "like"
 ],
+"5": [
+"s-head",
+"built"
+],
 "6": [
 "w-elbow",
 "like"
@@ -1397,6 +1425,10 @@
 "0": [
 "k-horse",
 "same"
+],
+"1": [
+"s-palm",
+"like"
 ]
 },
 "choy li fut": {
@@ -1450,6 +1482,10 @@
 "white crane": {
 "1": [
 "g-spear",
+"like"
+],
+"2": [
+"s-palm",
 "like"
 ],
 "5": [
@@ -1509,6 +1545,12 @@
 "same"
 ]
 },
+"fu jow pai": {
+"0": [
+"s-palm",
+"like"
+]
+},
 "black tiger kung fu": {
 "0": [
 "k-horse",
@@ -1517,6 +1559,10 @@
 "2": [
 "jumpkick",
 "like"
+],
+"4": [
+"s-palm",
+"built"
 ]
 },
 "leopard kung fu": {
@@ -1531,6 +1577,12 @@
 "5": [
 "w-low",
 "same"
+]
+},
+"monkey kung fu": {
+"1": [
+"s-palm",
+"like"
 ]
 },
 "eagle claw": {
@@ -1550,6 +1602,10 @@
 ]
 },
 "li gar": {
+"2": [
+"s-palm",
+"built"
+],
 "3": [
 "cross",
 "like"
@@ -1559,6 +1615,10 @@
 "0": [
 "cross",
 "like"
+],
+"1": [
+"s-palm",
+"built"
 ],
 "2": [
 "w-low",
@@ -1604,6 +1664,10 @@
 ]
 },
 "piguaquan": {
+"0": [
+"s-palm",
+"built"
+],
 "1": [
 "g-axe",
 "same"
@@ -1697,7 +1761,17 @@
 "like"
 ]
 },
+"meihuaquan": {
+"1": [
+"s-palm",
+"like"
+]
+},
 "huaquan": {
+"1": [
+"s-palm",
+"built"
+],
 "3": [
 "w-elbow",
 "like"
@@ -1813,6 +1887,10 @@
 "2": [
 "roundbody",
 "like"
+],
+"4": [
+"s-palm",
+"like"
 ]
 },
 "tarung derajat": {
@@ -1866,6 +1944,10 @@
 "w-elbow",
 "like"
 ],
+"3": [
+"s-head",
+"built"
+],
 "5": [
 "w-low",
 "like"
@@ -1879,6 +1961,10 @@
 "2": [
 "d-armbar",
 "like"
+],
+"3": [
+"s-head",
+"built"
 ],
 "4": [
 "w-knee",
@@ -1938,6 +2024,10 @@
 "d-armbar",
 "like"
 ],
+"2": [
+"s-palm",
+"built"
+],
 "3": [
 "w-low",
 "same"
@@ -1995,6 +2085,10 @@
 "3": [
 "knee",
 "like"
+],
+"4": [
+"s-head",
+"built"
 ],
 "5": [
 "g-spear",
@@ -2219,6 +2313,10 @@
 "3": [
 "uppercut",
 "like"
+],
+"5": [
+"s-head",
+"built"
 ]
 },
 "pankration": {
@@ -2478,6 +2576,10 @@
 "cross",
 "like"
 ],
+"4": [
+"s-head",
+"built"
+],
 "5": [
 "d-choke",
 "like"
@@ -2532,6 +2634,10 @@
 "w-knee",
 "like"
 ],
+"4": [
+"s-head",
+"built"
+],
 "7": [
 "d-choke",
 "like"
@@ -2551,6 +2657,10 @@
 "0": [
 "g-chop",
 "same"
+],
+"2": [
+"s-palm",
+"like"
 ],
 "3": [
 "knee",
@@ -2674,6 +2784,10 @@
 "d-scissor",
 "drawn"
 ],
+"11": [
+"s-head",
+"built"
+],
 "12": [
 "duck",
 "like"
@@ -2687,6 +2801,10 @@
 "3": [
 "push",
 "like"
+],
+"4": [
+"s-head",
+"built"
 ],
 "6": [
 "cartwheel",
@@ -2720,6 +2838,10 @@
 ]
 },
 "capoeira carioca": {
+"0": [
+"s-head",
+"built"
+],
 "1": [
 "push",
 "like"
@@ -2784,12 +2906,20 @@
 "w-top",
 "like"
 ],
+"4": [
+"s-palm",
+"built"
+],
 "5": [
 "front",
 "like"
 ]
 },
 "vale tudo": {
+"0": [
+"s-head",
+"built"
+],
 "3": [
 "w-down",
 "like"
@@ -2849,6 +2979,10 @@
 "0": [
 "handkick",
 "same"
+],
+"1": [
+"s-palm",
+"built"
 ],
 "2": [
 "blockmid",
@@ -2953,6 +3087,10 @@
 "1": [
 "knee",
 "same"
+],
+"3": [
+"s-head",
+"built"
 ],
 "4": [
 "w-down",

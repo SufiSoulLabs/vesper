@@ -16,17 +16,18 @@
 
 ## The movements
 
-On the page, a move with an arrow can be watched: 85 movements, tied to 663 of the 1,547 moves in 204 styles. 35 show two people. 60 were recorded from real people, **25 throws, locks and chokes were drawn by hand** after named teachers, and the page says so each time.
+On the page, a move with an arrow can be watched: 87 movements, tied to 696 of the 1,547 moves in 207 styles. 35 show two people. 60 were recorded from real people, **25 throws, locks and chokes were drawn by hand** after named teachers, and the page says so each time.
 
 | | Moves | What it means |
 |---|---|---|
 | own | 11 | done by a person who practises that style (Shotokan karate, tai chi) |
 | same | 144 | the same move, by another fighter |
 | drawn | 48 | the same move, drawn by hand after a teacher; the speed is a guess |
-| like | 460 | only an example: the book's entry is general, or the move is close |
-| none | 884 | nothing to watch |
+| built | 26 | nobody recorded it: a recorded body, moved by us the way [research](../science.md) measured it (headbutt, palm strike) |
+| like | 467 | only an example: the book's entry is general, or the move is close |
+| none | 851 | nothing to watch |
 
-**What is missing:** holds (83 of 158, mostly wrist and joint locks), throws (87 of 215), hand blows (98 of 254), most kinds of elbow (one is there), headbutt (19) and weapon thrust (32), most weapons (194 of 222). Palm strikes and claws have none. Whether a hand is open was never recorded, so finger blows are only examples. Best covered: knees 37 of 43, kicks 129 of 178.
+**What is missing:** holds (83 of 158, mostly wrist and joint locks), throws (87 of 215), hand blows (98 of 254), most kinds of elbow (one is there), headbutt (19) and weapon thrust (32), most weapons (194 of 222). Claws have none. Whether a hand is open was never recorded, so finger blows are only examples. Best covered: knees 37 of 43, kicks 129 of 178.
 
 | File | What |
 |---|---|
