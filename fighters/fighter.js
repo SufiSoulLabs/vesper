@@ -34,7 +34,7 @@ export function open(model) {
         if (B.over) return []; const ev = [], act = [0, 1].map(i => { if (by[i] == null) return B.choose(i); const k = typeof by[i] === 'number' ? by[i] : ACTS.indexOf(by[i]); if (!(k in ACTS)) throw new Error(`no move called ${by[i]}`); return B.can(i)[k] ? k : 0 }), was = F.map(f => f.phase), N = []
         F.forEach((f, i) => {
           const a = act[i], q = f.body.quick, n = N[i] = { from: f.phase, land: false }; n.hit = a >= HITS; n.pull = a === PULLED; n.blk = a === 3; n.dck = a === 4
-          if (n.hit) { f.sly = f.bluff < .8; f.ans = was[1 - i] === REST || f.danger < .6; f.move = a - HITS; f.phase = WIND; f.timer = moves[f.move].tell / q; f.stam -= moves[f.move].cost; ev.push({ who: i, what: 'start', move: names[f.move], lands: f.timer }) }
+          if (n.hit) { f.sly = f.bluff < .75; f.ans = was[1 - i] === REST || f.danger < .55; f.move = a - HITS; f.phase = WIND; f.timer = moves[f.move].tell / q; f.stam -= moves[f.move].cost; ev.push({ who: i, what: 'start', move: names[f.move], lands: f.timer }) }
           else if (n.pull) { f.stam += .7 * moves[f.move].cost; f.phase = REST; f.timer = .15; ev.push({ who: i, what: 'feint', move: names[f.move] }) } else if (n.blk) { f.phase = GUARD; f.timer = .3; ev.push({ who: i, what: 'block' }) } else if (n.dck) { f.phase = UNDER; f.timer = .35; f.stam -= 3; ev.push({ who: i, what: 'duck' }) }
           else if (a === 1 || a === 2) f.x += (i ? -1 : 1) * (a === 1 ? 1.6 : -1.3) * q * DT
           n.go = a === 1 ? 1 : a === 2 ? -1 : 0; f.timer -= DT; if (f.timer <= 1e-4 && f.phase !== FREE) { if (f.phase === WIND) { n.land = true; f.phase = REST; f.timer = moves[f.move].recover / q } else { f.phase = FREE; f.timer = 0 } }
@@ -47,7 +47,7 @@ export function open(model) {
         const now = F[1].x - F[0].x
         F.forEach((f, i) => { const n = N[i], o = N[1 - i], e = f.ema, mix = (k, on, v, r) => { if (on) e[k] = e[k] * (1 - r) + v * r }
           f.stam = clamp(f.stam - (o.stopped ? 4 + .8 * o.d : 0) + (f.phase === FREE ? 9 : 4) * DT, 0, 100); f.hp = Math.max(0, f.hp - o.dealt); if (f.phase === FREE) f.timer = 0
-          e[0] = e[0] * (1 - DT / 4) + n.hit / 4; e[1] = e[1] * (1 - DT / 3) + now * DT / 3; mix(2, n.hit, +(f.since < .35), .15); mix(3, n.hit, +(was[1 - i] === REST || f.danger < .6), .15); mix(4, n.blk || n.dck, +n.blk, .2); mix(5, n.land || n.pull, +n.pull, .15); mix(6, n.hit, f.row[9 + f.move], .15)
+          e[0] = e[0] * (1 - DT / 4) + n.hit / 4; e[1] = e[1] * (1 - DT / 3) + now * DT / 3; mix(2, n.hit, +(f.since < .35), .15); mix(3, n.hit, +(was[1 - i] === REST || f.danger < .55), .15); mix(4, n.blk || n.dck, +n.blk, .2); mix(5, n.land || n.pull, +n.pull, .15); mix(6, n.hit, f.row[9 + f.move], .15)
           f.since = f.phase === WIND || f.phase === REST || n.from === WIND ? 0 : f.since + DT; f.danger = o.land ? 0 : f.danger + DT; f.bluff = n.pull ? 0 : f.bluff + DT; f.go = n.go; f.act = act[i]; f.late = [f.late[1], seen(f)] })
         B.t += DT; if (F[0].hp <= 0 || F[1].hp <= 0 || B.t > 45) { B.over = true; B.winner = F[0].hp === F[1].hp ? null : +(F[1].hp > F[0].hp); ev.push({ what: 'over', winner: B.winner }) } return ev
       } }

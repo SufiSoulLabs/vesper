@@ -113,3 +113,4 @@ All other projects that came up and touch this work, by name: [repos.md](repos.m
 - "No free recordings of two people exist." They do. **Open the good finds, not only the search results.**
 - The fighters floated: feet have to be put on the floor for each move.
 - The model was balanced with edges it had never practised with.
+- One test run said the game and the training agree. Five runs, with the edges on, found a rounding slip at exactly 0.6 seconds. **Test with several seeds, and with everything switched on.**

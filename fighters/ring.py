@@ -48,7 +48,7 @@ def step(s, a):
     t = jnp.where(hit, TELL[m] / b['quick'], jnp.where(pull, .15, jnp.where(blk, .3, jnp.where(dck, .35, s['timer'])))) - DT
     st = s['stam'] - jnp.where(hit, COST[m], 0) - jnp.where(dck, 3, 0) + jnp.where(pull, .7 * COST[m], 0)
     # a fake opens the other one for the next blow; an answer to a miss hits harder; tired blows are weak
-    chain = s['since'] < .35; answer = (was == REST) | (s['danger'] < .6); sly = jnp.where(hit, s['bluff'] < .8, s['sly']); ans = jnp.where(hit, answer, s['ans'])
+    chain = s['since'] < .35; answer = (was == REST) | (s['danger'] < .55); sly = jnp.where(hit, s['bluff'] < .75, s['sly']); ans = jnp.where(hit, answer, s['ans'])
     over = (t <= 1e-4) & (ph != FREE); land = over & (ph == WIND); ph = jnp.where(land, REST, jnp.where(over, FREE, ph)); t = jnp.where(land, REC[m] / b['quick'], jnp.where(over, 0, t))
     gap = (x[:, 1] - x[:, 0])[:, None]; far = REACH[m] * b['size']; near = land & (gap <= far + .28) & (gap >= .5 * far); op = flip(ph)
     stopped = near & (op == GUARD) & ~LOW[m] & ~sly; under = near & (op == UNDER) & HIGH[m] & ~sly; clean = near & ~stopped & ~under
