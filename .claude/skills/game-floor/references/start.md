@@ -76,6 +76,7 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 | Trust in the picture | Cured stutter by dropping the sharpness in one jump | Quality may change only in steps nobody sees (`library/parts/sharp.js`) |
 | Days of "something is off" | Polished poses on a body with narrow shoulders, big stiff hands and no punch | List what the body cannot do, and measure it, before posing it |
 | Every blow, three times | Invented moves and fingers | Recorded people. They were in our own files |
+| Days of better poses in fights that still felt off | Looked at the poses, never at the gap between the two bodies. The middle blow missed by 15 cm, the worst by 80, and his foot slid when he ran | Where two things touch, measure it in centimetres: fist and body, hand and edge, foot and ground |
 | Two rounds of camera work | Filmed round a problem, a boss twice the hero's size | At the third repair, ask what makes it hard, and remove that |
 | Tools rebuilt or nearly lost | Left them on the machine that gets wiped | A tool used twice goes into the repository the same day |
 

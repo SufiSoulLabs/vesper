@@ -36,7 +36,8 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 
 - **Real athletes beat invented moves.** Cut from recordings (`library/motion/recordings.py`). Trained people hold the end of a kick, which is why those are the best poses in the game.
 - **Three pictures:** wind-up, contact 0.125 s after the blow starts, follow-through. Hips lead, then chest, then arm.
-- Bring him to where the blow lands, and draw him there at once.
+- Bring him to where the blow lands, and draw him there at once. Then steer the fist or foot the last few centimetres onto the body (`painting/meet.js`), and count them (`painting/contact.cjs`).
+- **On the ground, whoever is hit keeps his feet on it.** Poses drawn for the air float.
 - **The one who is hit sells it,** and must already be bent in the picture where time stands still. Straight blow: folds. From the side: the head goes first. From below: stretched off his feet.
 - Nothing on top of the contact: no word, no afterimage.
 - **On the ground, both feet stay on the ground.** In the air, take the legs from a jump and the fists from the boxer.
