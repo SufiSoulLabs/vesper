@@ -26,7 +26,7 @@ Only a new human hero needs the first line. A 2D game, or one without people, ca
 | 7. World | `library/procwright/`; `painting/look.js` for water, light and the spreading comic | One place at full quality, near, middle and far | Pictures from a real run hold up in grey | Plain roofs, borrowed cars, doors at the wrong height |
 | 8. Story | `painting/why.js`, `painting/cape-scene.js` as examples | A table of times, one idea in each shot, music cut to it (`painting/making/cape-music.mjs`) | It can be skipped, and ends inside play | The same scene moved three times and rebuilt twice |
 | 9. Sound | `library/cozy-tracker/`, `library/parts/sound.js` | A theme of four notes used everywhere, calm and fight as layers | A sound for every action, silence before the biggest | |
-| 10. Whole | `library/parts/keep.js`, `painting/check/play.cjs` as the example of a test player | Start, middle, end, again. Closing and coming back | It finishes from the start, several times, with different luck | "Fixed" after lucky runs |
+| 10. Whole | `library/parts/keep.js`, `painting/check/play.cjs` as the example of a test player | Start, middle, end, again. Closing and coming back. A stranger who knows only what the screen shows finds every next place by himself (`painting/check/calls.cjs`; how to guide without arrows is in `lessons/world.md`) | It finishes from the start, several times, with different luck | "Fixed" after lucky runs |
 | 11. Smooth | `scripts/cost.cjs`, `library/parts/sharp.js`; for uneven movement `painting/check/smooth.cjs` | Draw every look once, unseen, on the first page. Count pixels before triangles | No freeze, on a phone as well | It lagged in the owner's hands and not in our tests |
 | 12. Judge | `critic.md`, `library/anti-slop/` | Fix the worst three, take the same pictures again | Nothing a player would mention | |
 
@@ -43,6 +43,7 @@ Only a new human hero needs the first line. A 2D game, or one without people, ca
 | Wall against bodies, in grey (0 to 255), two dark dummies before a dark house | 115 | 28 |
 | Cape on his chest side, a slow phone, flying at random | 0 to 1 of 100 pictures | 12 |
 | Height in heads | 7 | 6.4 |
+| A pretend stranger looking for the next place, whole game | 20 seconds in the middle, 56 at worst, 0 presses at a wrong wall | 21 to 152 for the first place, 2 to 10 wrong presses |
 
 **Putting it on the owner's website** (`SufiSoulLabs/sufiSoulLabs.github.io`, branch `master`). Only after a clear yes for that very version.
 
@@ -71,7 +72,7 @@ Three rules that hold for every row:
 Do not take these as solved, because they are not:
 
 - **No second game has been made from this page yet.** The owner asked whether Vesper is now the minimum. For what can be reused, that is the aim: controls, camera, a body with weight, blows that land, smooth pictures, the tests. For the idea, the look, the face and the story, no: a page can stop an old mistake, but it cannot promise something new is good. After the first new game, write here what was missing.
-- **Some solved things are examples and not parts.** The painted look, the enemies and the boss, the takeover and the film scenes live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
+- **Some solved things are examples and not parts.** The painted look, the enemies and the boss, the takeover, the lamp that shows the way and the film scenes live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
 - **"Better than any other browser game" is the owner's aim, not a finding.** Nobody has put it beside the others yet.
 - **No stranger has played it.** Fun, difficulty and the length of the fights rest on pretend players and on the owner.
 - **No real phone and no graphics card** was ever measured here, and nobody has judged the sound by ear.

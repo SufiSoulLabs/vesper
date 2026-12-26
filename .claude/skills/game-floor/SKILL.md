@@ -75,6 +75,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Closing the page and coming back | `painting/keep.js`, with `pack` and `unpack` in `painting/shades.js` |
 | Music that lands on the picture | `painting/making/cape-music.mjs`: the piece is written to the film's table of times, and both share one tempo |
 | A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |
+| Showing the way with no arrow and no marker | Somebody in the world wants him to come: `painting/calls.js`, the rules in `references/lessons/world.md`, and `painting/check/calls.cjs`, which sends strangers after it |
 | Progress with no counter on the screen | The world itself: lit windows count the homes (`lamplit` in `painting/look.js`), and the light moves from dusk through rain to the hour before dawn (`painting/hours.js`) |
 | A hero's body, a pose, a blow or a whole fight | `references/bodies-and-fights.md` first |
 | Poses that read as a hero | `painting/making/poses.py` (our own, loaded with `POSES_FILE`), `painting/check/pose-sheet.cjs` to compare them from four angles, `painting/check/pose-wall.cjs` for all of them at once, `painting/check/hits.cjs` for blows in the real game, `painting/check/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons/bodies.md` |
