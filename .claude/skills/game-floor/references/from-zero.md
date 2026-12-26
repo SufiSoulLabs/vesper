@@ -47,8 +47,8 @@ Only a new human hero needs the first line. A 2D game, or one without people, ca
 **Putting it on the owner's website** (`SufiSoulLabs/sufiSoulLabs.github.io`, branch `master`). Only after a clear yes for that very version.
 
 1. Copy the built folder into a folder of its own, as `vesper/` is. The first time, add what only the website needs: a description, a share picture (1200 by 630) and its lines at the top of `index.html`, a card on the front page and a line in `sitemap.xml`.
-2. Later, `bash painting/to-site.sh BUILT_GAME SITE/vesper`. It copies what differs and keeps the website's own lines, `card.webp` and `share.jpg`. Never copy `index.html` by hand.
-3. It takes a minute or two to appear. Compare every changed file with ours, run one or two tests against the real address, and only then say it is there.
+2. Later, `bash painting/to-site.sh BUILT_GAME SITE/vesper`. Run it from the build that passed `check.sh`, never from a newer one. It copies what differs and keeps the website's own lines, `card.webp` and `share.jpg`. Never copy `index.html` by hand.
+3. It takes a minute or two to appear. Push first and look afterwards: a push can be held back without the page showing it. Compare every changed file with ours, look at the real page, and only then say it is there.
 
 Three rules that hold for every row:
 
