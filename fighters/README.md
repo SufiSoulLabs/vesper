@@ -80,6 +80,7 @@ A block does not stop a grab. Who is held can struggle (`out`): out sooner, but 
 | `measure.py` | recorded blows to `moves.json` |
 | `ring.py`, `train.py`, `pack.py` | rules, training, `model.json` |
 | `fighter.js`, `serve.mjs` | the model for games, and over the web |
+| `grow.py`, `master.py` | carries an old model over to new moves; the test whether the model is complete |
 | `odds.py`, `odds.json` | the odds: fair by nature, skewed by condition. Run it after training, before `pack.py` |
 | `balance.py`, `edges.json` | the older way, style by style; still used in training |
 | `check.py`, `check.mjs`, `serve-check.mjs` | do the game's rules equal the training's; does the web side answer |
@@ -122,4 +123,4 @@ A card is only numbers and favourite blows, so mixing and changing cards needs n
 - One against one, on a line. No walls to use, no groups.
 - Nobody has played against it by hand, and no person has done the guessing test yet.
 
-Recordings: Carnegie Mellon University motion capture database (mocap.cs.cmu.edu, funded by NSF EIA-0196217) and the Open Motion Project by ACCAD, The Ohio State University (CC BY 3.0). See `library/motion/LICENSE.txt`. Two people wrestling: Harmony4D by Khirodkar, Song, Cao, Luo and Kitani (MIT).
+Recordings: Carnegie Mellon University motion capture database (mocap.cs.cmu.edu, funded by NSF EIA-0196217) and the Open Motion Project by ACCAD, The Ohio State University (CC BY 3.0). See `library/motion/LICENSE.txt`. Karate blows: G1 Moves by Experiential Technologies, moves by Mike Gassaway (CC BY 4.0). Throws, chokes and locks: GrappleMap (public domain, drawn by hand). Two people wrestling: Harmony4D by Khirodkar, Song, Cao, Luo and Kitani (MIT).

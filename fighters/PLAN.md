@@ -103,8 +103,8 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 - [ ] Password and limits before the web API is offered to anyone.
 
 **7. The master.** The last test, and a guide on the way: whatever he has no answer to shows what is missing.
-- [ ] A fighter who may change style during the bout, with no extra strength.
-- [ ] Three checks: he is ahead of every single style; he used many of them; he gets worse with each family of styles taken away.
+- [x] A fighter who may change style during the bout, with no extra strength (`master.py`, written 26 December; it runs, but has no result worth telling until the training is done).
+- [ ] Pass the three checks: he is ahead of every single style; he used many of them; he gets worse with each family of styles taken away.
 
 **8. Later.** Mix, evolve, style against style and why. Perhaps learn a player's own style from a few matches, as Killer Instinct does.
 
