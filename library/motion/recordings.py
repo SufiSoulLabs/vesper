@@ -158,6 +158,8 @@ PARK={   # getting over things and through the air, from people who do it for a 
     "skid":("127_05-run-to-quick-stop",32,112,60,0),                     # from a full run: his body thrown side on, one leg far out, and everything goes into the ground
     "skidR":("127_05-run-to-quick-stop",32,112,60,1),
     "burst":("127_19-run-quick-stop-run",180,219,200,0),                # out of standing: falls forward and pushes himself after it
+    "reel":("76_11-quick-large-steps-backwards",66,132,72,2),            # knocked back, and he catches himself: two long steps the wrong way
+    "spill":("88_08-crouch-and-flip-backward-on-hands",112,222,134,2),   # knocked over, and he makes something of it: down on one hand, the legs go over, and up
     "bound":("49_05-run-leap",24,60,26,0),                              # a running leap, one leg out in front
     "boundR":("49_05-run-leap",24,60,26,1),
 }
@@ -196,12 +198,12 @@ def pair(m,rest,other,a,z,secs):
 def park(m,rest,a,z,at,flip):
     I={b:i for i,b in enumerate(B)}; R=lambda x:(lambda u:u[0]@u[2])(np.linalg.svd(x[...,:3,:3])); n=round((z-a)/60*24); out={"turn":[],"up":[],"at":round((at-a)/60,3)}
     z=min(z,len(m)-1); d=m[a,0,:3,3]-m[max(0,a-24),0,:3,3]                                                       # the way he runs up is the way he faces
-    if np.hypot(d[0],d[2])<.25: d=np.cross(m[a,I["thigh_l"],:3,3]-m[a,I["thigh_r"],:3,3],[0,1,0])                  # somebody who starts on the spot: his hips
+    if flip==2 or np.hypot(d[0],d[2])<.25: d=np.cross(m[a,I["thigh_l"],:3,3]-m[a,I["thigh_r"],:3,3],[0,1,0])                  # somebody who starts on the spot: his hips
     yaw=np.arctan2(d[0],d[2]); c,s=np.cos(-yaw),np.sin(-yaw); Y=np.array([[c,0,s],[0,1,0],[-s,0,c]]); side=[I[b[:-2]+("_r" if b.endswith("_l") else "_l")] if b[-2:] in ("_l","_r") else i for i,b in enumerate(B)]; F=np.diag([-1.,1,1])
     h=Y@np.cross(m[z,I["thigh_l"],:3,3]-m[z,I["thigh_r"],:3,3],[0,1,0]); over=np.arctan2(h[0],h[2])               # a flip may end facing somewhere else. He goes on the way he was going
     for f in range(n+1):
         q=a+(z-a)*f/n; i=int(q); w=q-i; j=min(i+1,len(m)-1); M=m[i]*(1-w)+m[j]*w; k=f/n; k=-over*k*k*(3-2*k); c,s=np.cos(k),np.sin(k); D=np.array([[c,0,s],[0,1,0],[-s,0,c]])@Y@R(M)@np.swapaxes(R(rest),1,2)
-        if flip: D=F@D[side]@F
+        if flip==1: D=F@D[side]@F
         out["turn"].append(np.round(D.reshape(len(B),9),4).tolist()); out["up"].append(round(float(M[0,1,3]-rest[0,1,3]),4))
     return out
 if __name__=='__main__':

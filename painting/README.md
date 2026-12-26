@@ -40,6 +40,8 @@ A concept, not a finished game: one small part of a city, playable. The world is
 
 **Contact.** `library/parts/meet.js` bends the arm or the leg in the last twelfth of a second so that the blow lands on the body it was meant for, his and theirs, and holds the foot he runs on where it came down. `contact.cjs` counts the centimetres.
 
+**When he is hit.** On the ground he stays on it: a light blow makes him stumble back (`reel`), a heavy one or a second one soon after takes him over his hand (`spill`). `hurt.cjs` plays it and counts, `WALL=1` with his back to a wall.
+
 **The cape** is crimson with a gold hem, one pleated piece (`cape.js`). It comes straight after the last blow. `cape-scene.js` holds two films with one table of times, `CUT`. In the first Umbra kneels, the cape crosses the sky and lands on him, he rises in front of the moon, and the player has him back in the air, flying (hold Jump to climb). It is cut to its own music, `cape-music.mjs`, which makes `cape.mp3`. Any key jumps to the landing, and later to the end. Then the weight comes, and he has to let go. In the last film he looks up and leaves: up through two threads of lanterns that make way for him, until he is the evening star (`SKY`).
 
 **The people** are shadows on lamplit glass, never models. There are 48: 30 at home, 14 cheering, 4 rooms where somebody has just gone out. A rule in `look.js` sets them out so that the same one is never within eighteen metres of itself on a wall. `shadows.py` poses real bodies, dresses them and keeps the outline; `shadows_who.py` says who they are.

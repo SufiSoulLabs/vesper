@@ -61,6 +61,7 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 | Do limbs pass through each other? | `painting/touch.py` |
 | Does the blow land and read? | `painting/hits.cjs`, with `THROW=1`, `KICK=1`, `COUNTER=1`, `PARRY=1`, `DODGE=1` or `WALL=1` (a wall close behind him) |
 | Does the fist reach the body, in centimetres? | `painting/contact.cjs` |
+| When he is hit: how does he take it, does he hang, does anybody stand inside him? | `painting/hurt.cjs` |
 | Does the foot he stands on slide? Does he face the way he runs? | `painting/slide.cjs` |
 | Do his hands meet the edge? | `painting/moves.cjs`, with `NTH=1` to `5` for another way over and `CAPE=1`; `dash` and `roof` for the two dashes; `turn`, `stop`, `start`, `land` for his footwork |
 | Can he get stuck or into a wall? | `painting/roam.cjs` |
