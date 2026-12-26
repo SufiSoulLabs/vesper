@@ -66,7 +66,7 @@ Asked again for the highest level in fights, bodies, poses and parkour. The vaul
 
 The owner, 26 December 2026, on the list of Vesper's powers. Yes: same button, same pose, a small difference in the numbers, announced as a gift of its own after the fifth win.
 
-- **A power is something the player can do that he could not do before.** Judge it by the button and by what changes in the world, not by its name. A better version of an old power belongs inside the old one, to be found. Say what it is when the player finds it, not before.
+- **A power is something the player can do that he could not do before.** Judge it by the button and by what changes in the world, not by its name. A better version of an old power belongs inside the old one, to be found. Say what it is when the player finds it, not before. And be sure it is found: 24 plain glides with nobody aiming at the water, 17 of them rode it. Many of those lasted a blink or were over a wet roof, and the one line about it was spent there. **A hint that comes only once waits for the real thing**: half a second, over water.
 - **Write the whole list before adding to it.** One table, when he gets it and what it is for, shows doubles and gaps at once: here nearly everything was movement.
 
 ## "How about 5 second electric teleports" / "more like a fun thing"
