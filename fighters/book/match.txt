@@ -32,9 +32,14 @@ hand: ^(Direct|Straight:|Seiken|Choku-zuki|Tsuki: straight|Mitso|Punch: straight
 hand: ^(Body: many|Punches: to (body|the body)) > ~bodycross
 hand: ^(Punches: (basic|gloves|quick, boxing|karate|full contact|small gloves|to open|stays|with the|powerful|before)|Punch: with the hip|Punching: (closed|hard|to open|settles)) > ~cross
 elbow: . > -
+knee: holding|clinch|neck|grab > w-knee
+knee: close > ~w-knee
 knee: jump|spring knee|legs$|seven star|side knee > -
 knee: trong|straight up|dot|^Hiza-geri|^Dengkul|to body|into the body > knee
 knee: . > ~knee
+kick: ^Low kicks: turn > -
+kick: ^(Low kicks?:|Low kicking|Kicks?: low$|Kicking: low|Below-the-groin|Foot strikes: to the legs) > w-low
+kick: ^(Low-line|Kicks: (low and quick|at the shins|hidden and low|hard, to leg|spinning and low)|Savate: low|Defensive kicking|Three low|Kick: Inner Mongolia|Coup de pied bas|Shin: |Inner and outer) > ~w-low
 kick: ^(Flying|Jumping back|Whirlwind|Tengkong|Đòn|Dō mawashi|Biakid|Hook kick|Ura mawashi|Revers|Bō geri|Soccer|Stomp|Upkick|Stop kick|No-shadow|Snapping|Kick catches|Khonglon|Savate|Sokusen|Shin: |Three low|Tantui|Untai|Sentai|Hentai|Groin|Below|Leg:|Low-line|Low kicks|Coup de pied|Espada) > -
 kick: ^(High jump|Jumping kicks|Jumps: kicks|Kick: out of the jump|Leaping|Acrobatic kicks) > ~jumpkick
 kick: ^Au: > cartwheel
@@ -61,6 +66,8 @@ kick: ^Side ?kick > side
 kick: ^(High kicks|Kicking: high|Long range) > ~round
 kick: ^(Kicks?|Kicking): .*(round|shin to|from the side|circular|to body and legs|legs and body|head, body|body, head|the leg and head|low and high) > ~roundbody
 kick: ^(Kicks?|Kicking|Tendangan|Varied).*(straight$|basic|kicks$|low to high|stays|fighting|front and|karate|one after) > ~front
+defence: ^(Shin: raised|Shin-blocks|Leg checks) > w-check
+defence: ^Blocking: knee meets > ~w-check
 defence: ^Slip > slip
 defence: ^Bob > duck
 defence: ^Dodge > ~slip

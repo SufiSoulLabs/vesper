@@ -51,3 +51,6 @@ w-down | takes the other one down onto the back | two:train-02_grappling/048_gra
 w-tie | heads together, arms round neck and shoulder | two:test-03_grappling2/034_grappling2 1 | 0 48 | 0
 w-waist | arms round the waist from behind | two:test-03_grappling2/036_grappling2 1 | 44 64 | 0
 w-top | holds from above, the other one on hands and knees | two:train-03_grappling2/014_grappling2 1 | 0 17 | 0
+w-low | kicks low at the other one's leg | two:train-12_mma/006_mma 2 | 196 212 | 0
+w-check | raises the shin and stops a low kick with it | two:train-14_mma3/003_mma3 2 | 650 668 | 0
+w-knee | knee to the body while holding on | two:test-15_mma4/016_mma4 1 | 174 195 | 0

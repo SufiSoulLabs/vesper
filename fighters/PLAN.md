@@ -38,14 +38,14 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 
 1. **In training:** the model learns six throws and holds (`tackle throw lift clinch waist pin`), on the branch `claude/friendly-goldberg-ca1cbl`. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
 2. **After it:** `odds.py`, `pack.py`, then `balance.py`, `check.py` with several seeds, `words-check.mjs`, `serve-check.mjs`, `exam.mjs`; then the page "Tell me a fighter".
-3. **Next round, trained together:** knees (one good solo recording, and real ones in the clinch), low kicks at the legs, then elbows, headbutts and open hands. The MMA and karate files of Harmony4D are being fetched to look for them.
+3. **Next round, trained together:** low kick (`w-low`), knee (`knee`) and knee while holding (`w-knee`), and the raised shin against kicks (`w-check`): found in Harmony4D's MMA files, already in the book. After changing `styles.py` for them, train. Still to find: elbows, headbutts, open hands. In the wrestling and in MMA files 12, 14 and one take of 15 there is no clear elbow or headbutt; MMA 13, 15, 16 and karate 9 to 11 not looked at yet.
 
 ## Where it stands
 
 | Part | State |
 |---|---|
 | Moves | Begun. Tools find and fetch them; **no move is ready for a game yet** |
-| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **384 of the moves can be watched**: 9 by a person of that style, 116 the same move by somebody else, 259 only an example |
+| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **411 of the moves can be watched**: 9 by a person of that style, 138 the same move by somebody else, 264 only an example |
 | Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **95 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
 | Model | Before throws and holds: in three bouts the right one of 377 came first 52% of the time, among the first five 80%. To be measured again |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
@@ -67,7 +67,7 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 **2. The techniques.** Real recorded moves, one by one.
 - [x] The book of styles: which named moves belong to each style ([`book/`](book/README.md)). Asked for by the owner: "a compilation of all 200+ fighting styles with accurate moves".
 - [x] Link every move in the book to a recording: *own*, *same*, *like* or none ([how](book/README.md#the-movements)).
-- [ ] Fill the holes, biggest first: throws and holds (319 of 373 still empty; six movements from real wrestling are in), open-hand blows (most of the 170 missing hand blows), kicks (73, many of them low), elbows (35), headbutts (19), knees (recorded, not yet in the ring).
+- [ ] Fill the holes, biggest first: throws and holds (319 of 373 still empty; six movements from real wrestling are in), open-hand blows (most of the 170 missing hand blows), kicks (about 50), elbows (35), headbutts (19), knees (recorded, not yet in the ring).
 - [ ] Somebody who practises a style reads its page.
 - [ ] Better names (a roundhouse is called a front kick), then cleaning.
 - [ ] **20 sample moves for the owner to judge.** The karate set is the cleanest.

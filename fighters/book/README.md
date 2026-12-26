@@ -16,16 +16,16 @@
 
 ## The movements
 
-On the page, a move with an arrow can be watched: 50 recorded movements, tied to 384 of the 1,547 moves in 166 styles. Six show two people.
+On the page, a move with an arrow can be watched: 53 recorded movements, tied to 411 of the 1,547 moves in 175 styles. Nine show two people.
 
 | | Moves | What it means |
 |---|---|---|
 | own | 9 | done by a person who practises that style (Shotokan karate only) |
-| same | 116 | the same move, by another fighter |
-| like | 259 | only an example: the book's entry is general, or the move is close |
-| none | 1,163 | no recording |
+| same | 138 | the same move, by another fighter |
+| like | 264 | only an example: the book's entry is general, or the move is close |
+| none | 1,136 | no recording |
 
-**What is missing:** most throws and holds (319 of 373), every elbow (35), headbutt (19) and weapon thrust (32), most weapons (194 of 222), and open-hand blows: palms, fingers, claws, chops. Best covered: knees 37 of 43, kicks 106 of 178.
+**What is missing:** most throws and holds (319 of 373), every elbow (35), headbutt (19) and weapon thrust (32), most weapons (194 of 222), and open-hand blows: palms, fingers, claws, chops. Best covered: knees 37 of 43, kicks 128 of 178.
 
 | File | What |
 |---|---|
