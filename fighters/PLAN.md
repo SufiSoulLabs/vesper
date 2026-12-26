@@ -23,6 +23,7 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 ## Decided by the owner
 
 - **Every style gets a fair chance; who the person is changes the odds.** Boxing against karate starts even. Drunk against calm does not, nor beginner against master: the odds are skewed, but the weaker one can still win. Mixing styles may change the odds too. Not rock, paper, scissors. "If we don't give every fighting style a fair chance then why even consider it."
+- **The master is the test that the model is complete.** One fighter who holds every style and answers each opponent with the right one. "Not because I want the model to be the greatest fighter but because if he is, it means our model is complete." He gets no extra strength, so the fair chance of every style stays: he is ahead only because he knows more, and he can still lose. Winning alone proves nothing, one good trick could do it: he must also win with moves out of many styles, and lose the edge when styles are taken away from him.
 - **Later, not now:** mix and match styles; let styles evolve; work out how two styles would fight each other, and why one wins.
 - **From inside to outside.** "Prioritize what forms first." The to-do list follows that: nothing outer is polished while something inside it is missing.
 - Search widely before building: repositories, best practices, materials.
@@ -40,7 +41,8 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 | Model | Works. In three bouts it shows its style clearly: the right one of 377 came first 52% of the time, among the first five 80% |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
 | Odds | Follow from the condition (`odds.py`). `words-check.mjs` tests them: drunk against calm, champion against rookie, and more |
-| Fairness | Fair on average (93% of styles win 40 to 60%), **not pair by pair**: after the new training 12% of pairs in one sample of 40 styles are hopeless for one side (another sample gave 22% before it). Sumo against capoeira is one to look at |
+| **Complete?** | **No.** Of the 1,547 moves in the book, the model can do 189 in a fight (12%), most of them only as a close stand-in; 384 can be watched |
+| Fairness | 85% of the 272 styles win 30 to 70% (`balance.py`), **not fair pair by pair**: before the styles were joined 12% of pairs in one sample of 40 styles are hopeless for one side (another sample gave 22% before it). Sumo against capoeira is one to look at |
 | Style's own moves | **Only partly.** Each style has three favourite blows out of 22 shared ones. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own, and no elbows or knees |
 | API | A first version works, in the page (`fighter.js`) and over the web (`serve.mjs`, no password yet) |
 | Test page | "Tell me a fighter", private, among the owner's Claude pages |
@@ -86,7 +88,11 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 - [ ] A person plays against it; people try "Who is who?". Nobody has yet.
 - [ ] Password and limits before the web API is offered to anyone.
 
-**7. Later.** Mix, evolve, style against style and why. Perhaps learn a player's own style from a few matches, as Killer Instinct does.
+**7. The master.** The last test, and a guide on the way: whatever he has no answer to shows what is missing.
+- [ ] A fighter who may change style during the bout, with no extra strength.
+- [ ] Three checks: he is ahead of every single style; he used many of them; he gets worse with each family of styles taken away.
+
+**8. Later.** Mix, evolve, style against style and why. Perhaps learn a player's own style from a few matches, as Killer Instinct does.
 
 **Waiting for others:** permission to use the 22 named Chinese styles (HKMALA-Motion). A letter is written; the owner sends it. Nothing may depend on it before a yes in writing.
 
