@@ -32,19 +32,27 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 - The owner judges 20 finished sample moves before the rest are made.
 - Explain in plain, short words, pictures first. Twice the owner could not tell what was being done.
 
+## Right now (26 December 2026)
+
+Working on **hand to hand**. Read this first if a chat was cut off.
+
+1. **In training:** the model learns six throws and holds (`tackle throw lift clinch waist pin`), on the branch `claude/friendly-goldberg-ca1cbl`. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
+2. **After it:** `odds.py`, `pack.py`, then `balance.py`, `check.py` with several seeds, `words-check.mjs`, `serve-check.mjs`, `exam.mjs`; then the page "Tell me a fighter".
+3. **Next round, trained together:** knees (one good solo recording, and real ones in the clinch), low kicks at the legs, then elbows, headbutts and open hands. The MMA and karate files of Harmony4D are being fetched to look for them.
+
 ## Where it stands
 
 | Part | State |
 |---|---|
 | Moves | Begun. Tools find and fetch them; **no move is ready for a game yet** |
 | **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **384 of the moves can be watched**: 9 by a person of that style, 116 the same move by somebody else, 259 only an example |
-| Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **204 of the styles fight only with stand-in blows**: the ring has no throws, holds, weapons, elbows or open hands. The model says so |
-| Model | Works. In three bouts it shows its style clearly: the right one of 377 came first 52% of the time, among the first five 80% |
+| Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **95 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
+| Model | Before throws and holds: in three bouts the right one of 377 came first 52% of the time, among the first five 80%. To be measured again |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
 | Odds | Follow from the condition (`odds.py`). `words-check.mjs` tests them: drunk against calm, champion against rookie, and more |
-| **Complete?** | **No.** Of the 1,547 moves in the book, the model can do 189 in a fight (12%), 107 of them only as a close example. Punches and kicks alone: stepping and blocking it does in its own way, not counted; 384 can be watched |
-| Fairness | 85% of the 272 styles win 30 to 70% (`balance.py`), **not fair pair by pair**: before the styles were joined 12% of pairs in one sample of 40 styles are hopeless for one side (another sample gave 22% before it). Sumo against capoeira is one to look at |
-| Style's own moves | **Only partly.** Each style has three favourite blows out of 22 shared ones. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own, and no elbows or knees |
+| Complete? | **No.** Of the 1,547 moves in the book, the ring can do 251 (16%): 4 by a person of that style, 84 the same move by somebody else, 163 only a close example. `styles.py` counts it every time. Stepping, blocking and ducking it does in its own way, not counted |
+| Fairness | Before throws and holds: 85% of the 272 styles win 30 to 70% (`balance.py`), **not fair pair by pair**: about 12% of pairs were hopeless for one side, in a sample of 40 styles. To be measured again |
+| Style's own moves | **Only partly.** Each style has three favourites out of 28 shared moves. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own, and no elbows or knees |
 | API | A first version works, in the page (`fighter.js`) and over the web (`serve.mjs`, no password yet) |
 | Test page | "Tell me a fighter", private, among the owner's Claude pages |
 
@@ -59,18 +67,18 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 **2. The techniques.** Real recorded moves, one by one.
 - [x] The book of styles: which named moves belong to each style ([`book/`](book/README.md)). Asked for by the owner: "a compilation of all 200+ fighting styles with accurate moves".
 - [x] Link every move in the book to a recording: *own*, *same*, *like* or none ([how](book/README.md#the-movements)).
-- [ ] Fill the holes, biggest first: throws and holds (319 of 373 still empty; six movements from real wrestling are in), weapons (194), open-hand blows, elbows (35).
+- [ ] Fill the holes, biggest first: throws and holds (319 of 373 still empty; six movements from real wrestling are in), open-hand blows (most of the 170 missing hand blows), kicks (73, many of them low), elbows (35), headbutts (19), knees (recorded, not yet in the ring).
 - [ ] Somebody who practises a style reads its page.
 - [ ] Better names (a roundhouse is called a front kick), then cleaning.
 - [ ] **20 sample moves for the owner to judge.** The karate set is the cleanest.
-- [ ] The rest of the punches and kicks, then elbows and knees. For each move: when it starts, lands and ends.
-- [ ] Throws and holds, from the two-person recordings.
+- [ ] For each move: when it starts, lands and ends.
+- [ ] Throws and holds, from the two-person recordings: six are in, in training. Hip throws, joint locks and chokes have no recording.
 - [ ] Knees, elbows, headbutts, open hands, low kicks: the rest of hand to hand. Real knees in the clinch and kicks at the legs are in Harmony4D's MMA files.
 - [ ] **Only after hand to hand is mastered:** weapons. The largest job: the sword recordings do not show the sword, and no free nunchuck recording has been found.
 
 **3. The styles.** Which techniques belong together.
 - [x] One list: the book is the list of styles, characters (golem, bully) are a layer of their own.
-- [ ] Give the ring throws and holds, then train again. Until then grapplers win a little less (46%).
+- [ ] Throws and holds in the ring: rules, drawing and styles are done, training is running.
 - [ ] A move set for every style: stance, step, guard, quick, heavy, low, high, special, answer to a miss. Every move marked *from this style*, *borrowed from a close one* or *missing*.
 - [ ] Check them against real matches and with people who know the styles.
 
@@ -108,7 +116,7 @@ Styles left out of the book for lack of a source: [book/README.md](book/README.m
 |---|---|---|
 | [Carnegie Mellon](http://mocap.cs.cmu.edu) | 60 fight recordings, in use | Yes. The raw recordings may not be resold |
 | [ACCAD, Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) | Martial arts, in use | Yes, CC BY 3.0, credit |
-| [Harmony4D](https://huggingface.co/datasets/Jyun-Ting/Harmony4D) ([code](https://github.com/jyuntins/harmony4d), [paper](https://arxiv.org/pdf/2410.20294)) | **Two people:** wrestling, swords, MMA, karate | Marked MIT. Take the 3D points, not the SMPL files. No hands, feet or swords |
+| [Harmony4D](https://huggingface.co/datasets/Jyun-Ting/Harmony4D) ([code](https://github.com/jyuntins/harmony4d), [paper](https://arxiv.org/pdf/2410.20294)) | **Two people:** wrestling in use; MMA (5 files), karate (3), hugging, swords, ballroom | Marked MIT. 20 pictures a second. Take the 3D points, not the SMPL files. No hands, feet or swords |
 | [Kyokushin karate](https://springernature.figshare.com/collections/Optical_motion_captured_dataset_of_selected_techniques_in_beginner_and_advanced_Kyokushin_karate_athletes/4981073) ([paper](https://www.nature.com/articles/s41597-021-00801-5)) | 37 people, 3,229 kicks and punches, four techniques | Yes, CC0 |
 | [UMONS-TAICHI](https://zenodo.org/records/2784581) | 2,200 tai chi recordings, 12 people | **No.** Its page says CC BY 4.0, but the licence inside its files and on its GitHub says non-commercial. Ask the makers first |
 | [Kinder-Gator 2.0](https://zenodo.org/records/4079507) | Adults and children, same moves, some punches and kicks | Yes, CC BY 4.0, credit |
@@ -157,3 +165,4 @@ All other projects that came up and touch this work, by name: [repos.md](repos.m
 - The fighters floated: feet have to be put on the floor for each move.
 - The model was balanced with edges it had never practised with.
 - One test run said the game and the training agree. Five runs, with the edges on, found a rounding slip at exactly 0.6 seconds. **Test with several seeds, and with everything switched on.**
+- New moves were ignored in training, three times over, because the old ones already worked. **Look at how often each move is used after 100 rounds, not at the end** ([what fixed it](../.claude/skills/game-floor/references/lessons/fights.md)).
