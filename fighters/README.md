@@ -66,6 +66,14 @@ Train again: `pip install jax optax numpy`, then `python fighters/train.py model
 
 **The model saved here is an early one: training on the style book is still running, and this one has not seen it.** `node fighters/exam.mjs` gives the numbers for whichever model is in the folder. An earlier checkpoint (about round 100 of 1500): same body and same favourites, three cards, one bout watched, a computer matched 83% to the right card, 33% by chance. Weak then: answering a miss hardly showed, and most bouts ran to the time limit.
 
+## Asked for by the owner, for later
+
+1. **Mix and match:** two or more styles become one fighter.
+2. **Evolve:** styles change over generations of fights, and good ones carry on.
+3. **Style against style:** how would these two fight each other, and who tends to win, and why.
+
+A card is only numbers and favourite blows, so mixing and changing cards needs no new training. What stands in the way: the brain must fight well first, or evolving only finds its weak spots; and results between styles say how these *cards* do under these *rules*, not who would win in life.
+
 ## Not there yet
 
 - It picks from recorded blows. It does not invent movements.
