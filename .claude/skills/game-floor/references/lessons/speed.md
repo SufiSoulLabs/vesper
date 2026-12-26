@@ -65,3 +65,4 @@ A still-water mirror looked too expensive to keep, but most of its cost was the 
 "I'm unable to see the graffiti now." The code was right on all 55 buildings. One picture had failed to load once, was never asked for again, and nobody was told. Now `pic` in `painting/look.js` asks again until it comes, and the moment that needs it waits up to twelve seconds.
 - When something is missing for the owner and there for us, block each file once and look (`page.route(..., r => r.abort())`).
 - Whoever opens the page while a new version is being laid out can get such a hole. So everything that is loaded needs a second try.
+- After laying out a new version, wait until every file on the website is the same as ours, and only then say it is there. A bug the owner meets on the website is fixed there first of all.
