@@ -2,6 +2,7 @@
 # Puts a built and checked game into a website folder: bash to-site.sh BUILT_GAME SITE/vesper. Copies only files that differ, never deletes,
 # and keeps the lines the website's own page has in its head (description, share picture, icon). Copied by hand, they were lost once.
 set -e; from="$1"; to="$2"; [ -f "$from/game.js" ] && [ -f "$to/index.html" ] || { echo 'bash to-site.sh BUILT_GAME SITE_FOLDER'; exit 2; }
+[ ! -d "$from/game" ] || { echo "This folder also holds test pictures. Give it $from/game"; exit 2; }
 python3 - "$from" "$to" <<'P'
 import filecmp, os, re, shutil, sys
 a, b = sys.argv[1:]; page = open(f'{a}/index.html').read(); old = open(f'{b}/index.html').read()
