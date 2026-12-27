@@ -68,6 +68,7 @@ This folder holds the game: only what differs from `skyline/`, which is untouche
     node check/will-check.cjs 8171       # what a yes to the darkness costs, and that one tap saves the painting
     node check/words.cjs 8171            # does every line fit on every screen, phones upright too?
     node check/cape-air.cjs 8171 30      # and does it stay there when he flies, dives and flips, on a slow phone too?
+    node check/waste.cjs 8171            # how much memory each picture throws away, and where
     node check/cape-check.cjs 8171       # does the cape stay on his back when he leaves for the sky?
     node check/play.cjs 60 300           # a pretend player with real keys; the first lines of the file explain the options
 

@@ -9,6 +9,7 @@
 | Quality never changes suddenly. Steps of .08, and never under 1.2 on a phone while 60 can be held | "It didn't stutter but the quality suffers sharply suddenly", then "still diminishes more than I'd want" | `painting/check/sharp-check.mjs` |
 | Draw every look once, unseen, on the first page | Umbra's arrival froze the game for 0.9 s | `scripts/cost.cjs` |
 | Pixels cost, triangles rarely. The game's own thinking hardly at all | Under a tenth of the time | `scripts/cost.cjs` |
+| Nothing new is made in the loops that run most. Under about 60 KB a picture in a fight | The cape alone was half of the waste in a fight | `painting/check/waste.cjs` |
 | A big scene may cost more, but know how much | The takeover: 14% over normal play without a graphics card. It was 25 to 40% while the hand was a picture filled by the pixel; petals are shapes | `painting/check/scene-cost.cjs` |
 
 ## "The game is lagging. Why?"
@@ -37,6 +38,8 @@ Said on 25 December 2026, minutes after the painting went public: the first repo
 - **Everything done "every so often" is a hiccup.** The list of buildings was measured, sorted, filled in and sent in one picture in 24. Now each step has its own picture.
 - **"It didn't stutter but the quality suffers sharply suddenly", the next answer from a real phone.** We had cured one fault with another: in a heavy moment the picture could lose 40% of its sharpness in one step, and we had even written that softer is forgiven. Soft is, sudden is not. Now: steps of .08, two bad seconds before anything happens, never under a floor while 60 can be held, then a steady 30 before going softer. The first floor, .85, was still too soft for the owner (a phone has about 3 dots to a point, so 1 is already a third of what it can show). Now a phone starts at 1.25 and the floor is 1.2; under that it goes to a steady 30 first, and in steps to 1, .7 and .5 only if even 30 fails. `painting/check/sharp-check.mjs` fails on any drop over .1.
 - **A screen changes its own pace.** Many phones show 60 on a quiet page and 120 when touched. We learned the pace once, on the quiet page, so pictures came unevenly in play. `sharp.js` now keeps learning it.
+- **Short functions with plain numbers for what runs most.** The cape's three loops stood in one long function, and the browser kept making small boxes for its numbers. Taken out into three small functions they do exactly the same (compared over 9,000 pictures: no difference), and a fight wastes 63 KB a picture where it was 128.
+- **Measure waste after a few minutes, not at once.** The first measurement said 166 to 220 KB a picture and we told the owner so. Most of it was the browser warming up; after 4,000 pictures it was 52 to 128.
 - **No small arrays in inner loops.** The camera's question "what is in the way?" got three times quicker and the cape a third quicker, with the same answers to the last digit (compare old and new by numbers).
 - **Buttons for thumbs: 108 to 126 points across,** in an arc round the right thumb, words at 24 or more, and a stick of 130 to 158. Ours were 78 to 92 and passed every test, because a pretend finger never misses.
 
@@ -61,6 +64,9 @@ A still-water mirror looked too expensive to keep, but most of its cost was the 
 *"Are there ways we can enhance the quality without impacting the performance?"* Yes: a pose, a camera and light cost nothing, more things do. Lay the big moments side by side, and repair only the weakest.
 
 - **Standing legs in the air look nailed to a floor that is not there.** The whole ending had them. In the air he hangs from his chest: one leg long, the other knee a little up, toes down (`hover`, `open`, `slump` in `painting/making/poses.py`).
+- **Let the world answer, with what it already draws.** Three things on 27 December 2026, together too cheap to measure. When a home is saved the clouds above it turn to sunset for ten seconds, and the water shows it (`uBless`). After the last blow the picture holds, and the painting flows back from the spot where it landed (`uWash`), where the comic only used to shrink. The rings at his feet take a little more gold with every win (`uCalm`). All in `painting/look.js`.
+- **Warm light needs two colours.** One gold over blue clouds came out as mustard. Rose in the shade and peach in the light made it evening.
+- **Look when the player can see it.** The sky first warmed after the wide view of the city was over.
 - **Sharpen fine things, never the outline.** Where the picture is drawn smaller than the screen, the last step in `painting/look.js` tightens windows, clouds and faces. Done everywhere, it gave his outline stairs. It costs about 2% of a picture without a graphics card.
 
 ## A file that does not come
