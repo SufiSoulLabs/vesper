@@ -5,7 +5,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | Part | What it saves you |
 |---|---|
 | `input.js` | Keys, mouse, and a phone's stick and buttons with both thumbs at once. Early presses count, and nothing sticks when the window loses focus |
-| `camera.js` | Follows from behind, never looks through a wall, shakes when told to, respects people who turn movement off |
+| `camera.js` | Follows from behind, never looks through a wall, shakes when told to, swings in behind somebody fast and looks over hills (`trail`), respects people who turn movement off |
 | `loop.js` | Equal steps for the rules, smooth pictures on any screen, freezing and slow motion. `turn` moves it on by hand, so a test need not wait for the clock |
 | `sharp.js` | Keeps pictures coming evenly: a little softer when one in eight is late two seconds running, in steps too small to see, never under 1.2 on a phone that can hold 60, and a steady 30 before it goes softer than that. `loop.js` uses it. Ask `due(now)` before each picture. `painting/` uses this very file: `build.sh` copies it. Tried on seven pretend phones by `painting/check/sharp-check.mjs` |
 | `sound.js` | Effects made by code, and music in layers that change on the bar. Works with no sound files |
@@ -16,6 +16,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `blend.js` | From one move into the next, always the short way: no leg that crosses two metres in one picture. Checked by `painting/check/snap.cjs` |
 | `meet.js` | Blows that arrive: arm or leg is bent (or knee or elbow brought) in the last twelfth of a second so it lands on the head, chest, belly or shin it was meant for. `Plant` holds the foot he runs on |
 | `touch.js` | Two people touch, whatever their size: a hand arrives on a hand, an arm or a back, the palm turns to it and the fingers close. Nobody goes through anybody: they step apart, and free hands go round. For people made by `hero/folk.py` |
+| `foes.js` | Enemies who come together and strike in turns, always announced, never from outside the picture, and a boss in rounds who cannot be held still by hammering. Only the rules, you draw them. Example: `by-heart/game.js` |
 | `fight.js` | The view stands beside the two of them and loses neither, also on an upright phone. Bodies never inside each other, a blow taken on the feet, and a light wall behind dark figures |
 | `footwork.js` | Setting off, skidding to a stop and turning round, and never running backwards |
 | `cape.js` | A cape that hangs, blows and stays on his back whichever way up he is, on slow phones too. A plain red to begin with |
@@ -49,6 +50,8 @@ node library/parts/check/fight.cjs 8125 picture.png
 ```
 
 It should say: nobody outside the picture, nobody inside anybody, the camera never behind a wall. The last two numbers are how far the wall stands out from the bodies in grey.
+
+`foes.js` has its own, a thousand fights with other numbers each time, in a second and without a browser: `node library/parts/check/foes.mjs`. It should end with: ok.
 
 The cape has its own, a minute of running, gliding and diving at three speeds of screen:
 

@@ -1,6 +1,6 @@
 // A camera that follows from behind, comes closer when a wall is in the way, looks a little ahead, and shakes.
 //   const eye = makeCamera(cam, { ray: (from, dir, far) => distance to the first wall, or far });
-//   eye.turn(dx, dy) from the input. eye.follow(position, velocity, dt) every picture. eye.walk(input.move()) turns a stick into a direction on the ground
+//   eye.turn(dx, dy) from the input. eye.follow(position, velocity, dt) every picture. eye.trail(...) for hills and speed. eye.walk(input.move()) turns a stick into a direction on the ground
 import * as THREE from 'three';
 const ease = (k, dt) => 1 - Math.exp(-k * dt);                          // the same smoothness at 30 and at 120 pictures a second
 export function makeCamera(cam, { ray = (a, d, far) => far, far = 4.5, up = 1.6, side = .5, ahead = .04, calm = matchMedia('(prefers-reduced-motion: reduce)').matches } = {}) {
@@ -9,6 +9,13 @@ export function makeCamera(cam, { ray = (a, d, far) => far, far = 4.5, up = 1.6,
     turn(dx, dy) { eye.yaw -= dx; eye.pitch = Math.min(eye.high, Math.max(eye.low, eye.pitch + dy)); },
     shake(v) { if (!calm) trauma = Math.min(1, trauma + v); }, cut() { first = true; },   // cut: after a jump to another place, do not glide there
     walk(m) { const s = Math.sin(eye.yaw), c = Math.cos(eye.yaw); return out.set(m.x * c - m.y * s, 0, -m.x * s - m.y * c); },
+    // For somebody fast over hills, before follow, while the player is not looking round himself: it swings in behind his speed, and looks from higher up when the hill behind him would push it into his back
+    trail(p, v, dt, { pitch = .17, most = .62, turn = 1.5 } = {}) {
+      const d = Math.atan2(-v.x, -v.z) - eye.yaw; eye.yaw += Math.atan2(Math.sin(d), Math.cos(d)) * ease(turn, dt); want.copy(p).y += up;
+      const long = eye.far + v.length() / 16;   /* at speed it hangs back, so it is further away than far */
+      for (; pitch < most; pitch += .09) { const c = Math.cos(pitch); dir.set(Math.sin(eye.yaw) * c, Math.sin(pitch), Math.cos(eye.yaw) * c); if (ray(want, dir, long) >= long - .7) break; }
+      eye.pitch += (pitch - eye.pitch) * ease(pitch > eye.pitch ? 5 : 1.4, dt);
+    },
     follow(p, v, dt) {
       want.copy(p).addScaledVector(v, calm ? 0 : ahead); want.y += up; if (first || at.distanceTo(want) > 14) { at.copy(want); dist = eye.far; first = false; } else at.lerp(want, ease(16, dt));
       const c = Math.cos(eye.pitch); dir.set(Math.sin(eye.yaw) * c, Math.sin(eye.pitch), Math.cos(eye.yaw) * c); across.set(Math.cos(eye.yaw), 0, -Math.sin(eye.yaw));

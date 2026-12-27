@@ -103,3 +103,11 @@ Ask which shadows are meant when somebody says "the shadows": on the ground, or 
 - **A knee and an elbow are ends too.** `library/parts/meet.js` treats each as a limb of one bone. In the air the knee missed by 15 cm in one picture, so it stays on the ground.
 - **The enemies go through their list as well,** or the repeat only changes sides.
 - Counted by `painting/check/repeats.cjs PORT 3,7`, in the full check.
+
+## Hammering one button was safe (27 December 2026)
+
+Found by pretend players, not by pictures: whoever only hit, fast, was never in danger, because every hit cancelled the enemy's blow. The rule now, in `library/parts/foes.js`: **once an enemy has made up its mind, a light blow hurts it but does not stop it.** Slip under it, or land the hard one that ends a chain. And a boss needs rounds: five blows, then it is out of reach, dives, and lies open to whoever slips the dive. Before that, one fell in 3.6 seconds.
+
+Two smaller ones from the same day:
+- **Whatever stands in the arena is solid for everybody**, the camera included. She walked through a loom, and it hid the fight.
+- **A part that writes on somebody else's object needs names of its own.** `alive` and `t` already meant something on a person, and nothing complained: some pauses simply ran too fast.

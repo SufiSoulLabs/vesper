@@ -22,7 +22,7 @@ Only a new human hero needs the first line. A 2D game, or one without people, ca
 | 3. Movement | `library/parts/` (keys, thumbs, camera, loop, sharpness), numbers in `craft.md` | Grey boxes. One way of moving that is a thrill | Thirty seconds of it are fun | Plumbing, written once and then cleaned. Here it is done |
 | 4. Hero, body | `hero/README.md`, `hero/body-heroic.npz`, `hero/hands.json` | Proportions first (`bodies-and-fights.md`, part 1), then clothes, hair and face | The face is liked close up **and** tiny, by the owner | Villain, then too cute, then a beard. Shoulders and hands wrong for days |
 | 5. Hero, moves | `library/motion/` (about 150 moves), `library/motion/look.py` for thousands more | Recorded people for walking, fighting and hands. Other people, faces and touches are ready: `library/people/`, `library/parts/mood.js`, `library/parts/eyes.js` and `library/parts/touch.js`. Own drawings only for held poses. `library/parts/blend.js` between two moves. The plain jump goes straight, with the leg in front that already is; film it from behind | One sheet, four angles, nobody looks odd, and the standing foot does not slide (`Plant` in `library/parts/meet.js`). He sets off, stops and turns with weight and never runs backwards (`library/parts/footwork.js`) | Every blow drawn three times by hand, then replaced by recordings |
-| 6. Fights | `library/parts/meet.js` and `library/parts/fight.js`; `bodies-and-fights.md`, parts 3 and 4; `painting/shades.js` as the example of enemies | One weak enemy that is good to fight, before a second kind | A strip of stills shows wind-up, contact and answer, and `painting/check/contact.cjs` says a few centimetres (`library/parts/meet.js`) | Hits that froze two metres short, a boss too big to film |
+| 6. Fights | `library/parts/meet.js` and `library/parts/fight.js`; `bodies-and-fights.md`, parts 3 and 4; `library/parts/foes.js` for who strikes when, `painting/shades.js` for many kinds of enemy | One weak enemy that is good to fight, before a second kind | A strip of stills shows wind-up, contact and answer, and `painting/check/contact.cjs` says a few centimetres (`library/parts/meet.js`) | Hits that froze two metres short, a boss too big to film |
 | 7. World | `library/procwright/`; `painting/look.js` for water, light and the spreading comic | One place at full quality, near, middle and far | Pictures from a real run hold up in grey | Plain roofs, borrowed cars, doors at the wrong height |
 | 8. Story | `painting/why.js`, `painting/cape-scene.js` as examples; the last part of `lessons/story.md` for the words | First one sentence from the owner: what is it about? Then a table of times, one idea in each shot, music cut to it (`painting/making/cape-music.mjs`) | It can be skipped, and ends inside play. All lines read in one go say the same thing | The same scene moved three times and rebuilt twice; the darkness written as a temptation when it was a struggle |
 | 9. Sound | `library/cozy-tracker/`, `library/parts/sound.js` | A theme of four notes used everywhere, calm and fight as layers | A sound for every action, silence before the biggest | |
@@ -82,18 +82,18 @@ Do not take these as solved, because they are not.
 | The helper that turns notes into music was locked inside one piece | `library/parts/song.mjs`, example `by-heart/score.mjs`: four layers in eight seconds |
 | `loop.js` showed one empty picture whenever the sharpness changed | Mended at the source |
 | A test had to play in real time, so a whole game took many minutes | `loop.turn`: `by-heart/check/whole.cjs` plays all of it in about a minute, in three parts side by side |
+| Enemies who take turns and a boss in rounds had been written twice from nothing | `library/parts/foes.js`: only the rules, any look. `by-heart/game.js` runs on it, `library/parts/check/foes.mjs` fights a thousand fights in a second |
 | Nothing showed how the parts fit into one whole game | `by-heart/build.sh` and `game.js` are the shortest example. Take the wiring, not the look |
 
 **Still missing, the most useful first.** Take the top one the new game needs, make it a part, and prove it by making one more thing:
 
-1. **Enemies who take turns, and a boss in rounds.** Written twice now (`painting/shades.js`, `think` in `by-heart/game.js`).
-2. **Moving over ground that is not flat**, with a camera that rises when a hill is behind the hero (`step` and `draw` in `by-heart/game.js`).
-3. **A guide in the world.** A lamp in one, a thread in the other, each built from nothing.
-4. **A painted look as a part.** `by-heart/cloth.js` had to begin from an empty file: light, outline, fading and shadows were written again.
+1. **A guide in the world.** A lamp in one game, a thread in the other, each built from nothing.
+2. **A painted look as a part.** `by-heart/cloth.js` had to begin from an empty file: light, outline, fading and shadows were written again.
+3. **Moving over ground that is not flat.** The camera for it is a part now (`trail` in `library/parts/camera.js`); the movement is still inside `step` in `by-heart/game.js`.
 
 What no page can give: whether it is fun. Both games still wait for their first stranger.
 
-- **Some solved things are examples and not parts.** The painted look, the enemies and the boss, the takeover, the way through the water and the lamp that shows the way live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
+- **Some solved things are examples and not parts.** The painted look, the takeover, the way through the water and the lamp that shows the way live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
 - **"Better than any other browser game" is the owner's aim, not a finding.** Nobody has put it beside the others yet.
 - **No stranger has played it.** Fun, difficulty and the length of the fights rest on pretend players and on the owner.
 - **No real phone and no graphics card** was ever measured here, and nobody has judged the sound by ear.

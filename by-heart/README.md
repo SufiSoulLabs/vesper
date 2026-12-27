@@ -16,7 +16,7 @@ node by-heart/score.mjs MUSIC_FOLDER                   # writes the music again
 |---|---|
 | `story.js` | Every line |
 | `cloth.js` | The look: the ground and its embroidery, the hours, the wings, the shawl |
-| `game.js` | Everything that happens. `think` is the enemies and the Moth |
+| `game.js` | Everything that happens. `pack` is the enemies and the Moth, on the rules of `library/parts/foes.js` |
 | `score.mjs` | The music as notes |
 
 **Not known:** whether it is fun, and how it runs on a real phone. Pretend players needed 3 minutes (never at a loss) to 4 (slow and clumsy), so about 5 for a person is a guess.
