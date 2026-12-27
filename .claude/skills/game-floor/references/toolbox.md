@@ -142,7 +142,7 @@ Everything used here fits the skeleton we already have.
 
 ## Many fighters with styles of their own
 
-Moved with the fighter model: [START.md](https://github.com/SufiSoulLabs/fighter-model/blob/main/fighters/START.md) (what paid off, recipes, tools, which sites let us in) and [lessons.md](https://github.com/SufiSoulLabs/fighter-model/blob/main/fighters/lessons.md) (every recording, paper and project, with its licence). Look there first for anything about recorded people, fighting styles, training a small model by self-play, or real numbers from matches.
+Moved with the fighter model: [START.md](https://github.com/SufiSoulLabs/fighter-model/blob/main/fighters/START.md) (what paid off, recipes, tools), [sources.md](https://github.com/SufiSoulLabs/fighter-model/blob/main/fighters/sources.md) (every recording, paper, project and site, with its licence) and [method.md](https://github.com/SufiSoulLabs/fighter-model/blob/main/fighters/method.md) (how we work, when to believe a number). Look there first for anything about recorded people, fighting styles, training a small model by self-play, or real numbers from matches.
 
 ## Fights and enemies
 
