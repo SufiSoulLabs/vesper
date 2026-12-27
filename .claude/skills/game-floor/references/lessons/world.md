@@ -75,7 +75,14 @@ Sixteen figures in hundreds of windows read as copies. What helped, in order: mo
 - Tips belong at the edge as soon as a fight starts. Ours sat on top of the enemies.
 
 ## Soft is not blurred
-The owner asked for the city to feel soft, like a painting. A brush filter over the old picture came back as "you've just made it vague". When a reference is named, open it, run it and read how it is made before changing anything. Halcyon turned out to be sharp paintings, mist, few colours and still water. The direction that followed, and what made it work, is in `earlier/painting-prototype/README.md`.
+The owner asked for the city to feel soft, like a painting. A brush filter over the old picture came back as "you've just made it vague". When a reference is named, open it, run it and read how it is made before changing anything. Halcyon turned out to be sharp paintings, mist, few colours and still water. What made it work then:
+
+- Halcyon is soft because of light, mist and few colours, not blur. Its skies are detailed paintings, kept sharp.
+- Sky first: open air, few and mostly warm lights, buildings in one family of colour taken from the sky.
+- Only action spreads the comic. It runs outward from the blow like ink in water, stays beautiful while it does, and then the painting comes back.
+- Solid gold needs the costume's own light and dark under it, or he looks like a bare statue.
+
+It is all in `painting/look.js`. The prototype is in the history: `cc08242:earlier/painting-prototype/`.
 
 ## Rare is what makes a thing dangerous
 Every hut had the red energy: 234 of 284 buildings. Now only towers do, 55 of them, and only a few are in view. The same red means more, and there is somewhere calm to look.
