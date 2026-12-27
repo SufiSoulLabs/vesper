@@ -73,6 +73,18 @@ This folder holds the game: only what differs from `skyline/`, which is untouche
     node check/cape-check.cjs 8171       # does the cape stay on his back when he leaves for the sky?
     node check/play.cjs 60 300           # a pretend player with real keys; the first lines of the file explain the options
 
+One thing at a time, all in `check/`:
+
+| About | Which |
+|---|---|
+| His moves | `straight` jumps straight, `snap` limbs that jump between pictures, `slide` a standing foot that slides, `leaps` and `blows` pictures of every one, `tower` the chase up the tallest tower, `catch` one press of dash at what flies, `deep` through the water |
+| Fights | `contact` blows that miss the body, `repeats` the same blow twice, `hits`, `hurt` how he takes a blow and bodies inside each other, `duel` whole fights with Umbra, `red` red only while the darkness has him |
+| The story | `calls` a stranger finds the way, `border` no guide leads over the edge, `cleanse`, `moments` the big scenes from close by, `home` coming back on other days, `second` the second star, `phone` a finger on a phone |
+| Pictures and pretend phones | `folk` the other people, `lineup`, `pose-wall` every pose at once, `roam`, `sharp-check` the sharpness rule |
+| Speed | `smooth` uneven movement, `even` one heavy picture every so often, `scene-cost` one big scene |
+
+`play.cjs` takes a time limit first: a whole game needs 700, from Umbra to the end (`0 9` last) 200. "NOT FINISHED" near your own limit is the limit, not a fault.
+
 - `hero.js` and `hero-lite.js` are him in his evening suit; `making/pack-hero.sh` makes both, with the poses in `making/poses.py`. `check/pose-sheet.cjs` shows any of them from several angles on one sheet, and `check/touch.py` names every limb that passes through another.
 - `world.js` the flooded district, `look.js` painting, water, gold and spreading comic, `shades.js` the packs of shadows, the order his powers come in, and every number that sets how hard they are, `game.js` movement and camera.
 - `calm.jpg` and `heat.jpg` are from Halcyon (MIT, `paintings-LICENSE.txt`). The lettering is Cormorant Garamond (OFL, `calm-font-LICENSE.txt`).

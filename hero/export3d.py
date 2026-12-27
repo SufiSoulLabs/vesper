@@ -6,7 +6,7 @@ body.npz comes from human.py. The face drawing is saved beside OUT as face.png.
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent / ".claude/skills/character-animation-pipeline/scripts")]
+sys.path[:0] = [str(HERE), str(HERE / "rig")]
 import bpy
 import charkit
 import face3

@@ -16,7 +16,6 @@
 - **Check the test before believing it.** Its first results were nonsense: only the test's clock ran, not the game. If an expert hand does badly, suspect the hand first.
 - **Then look at where the shots go, not only at the result.** Faster shots changed nothing: they missed by 10 metres, because speed is the shield of a fast hero. Danger must fit how the hero moves.
 - **An enemy must not take away the only way to reach it.** And whenever two things feed on the same thing, decide what happens when it runs out: one player in six stood for 15 minutes with a frozen charge, and nothing told him why.
-- **Six lucky games are not proof.** Six beginners finished, so it was called fixed. Of the next six, three were stuck.
 - **The last step of a won fight must be easy.**
 - **Measure sounds inside the game's mix.** `skyline/soundlevels.mjs` found the warning before a shot at -50 while the music sits near -28: practically silent. Blows were nearly as quiet, and landing and explosions vanished on a phone.
 - **Measure what the player hears, not the raw file.** The music for keeping the light is 5 dB quieter as a file, but the game already turned it up. Only about 1 dB is left. That warning was wrong.
@@ -59,8 +58,6 @@ Every still picture of the enemies looked right, and they had been hanging for d
 - **`//` inside a long one-line function** comments out the rest of it. Use `/* */`.
 - **Mouse capture** makes the browser report one false jump, so ignore the first 200 ms. It also makes a headless browser crawl, so stub it in tests.
 - **Waiting for seconds in tests** fails on slow machines. Wait for a state.
-- **Counting things in tests.** A check expected four lit buildings and the street had eight. Read the expected number from the game.
-- **Placeholder wording.** "0 burned and 0 fell" reads like a form. Leave out zeros and write for one, none and many.
 
 ## Close it and come back
 

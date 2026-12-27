@@ -20,7 +20,6 @@ Measured part by part before changing anything. Our machine draws without a grap
 - **There were two different lags.** Slow all the time (pixels), and sudden freezes (something met for the first time). They need different cures. Umbra's arrival stopped the game for 0.9 s.
 - **Loading a look is not enough. Draw it once, unseen, on the first page** (`ready` and `J.warm` in `painting/`). A driver finishes its work only at the first drawing. After that, no freeze was left in any fight we measured.
 - **Let the picture adapt from the first page, not from the first step.** Sharpness is now settled about 3 seconds into play instead of 12 or more. A struggling machine also smooths edges more lightly. (It also drew the reflection every second picture. That was a mistake: see *"It's not moving smoothly"*.)
-- **Drawing the depth of the city first gave nothing here.** Tried, measured, taken out.
 - Compare at a fixed sharpness. The first comparison was wrong because the game had chosen a different sharpness in each run.
 
 ## "It's not moving smoothly. And the buttons could be bigger"
@@ -30,15 +29,12 @@ Said on 25 December 2026, minutes after the painting went public: the first repo
 - **Buttons for thumbs, sizes from the owner's own phone.** 126 and 108 points were our answer to "bigger", and a day later a little too much: "dash and jump 10 percent smaller and cleanse 20 percent smaller". Now jump 113, dash 97, cleanse 86, on an arc with at least 10 between them (`#pad` in `painting/index.html`). A button's size says how often it is needed. Words at 24 or more, and a stick of 130 to 158. The first ones were 78 to 92 and passed every test, because a pretend finger never misses. Start a new game with these.
 - **Never share heavy work out over every second picture.** On phones the reflection was drawn in every other picture to save time. Heavy and light pictures took turns, and that is what stutter is. Draw it small, every time.
 - **Even beats fast, and even beats sharp.** Our rule looked at the middle picture, so four late ones in ten counted as fine. Now one late in eight is too many (`library/parts/sharp.js`). If 60 cannot be held, show a steady 30.
-- **Start a phone low and climb.** It used to start at one and a half times and work its way down while somebody was forming an opinion. Now it starts at 1.25, just above its floor.
-- **If lowering does not help at once, keep going.** The old rule went back up to full sharpness, because a screen can only show whole beats and the first step often changes nothing.
 - **Test the rule on pretend phones** (`painting/check/sharp-check.mjs`): fast, slow, hot after three minutes, saving power. It takes a second and showed what no picture could.
 - **"It still stutters a little bit", said later that day. An average hides a rhythm.** Every fourth picture took nearly twice as long (48 48 48 83): the shadow map was drawn again in one go every 12 metres. Now it is drawn unseen in nine pieces, one in each picture, and then swapped, and squares of the city the sun's map cannot see are skipped. `painting/check/even.cjs` shows the rhythm. Look for it before looking for anything else.
 - **Everything done "every so often" is a hiccup.** The list of buildings was measured, sorted, filled in and sent in one picture in 24. Now each step has its own picture.
 - **"It didn't stutter but the quality suffers sharply suddenly", the next answer from a real phone.** We had cured one fault with another: in a heavy moment the picture could lose 40% of its sharpness in one step, and we had even written that softer is forgiven. Soft is, sudden is not. Now: steps of .08, two bad seconds before anything happens, never under a floor while 60 can be held, then a steady 30 before going softer. The first floor, .85, was still too soft for the owner (a phone has about 3 dots to a point, so 1 is already a third of what it can show). Now a phone starts at 1.25 and the floor is 1.2; under that it goes to a steady 30 first, and in steps to 1, .7 and .5 only if even 30 fails. `painting/check/sharp-check.mjs` fails on any drop over .1.
 - **A screen changes its own pace.** Many phones show 60 on a quiet page and 120 when touched. We learned the pace once, on the quiet page, so pictures came unevenly in play. `sharp.js` now keeps learning it.
 - **Short functions with plain numbers for what runs most.** The cape's three loops stood in one long function, and the browser kept making small boxes for its numbers. Taken out into three small functions they do exactly the same (compared over 9,000 pictures: no difference), and a fight wastes 63 KB a picture where it was 128.
-- **Measure waste after a few minutes, not at once.** The first measurement said 166 to 220 KB a picture and we told the owner so. Most of it was the browser warming up; after 4,000 pictures it was 52 to 128.
 - **No small arrays in inner loops.** The camera's question "what is in the way?" got three times quicker and the cape a third quicker, with the same answers to the last digit (compare old and new by numbers).
 
 ## Where the time goes
@@ -51,8 +47,6 @@ Said on 25 December 2026, minutes after the painting went public: the first repo
 - **Count triangles as well as draw calls.** 65 calls looked healthy while 562,000 triangles went by in every frame, whatever the view. Record each draw's size and sort the list; the waste is in the first five lines.
 - The hero was drawn twice in full detail, once for himself and once for his outline. The outline never needed it, and in play neither does he. Keep full detail for close-ups.
 - Anything repeated across a city needs a distance limit.
-
-- **Slow is not the same as struggling.** Some phones draw 30 pictures a second on purpose to save power. `game.js` read that as trouble, blurred the picture in three steps within about seven seconds, and never sharpened it again. Found by calculation, not on a phone. Fixed in `sharp.js`, tried on pretend phones only. Lower quality only if it makes pictures come faster, put it back if it does not, and change it rarely. (Later replaced for phones: see *"It's not moving smoothly"*.)
 
 ## A mirror costs less than it seems
 A still-water mirror looked too expensive to keep, but most of its cost was the detailed hero, small trims and a second sky being drawn into it. Hide small things, use the lighter hero and draw the water first, and the flooded city runs about 5% slower than the dry one. Switch parts off one at a time to find the cost before lowering quality.

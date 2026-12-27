@@ -19,111 +19,24 @@ description: The starting point for the owner's next project of any kind (game, 
 
 **How this handbook is judged** (the owner, 26 December 2026): *"any new agent would be able to create a game at least as good with just the reference of the handbook. That all our hard earned and won efforts are accessible. So that this is the floor for newer conquests."* So a fight is not won when it works in Vesper. It is won when somebody who knows nothing can take it: the reason on its page in `lessons/`, the code as a part in `library/parts/` wherever another game could use it, a test that passes on a body or place that is not ours, and a run from a fresh copy taken from GitHub.
 
-**So on day one a new game already has:**
-
-- **Controls, camera, sound, smooth pictures and a test player** that work on a computer and a phone: `library/parts/`. Do not write these again.
-- **A way to make a human hero for free**, with a real body and about 150 recorded moves: `hero/README.md`. The body and the moves come ready. The clothes, hair and face are the design work.
-- **A way to make music** by writing it, in layers: `library/cozy-tracker/`.
-- **The standards** to judge it by, and the mistakes not to make: `references/`.
-
 **The next game is a new game, not another Vesper.** The owner wants to keep the learning, not the hero, the city, the story, the comic look or the genre. What carries over is knowledge: which skills and tools help, what works, and which mistakes to skip. Vesper is only the worked example it came from, twice over: `skyline/` is the original game, `painting/` is the newer one and the higher bar for beauty, story and staging. Both stay as they are.
 
 So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where a page here describes Vesper's choice, take the reason and not the choice. Read this page first, then the reference you need.
 
-- `references/start.md` the first hour of any project
-- `references/from-zero.md` **the way from an empty folder to this level**, step by step: what to take, when to go on, what it cost us
-- `references/owner.md` how the owner works, and what their words have meant
-- `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
-- `references/comic-look.md` how the printed look works
-- `references/toolbox.md` what to fetch from outside when a game needs it, the reading that was worth it, and the doors that are closed
-- `references/lessons.md` the index to `references/lessons/`: mistakes and bugs, one page for each subject, so nobody pays for them twice
-- `references/graveyard.md` every idea that was built and buried, why, and where it lies. Read it before proposing one
-- `references/bodies-and-fights.md` proportions, poses, blows and fights on one page
-- `references/critic.md` how to judge the pictures before the owner has to
-
-## Do not search again
-
-A wiped machine: `bash library/setup.sh WORK`, once.
-
-The owner has already paid for the search. The useful skills, tools and movement files are stored in `library/` at the top of this repository.
-
-Not all of it is equally tested. `library/README.md` and `.claude/skills/README.md` say for each one whether it is proven in Vesper, only read, or barely used. Reach for the proven ones first.
-
-| You need | Open |
+| Page | For |
 |---|---|
-| Controls, camera, main loop, sharpness, sound, a warning for danger out of sight, a body with weight, blows that land, the view in a fight, a cape, saving the player's progress, a test player | `library/parts/` |
-| Another part Vesper solved | `skyline/`, see *Borrowing code from Vesper* below |
-| A 3D game's structure, movement, shaders, worlds | `library/threejs-ops/SKILL.md` |
-| A 2D game | the `pixijs` skill, and `earlier/city/` as an example |
-| Design, genre rules, pacing, balance | `library/game-designer/` |
-| Difficulty tuned for real people, sound judged without hearing it, layered effects, phone limits | `library/code-only-games/` |
-| The highest standard, and how to judge against it without fooling yourself | `library/highest-bar/` |
-| Judging one picture, or dressing an empty place | `library/picture-polish/SKILL.md`, part 10, then part 3 |
-| Judging sound without hearing it, and music that follows play | `library/game-audio/SKILL.md` |
-| Watching a real person play, or turning a talked-over recording into a list of fixes | `library/playtesting/`, with `skyline/PLAYTEST.md` as the example |
-| Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
-| Deciding what a view is about, before you build it | `library/aesthetic/` (taste-skill): the one aesthetic reference |
-| Finding what looks machine-made, once it is built | `library/anti-slop/` (Hallmark): the one anti-slop reference |
-| A world that looks painted, without blur | `library/parts/painted.js` with a sky from `library/painted/`, and *Soft is not blurred* in `references/lessons/world.md` |
-| Still water that mirrors the city, or shows it as it used to be | `painting/look.js` (`uMem`), `painting/world.js` |
-| A look that changes with what happens: calm painting, comic when there is action | `chaos` in `painting/shades.js`, `heatNow` in `painting/look.js` |
-| A story scene that feels big | `painting/cape-scene.js`: one table of times, a search for the best place to film |
-| Putting a finished game on a website without losing what only the website's page has | `painting/to-site.sh` |
-| After the ending: the page remembers, one new thing each day, and a door to the next story | `painting/home.js`, and *After the end* in `references/lessons/idea.md` |
-| Closing the page and coming back | `painting/keep.js`, with `pack` and `unpack` in `painting/shades.js` |
-| Music that lands on the picture | `painting/making/cape-music.mjs`: the piece is written to the film's table of times, and both share one tempo |
-| A short film that says why the hero does it, and teaches the one move at the same time | `painting/why.js` |
-| Showing the way with no arrow and no marker | Somebody in the world wants him to come: `painting/calls.js`, the rules in `references/lessons/world.md`, and `painting/check/calls.cjs`, which sends strangers after it |
-| Progress with no counter on the screen | The world itself: lit windows count the homes (`lamplit` in `painting/look.js`), and the light moves from dusk through rain to the hour before dawn (`painting/hours.js`) |
-| A hero's body, a pose, a blow or a whole fight | `references/bodies-and-fights.md` first |
-| Poses that read as a hero | `painting/making/poses.py` (our own, loaded with `POSES_FILE`), `painting/check/pose-sheet.cjs` to compare them from four angles, `painting/check/pose-wall.cjs` for all of them at once, `painting/check/hits.cjs` for blows in the real game, `painting/check/touch.py` to find limbs that pass through each other, and *A hero landing that looked weird* in `references/lessons/bodies.md` |
-| Taken over: a black lotus opens under him and folds shut, a red sun comes up behind it, gold comes through the cracks, he bursts it, the sun turns to dawn | `painting/surge.js`, `uLost` and `uTear` in `painting/look.js`, and *A second of power* in `references/lessons/bodies.md` |
-| Travelling for the joy of it: through the water into another state of the same city, and out somewhere else | `painting/deep.js`, and *Dash is so close to it* in `references/lessons/movement.md`. Teleports with a calm camera and drawn lightning: `references/graveyard.md` |
-| A body with weight: sway, shudder, eyes that follow | `library/parts/alive.js`, for any skeleton with a spine and a head |
-| Hands that do something, and who he is when nobody watches | `lamp` and `seam` in `painting/making/poses.py`, `painting/alone.js` |
-| Eyes that jump, rest and look at a hand | `library/parts/eyes.js`, for any skeleton with a bone for each eye |
-| A woman, a child, an old man, a heavy man, or anybody else, dressed and moving | Ready in `library/people/`, example `library/parts/check/people.html`. Made by `hero/folk.py`, moves in `library/motion/folk.json`, paint `folkMaterial` in `painting/look.js` |
-| A face that feels, on any body | `library/parts/mood.js`; the recipes are `UNITS` in `hero/human.py`, and *A face that acts* in `references/bodies-and-fights.md` |
-| Two people who touch, whatever their size | `library/parts/touch.js`, and *Hands, other bodies and touch* in `references/bodies-and-fights.md` |
-| One move flowing into the next, without a limb that jumps | `library/parts/blend.js`, for any skeleton. `painting/check/snap.cjs` measures it, and films the worst moments |
-| Blows that arrive, and feet that do not slide | `library/parts/meet.js` (`Meet` and `Plant`), for any skeleton. Say which bone is which and what each blow is meant for. `painting/check/contact.cjs` measures it. Put it in with the first punch, not after the last |
-| Setting off, stopping and turning round with weight, and never running backwards | `library/parts/footwork.js`. `library/parts/check/body.html` shows it, `meet.js` and `alive.js` on a body that is not Vesper's |
-| Seen from the side while they fight, both in the picture, nobody inside anybody, a blow taken on the feet, black figures on a light wall | `library/parts/fight.js`, any bodies. Example and test: `library/parts/check/fight.html`, `fight.cjs` |
-| How large a hero's head is | `hero/head.py`: one number, no new modelling |
-| A cape that falls like cloth | `library/parts/cape.js`, for any skeleton: a cheap net, and a fine pleated sheet drawn through it. Example and test: `library/parts/check/cape.html`, `cape.cjs`. The satin look is `capeMaterial` in `painting/look.js` |
-| Somebody kicked into a wall, the crack, and sliding down it | `wallBy` and `combo` in `painting/game.js`, `J.slam` and `crack` in `painting/shades.js`, *The place fights too* in `references/lessons/fights.md` |
-| A dash that is a move, with copies that trail behind | `dash` and `ghost` in `painting/game.js`, `lance`, `blade` and `charge` in `painting/making/poses.py` |
-| Muscles that swell as they work | `strain` in `painting/game.js`, `flesh` in `painting/look.js` |
-| A throw, or anything where two people hold each other | `PAIR` in `library/motion/recordings.py`, `swing` in `painting/game.js`, `hold` in `painting/shades.js` |
-| A body with the night sky inside it | `SPACE` in `painting/look.js` |
-| A villain made from the hero | `DARK` in `painting/look.js`: the hero's material with its own numbers. `painting/making/umbra_face.py`: a handsome face, and a scar that spreads with every blow |
-| A flock, or light that travels home | `painting/swallows.js`: 150 birds in one drawing call, each with a window to reach |
-| The same hero in other clothes | `hero/evening.py`, then `painting/making/pack-hero.sh`. `painting/making/lite.mjs` makes the cheaper body without tearing the clothes |
-| Many figures from few drawings, with no twins side by side | the lattice rule in `lamplit`, `painting/look.js` |
-| Kinds of enemy in a climbing order, taking turns, and a boss with an entrance | `painting/shades.js`, `painting/beasts.js` |
-| A power that fights its owner for control, with a price, and a fall that ends in a rescue | `painting/will.js`, `J.ask`, `GAZE` and `RESCUE` in `painting/shades.js`, and *The best idea must be in the hands* in `references/lessons/idea.md` |
-| Powers that arrive one at a time | `S.has` and `S.able` in `painting/shades.js` |
-| People, with no small 3D people | `painting/making/shadows.py`: posed bodies turned into outlines behind lit glass |
-| Street paintings on walls | `painting/making/graffiti.py` (a pretend spray can: overspray, runs, a line that softens with distance), `mural` in `painting/world.js` |
-| A crowd that cheers, with no recordings | `painting/crowd.js` |
-| A still picture whose lights can change live | `art/one-window/`: one render for each light, added together on the page |
-| A last blow worth waiting for | `skyline/finale.js`, and the `fin` part of the last shader in `skyline/look.js` |
-| Neighbours, small jobs and a place that remembers | `skyline/life.js`, and `skyline/talk.js` for what they say |
-| Wind that moves everything loose, and air that follows the hero | `AIR` and `loosen` in `skyline/look.js` |
-| Something the player makes, remembered in a few letters | `skyline/paint.js` |
-| Vaults, a handspring, wall flips, leaps from a run that keep the leading leg, dives into a roll | `PARK` in `library/motion/recordings.py`, `TRICKS`, `vault` and `grab` in `painting/game.js` |
-| Recorded people for any move, seen as stick figures before choosing | `library/motion/look.py`, then `library/motion/recordings.py` to cut it |
-| Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/check/even.cjs` for a heavy picture every so often, `painting/check/smooth.cjs` for uneven movement, `painting/check/scene-cost.cjs` for one big scene, then `references/lessons/speed.md` |
-| A hero | `hero/` for how Vesper was built, `library/motion/` for about 150 recorded moves |
-| A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/` |
-| Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
-| A world made by rules, or one without an end | `library/procwright/`, with `skyline/places.js` as the example |
-| Story pages | `skyline/comic.js`, `library/storyboarding/` |
-| Impact and polish | the `game-feel` skill |
-| A test player that knows the story | `painting/check/play.cjs`: starts from any fight or straight at an ending, and takes pictures as it goes |
-| Testing | `playtest.js`, `bot.js`, `fair.mjs`, `soundcheck.js`, `soundlevels.mjs`, and the `web-game-playtest` skill |
+| `references/start.md` | the first hour of any project |
+| `references/from-zero.md` | **the way from an empty folder to this level**, step by step |
+| `references/shelf.md` | **what is ready and where**, by subject |
+| `references/owner.md` | how the owner works, and what their words have meant |
+| `references/craft.md` | look, feel, fights, story and sound, with numbers |
+| `references/bodies-and-fights.md` | proportions, poses, blows and fights |
+| `references/lessons.md` | mistakes and bugs, one page for each subject |
+| `references/graveyard.md` | every idea that was built and buried, and why. Read it before proposing one |
+| `references/critic.md` | judging the pictures before the owner has to |
+| `references/toolbox.md` | what to fetch from outside when a game needs it, and the doors that are closed |
 
-Search only when the new game needs something none of these cover. Name the gap first, look for that one thing, and store what you use in `library/` with its licence.
+**Do not search again.** The owner has already paid for the search. Look on the shelf, take what is proven first, and search only for a named gap. Store what you then use in `library/` with its licence.
 
 ## The first conversation
 
@@ -144,7 +57,7 @@ Ask for only three things, together, then begin: **what should it feel like, who
 Each step ends with something the owner can play or see. Do not start the next while this one is weak.
 
 1. **Aim.** Verb, feeling, hero, and the one moment people will describe to a friend. Ask for three to five games, films or clips they love.
-2. **Gather.** Take what the game needs from the table above. Most of it is one read away.
+2. **Gather.** Take what the game needs from `references/shelf.md`. Most of it is one read away.
 3. **Grey boxes.** Only movement and camera, built on `library/parts/`, so this starts with how it feels and not with plumbing. If it is not a thrill in 30 seconds, change the idea.
 4. **Hero.** Silhouette, face, costume, then motion. Judge the face in close-up *and* tiny.
 5. **Look.** Write four or five rules (see craft), then apply them to everything.
@@ -174,21 +87,11 @@ The owner asks this often and wants the true answer. Judge a game by these five,
 - We cannot give ourselves proof. Do not answer a missing row with more work on a strong one. Offer the test.
 - Where Vesper stands is in `references/lessons/how-we-work.md`, under *Not solved yet*. Write the new standing there after every large change.
 
-## Borrowing code from Vesper
+## Building and testing
 
-Start the new game in its own empty folder, and take controls, camera, loop, sound and body from `library/parts/`. If it needs something else Vesper solved, lift that one part and restyle it. Besides the table above, `skyline/` still has: an opening the player steers but cannot fail (`flight.js`), traffic that keeps the rules (`street.js`), a crowd in one drawing call (`walkers.js`), an opponent who wants what the player wants and remembers (`rival.js`), something that flees through traffic (`chase.js`).
+Start in an empty folder of its own, with the parts from `library/parts/`. If the game needs something else Vesper solved, lift that one part out and restyle it. Build the test hook on day one: one global object with a read-only `now` and helpers to place and aim the player.
 
-Keep the test hook: one global object (`window.vesper`) with a read-only `now` and helpers to place and aim the player. Build it on day one.
-
-## Testing
-
-For `skyline/`: `bash all.sh OUT` runs every scene, four at a time, in about nine minutes. Its README lists the single tests. The ones worth copying as an idea: `fair.mjs` (whole missions with beginner, average and expert hands), `courier.mjs` (does moving feel smooth), `soundlevels.mjs` (is every effect loud enough, also on a phone).
-
-Put any pictures on one sheet: `python3 .claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png`.
-
-For `painting/`: `bash painting/check.sh OUT` runs the whole set before a change goes out, in about six minutes. One at a time, all in `painting/check/`: `tower.cjs` for the chase up the tallest tower, `catch.cjs` for one press of dash at what flies (near, far, looking past it), `deep.cjs` for going through the water, `straight.cjs` for whether he jumps straight, `snap.cjs` for limbs that jump from one picture to the next, `border.cjs` for guides that lead over the edge of the city, `contact.cjs` for blows that miss the body, `repeats.cjs` for blows that come back in the same fight, `red.cjs` for whether he is red only while the darkness has him, `blows.cjs` and `leaps.cjs` for pictures of every blow and every leap, `slide.cjs` for a standing foot that slides, `hurt.cjs` for how he takes a blow and whether bodies stand inside each other, `words.cjs` for text that does not fit (`words.cjs list` prints every line of the game), `will-check.cjs` for what it costs when the darkness takes over, `shades-check.cjs` for enemies that hang, `cape-air.cjs` and `cape-check.cjs` for the cape, `home.cjs` for coming back on other days, `calls.cjs` for whether a stranger finds the way, `second.cjs` for the second star (the example of testing something that happens once, on one evening), `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the takeover, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
-
-The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault: from Umbra to the end (`0 9` last) needs 200. When in doubt, run the last version beside it.
+The older games test themselves: `bash painting/check.sh OUT` (six minutes; every single test is named in `painting/README.md`) and `bash all.sh OUT` in `skyline/` (nine minutes).
 
 - **Look at the pictures.** Most faults found in Vesper were in screenshots of tests that had passed.
 - **Look at them without colour as well:** `scripts/value.py OUT.png a.png b.png`. If you lose the hero in the grey or the tiny copy, the player will lose him in motion.

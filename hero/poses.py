@@ -1,4 +1,4 @@
-"""How Vesper stands, waits and fights. Channels are explained in the character-animation-pipeline skill."""
+"""How Vesper stands, waits and fights. The channels (hip, lean, chest, foot_l ...) are explained in rig/charkit.py."""
 WIND = {"ScA1": 38, "ScA2": 26, "ScA3": -14, "ScB1": 50, "ScB2": 14, "ScB3": 16}
 CALM = {"ScA1": 4, "ScA2": 6, "ScA3": 4, "ScB1": 8, "ScB2": 2, "ScB3": 8}
 FAST = {"ScA1": 66, "ScA2": 16, "ScA3": -18, "ScB1": 78, "ScB2": -14, "ScB3": 22}

@@ -7,7 +7,7 @@ The skills, tools and files that were worth keeping from the making of Vesper, s
 - **Proven**: something in Vesper came from it, and we can name what.
 - **Read**: judged good, but nothing in Vesper proves it. Try it on something small first.
 
-What was barely used or proved nothing was taken out on 26 December 2026. How to fetch it back: *Searching* in `../.claude/skills/game-floor/references/toolbox.md`.
+What was barely used, or is done better by our own parts, was taken out on 26 and 27 December 2026. How to fetch it back: *Searching* in `../.claude/skills/game-floor/references/toolbox.md`.
 
 Proven means that it helped once, in this game. We never built the same thing with and without it to compare. When a new game uses one, update its label.
 
@@ -15,12 +15,11 @@ Proven means that it helped once, in this game. We never built the same thing wi
 |---|---|---|---|---|---|
 | `parts` | **Every new 3D browser game starts here:** controls for keys and touch, camera, main loop, sharpness, sound, a warning for danger out of sight, a body with weight whose blows land and whose feet hold, and a player that tests it | `README.md` | Made here, out of Vesper | Ours | **Proven**: each part has a test; the warning, the sharpness and all three body parts run in Vesper |
 | `threejs-ops` | Any 3D game: structure, movement, cloth, shaders, worlds, fair fights, testing | `SKILL.md` | 0xDarkMatter/claude-mods `d15079f` | MIT | **Proven**: the cape and the crowd came from it |
-| `game-designer` | Design, pacing, balance, genre rules, art direction, a review of a finished game | `game-design/SKILL.md` | bunhine0452/ai-game-designer `44eeda0` | MIT | **Proven**: found the weak opening, led to the newspaper ending |
+| `game-designer` | Design, pacing, genre rules, a review of a finished game | `game-design/SKILL.md` | bunhine0452/ai-game-designer `44eeda0` | MIT | **Proven**: found the weak opening, led to the newspaper ending |
 | `gamedev-craft` | Proven starting values: controls, movement, encounters, onboarding, feedback, readability | `gamedev-craft-director/SKILL.md` | ndragun92/gamedev-craft `f9ac20e` | MIT | **Proven**: length of warnings, one attacker at a time |
 | `comic-cover` | A 3D model that looks printed: ink, dots, paper | `SKILL.md`, `engine/materials.js` | IshaanKalra2103/creative-skills `0ff5546` | MIT | **Proven**: the printed look: ink, dots, paper |
 | `storyboarding` | Planning panels and shots | `SKILL.md` | the same | MIT | **Proven**: the story pages |
 | `cozy-tracker` | Composing music as code and rendering it | `skills/cozy-tracker/SKILL.md`, then `skyline/score/score.mjs` as a worked example | gandtr/cozy-tracker `cae32fe` | MIT, with parts under their own licences: `THIRD-PARTY-NOTICES.md` | **Proven**: the whole score is made with it |
-| `procwright` | Worlds made by rules: the same address gives the same place, and how to judge hundreds at once | `determinism.md`, then `evaluation.md` | m4bwav/procwright `861f309`, two guides of many | MIT | **Read**: `places.js` follows the same idea; we did not record which came first |
 | `anti-slop` | Checking a finished screen for what looks machine-made. **The one anti-slop reference** | `README.md` | Nutlope/hallmark `04977e1`, six guides of many | MIT | **Proven**: screens judged with it by hand; its own checker never run |
 | `aesthetic` | Deciding what a view is about and composing it. **The one aesthetic reference** | `README.md` | Leonxlnx/taste-skill `bada7b7`, seven guides of many | MIT | **Proven**: found the missing middle of the title view |
 | `code-only-games` | Games drawn and heard entirely through code: feel, a test player with human mistakes, judging sound by measuring it, effects in layers, phones | `testing/bots.md`, `audio/measuring.md`, `effects/README.md`, `phones.md` | sanghuynhxuan/webgl-game-skills `e50a7e2`, five of its eight skills in part, no pictures or demos | MIT | **Proven**: the human-like test player and the measured sounds |
@@ -32,7 +31,7 @@ Proven means that it helped once, in this game. We never built the same thing wi
 | `painted` | Six painted skies all the way round (dusk, noon, gold, rain, night, rose) and `sky.py`, which paints more in seconds, in any colours | `parts/check/painted.html` | made here | free, no credit needed | **Read**: proved on an example, not yet in a game |
 | `people` | A woman, a child, an old man, a heavy man and a grandmother, 18 moves each, and `noor` (a heroine) and `moth` (a tall pale villain) who also run, fly and fight: dressed, seven expressions, eyes that turn | `parts/check/people.html`, the example; `hero/person.sh` to make another | Ours, on MakeHuman bodies; moves from `motion` | Bodies and face shapes CC0; the moves as in `motion/LICENSE.txt`: name Carnegie Mellon | **Proven** in motion on the example page, not yet in a game |
 
-More skills are in `../.claude/skills/`, which Claude Code loads by itself: game feel, playtesting, game assets, character animation and PixiJS.
+More skills are in `../.claude/skills/`, which Claude Code loads by itself: game feel and PixiJS.
 
 ## Moves in `motion`
 
@@ -52,7 +51,7 @@ More skills are in `../.claude/skills/`, which Claude Code loads by itself: game
 
 - `comic-cover` and `storyboarding`: finished examples and pictures, because some show characters that belong to other people. Their guides still mention them.
 - `spider-verse-look`: its guides, because they are close notes on a published art book. The techniques are in the game floor, in our own words.
-- `game-designer`: the results of its worked examples. The scripts beside them make them again in seconds.
+- `game-designer`: the chapters on documents and art direction, on prototypes, and on economy and prices. The remaining ones still name them. Also the results of its worked examples. The scripts beside them make them again in seconds.
 - `cozy-tracker`: everything but building, checking, comparing and rendering a tune: the website, its preview and server, songs, and the parts for old computers. Its guide and `package.json` still name them. The remaining copy rebuilds Vesper's score exactly (compared byte for byte, 27 December 2026).
 - `code-only-games`: its guides mention scripts, demos and pictures that stayed behind, such as `measure.mjs` and `fx.mjs`. Fetch them from the source if a new game needs them.
 - `highest-bar`: the other 37 skills, such as sound, loading, multiplayer, weapons, trailers and its own shop. Its guides point to them by name. Fetch one from the source when a game needs it.

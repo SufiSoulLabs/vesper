@@ -1,13 +1,8 @@
 # Vesper
 
-An original hero for a small superhero game, made for free from code. `vesper-sheet.jpg` is the character sheet.
+The hero of `skyline/` and `painting/`, made for free from code: body, clothes, face, moves.
 
-- `vesper.py` body, outfit, hair and faces, in two looks: `give` and `keep`
-- `poses.py` poses; `draw.py` ink lines and glow
-- `sheet_parts.py FOLDER` draws every picture; `sheet.html` lays them out from that folder; `sheet_shot.js` saves the page
-
-Needs Python 3.13 with a few packages: `bash library/setup.sh WORK` makes it, and prints the command that packs the hero.
-The page's fonts are Big Shoulders Display and Barlow (npm: @fontsource/big-shoulders-display, @fontsource/barlow), unpacked in `FOLDER/f/`.
+Needs Python 3.13 with a few packages: `bash library/setup.sh WORK` makes it, and prints the command that packs the hero. `rig/` holds the skeleton and pose code, from [character-animation-skill](https://github.com/miketropi/character-animation-skill) `cfbc8db` (MIT); ours is that `knee_l` and `knee_r` let a figure kneel. `poses.py` holds his poses.
 
 ## The live 3D Vesper
 
@@ -29,7 +24,7 @@ python hero/export3d.py hero/body.npz OUT/hero.glb library/motion/universal-1.gl
 
 ## A different hero
 
-Copy this folder to a new one beside it (the scripts look for `.claude/` and `library/` next to their own folder), and work there. Vesper stays Vesper.
+Copy this folder to a new one beside it (the scripts look for `library/` next to their own folder), and work there. Vesper stays Vesper.
 
 1. **Body.** `human.py` mixes real human shapes. The lists at its top set age, build, height and features. It needs the free MakeHuman data (CC0, 107 MB, so not kept here):
 
@@ -45,7 +40,7 @@ Copy this folder to a new one beside it (the scripts look for `.claude/` and `li
 
 **Somebody who also runs, flies and fights:** add `acts` to their entry in `folk.py` (`noor` is the example). `python3 library/motion/clips.py` lists every recorded move.
 
-**Other people are far quicker:** `folk.py` makes a woman, a child, an old man and a heavy man, dressed and with every move, with a face that feels. **They are ready in `library/people/`**, about 2 MB each. To change one or add somebody, without Blender: `python hero/folk.py WORK/x/anny/data/mpfb2 WORK/x/anny/data/faceunits01/targets/faceunits library/people woman`. A new person is one entry in `WHO` (body, face, skin), one in `STAND` (how they stand) and one short function that dresses them; `grandmother` is the shortest example. `bash hero/person.sh WORK grandmother` fetches what is missing, builds, and makes two pictures beside Vesper. Tried from a fresh copy on 27 December 2026: 69 seconds, most of it the pictures. Paint them with `folkMaterial` from `painting/look.js`, and look at them with `painting/check/folk.cjs`, which also fails when a hand does not arrive.
+**Other people are far quicker:** `folk.py` makes a woman, a child, an old man and a heavy man, dressed and with every move, with a face that feels. **They are ready in `library/people/`**, about 2 MB each. To change one or add somebody, without Blender: `python hero/folk.py WORK/x/anny/data/mpfb2 WORK/x/anny/data/faceunits01/targets/faceunits library/people woman`. A new person is one entry in `WHO` (body, face, skin), one in `STAND` (how they stand) and one short function that dresses them; `grandmother` is the shortest example. `bash hero/person.sh WORK grandmother` fetches what is missing, builds, and makes two pictures beside Vesper. Tried from a fresh copy on 27 December 2026: 69 seconds, most of it the pictures. Paint them with `library/parts/painted.js`, and look at them with `painting/check/folk.cjs`, which also fails when a hand does not arrive.
 
 Vesper's own clothes do not fit another body: his shoulder guard did not. Most of the difference people see is clothes, hair and face, so expect the work to be in step 2.
 

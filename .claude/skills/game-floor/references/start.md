@@ -4,32 +4,7 @@ One page for the first hour of any new project: a game, a picture, a page, a sho
 
 **A game?** Read this page, then [from-zero.md](from-zero.md): the way from an empty folder to where Vesper stands, step by step. **Working with the owner of this repository?** [owner.md](owner.md) says how they work and what their words have meant.
 
-## What is already here
-
-| Making | Begin with | Seen working in |
-|---|---|---|
-| A game | `from-zero.md`, `../SKILL.md`, then `library/parts/` | `skyline/`, `painting/` |
-| A still picture with light that moves | One render for each lamp, added together on the page. Blender runs from Python, no window or graphics card needed | `art/one-window/` |
-| A world that looks painted, in any colours | `library/parts/painted.js`, a sky from `library/painted/sky.py`. Turn the dials until it looks like nothing we made before | `library/parts/check/painted.html` |
-| A quiet page to look at | A painted sky, a mirror of water, one thing that answers a touch | `art/what-the-water-kept/`, `painting/look.js` |
-| A person: body, face, clothes, moves | `library/setup.sh`, then `hero/README.md`. New clothes for the same body: `hero/evening.py`, the short example | `painting/hero.js` |
-| A whole small game, to see how the parts fit | `by-heart/game.js` and `build.sh`. Take the wiring, not the look | `by-heart/` |
-| Another person, whole and moving | `bash hero/person.sh WORK NAME`: builds them and photographs them beside Vesper. Copy `grandmother` in `hero/folk.py`, about fourteen lines. `acts` adds any recorded move, `python3 library/motion/clips.py` lists them | `library/people/` |
-| Many people, no models | Real bodies posed, dressed, kept as outlines: `painting/making/shadows.py` | `painting/shadows.png` |
-| Wall paintings, prints, posters | `painting/making/graffiti.py`; `library/comic-cover/` for print | `painting/murals.webp` |
-| A film inside a page | One table of times, one idea in each shot, a search for the best place: `painting/cape-scene.js`, `painting/why.js` | the ending of `painting/` |
-| Light let go into the sky; light that flies home as birds | `painting/lanterns.js`, `painting/swallows.js` | the ending and the cleansing of `painting/` |
-| A pose that looks heroic | `painting/making/poses.py` and `painting/check/pose-sheet.cjs`: several versions, four angles, pick by the outline | the landing in `painting/` |
-| A great moment: something takes him, he vanishes, he breaks out | *A second of power* in `lessons/bodies.md`, then `painting/surge.js`: a painted sun, a flower that opens and shuts, a dark that cracks | `painting/` |
-| A power that makes people say "wow" | *Dash is so close to it* in `lessons/movement.md`, then `painting/deep.js` | `painting/`, after the fifth win |
-| A fight, a throw, a counter | `bodies-and-fights.md`; `library/motion/look.py` to look through thousands of recorded people | `painting/` |
-| Cloth, a cape | `library/parts/cape.js`, for any body: a cheap net, a fine pleated sheet drawn through it | `painting/` |
-| Closing the page and coming back | `library/parts/keep.js` | `painting/keep.js` |
-| Music and sound | `library/cozy-tracker/` to write it, `library/game-audio/` to judge it | `skyline/score/` |
-| Story pages, a storyboard | `library/storyboarding/`, `skyline/comic.js` | `skyline/` |
-| A website or an app screen | `library/aesthetic/` before, `library/anti-slop/` after. Nothing of this kind has been built here yet, so expect to learn | none |
-
-Anything else: say which part is missing, look in `toolbox.md`, and only then search, for that one thing.
+**What is already here?** [shelf.md](shelf.md), by subject. An hour there replaces the days it took.
 
 ## The owner's eye
 
@@ -49,7 +24,7 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 0. **Walk through `graveyard.md`.** Five minutes. The idea may already lie there, with the reason.
 1. **One sentence:** what will somebody feel, and what will they tell a friend? If any other hero, brand or title could stand in it, the idea is not there yet.
 2. **Ask three things, once:** the feeling, who it is about, a few works the owner loves.
-3. **Take from the table above.** An hour of reading here replaces the days it took.
+3. **Take from [the shelf](shelf.md).**
 4. **Two or three real pictures of the look, side by side,** made in the medium itself. The owner points. Nothing is built around a look or a face before that.
 5. **The smallest whole thing.** Beginning, middle and end, a minute or two, all at final quality. Then more.
 6. **Look at it as a stranger would,** at their size and their speed. Fix the weakest part, not a little of everything.

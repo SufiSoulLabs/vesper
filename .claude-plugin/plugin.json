@@ -4,5 +4,5 @@
   "author": { "name": "SufiSoulLabs" },
   "homepage": "https://github.com/SufiSoulLabs/vesper",
   "keywords": ["game", "threejs", "browser", "game-design"],
-  "skills": ["./.claude/skills/game-floor", "./.claude/skills/game-feel", "./.claude/skills/web-game-playtest", "./.claude/skills/pixijs"]
+  "skills": ["./.claude/skills/game-floor", "./.claude/skills/game-feel", "./.claude/skills/pixijs"]
 }

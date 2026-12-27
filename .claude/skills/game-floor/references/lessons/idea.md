@@ -2,22 +2,13 @@
 
 ## About making
 
+The mistakes that cost the most are in [start.md](../start.md). Three more:
+
 | What we did | What it cost | Do this instead |
 |---|---|---|
-| Built before searching for skills | The first version was thrown away | That search is done: start from `library/`. Search only for a named gap |
-| Built a world around an unapproved character | Rebuilt the world | Approve the hero first, small and close up |
-| Polished a flat game | Several rounds of "it's not good enough" | Raise the ambition: new dimension, new verb, new motion |
-| Drew all the art in code | Shapes that look like shapes | Free models and recorded motion under one style. Code is for the game and the finish |
 | Added beauty before knowing it was fun | Nice pictures, nothing to do | Grey boxes, then beauty |
 | Made kindness free | No temptation. The run that took no light was the *fastest*, 37 s against 44 to 51 | Time both paths. In Vesper now, a bot that burns light finishes in about 29 s and one that saves it in about 48 s (one run each) |
 | Trusted passing tests | Wrong framing, wrong wording, dark windows | Look at every picture |
-
-## About searching
-
-- The first search finds the obvious. Search by the *problem* ("comic shading", "enemy turn taking"), not only "game skill".
-- Read the best two or three repos closely. Twelve installed skills helped less than two good ideas understood.
-- One tool per weak spot. Name the weakest part of the game, then look for that.
-- Say plainly what was used, what was only read and what was refused.
 
 ## About the idea in the middle (24 December 2026)
 
@@ -36,9 +27,6 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 - **The owner turned this look down, and it was taken out.** "Every light draws" gave each home its own drawing style. On paper it was the boldest idea of all. In pictures it was "messy" and "unclear". It must read at a glance first, and be new second. The code is in the history at `63dd0cc`.
 - **A new look comes from the game's own rule, not from a list of styles.** About 500 projects were opened, two links out from the design ones. None held the answer. "Light is what he takes" did: so light became the thing that draws, and dark became paper.
 - **Make it visible the same hour, on a copy.** One picture settled what a page of argument could not.
-- **Do it once, over the finished picture.** `hands.js` (in the history) read depth, finds the spot in the world, asks which home is nearest, and redraws. Patterns are tied to walls and streets, and change size in steps with distance, so they neither swim nor flicker.
-- **The hero keeps his ink lines in every hand.** In pure stitches or blueprint he vanished.
-- **Say what was checked.** No game with this was found in the searches made. That is not proof that none exists.
 
 ## About keeping to the look that was chosen
 
