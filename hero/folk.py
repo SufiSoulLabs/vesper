@@ -148,7 +148,7 @@ def elder(b):   # a long knitted cardigan, a shirt buttoned to the top, a flat c
 def heavy(b):   # the baker: sleeves rolled up, a long apron, a beard
     J = b.J; neck = J["neck"][2]; e = J["l-eye"]; hip = J["l-upper-leg"][2]; b.face("#3b2020", "#8a4038", big=1.12, thick=.0050, slope=-.03)
     b.cloth(lambda p: np.maximum(b.leg(p) - 2.02, p.v[:, 2] - hip - .10) + (b.arm(p) > 0), "#4a4a70", .012, 14)
-    b.cloth(lambda p: np.where(b.arm(p) > 0, (b.arm(p) - .92) * .25, np.maximum(hip - .02 - p.v[:, 2], p.v[:, 2] - neck - .002)), "#e9dfe0", lambda p: .010 + .010 * ease((b.arm(p) - .74) / .05), 14, .014)
+    b.cloth(lambda p: np.where(b.arm(p) > 0, (b.arm(p) - .92) * .25, np.maximum(hip + .07 - p.v[:, 2], p.v[:, 2] - neck - .002)), "#e9dfe0", lambda p: .010 + .010 * ease((b.arm(p) - .74) / .05), 14, .014)
     bib = lambda p: np.where(b.arm(p) < 0, np.maximum(np.maximum(.012 - p.v[:, 0], np.abs(p.v[:, 1]) - np.where(p.v[:, 2] > hip + .17, .115 + .9 * np.clip(hip + .27 - p.v[:, 2], 0, .1), .30)), np.maximum(hip + .02 - p.v[:, 2], p.v[:, 2] - J["l-shoulder"][2] + .09)), 1)  # noqa: E731
     b.cloth(bib, "#4f7f73", .020, 22, .008, "#3a6259"); b.skirt(hip + .075, J["l-knee"][2] - .10, .07, "#4f7f73", "#3a6259", slit=lambda a, u: math.cos(a) < -.05, off=.026, wave=.02, folds=5)
     v = b.skin.v[(np.abs(b.skin.v[:, 2] - hip - .10) < .015) & (b.share(b.skin, "upperarm", "lowerarm", "hand") < .3)]; c = v[:, :2].mean(0) * [1, 0]; q = np.linspace(0, 2 * math.pi, 41); b.out.append(tube([[c[0] + math.cos(a) * x, math.sin(a) * x, hip + .10] for a in q for x in [((v[:, :2] - c) @ [math.cos(a), math.sin(a)]).max() + .028]], [(.011, .005)] * 41, "pelvis", "#3a6259", n=8)); b.worn()

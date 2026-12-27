@@ -100,7 +100,10 @@ Learnt on 27 December 2026. The reasons are in `lessons/bodies.md` and `lessons/
 5. A hand that rests stays where it was laid: remember the spot on the arm. The nearest spot changes sides when somebody stands up, and the hand jumps.
 6. Work the correction out anew in every picture. One that builds on the last one feeds on itself, and she walked right into him.
 7. Ease once, outside the loop. Eased in each of five rounds, a hand lets go with a jerk.
-8. Measure in motion. Every still was perfect while three of these faults were there. Now: at most half a centimetre from hand to skin, `library/parts/check/people.cjs`.
+8. **Bodies take up room.** A recording of an adult and a child puts two adults inside each other. First come near enough to reach, then step apart, in that order: the other way round, the two rules undo each other. Elbows count, too.
+9. **Who is as tall is held by the arm.** Round a child's back an arm goes from above; round the back of an equal it would go through the chest.
+10. A hand lets go at once, a body needs a second to stand elsewhere again. Turn a palm by equal steps of angle, and push a hand aside with a spring, or it flips and snaps.
+11. Measure in motion. Every still was perfect while most of these faults were there. Now: at most half a centimetre from hand to skin, no arm more than 2 cm into the other, `library/parts/check/people.cjs`. And look from behind as well: from the front, his arm through her back was hidden.
 
 ### A face that acts
 
@@ -115,7 +118,7 @@ Do not sculpt expressions. They are mixed from ready muscle movements that fit e
 
 **A trap when photographing them:** the game keeps the glow where a picture keeps how solid a thing is, so everybody came out black. `painting/check/folk.cjs` handles it.
 
-**Not proven yet:** the four people and their touches run on the example page, not in a game. "Shelter" does not fit two grown-ups. Vesper's clothes are finished as they are: smooth, no creases (`graveyard.md`).
+**Not proven yet:** the four people and their touches run on the example page, not in a game. Vesper's clothes are finished as they are: smooth, no creases (`graveyard.md`).
 
 ## Over things and through the air
 

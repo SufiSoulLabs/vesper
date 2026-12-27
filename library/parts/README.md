@@ -15,7 +15,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `mood.js` | A face that feels: warm, sorrow, a crooked smile, effort, awe, and blinks by itself. For any mesh whose face shapes have those names |
 | `blend.js` | From one move into the next, always the short way: no leg that crosses two metres in one picture. Checked by `painting/check/snap.cjs` |
 | `meet.js` | Blows that arrive: arm or leg is bent (or knee or elbow brought) in the last twelfth of a second so it lands on the head, chest, belly or shin it was meant for. `Plant` holds the foot he runs on |
-| `touch.js` | Two people touch, whatever their size: a hand arrives on a hand, an arm or a back, the palm turns to it and the fingers close. For people made by `hero/folk.py` |
+| `touch.js` | Two people touch, whatever their size: a hand arrives on a hand, an arm or a back, the palm turns to it and the fingers close. Nobody goes through anybody: they step apart, and free hands go round. For people made by `hero/folk.py` |
 | `fight.js` | The view stands beside the two of them and loses neither, also on an upright phone. Bodies never inside each other, a blow taken on the feet, and a light wall behind dark figures |
 | `footwork.js` | Setting off, skidding to a stop and turning round, and never running backwards |
 | `cape.js` | A cape that hangs, blows and stays on his back whichever way up he is, on slow phones too. A plain red to begin with |
@@ -57,4 +57,4 @@ It should say: in front in 0% of the pictures at 60, 30 and 15 a second.
 
 Tested in Chromium without a graphics card, on 25 and 26 December 2026. Not yet on a real phone. Vesper has his own `fight.js` ideas inside `painting/game.js`, and still uses older versions of the rest, apart from `warn.js`, and in the painting `sharp.js`, `alive.js`, `meet.js`, `footwork.js` and `cape.js`, which are these files.
 
-**People, faces and touches:** `check/people.html` is the short example: four people from `library/people` walk, wait, feel, look at each other and touch. `node library/parts/check/people.cjs OUT.png` runs all of it at 30 pictures a second and measures hands, feet, eyes and faces.
+**People, faces and touches:** `check/people.html` is the short example: four people from `library/people` walk, wait, feel, look at each other and touch. `node library/parts/check/people.cjs OUT.png` runs all of it at 30 pictures a second and measures hands, arms, feet, eyes and faces.
