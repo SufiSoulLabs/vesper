@@ -30,7 +30,7 @@ Playable from beginning to end, and after it. The world is a painting while he m
 
 **The star comes home** (`home.js`). After the ending the first page shows the evening star, and calling him brings him down in his last suit over the finished city: no enemies, no tasks. Every real day has its own weather and one lantern on another roof, with one sentence from the person who lit it. Each lantern he finds stays in his sky. The record is `vesper-star`, separate from the story, so starting again never costs it. `check/home.cjs` plays three visits.
 
-**Travelling as lightning** (`lightning.js`), from the fifth win on, for fun and never in a fight. Keep dash pressed: for up to five seconds he is every tenth of a second nine metres further on (`races` in `game.js`), where the player looks. A roof he comes down on, a wall he goes up, sparks on the way are his, and a fight waits until he has arrived. `C.zip` flies the camera on evenly while he is already there. `check/lightning.cjs` runs it and, with a name for pictures, draws one run.
+**Through the water** (`deep.js`), from the fifth win on, for fun and never in a fight, on no key at all. He falls into the water from high up while he moves, goes through his own reflection, and is for a breath in the city it remembers: upside down, every home lit, himself in his first clothes. It turns over, he is high above the real one about a hundred metres on, and the lights go out from him outwards. `dives`, `dive` and `under` in `game.js`; `outlet` finds open water with nothing above it. That city costs nothing extra: `uMem` in `look.js` was there for the reflection, and `uDeep` says from how many metres on it holds. `check/deep.cjs` plays it and, with a name for a picture, draws one dive.
 
 **The second star.** When the seventh lantern has gone up, another star lights, silver and small, opposite the sunset, and it stays (`DAWN` and `twin` in `home.js`, `other` in `game.js`). It grows a little with every lantern, flickers when Vesper is called, and answers when somebody looks at it for a moment. The game never says who it is. It is Umbra, and the door to the next story. `check/second.cjs` plays it.
 
@@ -46,7 +46,7 @@ Playable from beginning to end, and after it. The world is a painting while he m
 
 **Fights without repeats.** He has over thirty blows on the ground. `plan` in `game.js` builds every chain from an opener, a middle and an end, always the ones not used for longest, and throws are rare. `check/repeats.cjs` plays whole fights and counts what comes back; `check/blows.cjs` draws any blow, wound up and landed.
 
-**Leaps.** From a run he takes off in one of five ways in turn, all recorded people (`LEAPS` in `game.js`), from the first street on. `check/leaps.cjs` draws them side by side.
+**Leaps.** From a run he jumps straight on, and the leg that is in front stays in front; every third time with both feet together (`leaps` in `game.js`). `check/straight.cjs` measures it, `check/leaps.cjs` draws them from the side.
 
 **Footwork.** `footwork` in `game.js`: he falls into a run, skids out of it side on, and pushes off the other way when you pull back. `check/moves.cjs` films it.
 

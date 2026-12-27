@@ -85,7 +85,7 @@ Look at still pictures in a row. At full speed every one of these faults hid. Ha
 - **Line up one moment with the world:** the hand on the edge, the foot on the wall, the hands on the floor. Work out how long until he gets there and start the clip that much before it (`TRICKS` and `vault` in `painting/game.js`).
 - **Then lay the palm on the edge** by raising or lowering all of him by what is missing, in over the last fifth of a second and out over the next third (`grab`). Under a metre at this speed nobody sees it. A hand beside the edge everybody sees.
 - **The moves in between are half of parkour:** setting off, stopping, turning round, getting up. Each needs a body, not only a speed (`footwork` in `painting/game.js`).
-- **Never the same way over twice in a row,** and that goes for the plain jump most of all, because it is done most: seven ways over a thing, five leaps from a run.
+- **Never the same way over twice in a row,** for blows, vaults and flips: seven ways over a thing. Not for the plain jump: there it only looked as if his legs did not know where to go (`lessons/movement.md`).
 - **Judge every move with the hero as he is on the first street.** He is slower there, and a move that needs more speed never shows.
 - **He goes over what he runs into.** Anything up to about two men high, without a button, but only if he is running at it.
 - **Somebody who falls while running falls head first,** stretched out, the steeper the faster. The roll then follows by itself. Falling straight down he comes feet first, for the landing.
