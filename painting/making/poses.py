@@ -105,10 +105,18 @@ RECORDED["lashG"] = dict(of="lash", grip=1, rise=1, stand=1, bend=8, apart=6)
 RECORDED["riseG"] = dict(of="rise", grip=1, rise=1, stand=1, bend=6, apart=6)
 RECORDED["duckG"] = dict(of="duck", grip=1, rise=1, stand=1, bend=10, apart=7)            # the other answer to a blow: it goes over him
 RECORDED["blockG"] = dict(of="block", grip=1, rise=1, stand=1, bend=12, apart=5, arms=14)
+for n_, w_ in dict(knee={}, elbow=dict(bend=8, apart=6), crash=dict(lean=5), spear={}, gate={}, swirl={}, rib={}, left=dict(bend=10, apart=7, lean=6), swat=dict(bend=6, apart=5, lean=4), dig=dict(bend=12, apart=7, lean=5), flick=dict(bend=8, apart=7), chin=dict(bend=10, apart=6)).items():
+    RECORDED[n_ + "G"] = dict(of=n_, grip=1, rise=1, stand=1, **w_)
+# and in the air: the legs of the fists come from a jump
+RECORDED["knee"] = dict(grip=1, rise=.3, lean=6, legs=("kick", 0, 1, 0), which="L")
+for n_ in ("spear", "gate", "swirl"):
+    RECORDED[n_] = dict(grip=1, rise=.3, legs=("kick", 0, 1, n_ == "swirl"), which="R" if n_ == "swirl" else "L")
+for n_, l_ in dict(elbow=(0, 1, 1), crash=(0, 1, 1), left=(0, 1, 0), swat=(0, 1, 1)).items():
+    RECORDED[n_] = dict(grip=1, rise=.3, lean=14, legs=("kick", *l_))
 RECORDED["swing"] = dict(grip=1, rise=1, stand=1, bend=6, apart=9)                          # two real people: one has the other by the wrist and swings him round
 RECORDED["swung"] = dict(grip=.4, rise=1)
 # over things and through the air. The game carries him, so nothing here rises. A hand that meets an edge is open
-for n_, g_ in dict(kong=.12, over=.12, hand=.12, legs=.12, front=.7, turn=.6, back=.6, moon=.6, wing=.6, off=.55, dash=.12, cart=.12, **{"pass": .12}, bound=.7, boundR=.7).items():
+for n_, g_ in dict(kong=.12, over=.12, hand=.12, legs=.12, front=.7, turn=.6, back=.6, moon=.6, wing=.6, off=.55, dash=.12, cart=.12, **{"pass": .12}, bound=.7, boundR=.7, tuck=.7, tuckR=.7, reach=.7).items():
     RECORDED[n_] = dict(grip=g_, rise=0)
 RECORDED["dive"] = dict(grip=.2, rise=1, sink=1)
 for n_ in ("skid", "skidR"):

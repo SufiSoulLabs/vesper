@@ -64,6 +64,8 @@ Asked again for the highest level in fights, bodies, poses and parkour. The vaul
 - **The player loses almost nothing.** The turn takes a twelfth of a second longer to come through, and any key takes over at once. Near an edge he brakes as hard as before.
 - **`painting/check/moves.cjs` now films `climb`, `wall`, `turn`, `stop`, `start`, `land` and `rail` too.** Before looking for new material, film every single thing he can do, the dull ones first.
 - **A wall runner stands up; he does not lie on the wall.** About 45 degrees from it, not 60 (`1.05` in `painting/game.js`). And a corner is a leap: when the wall ends he pushes off with a recorded running leap (`bound`), where he used to hang with his arms out for half a second. What looks like a stiff pose in one move is often the empty moment after it: film past the end.
+- **Test what a new player does on the first street, not what a strong hero does.** The recorded leap needed 9 metres a second and he starts with 8.3, so for the whole first part of the game he jumped in one stiff pose. Nobody saw it, because every film was made with a hero who had already grown. The limit is 5 now.
+- **The move done most often needs the most kinds.** Vaults had seven, the plain jump one. Now five leaps from a run take turns, also where he leaves a rail or a corner (`LEAPS`, `painting/check/leaps.cjs`).
 - **A flyer must be able to come down.** With only "hold to climb" he sank a metre a second, and circled over the lantern without ever reaching it. Now he dives where you look (`C.pitch` in the glide of `painting/game.js`). Let a test pilot fly to a point low down, and count the seconds: 5 to 7.
 
 ## "Isn't glide and ride low over the water the same thing?"

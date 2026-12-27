@@ -11,4 +11,4 @@ const { chromium } = require('playwright'), [,, port, only] = process.argv; (asy
         if (began && !P.combo && i % 9 === 0 && !P.move) { const F = J.all.filter(q => q.on && q.state !== 'home' && q.state !== 'rise').sort((a, b) => a.p.distanceTo(P.p) - b.p.distanceTo(P.p))[0]; if (F && F.p.distanceTo(P.p) < 26) V.fx.lunge(F); } }
       return { log, over, i: began }; }, n);
     const flat = r.log.flat().filter(m => !/^(duck|block)/.test(m)), c = {}; flat.forEach(m => c[m] = (c[m] || 0) + 1); const again = flat.length - Object.keys(c).length; all += flat.length; rep += again; console.log(`fight ${n}: ${r.log.length} chains, ${flat.length} blows, ${again} already seen in this fight. ${r.log.map(x => x.join('>')).join('  |  ')}`); }
-  console.log(`all: ${all} blows, ${Math.round(rep / all * 100)}% already seen in the same fight, errors ${errs}`); await b.close(); })();
+  console.log(`all: ${all} blows, ${Math.round(rep / all * 100)}% already seen in the same fight, errors ${errs}`); await b.close(); if (!all || rep / all > .08) process.exit(1); })();

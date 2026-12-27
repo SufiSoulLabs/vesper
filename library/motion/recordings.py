@@ -41,7 +41,7 @@ def load(path,out):
         d[i]=M; return M
     np.savez_compressed(out,m=np.stack([W(name[b],1) for b in B],1).astype('f4'),rest=np.stack([W(name[b],0)[0] for b in B]).astype('f4'))
     return len(ts)
-PARC_TAKES={"143":"D0429_踢月转体__01_Sk00_143","141":"D0429_PKO015_组合跑_09_Sk00_141"}
+PARC_TAKES={"143":"D0429_踢月转体__01_Sk00_143","138":"D0429_PKO015_组合跑_07_Sk00_138","141":"D0429_PKO015_组合跑_09_Sk00_141"}
 PARC={"Hips":(-1,0,0,0),"Torso":(0,0,0,.236151),"Head":(1,0,0,.223894),"RightArm":(1,-.02405,-.18311,.2435),"RightForeArm":(3,0,-.274788,0),"RightHand":(4,0,-.258947,0),"LeftArm":(1,-.02405,.18311,.2435),"LeftForeArm":(6,0,.274788,0),"LeftHand":(7,0,.258947,0),"RightUpLeg":(0,0,-.084887,0),"RightLeg":(9,0,0,-.421546),"RightFoot":(10,0,0,-.40987),"LeftUpLeg":(0,0,.084887,0),"LeftLeg":(12,0,0,-.421546),"LeftFoot":(13,0,0,-.40987)}
 def parc(path):
     """The original parkour set, for the takes nobody repacked (names with parc:). A pickle can carry code, so this reader builds plain numbers and refuses everything else"""
@@ -129,6 +129,18 @@ CUTS={   # name: recording, frame of the hit, what hits, seconds of the recordin
     "duck":("osu:Male2_E21_DuckLeft",68,"hand_l",.24),                  # under a blow, on bent knees
     "rise":("osu:Male2_E8_UppercutRight",38,"hand_r",.24),              # and up out of it, the legs first
     "whirl":("87_01-jump-with-kick-and-spin",254,"foot_r",.26),         # lying flat in the air, and the legs go round
+    "knee":("86_06-walking-running-kicking-punching-knee-kicking-an",3134,"calf_r",.22),     # both hands behind his head, and the knee comes up to meet it. The end that hits is the knee, not the foot
+    "elbow":("86_06-walking-running-kicking-punching-knee-kicking-an",2333,"lowerarm_r",.18),    # from close by, over the top: the elbow
+    "crash":("86_06-walking-running-kicking-punching-knee-kicking-an",3673,"hand_r",.26),    # a fist that comes over the shoulder, with a long step under it
+    "spear":("osu:Male2_G2_FrontKick",45,"foot_r",.22),                 # straight up the middle, the knee first
+    "gate":("osu:Male2_G20_ReverseSpinCrescentRight",52,"foot_r",.34),  # the crescent, the other way round
+    "swirl":("osu:Male2_G8_RoundhouseLeft",45,"foot_l",.26),            # the round kick with the left
+    "rib":("osu:Male2_G14_RoundhouseBodyLeft",44,"foot_l",.24),         # the shin into his side
+    "left":("osu:Male2_E3_CrossLeft",48,"hand_l",.20),
+    "swat":("osu:Male2_E6_HookRight",66,"hand_r",.24),
+    "dig":("osu:Male2_E9_BodyHookLeft",70,"hand_l",.24),                # low, and up under the ribs
+    "flick":("osu:Male2_E11_BackfistLeft",38,"hand_l",.20),
+    "chin":("osu:Male2_E7_UppercutLeft",53,"hand_l",.22),
 }
 WHOLE={  # not a blow but a stretch of time: recording, first frame, last frame, seconds it should take, 1 if it must join up with its own beginning
     "guard":("15_13-boxing",660,748,1.5,1),
@@ -162,6 +174,9 @@ PARK={   # getting over things and through the air, from people who do it for a 
     "spill":("88_08-crouch-and-flip-backward-on-hands",112,222,134,2),   # knocked over, and he makes something of it: down on one hand, the legs go over, and up
     "bound":("49_05-run-leap",24,60,26,0),                              # a running leap, one leg out in front
     "boundR":("49_05-run-leap",24,60,26,1),
+    "tuck":("parc:138",703,744,707,0),                                   # both knees up under him, one leg shot forward, an arm thrown high
+    "tuckR":("parc:138",703,744,707,1),
+    "reach":("75_15-long-jumps",829,863,832,0),                          # off both feet: arms thrown up, his back a bow, then the legs swing through
 }
 HIT,LONG=3,20                                                     # frames at 24: the hit is on 3, the cut ends on 20
 def cut(m,rest,at,limb,before):

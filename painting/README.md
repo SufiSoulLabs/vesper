@@ -14,7 +14,7 @@ Playable from beginning to end, and after it. The world is a painting while he m
 
 **Cleansing.** Only towers hold the dark; low houses are simply dark or lit. He holds his hand on one until all of it is in him, and what comes off him is the comic itself: the inked red world spreads from him over the painting, wider with every building (`J.flow` in `shades.js`). He falls with it burning round him, sets his feet on the water, closes round it, and then it takes him (`surge.js`): the light goes out, a black lotus opens under him and folds shut over him, and a red sun comes up behind the closed flower. At the first building it reaches his chest, at the ninth it covers his face. Every time, the dark closes over all of him and for a moment he is gone. Then gold comes through the cracks, he bursts it from within, the red sun turns to dawn, and all of it shrinks into his hands. He opens them, and it leaves as swallows of light (`swallows.js`) that circle him once and fly home. Where they arrive, the lamps come on, from the water upwards. The painting is back.
 
-**What his clothes say.** Ivory: only a man. Black: the darkness he has consumed to save people. Gold: the darkness he has mastered; it fills his boots and stops there, and after that every win makes the seams of his coat burn brighter. Red: the darkness he has let win over him; it is the thin line of fire round him, never his clothes, until he falls. So for most of the game he is black above gold boots, close to the suit he ends in. The night sky: free. One meaning for each colour, and nothing else may use it.
+**What his clothes say.** Ivory: only a man. Black: the darkness he has consumed to save people. Gold: the darkness he has mastered; it fills his boots and stops there, and after that every win makes the seams of his coat burn brighter. Red: the darkness winning over him. In a fight, and whenever it reaches for him, his clothes turn red from the hands and feet inwards and his eyes glow, and they turn back when it is over; his face and neck stay his own (`uRed` in `look.js`). After a yes a thin line of fire stays round him. All red for good is only the fall at the end. Only the water, when he empties a building, swallows him whole in black. So for most of the game he is black above gold boots, close to the suit he ends in. The night sky: free. One meaning for each colour, and nothing else may use it.
 
 **What it does to him.** At the start he is only a man: he walks, runs and jumps, in an ivory tailcoat (`hero/evening.py`), with no cape. The dark he draws in strengthens him and tries to corrupt him. The black climbs him fast; the gold, which is what he has mastered, follows slowly from his feet to the top of his boots. Every blow he lands turns more of his hair white, and that never goes back.
 
@@ -44,9 +44,13 @@ Playable from beginning to end, and after it. The world is a painting while he m
 
 **Weight.** `library/parts/alive.js` lays over every recorded move what no recording has: his chest carries on when he brakes, a hit body shudders, and everybody looks at whoever matters.
 
+**Fights without repeats.** He has over thirty blows on the ground. `plan` in `game.js` builds every chain from an opener, a middle and an end, always the ones not used for longest, and throws are rare. `check/repeats.cjs` plays whole fights and counts what comes back; `check/blows.cjs` draws any blow, wound up and landed.
+
+**Leaps.** From a run he takes off in one of five ways in turn, all recorded people (`LEAPS` in `game.js`), from the first street on. `check/leaps.cjs` draws them side by side.
+
 **Footwork.** `footwork` in `game.js`: he falls into a run, skids out of it side on, and pushes off the other way when you pull back. `check/moves.cjs` films it.
 
-**Contact.** `library/parts/meet.js` bends the arm or the leg in the last twelfth of a second so that the blow lands on the body it was meant for, his and theirs, and holds the foot he runs on where it came down. `check/contact.cjs` counts the centimetres.
+**Contact.** `library/parts/meet.js` bends the arm or the leg (or brings the knee or the elbow) in the last twelfth of a second so that the blow lands on the body it was meant for, his and theirs, and holds the foot he runs on where it came down. `check/contact.cjs` counts the centimetres.
 
 **When he is hit.** On the ground he stays on it: a light blow makes him stumble back (`reel`), a heavy one or a second one soon after takes him over his hand (`spill`). `check/hurt.cjs` plays it and counts, `WALL=1` with his back to a wall.
 
