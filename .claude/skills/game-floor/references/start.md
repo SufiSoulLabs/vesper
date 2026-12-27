@@ -12,6 +12,7 @@ One page for the first hour of any new project: a game, a picture, a page, a sho
 | A still picture with light that moves | One render for each lamp, added together on the page. Blender runs from Python, no window or graphics card needed | `art/one-window/` |
 | A quiet page to look at | A painted sky, a mirror of water, one thing that answers a touch | `art/what-the-water-kept/`, `painting/look.js` |
 | A person: body, face, clothes, moves | `library/setup.sh`, then `hero/README.md`. New clothes for the same body: `hero/evening.py`, the short example | `painting/hero.js` |
+| A character for an AI film; any body, hand or face that must look true | `library/anatomy/README.md`: 6,068 measured people, joint limits, hands, faces, a list of 21 checks, and `check.py`, which lays real sizes over a sketch | not used in a film yet |
 | Many people, no models | Real bodies posed, dressed, kept as outlines: `painting/shadows.py` | `painting/shadows.png` |
 | Wall paintings, prints, posters | `painting/graffiti.py`; `library/comic-cover/` for print | `painting/murals.webp` |
 | A film inside a page | One table of times, one idea in each shot, a search for the best place: `painting/cape-scene.js`, `painting/why.js` | the ending of `painting/` |

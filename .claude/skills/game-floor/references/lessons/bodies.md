@@ -1,5 +1,7 @@
 # Bodies, poses, cloth and parkour
 
+How real bodies and faces are built, with numbers: `library/anatomy/README.md`. This page is what went wrong here and what cured it.
+
 ## A hero landing that looked weird
 
 The owner said the superhero landing looked weird. It had the right parts (fist, knee, head up) and the wrong shape.

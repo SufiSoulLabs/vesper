@@ -4,12 +4,12 @@ Everything learnt about fight scenes, superhero poses, anatomy and proportions, 
 
 ## 1. The body first
 
-A pose cannot rescue a body. Check these before posing anything.
+A pose cannot rescue a body. Check these before posing anything. Real sizes, joint limits, hands and faces, all measured: `library/anatomy/README.md`. It is the source for "a real man" below.
 
 | | A real man | Drawn heroes | Vesper, measured 25 December 2026 |
 |---|---|---|---|
 | Height, in heads | about 7.5 | 8 is the ideal figure, 8.5 the heroic one | **about 6.4**, without his hair |
-| Shoulders | about 2 heads (by height) wide | about 3 head-widths, sometimes more | 2.5 head-heights, a bit over 3 head-widths |
+| Shoulders | about 2.2 heads (by height) wide, muscle included | about 3 head-widths, sometimes more | 2.5 head-heights, a bit over 3 head-widths |
 | Hip joint, share of height | about half | the extra length goes into chest and legs | 54% |
 | Hand, share of height | near 11% | the same | 10.4% |
 
@@ -20,7 +20,7 @@ A pose cannot rescue a body. Check these before posing anything.
 - **Muscles work:** the arm swells when it bends or strikes, the thigh when he crouches. Done while the game runs, so the hero's file does not grow (`strain`, `flesh`).
 - After changing a body, check its clothes for bumps, and limbs for passing through each other (`painting/touch.py`).
 
-Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [ImagineFX on heroic figures](https://www.pressreader.com/australia/imagine-fx/20160422/282368333813293).
+Sources: `library/anatomy/proportions.md`, [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [ImagineFX on heroic figures](https://www.pressreader.com/australia/imagine-fx/20160422/282368333813293).
 
 ## 2. The pose
 

@@ -1,5 +1,7 @@
 # The hero and the villain
 
+How real bodies and faces are built, with numbers: `library/anatomy/README.md`. This page is what went wrong here and what cured it.
+
 ## About faces
 
 Vesper's face was redrawn several times. The owner's words were "villain", then "too cute", then a beard and earrings.
