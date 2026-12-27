@@ -41,6 +41,18 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 
 ## Keeping this handbook useful
 
+**Why it is updated.** The owner pays for every lesson once, with time and corrections. The handbook is how the next agent, who remembers nothing of today, begins where we stopped and makes a game at least as good. Whatever is not in it will be searched, broken and corrected again. On 27 December 2026 the owner asked for this to be remembered: how, and why.
+
+**How, every time something is finished or corrected:**
+
+1. **Same day, before saying it is done.** Ask: what would have saved me hours this morning?
+2. **On the page it belongs to** in `lessons/`. If it corrects an older rule, rewrite that rule; never leave two that disagree.
+3. **One or two plain lines:** what to do, and what went wrong without it. Not the story of the day.
+4. **Something that works goes in as a thing to use, not a description:** a part in `library/parts/`, a script, a check that fails. The page then only says when to take it.
+5. **The owner's choice goes in with the reason,** so nobody undoes it.
+6. **Take something out** when it is wrong, repeated or never opened. No bloat.
+7. **Run `python3 .claude/skills/game-floor/scripts/handbook.py`** (wrong must be 0), and save it together with the work it describes.
+
 - **Reading how is not the same as being able to take it.** The way he takes a blow, the view in a fight and the spacing were well described and still locked inside Vesper's code. Made into a part and tried a hundred times on strange bodies, the view at once showed a fault Vesper's tests had not: on an upright phone beside a wall it lost the hero. Taking a thing out is also the best test of it.
 - **Written down is not the same as ready to use.** The owner asked for a floor and got a list of files to borrow from. Trying to start a different game from it showed that the controls, camera and sound could not be lifted without Vesper, and that nothing said where the anatomy came from. Test a handbook by starting something else with it.
 - **Label what you store.** After a lot of collecting, nobody could say which guides had helped. Each one now says proven, read or barely used, with the reason.

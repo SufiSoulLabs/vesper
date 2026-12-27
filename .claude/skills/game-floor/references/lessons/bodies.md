@@ -148,5 +148,5 @@ Ready for any body: `library/parts/cape.js`. On a dummy that is not Vesper it wa
 - **What somebody does when nobody watches is who they are.** Begin after about five seconds of rest, start and end in the resting pose, and stop the moment the player wants something. `painting/check/alone.cjs` proves all three.
 - **Eyes jump, then rest.** They never slide. Eyes on the hand make a gesture mean something (`library/parts/eyes.js`).
 - **At rest a face is warm, not smiling.** A constant smile reads as a mask. Sorrow and a crooked smile are used for a moment and then go.
-- **The shadow test:** fill the figure with black. If he could be anybody, change what he does with his hands or his weight, not his clothes.
+- **The shadow test:** fill the figure with black. If he could be anybody, change what he does with his hands or his weight, not his clothes. Of three stances the owner chose the golden hand held open and low, as if it feels the wind (`rest` in `painting/making/poses.py`). It stays strong because the feet are wide and the arm is away from the body; the wrist is never limp.
 - **Undo corrections in the opposite order.** When one bone is corrected twice in a picture, going back in the same order leaves half of it in (`before` in `library/parts/meet.js` had this).

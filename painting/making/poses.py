@@ -178,6 +178,8 @@ def mirrored(k):                                                        # a blow
     return o
 
 
+P["rest"].update(hand_r=(.030, -.088, -.146), elbows=.7, grip_r=.16, palm_r=(.1, .2, -1), aim_r=(.62, -.62, -.30), fold_r=(-.1, -.05, .02, .06, .12), head=(10, -26, -8), lean=0, curl=-2, hand_l=(-.030, .034, -.160))   # the owner's choice of three, by their shadows: the golden hand open and low, as if it feels the wind
+P["rest"].pop("roll_r", None)
 for n_ in ("lamp", "shield", "seam"):                                 # written for the other hand: the golden arm is his right one
     P[n_] = mirrored(P[n_])
 SHIELD = P.pop("shield")                                                 # a moment inside "lamp", not a move of its own
@@ -208,7 +210,7 @@ def carried(n, k):
 
 
 APART = {"walk": 5, "jog": 3.5, "sprint": 2.5}                         # recorded walks fall on one line, like a catwalk
-OPEN = ("open", "give", "claim", "drain", "glide", "gather", "lamp", "shield", "seam")           # here an open hand is the meaning
+OPEN = ("rest", "open", "give", "claim", "drain", "glide", "gather", "lamp", "shield", "seam")           # here an open hand is the meaning
 for n_ in set(P) - set(STRIKES) - set(TAKEN) - {"grind", "vow", "cling"}:
     P[n_] = carried(n_, P[n_])
 
