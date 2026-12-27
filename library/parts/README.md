@@ -1,6 +1,6 @@
 # Parts
 
-The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned of him. No look, no story, no hero. They need only Three.js (a copy is in `skyline/vendor/`). Copy the ones you want into the new game's folder. How to use each is written at the top of its file.
+The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned of him. No story, no hero, and a look only in `painted.js`, with dials so that no two games share it. They need only Three.js (a copy is in `skyline/vendor/`). Copy the ones you want into the new game's folder. How to use each is written at the top of its file.
 
 | Part | What it saves you |
 |---|---|
@@ -20,6 +20,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `fight.js` | The view stands beside the two of them and loses neither, also on an upright phone. Bodies never inside each other, a blow taken on the feet, and a light wall behind dark figures |
 | `footwork.js` | Setting off, skidding to a stop and turning round, and never running backwards |
 | `cape.js` | A cape that hangs, blows and stays on his back whichever way up he is, on slow phones too. A plain red to begin with |
+| `painted.js` | A world that looks painted: sky, light, mist, drawn shadows, people, cape, still water, and the comic that runs out from a blow. All colours come from one painting of the sky (`library/painted/`). Dials: outline, softness, brush, mist, grain, colour |
 | `person.js` | Anybody from `library/people/`, ready: moves that flow, weight, eyes, a face, blows that land, a foot that holds. `hold` joins two people recorded together. It brings `blend`, `alive`, `eyes`, `mood`, `meet` and `touch` in the right order. Example: `by-heart/game.js` |
 | `film.js` | A scene as one table of shots with lines, which can be skipped and ends inside play. `between` films two people who touch |
 | `song.mjs` | Music written as notes, made into layers that loop, for `sound.js`. Run once, on the computer. Example: `by-heart/score.mjs` |
@@ -52,6 +53,8 @@ node library/parts/check/fight.cjs 8125 picture.png
 It should say: nobody outside the picture, nobody inside anybody, the camera never behind a wall. The last two numbers are how far the wall stands out from the bodies in grey.
 
 `foes.js` has its own, a thousand fights with other numbers each time, in a second and without a browser: `node library/parts/check/foes.mjs`. It should end with: ok.
+
+`painted.js` has its own, under a minute: a village on a lake that is not Vesper's, under six skies. `node library/parts/check/painted.cjs 8125 picture`. It should end with: ok. Open `check/painted.html` in a browser to play with it: click for the comic, keys 1 and 2 for another sky.
 
 The cape has its own, a minute of running, gliding and diving at three speeds of screen:
 

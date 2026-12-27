@@ -68,6 +68,14 @@ Three rules that hold for every row:
 | Quiet, with no enemy | `art/`, `painting/why.js`, step 11 | step 6. Tension can come from waiting and from light |
 | Not in a browser | everything that judges: `start.md`, `owner.md`, `critic.md`, `bodies-and-fights.md` | the code |
 
+### What carries over, and what is new every time
+
+The owner asked it on 27 December 2026: *"Whatever you're making will be adaptable right? It's not necessary that all games will be same."* They must not be.
+
+- **Carries over:** how things work. Light, mist, shadows, a body with weight, turns in a fight, a camera, a test.
+- **New every time:** the idea, the hero, the place, the colours, the story, the rules, and which parts are left out.
+- **A part is ready when it can look unlike its first game.** Before a part goes in, make one picture with it that nobody would take for the game it came from. If that cannot be done, a choice is still baked in: make it a dial.
+
 ## 3. Where the floor is still soft
 
 Do not take these as solved, because they are not.
@@ -83,17 +91,17 @@ Do not take these as solved, because they are not.
 | `loop.js` showed one empty picture whenever the sharpness changed | Mended at the source |
 | A test had to play in real time, so a whole game took many minutes | `loop.turn`: `by-heart/check/whole.cjs` plays all of it in about a minute, in three parts side by side |
 | Enemies who take turns and a boss in rounds had been written twice from nothing | `library/parts/foes.js`: only the rules, any look. `by-heart/game.js` runs on it, `library/parts/check/foes.mjs` fights a thousand fights in a second |
+| The painted look knew Vesper by name, so light, outline, mist, fading and shadows were written again | `library/parts/painted.js`: give it a painting of the sky and the light follows. Dials for outline, softness, brush, colour. `library/painted/sky.py` paints the sky, free. Proved on a village on a lake, which it turned into three different games |
 | Nothing showed how the parts fit into one whole game | `by-heart/build.sh` and `game.js` are the shortest example. Take the wiring, not the look |
 
 **Still missing, the most useful first.** Take the top one the new game needs, make it a part, and prove it by making one more thing:
 
 1. **A guide in the world.** A lamp in one game, a thread in the other, each built from nothing.
-2. **A painted look as a part.** `by-heart/cloth.js` had to begin from an empty file: light, outline, fading and shadows were written again.
-3. **Moving over ground that is not flat.** The camera for it is a part now (`trail` in `library/parts/camera.js`); the movement is still inside `step` in `by-heart/game.js`.
+2. **Moving over ground that is not flat.** The camera for it is a part now (`trail` in `library/parts/camera.js`); the movement is still inside `step` in `by-heart/game.js`.
 
 What no page can give: whether it is fun. Both games still wait for their first stranger.
 
-- **Some solved things are examples and not parts.** The painted look, the takeover, the way through the water and the lamp that shows the way live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
+- **Some solved things are examples and not parts.** The takeover, the way through the water and the lamp that shows the way live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
 - **"Better than any other browser game" is the owner's aim, not a finding.** Nobody has put it beside the others yet.
 - **No stranger has played it.** Fun, difficulty and the length of the fights rest on pretend players and on the owner.
 - **No real phone and no graphics card** was ever measured here, and nobody has judged the sound by ear.

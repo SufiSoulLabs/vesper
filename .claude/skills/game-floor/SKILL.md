@@ -64,7 +64,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Starting numbers for controls and fights | `library/gamedev-craft/`, then `T` and `F` in `skyline/` |
 | Deciding what a view is about, before you build it | `library/aesthetic/` (taste-skill): the one aesthetic reference |
 | Finding what looks machine-made, once it is built | `library/anti-slop/` (Hallmark): the one anti-slop reference |
-| A world that looks painted, without blur | `painting/look.js`, and *Soft is not blurred* in `references/lessons/world.md` |
+| A world that looks painted, without blur | `library/parts/painted.js` with a sky from `library/painted/`, and *Soft is not blurred* in `references/lessons/world.md` |
 | Still water that mirrors the city, or shows it as it used to be | `painting/look.js` (`uMem`), `painting/world.js` |
 | A look that changes with what happens: calm painting, comic when there is action | `chaos` in `painting/shades.js`, `heatNow` in `painting/look.js` |
 | A story scene that feels big | `painting/cape-scene.js`: one table of times, a search for the best place to film |

@@ -80,7 +80,14 @@ The owner asked for the city to feel soft, like a painting. A brush filter over 
 - Only action spreads the comic. It runs outward from the blow like ink in water, stays beautiful while it does, and then the painting comes back.
 - Solid gold needs the costume's own light and dark under it, or he looks like a bare statue.
 
-It is all in `painting/look.js`. The prototype is in the history: `cc08242:earlier/painting-prototype/`.
+For a new game take `library/parts/painted.js`; `painting/look.js` is the same with Vesper's city in it. The prototype is in the history: `cc08242:earlier/painting-prototype/`.
+
+Learned while taking it out (27 December 2026):
+
+- **The painting of the sky is the whole palette.** Shadows, mist, the edge of light and the colour of far hills are read from that one picture, so nothing can clash. Change the picture and the light changes with it.
+- **A sky for a game is not a landscape picture.** The player sees a sixth of the way round at once. A cloud that looks right in the whole picture fills the screen in play. One whole heap of cloud must fit in one view.
+- **A cloud has one light side and one dark side.** Lighting every puff by itself gives popcorn.
+- **Lamps go green when they are made brighter than white:** red stops first, green catches up. Keep the colour and add the glow.
 
 ## Rare is what makes a thing dangerous
 Every hut had the red energy: 234 of 284 buildings. Now only towers do, 55 of them, and only a few are in view. The same red means more, and there is somewhere calm to look.

@@ -10,6 +10,7 @@ One page for the first hour of any new project: a game, a picture, a page, a sho
 |---|---|---|
 | A game | `from-zero.md`, `../SKILL.md`, then `library/parts/` | `skyline/`, `painting/` |
 | A still picture with light that moves | One render for each lamp, added together on the page. Blender runs from Python, no window or graphics card needed | `art/one-window/` |
+| A world that looks painted, in any colours | `library/parts/painted.js`, a sky from `library/painted/sky.py`. Turn the dials until it looks like nothing we made before | `library/parts/check/painted.html` |
 | A quiet page to look at | A painted sky, a mirror of water, one thing that answers a touch | `art/what-the-water-kept/`, `painting/look.js` |
 | A person: body, face, clothes, moves | `library/setup.sh`, then `hero/README.md`. New clothes for the same body: `hero/evening.py`, the short example | `painting/hero.js` |
 | A whole small game, to see how the parts fit | `by-heart/game.js` and `build.sh`. Take the wiring, not the look | `by-heart/` |
