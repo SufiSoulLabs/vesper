@@ -82,7 +82,8 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | A body with weight: sway, shudder, eyes that follow | `library/parts/alive.js`, for any skeleton with a spine and a head |
 | Hands that do something, and who he is when nobody watches | `lamp` and `seam` in `painting/making/poses.py`, `painting/alone.js` |
 | Eyes that jump, rest and look at a hand | `library/parts/eyes.js`, for any skeleton with a bone for each eye |
-| A woman, a child, an old man, a heavy man, or anybody else, dressed and moving | `hero/folk.py`, moves in `library/motion/folk.json`, paint `folkMaterial` in `painting/look.js` |
+| A woman, a child, an old man, a heavy man, or anybody else, dressed and moving | Ready in `library/people/`, example `library/parts/check/people.html`. Made by `hero/folk.py`, moves in `library/motion/folk.json`, paint `folkMaterial` in `painting/look.js` |
+| A face that feels, on any body | `library/parts/mood.js`; the recipes are `UNITS` in `hero/human.py`, and *A face that acts* in `references/bodies-and-fights.md` |
 | Two people who touch, whatever their size | `library/parts/touch.js`, and *Hands, other bodies and touch* in `references/bodies-and-fights.md` |
 | One move flowing into the next, without a limb that jumps | `library/parts/blend.js`, for any skeleton. `painting/check/snap.cjs` measures it, and films the worst moments |
 | Blows that arrive, and feet that do not slide | `library/parts/meet.js` (`Meet` and `Plant`), for any skeleton. Say which bone is which and what each blow is meant for. `painting/check/contact.cjs` measures it. Put it in with the first punch, not after the last |

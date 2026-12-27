@@ -64,7 +64,7 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 | Is the pose good? | `painting/check/pose-wall.cjs` (all, plain light), then `painting/check/pose-sheet.cjs` (the game's own paint, last word) |
 | Do limbs pass through each other? | `painting/check/touch.py` |
 | Does he come alive when left alone, and stop when needed? Do face and eyes change? | `painting/check/alone.cjs`, `painting/check/faces.cjs` |
-| Are other people right, and do their hands arrive? | `painting/check/folk.cjs`, after `hero/folk.py` |
+| Are other people right, and do their hands arrive? | In motion `library/parts/check/people.cjs`; painted, in stills, `painting/check/folk.cjs` |
 | Does the blow land and read? | `painting/check/hits.cjs`, with `THROW=1` (a throw), `KICK=1`, `COUNTER=1`, `PARRY=1`, `DODGE=1` or `WALL=1` (a wall close behind him) |
 | Is one blow a good pose? Does a blow come back in the same fight? | `painting/check/blows.cjs`; `painting/check/repeats.cjs` |
 | Does the fist reach the body, in centimetres? | `painting/check/contact.cjs` |
@@ -97,11 +97,25 @@ Learnt on 27 December 2026. The reasons are in `lessons/bodies.md` and `lessons/
 2. If the arms are too short together, one comes nearer over the ground first. Never stretch an arm. Count the hand's length only when the hand lies along the arm: a palm laid on a sleeve adds nothing.
 3. Hand to hand: meet at a place both can reach. Hand to body: aim at the clothes, not at the bone inside.
 4. Turn the palm, reach, and repeat about five times, because each turn moves the hand a little. Then close the fingers.
-5. Measure the gap. Here it is under 1 cm in 19 still moments, and the check fails above 2.
+5. A hand that rests stays where it was laid: remember the spot on the arm. The nearest spot changes sides when somebody stands up, and the hand jumps.
+6. Work the correction out anew in every picture. One that builds on the last one feeds on itself, and she walked right into him.
+7. Ease once, outside the loop. Eased in each of five rounds, a hand lets go with a jerk.
+8. Measure in motion. Every still was perfect while three of these faults were there. Now: at most half a centimetre from hand to skin, `library/parts/check/people.cjs`.
+
+### A face that acts
+
+Do not sculpt expressions. They are mixed from ready muscle movements that fit every MakeHuman body, whatever its age.
+1. The recipes are `UNITS` in `hero/human.py`: warm is a quarter-closed eye, raised inner brows and a small smile. A new one is one line.
+2. Half strength for quiet feelings: brows and lids say more than the mouth. Sorrow is raised inner brows, a little lid and the corners down.
+3. Whatever is drawn on the face (brows, the line of the mouth, a beard) must take the movement of the skin under it. If the eyes were made larger, the lids need the same change, or they do not close.
+4. Play them with `library/parts/mood.js`, and give each person something to look at with `eyes.js`.
+5. Look at every expression on every face, side by side: `painting/check/folk.cjs`, `woman:wait_woman:.3:sorrow@20`, height `face`. Numbers cannot see a green face; a picture can.
+
+### Still to know
 
 **A trap when photographing them:** the game keeps the glow where a picture keeps how solid a thing is, so everybody came out black. `painting/check/folk.cjs` handles it.
 
-**Not proven yet:** the four people and their touches were judged in still pictures, not in a running game, and their faces do not move. Vesper's muscles and clothes were not improved this time.
+**Not proven yet:** the four people and their touches run on the example page, not in a game. "Shelter" does not fit two grown-ups. Vesper's muscles and clothes were not improved this time.
 
 ## Over things and through the air
 

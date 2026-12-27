@@ -43,7 +43,7 @@ Copy this folder to a new one beside it (the scripts look for `.claude/` and `li
 3. **Moves:** `export3d.py` lists the recorded ones it keeps, and adds poses nobody recorded. `MOVES="kneel:1:Fixing_Kneeling walk:1:Walk_Formal_Loop"` before the command adds more for one game only (name, library 1 or 2, clip); `../painting/making/pack-hero.sh` is the example.
 4. **Look at the face** close up and tiny before anything else. What went wrong with Vesper's is in the game floor: `craft.md`, *Hero*, and `lessons/people.md`.
 
-**Other people are far quicker:** `folk.py` makes a woman, a child, an old man and a heavy man, dressed and with every move, in half a minute each and without Blender: `python hero/folk.py WORK/x/anny/data/mpfb2 WORK/folk`. The files (about 2 MB each) are not kept, because this makes them again. Paint them with `folkMaterial` from `painting/look.js`, and look at them with `painting/check/folk.cjs`, which also fails when a hand does not arrive.
+**Other people are far quicker:** `folk.py` makes a woman, a child, an old man and a heavy man, dressed and with every move, with a face that feels. **They are ready in `library/people/`**, about 2 MB each. To change one or add somebody, without Blender: `python hero/folk.py WORK/x/anny/data/mpfb2 WORK/x/anny/data/faceunits01/targets/faceunits library/people woman`. Paint them with `folkMaterial` from `painting/look.js`, and look at them with `painting/check/folk.cjs`, which also fails when a hand does not arrive.
 
 Vesper's own clothes do not fit another body: his shoulder guard did not. Most of the difference people see is clothes, hair and face, so expect the work to be in step 2.
 

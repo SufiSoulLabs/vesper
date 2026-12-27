@@ -12,6 +12,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `warn.js` | Points at danger the player cannot see, and says when to move. The same file as `skyline/warn.js` |
 | `alive.js` | Weight: his chest carries on when he brakes, a hit body shudders, and he looks at whoever matters. Lies over any move |
 | `eyes.js` | Eyes that jump and rest, look at a hand or a person, and wander a little when nothing calls. Needs a bone for each eye |
+| `mood.js` | A face that feels: warm, sorrow, a crooked smile, effort, awe, and blinks by itself. For any mesh whose face shapes have those names |
 | `blend.js` | From one move into the next, always the short way: no leg that crosses two metres in one picture. Checked by `painting/check/snap.cjs` |
 | `meet.js` | Blows that arrive: arm or leg is bent (or knee or elbow brought) in the last twelfth of a second so it lands on the head, chest, belly or shin it was meant for. `Plant` holds the foot he runs on |
 | `touch.js` | Two people touch, whatever their size: a hand arrives on a hand, an arm or a back, the palm turns to it and the fingers close. For people made by `hero/folk.py` |
@@ -55,3 +56,5 @@ node library/parts/check/cape.cjs 8125 picture
 It should say: in front in 0% of the pictures at 60, 30 and 15 a second.
 
 Tested in Chromium without a graphics card, on 25 and 26 December 2026. Not yet on a real phone. Vesper has his own `fight.js` ideas inside `painting/game.js`, and still uses older versions of the rest, apart from `warn.js`, and in the painting `sharp.js`, `alive.js`, `meet.js`, `footwork.js` and `cape.js`, which are these files.
+
+**People, faces and touches:** `check/people.html` is the short example: four people from `library/people` walk, wait, feel, look at each other and touch. `node library/parts/check/people.cjs OUT.png` runs all of it at 30 pictures a second and measures hands, feet, eyes and faces.
