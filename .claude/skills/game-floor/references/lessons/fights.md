@@ -25,13 +25,14 @@ The owner named *Sleeping Dogs* as the fights to learn from. What we took: blows
 ## About the last blow
 
 - Hold the enemy's death back until the picture is over. Sparks hid the hero for months; delaying the burst by half a second solved it without removing one spark.
-- Order: a held breath, one frame in ink, one comic panel held for half a second, the burst in slow motion, then home. About a second and a half in all, and only for a last blow, so it stays special.
+- Order in Vesper since 27 December 2026: the picture holds for a quarter of a second, the burst goes on in slow motion, and the painting flows back from the spot where the blow landed, in about a second and a half (`J.wash` in `painting/shades.js`). Only for a last blow, so it stays special, and not for Umbra, whose ending is his own. The first game, `skyline/`, has one frame in ink and one comic panel there; the points below about paper and layers belong to that one.
 - Draw only the people and leave the rest as paper. Put them on their own camera layer. Anything far away is background, and that is all the shader needs to know.
 - Look from behind his shoulder on the sunlit side, so he is big, and test for walls before choosing.
 - Everything stands still but the cloth.
 - Move the camera and you must also move the eye that the shaders use. The skin turned pink because they still had the old one.
 - "Stop the world" must be a switch, not a short countdown. On a slow machine the countdown ran out between two pictures and the enemy died early.
-- With reduced motion switched on there is no flash and no cut, only the plain hit.
+- With reduced motion switched on there is no flash, cut or hold. The painting still flows back.
+- **If the player starts something new, the return stops at once.** Otherwise an old ending runs into the next fight.
 
 ## Many enemies, one at a time
 A pack feels like a crowd but stays fair if they take turns: everyone circles, one (later two) may strike, and the view and the warning follow whoever is about to. Give each its own place round the hero and keep them pushed apart.

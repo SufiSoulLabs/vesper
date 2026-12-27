@@ -65,4 +65,5 @@ How to understand the owner of this repository the first time. Learnt over three
 | "all black" (when the darkness takes over) | The hero lost his face and became one more shadow | The clothes change colour, the face stays | *The best idea must be in the hands* |
 | "he repeats certain moves" | Fixed chains, too few blows | Always the one not used for longest, from more kinds than the fight needs | *He must not repeat himself in one fight* |
 | "silhouettes repeat" | The same few figures side by side | A rule that keeps twins apart | *Repeats are seen at once* |
+| "It'll stray from aesthetics" | A gap closed with more objects, copied from another game | Keep the calm. Let light, colour and timing do more, with what is already drawn | *Better looks for no speed* in `speed.md` |
 | "aesthetic graffiti", "not related to the game" | Every wall explained the story | Some things are only there to be beautiful | *Not everything has to point at the story* |

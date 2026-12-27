@@ -76,6 +76,7 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 
 - **A city shared by many players.** The owner said no: "A new way of doing something" was the wish.
 - **Silence as a no** when the darkness asks. The owner: "The power should have a side effect", and giving in is fun in a fight.
+- **Filling the streets** with stairs, boats and signs, because another game has them. The owner: "Nah. It'll stray from aesthetics." What got a yes for instead: the sky, the water and the last blow answering him.
 - **A sequel, a reskin or a starter game.** The floor is knowledge, not a template.
 - **Paid makers of models, music and voices.** Free only, unless the owner agrees. The list is in `toolbox.md`.
 
