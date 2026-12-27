@@ -24,6 +24,7 @@
 - **Paint it, do not build it.** All of it is drawn in the wall's own paint (`shop()` in `skyline/look.js`), with no new shapes. It goes dark and comes back with the building.
 - **Printed dots are for small sizes.** Large ones on a wall look like leopard skin. Pen strokes suit big dark walls, one way only: crossed, they look like tartan, and wavy, like wood.
 - **Wet asphalt pulls lights into tall streaks.** Mirrored windows looked like scribble. A few wide streaks look like rain.
+- **What must be seen from far away has to burn through the haze.** The far towers were red only in their small windows; at a distance those melt into the wall, and the black glass and the haze then covered them. `burn` in `TOWN_F` (`painting/look.js`) lets that red through both. Judge such a thing from a roof, not from its foot.
 - **Paint is not free.** The first version was about a quarter slower at street level. Skipping what is sunlit or far away brought it to 10 to 14% with software drawing. Not measured on a real graphics card.
 
 ## About big empty surfaces (roofs, 24 December 2026)

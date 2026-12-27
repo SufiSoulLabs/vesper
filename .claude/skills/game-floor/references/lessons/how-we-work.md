@@ -54,6 +54,10 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 - **The instructions are part of the part.** The cape was lifted out and its own first lines said "facing" where the code wanted "behind him". On a stranger's body it came round to the front in 21 of 100 pictures. The author never sees such a mistake, because he knows what he meant. Follow your own instructions on a body that is not yours, with a test that counts.
 - **Copying over something that has grown its own lines loses them.** The game's page was copied onto the website by hand, and its description and share picture were gone for some minutes. The rule against it stood in this handbook. What has been done by hand twice, and has a trap in it, becomes a script: `painting/to-site.sh`.
 
+## Go back over everything that was asked
+
+- **What was once done can quietly stop being true.** On 27 December 2026 the owner asked whether anything had been missed. Every message was read again, also the ones sent while work was going on (they sit in another part of the record), and each doubtful one was checked in a picture of today's game. The red buildings in the distance, asked for on the 25th and reported as done, could hardly be seen. The code was still there. After a run of big changes, go down the owner's list again, with pictures.
+
 ## How an agent gets better
 
 The model does not change between sessions. What changes is what it is given to read, what it can check and who corrects it.
