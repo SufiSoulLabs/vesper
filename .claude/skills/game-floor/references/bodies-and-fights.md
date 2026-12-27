@@ -25,10 +25,10 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 ## 2. The pose
 
 - **Look at the outline first,** from the camera that will show it, small, from four angles.
-- **Vesper and Umbra stand like men:** hips level, feet as wide as the shoulders, back straight, toes not pointed, hands half closed. This beats the older rule of tilting hips against shoulders, which made them look feminine.
+- **Vesper and Umbra stand like men:** hips level, feet as wide as the shoulders, back straight, toes not pointed, hands half closed. One exception, chosen by the owner: at rest Vesper's golden hand is open and low, away from the body, because it is what makes his shadow his own. This beats the older rule of tilting hips against shoulders, which made them look feminine.
 - **No twins.** Get the difference from one foot forward, turned shoulders and different arms, not from the hip.
 - One long line through the body. Two poses that look alike are one pose.
-- Limits: elbow 10 to 152 degrees and never locked in a blow, wrist under 50. Chest turns before the head does.
+- Limits: elbow 10 to 152 degrees and never locked in a blow, wrist under 50, up to 62 only in a slow gesture where the palm has something to show. Chest turns before the head does.
 - A fist only when he means it.
 - Two corrections of the same pose: change the idea, not the pose.
 
@@ -63,6 +63,8 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 |---|---|
 | Is the pose good? | `painting/check/pose-wall.cjs` (all, plain light), then `painting/check/pose-sheet.cjs` (the game's own paint, last word) |
 | Do limbs pass through each other? | `painting/check/touch.py` |
+| Does he come alive when left alone, and stop when needed? Do face and eyes change? | `painting/check/alone.cjs`, `painting/check/faces.cjs` |
+| Are other people right, and do their hands arrive? | `painting/check/folk.cjs`, after `hero/folk.py` |
 | Does the blow land and read? | `painting/check/hits.cjs`, with `THROW=1` (a throw), `KICK=1`, `COUNTER=1`, `PARRY=1`, `DODGE=1` or `WALL=1` (a wall close behind him) |
 | Is one blow a good pose? Does a blow come back in the same fight? | `painting/check/blows.cjs`; `painting/check/repeats.cjs` |
 | Does the fist reach the body, in centimetres? | `painting/check/contact.cjs` |
@@ -77,6 +79,29 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 | Power-up, cape, ending | `painting/check/moments.cjs` |
 
 Look at still pictures in a row. At full speed every one of these faults hid. Hanging is the other way round: no still picture shows it, only the count does.
+
+## Hands, other bodies and touch
+
+Learnt on 27 December 2026. The reasons are in `lessons/bodies.md` and `lessons/people.md`.
+
+**A hand that does something.** Say three things: where the palm looks, where the fingers point, how far each finger closes. The forearm turns first and the wrist gives the rest. Begin and end in the resting pose.
+
+**Another body.**
+1. A real shape of that age and build (`WHO` in `hero/folk.py`), never the hero scaled.
+2. Put a recorded move on it as turns of the bones, and correct for the angle its arms and legs have at rest. Copying positions would bend them wrongly.
+3. Scale the way it travels by the length of its legs, and set the height by its own lowest foot. Otherwise it floats, or its feet slide.
+4. A long skirt follows the hip at the top, the thigh on its own side below, and the shin under the knee. A belt takes the movement of the skin under it.
+
+**Two people who touch** (`library/parts/touch.js`).
+1. Take two who were recorded together, and measure which places come nearest to each other, picture by picture. That says which hand rests on what, and when.
+2. If the arms are too short together, one comes nearer over the ground first. Never stretch an arm. Count the hand's length only when the hand lies along the arm: a palm laid on a sleeve adds nothing.
+3. Hand to hand: meet at a place both can reach. Hand to body: aim at the clothes, not at the bone inside.
+4. Turn the palm, reach, and repeat about five times, because each turn moves the hand a little. Then close the fingers.
+5. Measure the gap. Here it is under 1 cm in 19 still moments, and the check fails above 2.
+
+**A trap when photographing them:** the game keeps the glow where a picture keeps how solid a thing is, so everybody came out black. `painting/check/folk.cjs` handles it.
+
+**Not proven yet:** the four people and their touches were judged in still pictures, not in a running game, and their faces do not move. Vesper's muscles and clothes were not improved this time.
 
 ## Over things and through the air
 

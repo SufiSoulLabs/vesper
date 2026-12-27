@@ -80,6 +80,10 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Taken over: a black lotus opens under him and folds shut, a red sun comes up behind it, gold comes through the cracks, he bursts it, the sun turns to dawn | `painting/surge.js`, `uLost` and `uTear` in `painting/look.js`, and *A second of power* in `references/lessons/bodies.md` |
 | Travelling for the joy of it: through the water into another state of the same city, and out somewhere else | `painting/deep.js`, and *Dash is so close to it* in `references/lessons/movement.md`. Teleports with a calm camera and drawn lightning: `references/graveyard.md` |
 | A body with weight: sway, shudder, eyes that follow | `library/parts/alive.js`, for any skeleton with a spine and a head |
+| Hands that do something, and who he is when nobody watches | `lamp` and `seam` in `painting/making/poses.py`, `painting/alone.js` |
+| Eyes that jump, rest and look at a hand | `library/parts/eyes.js`, for any skeleton with a bone for each eye |
+| A woman, a child, an old man, a heavy man, or anybody else, dressed and moving | `hero/folk.py`, moves in `library/motion/folk.json`, paint `folkMaterial` in `painting/look.js` |
+| Two people who touch, whatever their size | `library/parts/touch.js`, and *Hands, other bodies and touch* in `references/bodies-and-fights.md` |
 | One move flowing into the next, without a limb that jumps | `library/parts/blend.js`, for any skeleton. `painting/check/snap.cjs` measures it, and films the worst moments |
 | Blows that arrive, and feet that do not slide | `library/parts/meet.js` (`Meet` and `Plant`), for any skeleton. Say which bone is which and what each blow is meant for. `painting/check/contact.cjs` measures it. Put it in with the first punch, not after the last |
 | Setting off, stopping and turning round with weight, and never running backwards | `library/parts/footwork.js`. `library/parts/check/body.html` shows it, `meet.js` and `alive.js` on a body that is not Vesper's |
