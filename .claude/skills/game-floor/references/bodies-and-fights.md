@@ -48,7 +48,7 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 
 - **Blows come in chains of two or three,** each landing before the body has recovered from the last.
 - **Nothing twice in one fight.** Do not write chains down: write openers, middles and ends, and always take the one not used for longest (`plan` in `painting/game.js`). It needs more kinds than the longest fight has blows, here over thirty. Throws and other showpieces rarely.
-- **His face is always visible.** When darkness takes him his clothes turn red and his eyes glow; face and neck stay. As a black shape between black enemies nobody could tell who struck.
+- **His face is always visible.** When darkness takes him, and only then, his clothes turn red and his eyes glow; face and neck stay. As a black shape between black enemies nobody could tell who struck.
 - **Film it from the side of the two of them.** From behind, his back hides his fist. Pull back while he swings somebody, or the man flies through the camera. Whoever is kicked away stays in the picture until he lands; if only one can stay, it is the hero.
 - **Nobody stands inside anybody.** Everyone keeps an arm's length, more while he reels, and the others make room while he holds one of them.
 - **Use the place.** *Sleeping Dogs*, the owner's reference, is remembered for three things: taking hold of people, using what stands around, and counters. We have the hold and throw, walls and other men to throw them into, the counter, and a push kick into a wall close behind him with a last blow there (`wallBy` in `painting/game.js`, `J.slam` in `painting/shades.js`). Not yet: objects such as railings, windows or a parked car. (Known from summaries of articles; the articles refused us.)
