@@ -115,7 +115,7 @@ Do not sculpt expressions. They are mixed from ready muscle movements that fit e
 
 **A trap when photographing them:** the game keeps the glow where a picture keeps how solid a thing is, so everybody came out black. `painting/check/folk.cjs` handles it.
 
-**Not proven yet:** the four people and their touches run on the example page, not in a game. "Shelter" does not fit two grown-ups. Vesper's muscles and clothes were not improved this time.
+**Not proven yet:** the four people and their touches run on the example page, not in a game. "Shelter" does not fit two grown-ups. Vesper's clothes are finished as they are: smooth, no creases (`graveyard.md`).
 
 ## Over things and through the air
 

@@ -66,6 +66,7 @@ All built and buried on 26 and 27 December 2026.
 | Gold climbing over his whole body with every win | The owner loves gold boots with black above; by the eighth building the trousers were gold | Gold stops at the boots, and the seams burn brighter |
 | Three looks into the water | "Once is enough", and not the first time | One look, after the darkness has won again and again, where he changes all the way |
 | People who blame him, a darkness that takes him without asking, an ending where he is lost for good | "The story is becoming way too dark" | The people light their windows and call him home |
+| Creases in his coat and trousers wherever a joint bends (27 December 2026) | Owner: "No don't make the coat crease. It's not aesthetic or needed." Correct cloth, but it broke the clean shapes | Smooth cloth in broad planes of light. Movement shows in the coat tails and the cape |
 | Umbra all black, without a face | The owner wanted to see him: own face, red eyes, red clothes, black boots | `uUmbra` in `painting/look.js` |
 | The painting drying up although the player fought it | "That shouldn't happen" | One press saves it |
 
