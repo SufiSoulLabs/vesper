@@ -105,7 +105,7 @@ export function makeWill({ scene, W, P, C, J, Sound, touch, fx, held, stats }) {
     if (fight) { w.roam = 0; const at = WILL.at(J.n)[w.calls]; if (at !== undefined && J.part >= at && J.prey() && !P.combo && P.dashT <= 0) { w.calls++; call(true); } }
     else if (J.taken >= WILL.city && J.taken === J.beaten && w.asked < J.taken && J.read >= Math.min(J.beaten, 9) && !J.gaze) { if ((w.roam += dt) > WILL.wait && P.mode !== 'wall' && (w.look = (w.look || 0) - dt) <= 0) { w.look = .5; if (goal(WILL.near)) { w.asked = J.taken; call(false); } } }
     return false; };
-  function call(fighting) { w.fighting = fighting; go('call'); Sound.play('dark'); fx.shake(.18); fx.ring(P.p, UP, 6, RED, .6); if (fighting) say('fight', `The darkness offers him double strength. Hold ${key} to refuse.`, `Double strength again? Hold ${key} to refuse.`, 2.4); else say('city', `The darkness has seen a lit window. Hold ${key} to stop it!`, `It is hungry again! Hold ${key}!`); }
+  function call(fighting) { w.fighting = fighting; go('call'); Sound.play('dark'); fx.shake(.18); fx.ring(P.p, UP, 6, RED, .6); if (fighting) say('fight', `The darkness wants to fight for him. Hold ${key} to keep control.`, `It wants to take over again. Hold ${key} to keep control.`, 2.4); else say('city', `The darkness has seen a lit window. Hold ${key} to stop it!`, `It is hungry again! Hold ${key}!`); }
 
   // ---- every picture: the black on him is the only gauge there is
   w.tick = (dt, time) => {
