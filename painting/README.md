@@ -66,6 +66,7 @@ This folder holds the game: only what differs from `skyline/`, which is untouche
     bash to-site.sh OUT/game SITE/vesper   # onto a website, keeping what only its page has
     node check/shades-check.cjs 8171     # do the enemies hang, jump, spin or flicker between poses? stuck, jumps and spins should be 0
     node check/will-check.cjs 8171       # what it costs when the darkness takes over, and that one tap saves the painting
+    node check/alone.cjs 8171 OUT        # does he come alive when left alone, and stop when he is needed? faces.cjs: do face and eyes change?
     node check/words.cjs 8171            # does every line fit on every screen, phones upright too?
     node check/cape-air.cjs 8171 30      # and does it stay there when he flies, dives and flips, on a slow phone too?
     node check/waste.cjs 8171            # how much memory each picture throws away, and where

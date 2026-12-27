@@ -68,3 +68,14 @@ Said on 25 December 2026, while I was still trying to film a man beside a giant.
 - **Decide what counts as the same move.** The glide after the dash passed as something new, and he never learned at all until a test caught it.
 - **Measure cost by switching the thing on and off in the same view.** Two separate moments compared two different views: it said 2,000 triangles, the truth was 78,000.
 - **Time can run backwards for one frame** after a page has been busy. Never let a time step be less than zero.
+
+## Other people, whole and moving
+
+- **Start from a real body of that age and build, never from the hero made smaller or wider.** `hero/folk.py` makes a woman, a child, an old man and a heavy man, and a new one is one entry and one function that dresses them.
+- **Give each their own recorded walk and wait.** Filled in black, all four could be told apart at once. That matters more than their faces.
+- **Actors who play "old" overdo it.** The stoop was taken back by 30 degrees (`upright`), and he became somebody with dignity.
+- **Hair and hat are the outline.** With close-cropped hair the woman read as a man; a round cloud of hair and a band made her somebody.
+- **Brows decide the mood.** Sloping in by a few degrees, everybody looked cross, the child too. Level, or raised in the middle, is kind.
+- **Nostrils print as a black bar, bare toes show through shoes, a belt floats when he bends.** Smooth the first, cap the second, and let the third follow the skin under it (`worn`).
+- **Two people touching:** use two who were recorded together, then make the hand arrive. Bodies of another size miss by 10 to 30 cm. `library/parts/touch.js` brings hand to hand, arm or back, turns the palm, closes the fingers, and moves whoever is too far away. `library/motion/folk.json` knows which hand rests where: it was measured, not guessed.
+- **Not every hand can arrive.** If somebody has to come nearer than about 30 cm, the bodies go through each other: leave that touch out. "Shelter" is meant for a grown-up and a child.

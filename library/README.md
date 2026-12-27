@@ -36,6 +36,8 @@ More skills are in `../.claude/skills/`, which Claude Code loads by itself: game
 
 `parkour.json` holds four vaults, a cartwheel and a handspring over an edge, a dive into a roll, a front, side and back flip, a backflip off a wall, a running leap, a leap with both knees up and a long jump off both feet, by real people (Apache-2.0 and Carnegie Mellon, credit in `LICENSE.txt`).
 
+`folk.json` is how others move, made by `folk.py`: old, child, woman and heavy (walk and wait), a sad and a glad walk, and four things two people do together: one pulls the other to their feet (`raise`, `raised`), kneels to comfort (`comfort`, `grieve`), shields (`shelter`, `sheltered`), walks hand in hand (`lead`, `led`). `hero/folk.py` puts them on real bodies.
+
 `fights.json` holds 41 cuts from real fighters: punches, elbow, knee, kicks, a block, a dodge, a guard that loops, being hit, getting up, and one throw recorded with two people together (`swing` is the thrower, `swung` the thrown). In every blow the hit is on frame 3. `CUTS` in `recordings.py` names them all with their source; where to find more is in *Recorded movement* in `../.claude/skills/game-floor/references/toolbox.md`. Credit in `LICENSE.txt` is required.
 
 

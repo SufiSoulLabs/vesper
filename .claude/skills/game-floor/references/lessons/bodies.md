@@ -140,3 +140,13 @@ Ready for any body: `library/parts/cape.js`. On a dummy that is not Vesper it wa
 - Keep the cloth out by moving it, without giving it speed. Otherwise the push throws it over his head.
 - At the start he is still slow, so give the cloth its own wind for a second, or it hangs beside him.
 - The film had been looked at many times, from cameras where it seemed fine. `painting/check/cape-check.cjs` counts instead.
+
+## "Work on the middle and weak areas": hands, eyes, being alone
+
+- **A hand has three answers to give:** where the palm looks, where the fingers point, how far each finger closes. A pose that only says where the hand is gets a mitten (`palm_`, `aim_`, `fold_` in `hero/export3d.py`). Turn the forearm first; the wrist gives only what is left, up to 62 degrees.
+- **A hand is only as alive as what it holds.** The lamplighter's flame (`painting/alone.js`) says more than any gesture with nothing in it.
+- **What somebody does when nobody watches is who they are.** Begin after about five seconds of rest, start and end in the resting pose, and stop the moment the player wants something. `painting/check/alone.cjs` proves all three.
+- **Eyes jump, then rest.** They never slide. Eyes on the hand make a gesture mean something (`library/parts/eyes.js`).
+- **At rest a face is warm, not smiling.** A constant smile reads as a mask. Sorrow and a crooked smile are used for a moment and then go.
+- **The shadow test:** fill the figure with black. If he could be anybody, change what he does with his hands or his weight, not his clothes.
+- **Undo corrections in the opposite order.** When one bone is corrected twice in a picture, going back in the same order leaves half of it in (`before` in `library/parts/meet.js` had this).
