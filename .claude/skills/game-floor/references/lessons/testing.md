@@ -95,3 +95,7 @@ A new rule that waits for the player stops a test that does not know it, and "no
 - **A check must say how much it measured, and fail when that is nothing.** `straight.cjs` said OK with "-Infinity cm": a wrong sign had thrown every picture away. Run every new check on the old, broken version too. If that passes, the check is broken.
 - **Never set the limit at what you have.** The lightning lost him from the picture in 8 of 145, so I wrote "fewer than 15" and had a green check with a fault in it. Write down what is right, usually none, and let it be red until it is true.
 - **Send several strangers through the whole game, not one through the beginning.** The first building worked for everybody. The tower that could not be won showed only at the fifth, for one in many. Eight strangers with different luck, start to end, print what happened to each.
+
+## A test that need not wait for the clock (27 December 2026)
+
+Playing in real time without a graphics card, one place of a five-minute game did not fit in 85 seconds. `loop.turn(1 / 30)` in `library/parts/loop.js` moves the game on by hand and draws only when a picture is wanted: the whole game in about a minute, in three parts side by side (`by-heart/check/whole.cjs`). It also gives true lengths. That is how we saw a last enemy fall in 3.6 seconds, which no picture had shown. Print how long every part takes, for a good and for a clumsy player.

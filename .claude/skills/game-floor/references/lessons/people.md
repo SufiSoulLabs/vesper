@@ -85,3 +85,9 @@ Said on 25 December 2026, while I was still trying to film a man beside a giant.
   - *Black specks and dotted seams are not dirt but holes.* Divide neighbouring triangles together (`finer()`), and give a turned edge only to a real edge (`rim()`): a painted line is not one.
   - *Ink goes round people, never over a face or in a hollow*, where it prints as a crease.
 - **A recording has a posture, and it may be a caricature.** Ours were actors playing "gangly teen" and "strong man": hips tipped back 20 to 30 degrees, chin up, arms held off. The owner: "Why are their postures weird." Measure the average lean first (0 is straight). Keep the movement, put your own stance under it (`STAND` in `hero/folk.py`), calm the sway of somebody who waits, and close the fingers a little: nobody recorded them.
+
+## Things that went wrong with people in the second game (27 December 2026)
+
+- **Too dark in a shader of your own.** `hero/folk.py` writes colours in linear light. three.js corrects that by itself, a raw shader does not: `pow(colour, vec3(1. / 2.2))` first. `skin` in `by-heart/cloth.js` is the example.
+- **Her back hid the face that mattered.** A camera behind the shoulder is wrong for two people who touch. Stand square to the line between their heads and try both sides (`between` in `library/parts/film.js`). With a cape or a shawl, move towards the one who has none.
+- **A sad person on a chair floated beside it.** Recorded pairs do not know our furniture. Read where the hips end up and move the pair until they are on the seat (`together` in `by-heart/game.js`).

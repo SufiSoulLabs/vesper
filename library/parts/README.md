@@ -6,7 +6,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 |---|---|
 | `input.js` | Keys, mouse, and a phone's stick and buttons with both thumbs at once. Early presses count, and nothing sticks when the window loses focus |
 | `camera.js` | Follows from behind, never looks through a wall, shakes when told to, respects people who turn movement off |
-| `loop.js` | Equal steps for the rules, smooth pictures on any screen, freezing and slow motion |
+| `loop.js` | Equal steps for the rules, smooth pictures on any screen, freezing and slow motion. `turn` moves it on by hand, so a test need not wait for the clock |
 | `sharp.js` | Keeps pictures coming evenly: a little softer when one in eight is late two seconds running, in steps too small to see, never under 1.2 on a phone that can hold 60, and a steady 30 before it goes softer than that. `loop.js` uses it. Ask `due(now)` before each picture. `painting/` uses this very file: `build.sh` copies it. Tried on seven pretend phones by `painting/check/sharp-check.mjs` |
 | `sound.js` | Effects made by code, and music in layers that change on the bar. Works with no sound files |
 | `warn.js` | Points at danger the player cannot see, and says when to move. The same file as `skyline/warn.js` |
@@ -19,6 +19,9 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `fight.js` | The view stands beside the two of them and loses neither, also on an upright phone. Bodies never inside each other, a blow taken on the feet, and a light wall behind dark figures |
 | `footwork.js` | Setting off, skidding to a stop and turning round, and never running backwards |
 | `cape.js` | A cape that hangs, blows and stays on his back whichever way up he is, on slow phones too. A plain red to begin with |
+| `person.js` | Anybody from `library/people/`, ready: moves that flow, weight, eyes, a face, blows that land, a foot that holds. `hold` joins two people recorded together. It brings `blend`, `alive`, `eyes`, `mood`, `meet` and `touch` in the right order. Example: `by-heart/game.js` |
+| `film.js` | A scene as one table of shots with lines, which can be skipped and ends inside play. `between` films two people who touch |
+| `song.mjs` | Music written as notes, made into layers that loop, for `sound.js`. Run once, on the computer. Example: `by-heart/score.mjs` |
 | `keep.js` | Closing the page and coming back, and one new thing each real day (`today`, `ofDay`). Old or broken records are left alone |
 | `play.cjs` | Plays the game with real keys and touches, on a computer screen and a phone, takes pictures, fails on any error |
 

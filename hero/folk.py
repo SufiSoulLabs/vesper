@@ -8,7 +8,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import human, vesper3 as K  # noqa: E402
 from vesper3 import Piece, disc, ease, eye, join, normals, relax, rgb, tube, unit  # noqa: E402
-FOLK = json.loads((HERE.parent / "library/motion/folk.json").read_text()); REC = FOLK["bones"]; B = REC + ["grip_l", "bend_l", "grip_r", "bend_r", "L_Eye", "R_Eye"]; K.BONES[:] = B; UNITS = dict(human.UNITS); K.SHAPES[:] = [*UNITS, "his"]; FACE0 = 10 + len(B)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "library/motion")); FOLK = json.loads((HERE.parent / "library/motion/folk.json").read_text()); REC = FOLK["bones"]; B = REC + ["grip_l", "bend_l", "grip_r", "bend_r", "L_Eye", "R_Eye"]; K.BONES[:] = B; UNITS = dict(human.UNITS); K.SHAPES[:] = [*UNITS, "his"]; FACE0 = 10 + len(B)
 AVG = "averagemuscle-averageweight"
 SOFT = {**human.BOTH("eye-height2-incr", .6), **human.BOTH("eye-height1-incr", .3), **human.BOTH("eye-scale-incr", .6), **human.BOTH("eye-bag-decr", .8), "mouth/mouth-angles-up": .55, "forehead/forehead-scale-vert-decr": .2}
 WHO = {   # shapes and how much of each; metres tall; how much larger the head is than life; skin; hair
@@ -17,6 +17,11 @@ WHO = {   # shapes and how much of each; metres tall; how much larger the head i
     "elder": dict(mix={"universal-male-old-averagemuscle-minweight": .6, f"universal-male-old-{AVG}": .4, "african-male-old": .2, "asian-male-old": .3, "caucasian-male-old": .5}, face={"mouth/mouth-angles-up": .6}, tall=1.68, head=1.04, skin="#cf9672", hair="#e6e0e6"),
     "heavy": dict(mix={"universal-male-young-averagemuscle-maxweight": .85, f"universal-male-young-{AVG}": .15, "african-male-young": .3, "caucasian-male-young": .7}, face={"stomach/stomach-pregnant-incr": .25, "mouth/mouth-angles-up": .6}, tall=1.80, head=1.02, skin="#b06e48", hair="#3b2020"),
     "grandmother": dict(moves="woman", mix={f"universal-female-old-{AVG}": 1, "african-female-old": .2, "asian-female-old": .4, "caucasian-female-old": .4}, face={"head/head-round": .3, "mouth/mouth-angles-up": .6, **SOFT}, tall=1.56, head=1.06, skin="#c98f6c", hair="#ded6e2"),
+    "noor": dict(moves="woman", mix={f"universal-female-young-{AVG}": .45, "universal-female-young-averagemuscle-minweight": .55, "african-female-young": .1, "asian-female-young": .55, "caucasian-female-young": .35, f"proportions/female-young-{AVG}-idealproportions": .8}, face={"head/head-oval": .6, "chin/chin-width-decr": .45, "mouth/mouth-lowerlip-volume-incr": .4, "mouth/mouth-upperlip-volume-incr": .3, "nose/nose-scale-horiz-decr": .4, **SOFT}, tall=1.70, head=1.07, skin="#b87850", hair="#1a1220",
+                 only="walk_woman wait_woman lead led raise raised comfort grieve run jog idle air land glide slide cross hook upper body rise round wheel arc crescent heel scythe side sweep felled getup reel skid skidR burst front turn wing guard kneel dance",
+                 acts="run=Sprint_Loop jog=Jog_Fwd_Loop idle=Idle_Loop air=Jump_Loop land=Jump_Land glide=NinjaJump_Idle_Loop slide=Slide_Loop kneel=Fixing_Kneeling dance=Dance_Loop cross hook upper body rise round wheel arc crescent heel scythe side sweep felled getup reel skid skidR burst front turn wing guard"),
+    "moth": dict(moves="woman", mix={f"universal-female-young-{AVG}": 1, "caucasian-female-young": .7, "asian-female-young": .3, f"proportions/female-young-{AVG}-idealproportions": 1}, face={"head/head-oval": .9, "chin/chin-width-decr": .7, "nose/nose-scale-horiz-decr": .4}, tall=1.92, head=.98, skin="#e6dfe0", hair="#f6f1ea",
+                 only="wait_woman walk_woman idle air lash swat hook spear crash arc felled reel getup guard spell sit", acts="idle=Spell_Simple_Idle_Loop air=Jump_Loop spell=Spell_Simple_Shoot sit=Sitting_Idle_Loop lash swat hook spear crash arc felled reel getup guard"),
 }
 INK, CREAM = "#1a1226", "#efe4d6"
 
@@ -350,6 +355,26 @@ def grandmother(b):   # a long plum dress, a cream shawl, silver hair put up. Th
     b.shoes("#43304a", 1.3); return b.done(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.78) * .1, b.throat(p, .004)))
 
 
+def noor(b):   # the hero of by-heart/: an indigo tunic to the knee, open at the sides, a vermilion sash, narrow cream trousers, and her grandmother's knot of hair
+    J, k = b.J, b.k; waist = J["spine-3"][2] - .01; neck = J["neck"][2]; hx = J["head"][0]; b.face("#1a1220", ((132, 44, 52), (178, 74, 74)), big=1.28, thick=.86, arch=1.8, tilt=-.4, full=1.05); C, D, G, V = "#27306e", "#171c48", "#f0b542", "#d8402f"; z0 = waist - .012
+    q = b.fabric(lambda p: .009 + .010 * ease((b.arm(p) - 1.0) / .8), 40); q.a[:, 6:9] = rgb(C)[:3]; q = b.line(q, lambda p: np.where(b.onarm(p), (b.arm(p) - 1.40) * .24, 1), .006, G)
+    top = q.cut(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.52) * .24, np.maximum(z0 - p.v[:, 2], b.throat(p, .012))))[0]; keep = Piece(top.a.copy(), top.f); b.close(top, .008, G, z0); b.trousers("#efe2cc", .008, .010, waist - .06); b.fall(keep, z0, .56, .13, C, D, folds=5, wave=.012, band=(.020, G))
+    belt = q.cut(lambda p: np.where(b.onarm(p), 1, np.abs(p.v[:, 2] - waist - .004) - .034))[0].push(.006); belt.a[:, 6:9] = rgb(V)[:3]; b.close(belt, .007, "#8c1f28")
+    b.collar([(.005, -.012), (.004, .006), (.006, .020)], 24, C, D, G); [b.button(top, 0, neck - .07 - i * .045, .0075, G, D) for i in range(3)]
+    b.layer(lambda p: b.hairline(p, .003, .016), .013, b.me["hair"]); b.curls([hx - .070 * k, 0, b.top + .010], (.046, .050, .044), 70, .0150, b.me["hair"]); b.ball([hx - .056 * k, 0, b.top - .014], (.040, .044, .010), V)
+    for l, sg in zip(b.lobes(), (1, -1)): b.ball(l + [.002, sg * .004, -.012], (.0055, .0055, .0095), G)
+    b.shoes("#d8402f", 1.86); return b.done(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.40) * .1, b.throat(p, .004)))
+
+
+def moth(b):   # the one who eats the valley, by-heart/: a long pale dress like a folded wing, a high collar, white hair. Her wings are made in the game
+    J, k = b.J, b.k; waist = J["spine-3"][2] - .01; neck = J["neck"][2]; b.face("#8f8494", ((122, 92, 112), (160, 126, 142)), big=1.30, thick=.7, arch=3.0, tilt=-2.2, full=.9); C, D, L = "#ddd3cf", "#a79cab", "#6b5d78"; z0 = waist
+    q = b.fabric(lambda p: .009 + .022 * ease((b.arm(p) - 1.0) / .9), 40); q.a[:, 6:9] = rgb(C)[:3]; q = b.line(q, lambda p: np.where(b.onarm(p), (b.arm(p) - 1.72) * .24, 1), .008, L)
+    top = q.cut(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.88) * .24, np.maximum(z0 - p.v[:, 2], b.throat(p, .020))))[0]; b.close(top, .008, L, z0); b.fall(top, z0, .10, .52, C, D, folds=9, wave=.024, band=(.030, L))
+    b.collar([(.006, -.016), (.005, .010), (.014, .040), (.030, .070)], 34, C, D, L); b.button(top, 0, neck - .07, .017, L, D)
+    b.layer(lambda p: b.hairline(p, .010, .010), .012, b.me["hair"]); c = np.array([J["head"][0] - .045, 0, b.top - .035]); e = J["l-eye"]; b.curls(c, (.095, .098, .100), 170, .0200, b.me["hair"], lambda o: not (o[0] > e[0] - .035 and o[2] < e[2] + .080))
+    b.shoes("#8f8494", 1.0); return b.done(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.75) * .1, b.throat(p, .004)))
+
+
 def quat(R):
     t = np.trace(R)
     if t > 0: s = math.sqrt(t + 1) * 2; q = [(R[2, 1] - R[1, 2]) / s, (R[0, 2] - R[2, 0]) / s, (R[1, 0] - R[0, 1]) / s, s / 4]
@@ -385,15 +410,16 @@ def pack(p, J, path, person):
         d = p.a[:, FACE0 + 3 * j:FACE0 + 3 * j + 3] @ T.T; i = np.where(np.abs(d).max(1) > 1e-4)[0]; i = i if len(i) else np.array([0]); a0 = add(i.astype("<u2"), "SCALAR", 5123); a1 = add(d[i].astype("<f4"), "VEC3", 5126, ends=True); x0, x1 = acc[a0], acc[a1]
         acc.append({"componentType": 5126, "count": len(p.v), "type": "VEC3", "min": np.minimum(x1["min"], 0).tolist(), "max": np.maximum(x1["max"], 0).tolist(), "sparse": {"count": len(i), "indices": {"bufferView": x0["bufferView"], "componentType": 5123}, "values": {"bufferView": x1["bufferView"]}}}); prim["targets"].append({"POSITION": len(acc) - 1})
     inv = np.tile(np.eye(4), (len(B), 1, 1)); inv[:, 3, :3] = [-at[b] for b in B]; nodes = [{"name": b, **({"extras": tall[b]} if b in tall else {}), "translation": (at[b] - (at[par[b]] if b in par else 0)).tolist(), "children": [B.index(k) for k, v in par.items() if v == b]} for b in B]; [n.pop("children") for n in nodes if not n["children"]]; anims = []
-    for name, mv in FOLK["moves"].items():
-        n = len(mv["turn"]); D, curl = stand(name, np.array(mv["turn"]).reshape(n, len(REC), 3, 3), at, nxt, fit, person); go = np.array(mv["go"]) * legs; go = go.mean(0) + (go - go.mean(0)) * STAND.get(name[5:], {}).get("sway", .7) if name.startswith("wait_") else go; Q = np.zeros((n, len(REC), 4)); low = []
+    for name, mv in (FOLK["moves"] | (__import__("clips").moves(WHO[person]["acts"]) if "acts" in WHO[person] else {})).items():
+        if name not in WHO[person].get("only", name).split(): continue
+        n = len(mv["turn"]); D, curl = stand(name, np.array(mv["turn"]).reshape(n, len(REC), 3, 3), at, nxt, fit, person); curl = curl or mv.get("curl", 0); go = np.array(mv["go"]) * legs; go = go.mean(0) + (go - go.mean(0)) * STAND.get(name[5:], {}).get("sway", .7) if name.startswith("wait_") else go; Q = np.zeros((n, len(REC), 4)); low = []
         for f in range(n):
             R = {b: D[f, i] @ fit[b] for i, b in enumerate(REC)}
             for i, b in enumerate(REC): Q[f, i] = quat(R[par[b]].T @ R[b] if b in par else R[b])
             for b in sorted(REC, key=lambda b: (b != "pelvis", b)):
                 def where(b): return go[f] if b == "pelvis" else where(par[b]) + R[par[b]] @ (at[b] - at[par[b]])
                 if b.startswith(("foot", "ball")): low.append(where(b)[1] - at[b][1])
-        go[:, 1] -= np.percentile(np.array(low).reshape(n, 4).min(1), 25)                       # his own feet on the floor, whatever the length of his legs
+        go[:, 1] -= go[0, 1] - at["pelvis"][1] if mv.get("fly") else np.percentile(np.array(low).reshape(n, 4).min(1), 25)                       # his own feet on the floor, whatever the length of his legs
         for f in range(1, n): Q[f] *= np.where((Q[f] * Q[f - 1]).sum(1, keepdims=True) < 0, -1, 1)
         time = add((np.arange(n) / 24).astype("<f4"), "SCALAR", 5126, ends=True); S = [{"input": time, "output": add(go.astype("<f4"), "VEC3", 5126)}] + [{"input": time, "output": add(np.round(Q[:, i] * 32767).astype("<i2"), "VEC4", 5122, norm=True)} for i in range(len(REC))]; more = []
         if curl:                                                 # nobody recorded fingers: at rest they are a little closed, never flat

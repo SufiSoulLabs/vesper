@@ -72,3 +72,7 @@ A still-water mirror looked too expensive to keep, but most of its cost was the 
 - When something is missing for the owner and there for us, block each file once and look (`page.route(..., r => r.abort())`).
 - Whoever opens the page while a new version is being laid out can get such a hole. So everything that is loaded needs a second try.
 - After laying out a new version, wait until every file on the website is the same as ours, and only then say it is there. A bug the owner meets on the website is fixed there first of all.
+
+## One empty picture (27 December 2026)
+
+A new canvas size wipes the picture. Changing the sharpness *after* drawing therefore shows one empty frame, a flash. Always resize first and draw afterwards. `library/parts/loop.js` had this fault until the second game was photographed at the right moment.

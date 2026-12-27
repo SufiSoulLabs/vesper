@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>By Heart</title>
+<meta name="claude:search" content="By Heart, a short 3D adventure game in an embroidered valley. You sink into the cloth to gather speed and let go to fly along a red thread, fight pale moths, and give people their colours back for a grandmother who is forgetting them. Works with keyboard and touch, about five minutes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23f6e7cf' stroke='%23b9794a' stroke-width='2'/><path d='M16 24C6 17 8 9 12 9c2 0 4 2 4 4 0-2 2-4 4-4 4 0 6 8-4 15z' fill='none' stroke='%23d8402f' stroke-width='2' stroke-dasharray='3 1.6'/></svg>">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#e9d9c6;font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#veil{position:fixed;inset:0;background:#efe3d0;pointer-events:none;opacity:1;transition:opacity 1.2s}
+#say{position:fixed;left:max(6vw,env(safe-area-inset-left));bottom:8vh;max-width:min(30em,72vw);font-size:clamp(19px,2.5vmin,30px);line-height:1.35;color:#fffaf0;text-shadow:0 1px 2px #1c1230,0 0 18px #1c1230cc,0 0 4px #1c1230;opacity:0;transition:opacity .45s;pointer-events:none;text-wrap:balance}
+#say.on{opacity:1}#say b{display:block;font-weight:400;font-style:italic;font-size:.78em;opacity:.9}
+#hint{position:fixed;right:max(5vw,env(safe-area-inset-right));bottom:8vh;font-size:clamp(17px,2.2vmin,25px);color:#fffaf0;text-shadow:0 1px 2px #1c1230,0 0 14px #1c1230;opacity:0;transition:opacity .4s;pointer-events:none;text-align:right;max-width:44vw}#hint.on{opacity:1}
+#hint kbd{font:inherit;display:inline-block;min-width:1.7em;padding:.02em .5em;margin:0 .15em;text-align:center;border:2px dashed #ffd38a;border-radius:.35em;color:#ffe6ba}
+#front{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 0 11vh max(7vw,env(safe-area-inset-left));cursor:pointer;transition:opacity .8s}#front.off{opacity:0;pointer-events:none}
+#front svg{width:min(66vw,820px);height:auto;overflow:visible}#front text{font-family:inherit;font-size:150px;fill:#8c1f28;stroke:#fff3dc;stroke-width:3.4;stroke-dasharray:11 6;paint-order:fill;letter-spacing:-2px}
+#front .run{fill:none;stroke:#d8402f;stroke-width:5;stroke-linecap:round;stroke-dasharray:17 10;animation:sew 9s linear infinite}@keyframes sew{to{stroke-dashoffset:-270}}
+#front button{margin:2.2vh 1.2em 0 0;font:inherit;font-size:clamp(20px,2.8vmin,32px);color:#fffaf0;background:#27306ee6;border:0;outline:2px dashed #ffd38a;outline-offset:-7px;border-radius:6px;padding:.55em 1.3em;cursor:pointer}#front button:hover{background:#d8402f}#front button:focus-visible{outline-color:#fff}
+.pad-button{border:0!important;outline:3px dashed #ffd38a!important;outline-offset:-10px;background:#27306ecc!important;font:400 18px Palatino,Georgia,serif!important;color:#fffaf0!important}.pad-button.on{background:#d8402f!important}.pad-stick{border:3px dashed #fffaf0aa!important}.film .pad-button,.film .pad-stick,.wait .pad-button,.wait .pad-stick{display:none}
+@media (max-aspect-ratio:1/1){#say{bottom:auto;top:max(7vh,env(safe-area-inset-top));max-width:86vw}#hint{bottom:auto;top:24vh;max-width:86vw;left:6vw;right:auto;text-align:left}#front svg{width:84vw}#front{padding-bottom:16vh}}
+@media (max-height:480px){#say{bottom:auto;top:5vh;max-width:56vw}#hint{bottom:auto;top:5vh;max-width:32vw}#front{padding-bottom:7vh}#front svg{width:46vw}}
+@media (prefers-reduced-motion:reduce){#front .run{animation:none}}
+</style><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body class="wait"><canvas id="c" aria-label="By Heart, a game"></canvas><div id="veil"></div><div id="say" aria-live="polite"></div><div id="hint"></div>
+<div id="front"><svg viewBox="0 0 760 215" role="img" aria-label="By Heart"><path class="run" d="M-140 190C40 168 120 206 300 184S560 160 700 186s180-60 320-40"/><text x="0" y="140">By Heart</text></svg><div id="go"></div></div>
+<script type="module" src="game.js"></script></body></html>

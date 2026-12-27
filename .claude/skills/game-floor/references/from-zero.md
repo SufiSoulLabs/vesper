@@ -72,16 +72,28 @@ Three rules that hold for every row:
 
 Do not take these as solved, because they are not.
 
-**What would make the next game quicker still, the most useful first** (27 December 2026). The owner wants to spend time only on what has never been done. Take the top one that the new game needs, make it a part or one command, and prove it by making one more:
+**A second game was made only from this page** (27 December 2026): [`by-heart/`](../../../../by-heart/README.md), about five minutes, everything Vesper does once. The idea, the look and the story took the time, as they should. These were the holes:
 
-1. **A small second game, made only from this handbook.** It shows every hole at once; guessing shows few.
-2. **The painted look as a part.** It is what the owner loves most, and it still knows Vesper by name.
-3. **Enemies who take turns, and a boss, as a part,** on top of `library/parts/fight.js`.
-4. **A film scene as a part:** the table of times and the search for a good place to film.
+| What was missing | Now |
+|---|---|
+| New people could walk, wait and touch, but not run, jump or fight | `library/motion/clips.py`: any recorded move for anybody, one word each in `acts` in `hero/folk.py` |
+| Putting weight, eyes, face, blows and feet on a person was an afternoon of wiring, and the order matters | `library/parts/person.js`: one call. `hold` joins two people recorded together |
+| Every film scene knew Vesper by name | `library/parts/film.js`, and `between`, which films two people so that no back hides a face |
+| The helper that turns notes into music was locked inside one piece | `library/parts/song.mjs`, example `by-heart/score.mjs`: four layers in eight seconds |
+| `loop.js` showed one empty picture whenever the sharpness changed | Mended at the source |
+| A test had to play in real time, so a whole game took many minutes | `loop.turn`: `by-heart/check/whole.cjs` plays all of it in about a minute, in three parts side by side |
+| Nothing showed how the parts fit into one whole game | `by-heart/build.sh` and `game.js` are the shortest example. Take the wiring, not the look |
 
+**Still missing, the most useful first.** Take the top one the new game needs, make it a part, and prove it by making one more thing:
 
-- **No second game has been made from this page yet.** The owner asked whether Vesper is now the minimum. For what can be reused, that is the aim: controls, camera, a body with weight, blows that land, smooth pictures, the tests. For the idea, the look, the face and the story, no: a page can stop an old mistake, but it cannot promise something new is good. After the first new game, write here what was missing.
-- **Some solved things are examples and not parts.** The painted look, the enemies and the boss, the takeover, the way through the water, the lamp that shows the way and the film scenes live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
+1. **Enemies who take turns, and a boss in rounds.** Written twice now (`painting/shades.js`, `think` in `by-heart/game.js`).
+2. **Moving over ground that is not flat**, with a camera that rises when a hill is behind the hero (`step` and `draw` in `by-heart/game.js`).
+3. **A guide in the world.** A lamp in one, a thread in the other, each built from nothing.
+4. **A painted look as a part.** `by-heart/cloth.js` had to begin from an empty file: light, outline, fading and shadows were written again.
+
+What no page can give: whether it is fun. Both games still wait for their first stranger.
+
+- **Some solved things are examples and not parts.** The painted look, the enemies and the boss, the takeover, the way through the water and the lamp that shows the way live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
 - **"Better than any other browser game" is the owner's aim, not a finding.** Nobody has put it beside the others yet.
 - **No stranger has played it.** Fun, difficulty and the length of the fights rest on pretend players and on the owner.
 - **No real phone and no graphics card** was ever measured here, and nobody has judged the sound by ear.

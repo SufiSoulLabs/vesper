@@ -8,7 +8,8 @@ Small browser games, each better than the last, and what was learned making them
 
 | Folder | What it is |
 |---|---|
-| [`painting/`](painting/README.md) | **Vesper, the painting**, the newest game. The world is a painting, fights spread the comic. He begins as a man, cleanses nine buildings, faces nine packs of his own shadows and then Umbra, and has to let the darkness go. With each building the night moves on and people come home; at the end he becomes the evening star, and can be called home on other days |
+| [`painting/`](painting/README.md) | **Vesper, the painting**, the biggest game. The world is a painting, fights spread the comic. He begins as a man, cleanses nine buildings, faces nine packs of his own shadows and then Umbra, and has to let the darkness go. With each building the night moves on and people come home; at the end he becomes the evening star, and can be called home on other days |
+| [`by-heart/`](by-heart/README.md) | **By Heart**, a five-minute game in an embroidered valley, made only from the handbook to find out what it lacks |
 | [`skyline/`](skyline/README.md) | **Vesper**, the original game. A 3D comic-book city: climb, glide, drink the light, choose who gets it back, in a city without an end |
 | [`art/`](art/README.md) | Two quiet pieces: *One window* and *What the water kept* |
 | [`library/`](library/README.md) | Skills, tools and recorded movement for the next game, with licences |
