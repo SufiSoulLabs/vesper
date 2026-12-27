@@ -17,6 +17,9 @@ for s in "lr":
         MAP[f"{a}_{s}"] = {f"{s.upper()}_{b}": 1}
     for f in ("thumb", "index", "middle", "ring", "pinky"):
         for k in (1, 2, 3): MAP[f"{f}_0{k}_{s}"] = {f"{s.upper()}_Hand": 1}
+EYES = {}                                                            # with FINGERS, each eye turns by itself: where its middle is. export3d.py makes the two bones
+if __import__("os").environ.get("FINGERS"): BONES += ["L_Eye", "R_Eye"]
+SHAPES = ["blink", "effort", "smile", "awe"]                         # the faces in the body file, in its own order: human() reads them
 unit = lambda a: a / (np.linalg.norm(a, axis=-1, keepdims=True) + 1e-12)  # noqa: E731
 near = lambda u, w: (lambda p: u(p) - w, lambda p: -u(p) - w)                    # a stripe: where u is within w of nothing  # noqa: E731
 ease = lambda t: (lambda x: x * x * (3 - 2 * x))(np.clip(t, 0, 1))  # noqa: E731
@@ -41,7 +44,7 @@ class Piece:
     def make(V, F, W, color, N=None, shapes=None):
         F = np.asarray(F, int); N = normals(V, F) if N is None else N
         if isinstance(W, str): w = np.zeros((len(V), len(BONES))); w[:, BONES.index(W)] = 1; W = w
-        return Piece(np.concatenate([V, N, np.tile(rgb(*color) if isinstance(color, tuple) else rgb(color), (len(V), 1)), W, np.zeros((len(V), 12)) if shapes is None else shapes], 1), F)
+        return Piece(np.concatenate([V, N, np.tile(rgb(*color) if isinstance(color, tuple) else rgb(color), (len(V), 1)), W, np.zeros((len(V), 3 * len(SHAPES))) if shapes is None else shapes], 1), F)
 
     def tidy(self):
         used, inv = np.unique(self.f, return_inverse=True); return Piece(self.a[used], inv.reshape(-1, 3))
@@ -184,7 +187,7 @@ FINGERS = None                                                       # a dict he
 
 def human(path):
     fingers = FINGERS
-    d = {k: x * .99 if k == "joint_at" or k.endswith(("_v", "_blink", "_effort", "_smile", "_awe")) else x for k, x in np.load(path).items()}; J = dict(zip([str(x) for x in d["joints"]], d["joint_at"])); src = [str(b) for b in d["bones"]]; M = np.zeros((len(src), len(BONES)))
+    d = dict(np.load(path)); SHAPES[:] = [k[5:] for k in d if k.startswith("body_") and k[5:] not in "vfw"]; d = {k: x * .99 if k == "joint_at" or k.endswith("_v") or k.split("_")[-1] in SHAPES else x for k, x in d.items()}; J = dict(zip([str(x) for x in d["joints"]], d["joint_at"])); src = [str(b) for b in d["bones"]]; M = np.zeros((len(src), len(BONES)))
     for i, b in enumerate(src):
         for k, w in MAP.get(b, {}).items(): M[i, BONES.index(k)] = w
     parts = {}
@@ -211,19 +214,19 @@ def human(path):
             V = plain_chest(V, d['body_f'], 1 if SMOOTH == 14 else 1.25)
         w = W @ M; w /= w.sum(1, keepdims=True) + 1e-9; Q = warp(V, J)
         if k == "body" and fingers is not None: fingers["at"] = Q
-        shapes = np.concatenate([warp(V + d[f"{k}_{s}"], J) - Q for s in ("blink", "effort", "smile", "awe")], 1); parts[k] = Piece.make(Q, d[k + "_f"], w, SKIN, None, shapes)
+        shapes = np.concatenate([warp(V + d[f"{k}_{s}"], J) - Q for s in SHAPES], 1); parts[k] = Piece.make(Q, d[k + "_f"], w, SKIN, None, shapes)
     parts["ball"] = np.linalg.norm(d["eyeL_v"] - d["eyeL_v"].mean(0), axis=1).max(); parts["eye0"] = d["eyeL_v"].mean(0)
     return parts, J
 
 
-def eye(c, r, side):
+def eye(c, r, side, bone="Head"):
     """A drawn eye, the same on both sides: warm brown and large, a shadow under the lid, and two sparks. Shine .4 tells the shader to leave these colours alone."""
     look = unit(np.array([1, .02 * side, 0.])); s = unit(np.cross([0, 0, 1], look)); u = np.cross(look, s); q = np.linspace(0, 2 * math.pi, 41); out = []
 
     def ring(a0, a1, color, n=5):
-        V = [c + r * (look * math.cos(a) + (s * math.cos(t) + u * math.sin(t)) * math.sin(a)) for a in np.radians(np.linspace(a0, a1, n)) for t in q]; m = len(q); F = [t for j in range(n - 1) for i in range(m - 1) for t in ((j * m + i, (j + 1) * m + i, j * m + i + 1), (j * m + i + 1, (j + 1) * m + i, (j + 1) * m + i + 1))]; V = np.array(V); return Piece.make(V, np.array(F), "Head", color, unit(unit(V - c) + look * 2.2))
+        V = [c + r * (look * math.cos(a) + (s * math.cos(t) + u * math.sin(t)) * math.sin(a)) for a in np.radians(np.linspace(a0, a1, n)) for t in q]; m = len(q); F = [t for j in range(n - 1) for i in range(m - 1) for t in ((j * m + i, (j + 1) * m + i, j * m + i + 1), (j * m + i + 1, (j + 1) * m + i, (j + 1) * m + i + 1))]; V = np.array(V); return Piece.make(V, np.array(F), bone, color, unit(unit(V - c) + look * 2.2))
     iris = ring(15, 34, ("#8a4526", .4)).paint(lambda p: p.v[:, 2] - c[2] + r * .16, ("#c9793c", .4)).paint(lambda p: r * .26 - p.v[:, 2] + c[2], ("#4b2018", .4)); white = ring(37, 100, ("#fffaf2", .4), n=12).paint(lambda p: -(p.v[:, 2] - c[2] - r * .42), ("#d9c6cf", .4)); out += [ring(0, 15, INK), iris, ring(34, 37, "#2a1020"), white]
-    for y, z, k in ((.22, .24, .17), (-.20, -.24, .08)): d = unit(look + s * y + u * z); out.append(disc(c + d * r * 1.012, d, r * k, ("#ffffff", .4), "Head", k=14))
+    for y, z, k in ((.22, .24, .17), (-.20, -.24, .08)): d = unit(look + s * y + u * z); out.append(disc(c + d * r * 1.012, d, r * k, ("#ffffff", .4), bone, k=14))
     return join(*out)
 
 

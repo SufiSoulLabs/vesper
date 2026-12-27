@@ -64,6 +64,15 @@ P.update({
 })
 # it is over, and he stands there: feet wide, chest open, fists low and away from him, looking up over his shoulder at what he has just won back
 P["won"] = dict(hip=(-.008, -.010, -.022), lean=-5, curl=-14, hips=(-3, -16), chest=(4, 22), head=(-10, -26, 0), foot_r=F(-.075, -.110, .06, 0), foot_l=F(.080, .100, .06, 0), hand_r=(-.030, -.085, -.145), hand_l=(.020, .092, -.140), elbows=.8, shoulder_l=(-3, 6), shoulder_r=(-5, 6), roll_l=25, roll_r=25, **FIST)
+# ALONE. He lit the lamps of this city, and his hands still know it. Shown only when nothing is asked of him.
+P.update({
+    # a light in his golden hand, and he looks at it
+    "lamp": dict(hip=(-.004, -.014, -.004), lean=1, curl=2, hips=(-6, -10), chest=(4, 4), head=(24, 20, -4), foot_r=F(-.03, -.040, .06, 0), foot_l=F(.070, .055, .06, 0), hand_l=(.108, -.040, -.062), hand_r=(-.010, -.030, -.170), elbows=.35, grip_l=.22, grip_r=.5, palm_l=(-.25, 0, 1), aim_l=(.75, -.62, .10), fold_l=(-.1, 0, .05, .10, .16)),
+    # the same light, and the other hand keeps the wind off it
+    "shield": dict(hip=(-.010, 0, -.012), lean=5, curl=12, hips=(-3, -6), chest=(2, 2), head=(26, 4, 2), foot_r=F(-.045, -.045, .06, 0), foot_l=F(.060, .055, .06, 0), hand_l=(.108, -.052, -.072), hand_r=(.120, .052, -.038), elbows=.45, grip_l=.24, grip_r=.24, palm_l=(-.2, 0, 1), aim_l=(.60, -.80, .05), palm_r=(-.45, .85, -.15), aim_r=(.45, .35, .82), fold_l=(-.1, 0, .05, .1, .15), fold_r=(0, 0, .04, .08, .12)),
+    # his other hand goes along the gold in his arm, where he was mended
+    "seam": dict(hip=(-.006, .012, -.006), lean=0, curl=6, hips=(5, 8), chest=(-3, -6), head=(24, 24, 3), foot_l=F(-.03, .042, .06, 0), foot_r=F(.070, -.058, .06, 0), hand_l=(.112, -.026, -.086), hand_r=(.120, .070, -.082), elbows=.56, grip_l=.45, grip_r=.2, palm_l=(-.8, -.2, .5), aim_l=(.7, -.7, 0), palm_r=(-.3, .2, -1), aim_r=(.45, .9, .05), fold_r=(0, 0, .03, .08, .14)),
+})
 # THE DASH, three ways. In the air: arms in and spinning like a drill, then thrown open, which is also what stops a body that spins. From the ground: as low as a long step goes. At somebody: the fist is already back
 P["lance"] = dict(hip=(0, 0, .04), lean=78, curl=-6, hips=(0, 0), chest=(0, 0), head=(-40, 0, 0), foot_r=F(-.54, -.020, .40, -84), foot_l=F(-.52, .024, .42, -84), hand_r=(.072, .070, -.030), hand_l=(.082, -.066, -.052), elbows=.7, roll_l=20, roll_r=20, **FIST)
 P["blade"] = dict(hang=0, hip=(.030, 0, -.170), lean=50, curl=10, hips=(0, 10), chest=(0, 12), head=(-42, -8, 0), foot_r=F(-.36, -.055, .11, -52), foot_l=F(.200, .060, .06, 0), hand_r=(-.170, -.105, .030), hand_l=(-.150, .130, .060), elbows=.3, roll_l=0, roll_r=0, **FIST)
@@ -163,12 +172,15 @@ LIFT_G = (dict(FIRM, hip=(-.010, 0, .020), lean=-12, curl=-24, hips=(4, 6), ches
 
 def mirrored(k):                                                        # a blow from the other side
     o = {n.replace("_r", "_#").replace("_l", "_r").replace("_#", "_l"): v for n, v in k.items()}
-    for n in ("hand_r", "hand_l", "foot_r", "foot_l", "hip"):
-        o[n] = (o[n][0], -o[n][1], *o[n][2:])
+    for n in ("hand_r", "hand_l", "foot_r", "foot_l", "hip", "palm_r", "palm_l", "aim_r", "aim_l"):
+        if n in o: o[n] = (o[n][0], -o[n][1], *o[n][2:])
     o["hips"], o["chest"], o["head"] = (o["hips"][0], -o["hips"][1]), (o["chest"][0], -o["chest"][1]), (o["head"][0], -o["head"][1], -o["head"][2])
     return o
 
 
+for n_ in ("lamp", "shield", "seam"):                                 # written for the other hand: the golden arm is his right one
+    P[n_] = mirrored(P[n_])
+SHIELD = P.pop("shield")                                                 # a moment inside "lamp", not a move of its own
 TAKEN = {"hitG": HIT_G, "gutG": GUT_G, "whipG": WHIP_G, "whopG": tuple(mirrored(k) for k in WHIP_G), "liftG": LIFT_G, "hit": HIT, "whip": WHIP, "lifted": LIFTED, "slam": SLAM, "slid": SLID}
 for n_, w_ in STRIKES.items():
     P[n_] = w_[1]
@@ -196,7 +208,7 @@ def carried(n, k):
 
 
 APART = {"walk": 5, "jog": 3.5, "sprint": 2.5}                         # recorded walks fall on one line, like a catwalk
-OPEN = ("open", "give", "claim", "drain", "glide", "gather")           # here an open hand is the meaning
+OPEN = ("open", "give", "claim", "drain", "glide", "gather", "lamp", "shield", "seam")           # here an open hand is the meaning
 for n_ in set(P) - set(STRIKES) - set(TAKEN) - {"grind", "vow", "cling"}:
     P[n_] = carried(n_, P[n_])
 
@@ -230,6 +242,14 @@ def keys(name):
         return {0: g, 2: k, 7: k, 10: o, 13: {**o, "lean": 22, "curl": -16}, 18: {**o, "lean": 16, "curl": -8, "hand_r": (-.040, -.150, -.040), "hand_l": (-.030, .155, -.030)}}, 18
     if name == "blade":
         return {0: {**k, "hip": (-.01, 0, -.190), "lean": 40, "curl": 20}, 2: k, 9: {**k, "hip": (.034, 0, -.176)}, 14: {**k, "hip": (.02, 0, -.06), "lean": 30, "foot_l": F(.05, .055, .10, -30), "hand_r": (.040, -.085, -.080)}}, 14
+    if name in ("lamp", "seam"):                                        # alone: out of the way he stands, and back into it, so nobody sees where it begins
+        r = P["rest"]; low = {**k, "hand_r": (.080, -.030, -.128), "head": (12, -8, 2), "lean": 0, "curl": 0}
+        if name == "lamp":                                              # a fist comes up, opens, and there it is. Then the wind, and the other hand. Then it goes back in
+            shut = {**k, "grip_r": .95, "fold_r": (0,) * 5}; near = {**k, "head": (27, -17, 3), "curl": 5}
+            return {0: r, 13: {**low, "grip_r": .95, "fold_r": (0,) * 5}, 26: shut, 32: {**shut, "head": (22, -18, 4)}, 42: k, 66: near, 92: k, 106: SHIELD, 130: {**SHIELD, "curl": 14, "head": (29, -4, -2)}, 158: SHIELD,
+                    176: {**k, "head": (20, -14, 3)}, 188: {**shut, "head": (22, -16, 3)}, 200: {**shut, "hand_r": (.088, .020, -.100), "head": (16, -10, 2)}, 222: r}, 222
+        up = {**k, "hand_l": (.060, -.062, -.052), "aim_l": (.10, -.98, .20), "palm_l": (.1, -.35, -1), "head": (18, -28, -3)}   # from the inside of his elbow down to the wrist
+        return {0: r, 16: low, 30: up, 38: up, 74: k, 92: {**k, "grip_l": .45, "head": (27, -20, -3)}, 108: {**k, "grip_r": .95, "grip_l": .45, "head": (22, -16, -2)}, 134: r}, 134
     if name in ("rest", "loom", "won"):                                      # breathing
         return {0: k, 30: {**k, "curl": k["curl"] - 3, "shoulder_l": (0, 3), "shoulder_r": (0, 3), "head": (k["head"][0] + 2, *k["head"][1:])}, 72: k}, 72
     if name not in AIR:

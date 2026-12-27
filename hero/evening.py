@@ -161,7 +161,7 @@ def pieces(path):
         out.append(so)
     # ---- hair, eyes, lashes and the smooth light on his face, exactly as in vesper3.py
     out.append(hair(J, head)); out.append(rings(J, back)); r = P["ball"] * EYE * .97
-    for s, sg in (("l", 1), ("r", -1)): c = P["eye0"] * [1, sg, 1]; out.append(eye(c - [r - P["ball"] * 1.12, 0, 0], r, sg))
+    for s, sg in (("l", 1), ("r", -1)): c = P["eye0"] * [1, sg, 1]; c = c - [r - P["ball"] * 1.12, 0, 0]; b_ = f"{s.upper()}_Eye" if f"{s.upper()}_Eye" in BONES else "Head"; V.EYES[b_] = c; out.append(eye(c, r, sg, b_))
     lash = P["lash"].cut(lambda p: z_eye - .0015 - p.v[:, 2])[0]; lash.push(.0007); lash.f = np.concatenate([lash.f, lash.f[:, ::-1]]); print("triangles", [len(p.f) for p in out])
     front = front.weld(); v = front.v; e = J["l-eye"]; under = np.minimum(1, np.maximum(0, 1 - np.hypot((np.abs(v[:, 1]) - abs(e[1])) / .026, (v[:, 2] - e[2] + .024) / .013)) * 2.2); front.a[:, :3] = relax(v, front.f, 40, .5 * under)
     c = np.array([J["head"][0] - .004, 0, e[2] - .012]); ball = unit((front.v - c) * [1 / .080 ** 2, 1 / .066 ** 2, 1 / .100 ** 2]); own = normals(front.v, front.f); nose = np.clip(1 - np.hypot(front.v[:, 1] / .016, (front.v[:, 2] - e[2] + .028) / .024), 0, 1)[:, None]; keep = ease((front.v[:, 2] - e[2] + .088) / .022)[:, None]; k = (.84 - .30 * nose) * keep; front.a[:, 3:6] = unit(ball * k + own * (1 - k))

@@ -72,21 +72,25 @@ if KNOW is not None:
         A = along / np.linalg.norm(along); X_ = across - A * (across @ A); X_ /= np.linalg.norm(X_)
         FRAME[S] = (A, X_, palm / np.linalg.norm(palm))                # the hand's own directions: along it, across it to the first finger, out of the palm
         SPLIT[S] = {f"{S}_{d}{k}": KNOW[f"{s}on"][f"{names[0]}{k}"] for d, names in DIGITS.items() for k in (1, 2, 3)}
+    extra += [(b, "Head", tuple(map(float, at_)), (float(at_[0]) + .02, float(at_[1]), float(at_[2]))) for b, at_ in vesper3.EYES.items() if b != "Head"]
 c = charkit.Character(extra)
 c.extra = []                                                          # they are posed, not swinging
 if extra:
     c._curl = {}
-    c.REST_POSE = {**c.REST_POSE, "grip": 0, "grip_l": .42, "grip_r": .36, "point_l": 0, "point_r": 0, "roll_l": 55, "roll_r": 55, "hang": 1}   # a hand at rest is half closed. point: how far the index stays straight. roll: degrees the palm turns about the forearm
+    c.REST_POSE = {**c.REST_POSE, "grip": 0, "grip_l": .42, "grip_r": .36, "point_l": 0, "point_r": 0, "roll_l": 55, "roll_r": 55, "hang": 1,
+                   # a hand that does something: where the palm looks and where the fingers point (directions, 0 0 0 = let the arm decide), and thumb, index, middle, ring, little: how much more or less closed than the grip
+                   "palm_l": (0, 0, 0), "palm_r": (0, 0, 0), "aim_l": (0, 0, 0), "aim_r": (0, 0, 0), "fold_l": (0,) * 5, "fold_r": (0,) * 5}   # a hand at rest is half closed. point: how far the index stays straight. roll: degrees the palm turns about the forearm
     # The hands come from animators, not from us: every joint's direction in the hand's own frame, taken from the library's clips (CC0) by hand and kept in hands.json.
     # open: swimming. loose: the hand of somebody about to do something, each finger a little more closed than the one before. fist: a punch
-    ENDS = {e[0]: (e[2], e[3]) for e in extra}
+    ENDS = {e[0]: (e[2], e[3]) for e in extra if not e[0].endswith("Eye")}
     HANDS = __import__("json").loads((HERE / "hands.json").read_text())
 
-    def fingers(out, grip, point):
+    def fingers(out, grip, point, fold={}):
         for S, (A, X_, N_) in FRAME.items():
             h = out[f"{S}_Hand"].to_3x3() @ c.rest[f"{S}_Hand"].to_3x3().inverted()
             for d in DIGITS:
                 g = grip[S] * (1 - point[S]) if d == "Index" else grip[S]
+                g = min(1, max(0, g + fold.get(S, (0,) * 5)[("Thumb", "Index", "Middle", "Ring", "Pinky").index(d)]))
                 a, b, k = ("open", "loose", g / .4) if g < .4 else ("loose", "fist", min(1, (g - .4) / .45))
                 for j in (1, 2, 3):
                     n = f"{S}_{d}{j}"; p = c.parent[n]
@@ -115,11 +119,32 @@ if extra:
                 to = flat(Vx((-.30, -sign, 0)))
                 best = np.degrees(np.arctan2(ax.dot(now.cross(to)), now.dot(to)))
                 roll += (((best - roll + 180) % 360) - 180) * hangs
+            palm, aim = Vx(pose[f"palm_{s}"]), Vx(pose[f"aim_{s}"])
+            sure = min(1, palm.length)                                # half way between two keys it is half as sure
+            facing = lambda: out[f"{S}_Hand"].to_3x3() @ c.rest[f"{S}_Hand"].to_3x3().inverted()  # noqa: E731
+            if sure > .01:                                            # first the forearm turns, as a real one does
+                flat = lambda v: v - ax * v.dot(ax)  # noqa: E731
+                now, to = flat(facing() @ Vx(FRAME[S][2])).normalized(), flat(palm)
+                if to.length > .15:
+                    best = np.degrees(np.arctan2(ax.dot(now.cross(to)), now.dot(to)))
+                    roll += (((best - roll + 180) % 360) - 180) * sure
             turn = lambda k, at: Mx.Translation(at) @ Mx.Rotation(np.radians(k * roll), 4, ax) @ Mx.Translation(-at)  # noqa: E731
             out[f"{S}_Forearm"], out[f"{S}_Hand"] = turn(.5, e) @ out[f"{S}_Forearm"], turn(1, h) @ out[f"{S}_Hand"]
+            if sure > .01 or aim.length > .01:                        # then the wrist gives the rest, as far as a wrist can
+                R_ = facing(); x0, n0 = R_ @ Vx(FRAME[S][0]), R_ @ Vx(FRAME[S][2])
+                x1 = aim.normalized() if aim.length > .01 else x0
+                n1 = palm if sure > .01 else n0
+                n1 = (n1 - x1 * n1.dot(x1)).normalized()
+                if aim.length < .01: x1 = (x0 - n1 * x0.dot(n1)).normalized()
+                fr = lambda x, n: Mx((x, n, x.cross(n))).transposed()  # noqa: E731
+                q = (fr(x1, n1) @ fr(x0, n0).transposed()).to_quaternion()
+                if q.w < 0: q.negate()
+                far = q.angle; q = Mx.Identity(3).to_quaternion().slerp(q, min(1, max(sure, aim.length)) * min(1, np.radians(62) / max(far, 1e-3)))
+                if far > np.radians(62) and max(sure, aim.length) > .98: print("WRIST", S, round(np.degrees(far)))
+                out[f"{S}_Hand"] = Mx.Translation(h) @ q.to_matrix().to_4x4() @ Mx.Translation(-h) @ out[f"{S}_Hand"]
         if __import__("os").environ.get("PALMS"):
             print("PALM", {S: [round(float(x), 2) for x in (out[f"{S}_Hand"].to_3x3() @ c.rest[f"{S}_Hand"].to_3x3().inverted() @ Vx(FRAME[S][2]))] for S in "LR"})
-        return fingers(out, {"L": pose["grip_l"], "R": pose["grip_r"]}, {"L": pose["point_l"], "R": pose["point_r"]})
+        return fingers(out, {"L": pose["grip_l"], "R": pose["grip_r"]}, {"L": pose["point_l"], "R": pose["point_r"]}, {"L": pose["fold_l"], "R": pose["fold_r"]})
     c._solve = solve
 c.leg_scale = (c.joint("L_Thigh").z - c.joint("L_Foot").z) / .36
 c.arm_scale = ((c.joint("L_Forearm") - c.joint("L_Upperarm")).length + (c.joint("L_Hand") - c.joint("L_Forearm")).length) / .178
@@ -341,7 +366,7 @@ def skin(name, p, uv=None, shapes=False):
                 g.add([int(i)], float(max(0, x) * w[i, k]), "REPLACE")
     if shapes:
         o.shape_key_add(name="Basis")
-        for k, n in enumerate(("blink", "effort", "smile", "awe")):
+        for k, n in enumerate(__import__("vesper3").SHAPES):
             q = p.v + p.a[:, 10 + len(V.BONES) + 3 * k:][:, :3]
             o.shape_key_add(name=n).data.foreach_set("co", q.ravel())
     o.parent = c.arm

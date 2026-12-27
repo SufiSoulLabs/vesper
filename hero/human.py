@@ -24,7 +24,11 @@ HEROIC = {"torso/torso-vshape-incr": .75, "torso/torso-muscle-dorsi-incr": .55, 
           **SIDES("arms/upperarm-shoulder-muscle-incr", .55), **SIDES("arms/upperarm-muscle-incr", .45), **SIDES("arms/lowerarm-muscle-incr", .35), **SIDES("legs/upperleg-fat-decr", .4)}
 if __import__("os").environ.get("BUILD") == "heroic": MACRO, FACE = MACRO, {**FACE, **HEROIC}
 UNITS = {"blink": ["eyeBlinkLeft", "eyeBlinkRight"], "effort": ["browDownLeft", "browDownRight", "eyeSquintLeft", "eyeSquintRight", "noseSneerLeft", "noseSneerRight", "mouthStretchLeft", "mouthStretchRight", "mouthPressLeft", "mouthPressRight"],
-         "smile": ["mouthSmileLeft", "mouthSmileRight", "cheekSquintLeft", "cheekSquintRight", "browInnerUp"], "awe": ["eyeWideLeft", "eyeWideRight", "browInnerUp", "jawOpen"]}
+         "smile": ["mouthSmileLeft", "mouthSmileRight", "cheekSquintLeft", "cheekSquintRight", "browInnerUp"], "awe": ["eyeWideLeft", "eyeWideRight", "browInnerUp", "jawOpen"],
+         # quiet ones, each with how much of it: looking at something he loves; carrying something; and the crooked smile that is only his
+         "warm": {"mouthSmileLeft": .42, "mouthSmileRight": .42, "cheekSquintLeft": .45, "cheekSquintRight": .45, "eyeBlinkLeft": .30, "eyeBlinkRight": .30, "browInnerUp": .55},
+         "sorrow": {"browInnerUp": 1.0, "browOuterUpLeft": -.35, "browOuterUpRight": -.35, "eyeBlinkLeft": .28, "eyeBlinkRight": .28, "mouthFrownLeft": .55, "mouthFrownRight": .55, "mouthPressLeft": .4, "mouthPressRight": .4},
+         "wry": {"mouthSmileLeft": .85, "mouthDimpleLeft": .6, "cheekSquintLeft": .7, "eyeSquintLeft": .35, "browOuterUpRight": .8, "mouthSmileRight": .08}}
 
 
 def target(path):
@@ -50,7 +54,7 @@ def load(data, units):
     for k, names in UNITS.items():
         D = np.zeros_like(V)
         for n in names:
-            f = units / f"{n}.target"; i, d = target(f); D[i] += d * (.35 if n == "jawOpen" else .35 if n.startswith("browDown") else .5 if n.startswith("noseSneer") else 1)   # effort is a set jaw, never a scowl
+            f = units / f"{n}.target"; i, d = target(f); D[i] += d * names[n] if isinstance(names, dict) else d * (.35 if n == "jawOpen" else .35 if n.startswith("browDown") else .5 if n.startswith("noseSneer") else 1)   # effort is a set jaw, never a scowl
         shapes[k] = D
     turn = lambda a: a[:, [2, 0, 1]] * .1                             # metres; +X forward, +Y left, +Z up  # noqa: E731
     g = json.load(open(data / "mesh_metadata/basemesh_vertex_groups.json"))
