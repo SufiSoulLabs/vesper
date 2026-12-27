@@ -58,7 +58,7 @@ From `S` in `painting/shades.js`, where every one is live. Pretend players finis
 - **Mercy:** 1.4 s of safety after being hit. A hit costs a little of the gold, never the game.
 - **Powers, one at a time:** dash after the first building, walls after the first fight, a second dash after two, glide after three, racing as lightning after five, a landing that hits after seven. He begins at half his strength.
 - **What he carries:** black climbs fast (a quarter after one building, all of him after eight), gold slowly (under half before the boss).
-- **A blow of his:** contact 0.125 s after it starts, time stands still for 0.05 to 0.11 s, longer for heavier blows. Chains of two or three.
+- **A blow of his:** contact 0.125 s after it starts, time stands still for 0.05 to 0.11 s, longer for heavier blows. Chains of two or three, built new each time from over thirty blows on the ground. 55 blows in five fights, none twice in one fight.
 - **The boss:** nine blows. Starts sooner, hits 1.6 times further, up from the ground in 0.8 s, others 1.1. New powers after three and after six blows.
 - **The film of the cape:** 96 beats a minute, so a bar is 2.5 s and every cut can fall on one.
 

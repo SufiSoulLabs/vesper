@@ -62,5 +62,7 @@ How to understand the owner of this repository the first time. Learnt over three
 | "already stands for something else" (black) | One colour with two meanings | A table first: one colour, one meaning | *The best idea must be in the hands* |
 | "isn't aesthetic" (evil) | Showing evil with something ugly | Evil shown by something beautiful | *The best idea must be in the hands* |
 | "lagging" | Too many pixels, and looks met for the first time | Sharpness that adapts, everything drawn once beforehand | *"The game is lagging. Why?"* |
+| "all black" (when the darkness takes over) | The hero lost his face and became one more shadow | The clothes change colour, the face stays | *The best idea must be in the hands* |
+| "he repeats certain moves" | Fixed chains, too few blows | Always the one not used for longest, from more kinds than the fight needs | *He must not repeat himself in one fight* |
 | "silhouettes repeat" | The same few figures side by side | A rule that keeps twins apart | *Repeats are seen at once* |
 | "aesthetic graffiti", "not related to the game" | Every wall explained the story | Some things are only there to be beautiful | *Not everything has to point at the story* |

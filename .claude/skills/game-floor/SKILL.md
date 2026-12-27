@@ -22,7 +22,7 @@ description: The starting point for the owner's next project of any kind (game, 
 **So on day one a new game already has:**
 
 - **Controls, camera, sound, smooth pictures and a test player** that work on a computer and a phone: `library/parts/`. Do not write these again.
-- **A way to make a human hero for free**, with a real body and about 90 recorded moves: `hero/README.md`. The body and the moves come ready. The clothes, hair and face are the design work.
+- **A way to make a human hero for free**, with a real body and about 150 recorded moves: `hero/README.md`. The body and the moves come ready. The clothes, hair and face are the design work.
 - **A way to make music** by writing it, in layers: `library/cozy-tracker/`.
 - **The standards** to judge it by, and the mistakes not to make: `references/`.
 
@@ -110,7 +110,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | Vaults, a handspring, wall flips, five leaps from a run, dives into a roll | `PARK` in `library/motion/recordings.py`, `TRICKS`, `vault` and `grab` in `painting/game.js` |
 | Recorded people for any move, seen as stick figures before choosing | `library/motion/look.py`, then `library/motion/recordings.py` to cut it |
 | Why it lags or stutters | `scripts/cost.cjs` for any page, `painting/check/even.cjs` for a heavy picture every so often, `painting/check/smooth.cjs` for uneven movement, `painting/check/scene-cost.cjs` for one big scene, then `references/lessons/speed.md` |
-| A hero | `hero/` for how Vesper was built, `library/motion/` for about 90 recorded moves |
+| A hero | `hero/` for how Vesper was built, `library/motion/` for about 150 recorded moves |
 | A printed look, only if the new game wants one | `references/comic-look.md`, `library/comic-cover/` |
 | Music | `library/cozy-tracker/`, with `skyline/score/score.mjs` as the example |
 | A world made by rules, or one without an end | `library/procwright/`, with `skyline/places.js` as the example |

@@ -47,6 +47,8 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 ## 4. The fight
 
 - **Blows come in chains of two or three,** each landing before the body has recovered from the last.
+- **Nothing twice in one fight.** Do not write chains down: write openers, middles and ends, and always take the one not used for longest (`plan` in `painting/game.js`). It needs more kinds than the longest fight has blows, here over thirty. Throws and other showpieces rarely.
+- **His face is always visible.** When darkness takes him his clothes turn red and his eyes glow; face and neck stay. As a black shape between black enemies nobody could tell who struck.
 - **Film it from the side of the two of them.** From behind, his back hides his fist. Pull back while he swings somebody, or the man flies through the camera. Whoever is kicked away stays in the picture until he lands; if only one can stay, it is the hero.
 - **Nobody stands inside anybody.** Everyone keeps an arm's length, more while he reels, and the others make room while he holds one of them.
 - **Use the place.** *Sleeping Dogs*, the owner's reference, is remembered for three things: taking hold of people, using what stands around, and counters. We have the hold and throw, walls and other men to throw them into, the counter, and a push kick into a wall close behind him with a last blow there (`wallBy` in `painting/game.js`, `J.slam` in `painting/shades.js`). Not yet: objects such as railings, windows or a parked car. (Known from summaries of articles; the articles refused us.)
@@ -62,9 +64,11 @@ Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [Im
 | Is the pose good? | `painting/check/pose-wall.cjs` (all, plain light), then `painting/check/pose-sheet.cjs` (the game's own paint, last word) |
 | Do limbs pass through each other? | `painting/check/touch.py` |
 | Does the blow land and read? | `painting/check/hits.cjs`, with `THROW=1` (a throw), `KICK=1`, `COUNTER=1`, `PARRY=1`, `DODGE=1` or `WALL=1` (a wall close behind him) |
+| Is one blow a good pose? Does a blow come back in the same fight? | `painting/check/blows.cjs`; `painting/check/repeats.cjs` |
 | Does the fist reach the body, in centimetres? | `painting/check/contact.cjs` |
 | When he is hit: how does he take it, does he hang, does anybody stand inside him? | `painting/check/hurt.cjs` |
 | Does the foot he stands on slide? Does he face the way he runs? | `painting/check/slide.cjs` |
+| Do all his leaps look good, at the speed a new player has? | `painting/check/leaps.cjs` |
 | Do his hands meet the edge? | `painting/check/moves.cjs`, with `NTH=1` to `5` for another way over and `CAPE=1`; `dash` and `roof` for the two dashes; `turn`, `stop`, `start`, `land` for his footwork |
 | Can he get stuck or into a wall? | `painting/check/roam.cjs` |
 | How long and how hard is a duel? | `painting/check/duel.cjs` |
@@ -81,7 +85,8 @@ Look at still pictures in a row. At full speed every one of these faults hid. Ha
 - **Line up one moment with the world:** the hand on the edge, the foot on the wall, the hands on the floor. Work out how long until he gets there and start the clip that much before it (`TRICKS` and `vault` in `painting/game.js`).
 - **Then lay the palm on the edge** by raising or lowering all of him by what is missing, in over the last fifth of a second and out over the next third (`grab`). Under a metre at this speed nobody sees it. A hand beside the edge everybody sees.
 - **The moves in between are half of parkour:** setting off, stopping, turning round, getting up. Each needs a body, not only a speed (`footwork` in `painting/game.js`).
-- **Never the same way over twice in a row.** One hand, both hands, legs first, a cartwheel, a handspring.
+- **Never the same way over twice in a row,** and that goes for the plain jump most of all, because it is done most: seven ways over a thing, five leaps from a run.
+- **Judge every move with the hero as he is on the first street.** He is slower there, and a move that needs more speed never shows.
 - **He goes over what he runs into.** Anything up to about two men high, without a button, but only if he is running at it.
 - **Somebody who falls while running falls head first,** stretched out, the steeper the faster. The roll then follows by itself. Falling straight down he comes feet first, for the landing.
 - **Along a wall he runs nearly upright,** leaning out about 45 degrees, and leaps off the corner where it ends.

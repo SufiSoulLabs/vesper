@@ -28,7 +28,7 @@ Proven means that it helped once, in this game. We never built the same thing wi
 | `playtesting` | Watching a real person play, and target numbers for "is it too hard?": how many runs, which kinds of player, how to read the result | `playtest-script.md`, `difficulty.md`, and `recording-review.md` for turning a talked-over recording into a list of fixes (jrejaud/claude-game-playtest-skills `90f6cfb`, MIT) | miksmirnoff/web-game-studio `b9569f3`, three files of a large kit | MIT | **Read**: for watching real people, and nobody has been watched yet |
 | `picture-polish` | Judging a still picture with twelve scored lines, dressing a place in passes, staging a story scene. Its fixes are for Godot; the judging works anywhere | `SKILL.md` part 10, then part 3 | cjdum/claude-gamedev-skills `fcf1449`, three files of many | MIT | **Proven**: found that Vesper vanished without colour |
 | `game-audio` | Making and judging sound without being able to hear it: which sounds matter, how loud beside each other, music that follows play | `SKILL.md`, `references/05-judging-without-ears.md` | the same, three files of many | MIT | **Read**: no change in Vesper is recorded from it |
-| `motion` | Recorded human movement, about 90 clips | the list below | Universal Animation Library 1 and 2 by Quaternius | CC0 | **Proven**: every recorded move of Vesper |
+| `motion` | Recorded human movement, about 150 clips | the list below | Universal Animation Library 1 and 2 by Quaternius; Carnegie Mellon, ACCAD and a parkour set for fights and leaps | CC0; the others free with credit: `LICENSE.txt` | **Proven**: every recorded move of Vesper |
 
 More skills are in `../.claude/skills/`, which Claude Code loads by itself: game feel, playtesting, game assets, character animation and PixiJS.
 
@@ -36,7 +36,7 @@ More skills are in `../.claude/skills/`, which Claude Code loads by itself: game
 
 `parkour.json` holds four vaults, a cartwheel and a handspring over an edge, a dive into a roll, a front, side and back flip, a backflip off a wall, a running leap, a leap with both knees up and a long jump off both feet, by real people (Apache-2.0 and Carnegie Mellon, credit in `LICENSE.txt`).
 
-`fights.json` holds eight blows by real athletes (cross, hook, uppercut, flying kick, spinning kick, jump kick, roundhouse, side kick), a forearm block, a boxer's guard that loops, getting up off the floor, and one throw recorded with two people together (`swing` is the thrower, `swung` the thrown), cut by `recordings.py` from the Carnegie Mellon recordings, and four kicks (push, axe, spinning back, wheel) from the Ohio State University's Open Motion Project. Since 27 December 2026 also a knee, an elbow and an overhand in a deep lunge (Carnegie Mellon), and nine more kicks and punches from Ohio State (`CUTS` in `recordings.py` names them all). The hit is always on frame 3. Credit in `LICENSE.txt` is required.
+`fights.json` holds 41 cuts from real fighters: punches, elbow, knee, kicks, a block, a dodge, a guard that loops, being hit, getting up, and one throw recorded with two people together (`swing` is the thrower, `swung` the thrown). In every blow the hit is on frame 3. `CUTS` in `recordings.py` names them all with their source; where to find more is in *Recorded movement* in `../.claude/skills/game-floor/references/toolbox.md`. Credit in `LICENSE.txt` is required.
 
 
 - **universal-1**: walk, jog, sprint, crouch, jump, roll, swim, push, sit, talk, dance, drive, fix, pick up, interact, idle with a torch, hits, death, punches, pistol, sword, spells
@@ -48,6 +48,7 @@ More skills are in `../.claude/skills/`, which Claude Code loads by itself: game
 
 - `comic-cover` and `storyboarding`: finished examples and pictures, because some show characters that belong to other people. Their guides still mention them.
 - `spider-verse-look`: its guides, because they are close notes on a published art book. The techniques are in the game floor, in our own words.
+- `game-designer`: the results of its worked examples. The scripts beside them make them again in seconds.
 - `cozy-tracker`: the website, songs, SID and X68000 parts. The remaining copy rebuilds Vesper's score exactly.
 - `code-only-games`: its guides mention scripts, demos and pictures that stayed behind, such as `measure.mjs` and `fx.mjs`. Fetch them from the source if a new game needs them.
 - `highest-bar`: the other 37 skills, such as sound, loading, multiplayer, weapons, trailers and its own shop. Its guides point to them by name. Fetch one from the source when a game needs it.
