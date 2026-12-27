@@ -111,3 +111,13 @@ Found by pretend players, not by pictures: whoever only hit, fast, was never in 
 Two smaller ones from the same day:
 - **Whatever stands in the arena is solid for everybody**, the camera included. She walked through a loom, and it hid the fight.
 - **A part that writes on somebody else's object needs names of its own.** `alive` and `t` already meant something on a person, and nothing complained: some pauses simply ran too fast.
+
+## "The last fight scene was glitching" (27 December 2026)
+
+Every check had passed. They asked whether both fighters could be *seen*, and nobody had asked whether the view was *calm*. In one fight it jerked 56 times and leapt 20 times.
+
+- **Compare by nearness, never by identity.** The view asked "is this still the same opponent?" with `===`, and the game handed it a fresh point in every picture. So it chose a new side sixty times a second. Same place within 2.5 m means same opponent (`library/parts/fight.js`).
+- **A view begins where the camera already is** and walks round at a speed a person could walk. Afterwards it gives its angle to the chase camera, a little every picture, so nothing swings back.
+- **An arm sets off before the blow lands.** Whether the reach happens is decided at the start of the move. Decided at the hit, the enemy covered a metre in one picture.
+- **Pushed out of a wall or a loom is also a movement.** Give it a top speed, or it looks like a teleport.
+- **Count it:** `node by-heart/check/steady.cjs PORT 3`. Turns over 5 degrees in one picture, leaps, bodies that jump. All zero, on a computer and an upright phone. Switch the shake of a hard blow off first: that one is meant.

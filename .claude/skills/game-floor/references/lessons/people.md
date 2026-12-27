@@ -91,3 +91,13 @@ Said on 25 December 2026, while I was still trying to film a man beside a giant.
 - **Too dark in a shader of your own.** `hero/folk.py` writes colours in linear light. three.js corrects that by itself, a raw shader does not: `pow(colour, vec3(1. / 2.2))` first. `skin` in `by-heart/cloth.js` is the example.
 - **Her back hid the face that mattered.** A camera behind the shoulder is wrong for two people who touch. Stand square to the line between their heads and try both sides (`between` in `library/parts/film.js`). With a cape or a shawl, move towards the one who has none.
 - **A sad person on a chair floated beside it.** Recorded pairs do not know our furniture. Read where the hips end up and move the pair until they are on the seat (`together` in `by-heart/game.js`).
+
+## "The heroine could be way more attractive and look like a heroine" (27 December 2026)
+
+The first Noor had a large head, short legs, a loose tunic, flat shoes and hair like a cap: a kind neighbour. What changed her, in order of effect (`noor` in `hero/folk.py`):
+
+- **The outline.** 1.76 m tall with a head of .95, longer legs, a narrow waist in a cut jacket, two long tails of cloth behind, high boots. She must be a heroine as a black shape first.
+- **Hair with a direction.** Swept back from a hairline that dips in the middle, two thin locks lying along the cheeks, and a long braid that swings (`library/parts/braid.js`). Thick locks standing off the head look like horns.
+- **A face with bones.** Higher cheeks, a narrower chin, fuller lips, eyes lifted at the outer corner with one short drawn stroke. A long stroke looks like a scratch.
+- **Something of her story on her.** Her grandmother's red thread ties the braid, and the shawl is her cape.
+- **Attractive means striking and sure of herself,** fully dressed. Never by showing more skin.

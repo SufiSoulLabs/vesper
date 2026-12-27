@@ -17,7 +17,8 @@ WHO = {   # shapes and how much of each; metres tall; how much larger the head i
     "elder": dict(mix={"universal-male-old-averagemuscle-minweight": .6, f"universal-male-old-{AVG}": .4, "african-male-old": .2, "asian-male-old": .3, "caucasian-male-old": .5}, face={"mouth/mouth-angles-up": .6}, tall=1.68, head=1.04, skin="#cf9672", hair="#e6e0e6"),
     "heavy": dict(mix={"universal-male-young-averagemuscle-maxweight": .85, f"universal-male-young-{AVG}": .15, "african-male-young": .3, "caucasian-male-young": .7}, face={"stomach/stomach-pregnant-incr": .25, "mouth/mouth-angles-up": .6}, tall=1.80, head=1.02, skin="#b06e48", hair="#3b2020"),
     "grandmother": dict(moves="woman", mix={f"universal-female-old-{AVG}": 1, "african-female-old": .2, "asian-female-old": .4, "caucasian-female-old": .4}, face={"head/head-round": .3, "mouth/mouth-angles-up": .6, **SOFT}, tall=1.56, head=1.06, skin="#c98f6c", hair="#ded6e2"),
-    "noor": dict(moves="woman", mix={f"universal-female-young-{AVG}": .45, "universal-female-young-averagemuscle-minweight": .55, "african-female-young": .1, "asian-female-young": .55, "caucasian-female-young": .35, f"proportions/female-young-{AVG}-idealproportions": .8}, face={"head/head-oval": .6, "chin/chin-width-decr": .45, "mouth/mouth-lowerlip-volume-incr": .4, "mouth/mouth-upperlip-volume-incr": .3, "nose/nose-scale-horiz-decr": .4, **SOFT}, tall=1.70, head=1.07, skin="#b87850", hair="#1a1220",
+    "noor": dict(moves="woman", mix={f"universal-female-young-{AVG}": .25, "universal-female-young-averagemuscle-minweight": .35, "universal-female-young-maxmuscle-minweight": .40, "african-female-young": .15, "asian-female-young": .35, "caucasian-female-young": .5, f"proportions/female-young-{AVG}-idealproportions": 1},
+                 face={"torso/torso-vshape-incr": .25, "torso/measure-waist-circ-decr": .5, "torso/measure-shoulder-dist-incr": .15, "neck/neck-scale-vert-incr": .5, "neck/neck-scale-horiz-decr": .3, "legs/l-upperleg-scale-vert-incr": .35, "legs/r-upperleg-scale-vert-incr": .35, "legs/l-lowerleg-scale-vert-incr": .4, "legs/r-lowerleg-scale-vert-incr": .4, "head/head-oval": .5, "head/head-diamond": .35, "head/head-fat-decr": .5, "cheek/l-cheek-bones-incr": .7, "cheek/r-cheek-bones-incr": .7, "cheek/l-cheek-volume-decr": .35, "cheek/r-cheek-volume-decr": .35, "chin/chin-width-decr": .55, "chin/chin-triangle": .35, "chin/chin-prominent-incr": .2, "chin/chin-height-decr": .2, "mouth/mouth-lowerlip-volume-incr": .7, "mouth/mouth-upperlip-volume-incr": .6, "mouth/mouth-cupidsbow-incr": .4, "mouth/mouth-scale-horiz-decr": .15, "nose/nose-scale-horiz-decr": .5, "nose/nose-point-width-decr": .4, "nose/nose-hump-decr": .3, "nose/nose-point-up": .2, **human.BOTH("eye-corner2-up", .45), **SOFT}, tall=1.76, head=.95, skin="#b9764e", hair="#1a1220",
                  only="walk_woman wait_woman lead led raise raised comfort grieve run jog idle air land glide slide cross hook upper body rise round wheel arc crescent heel scythe side sweep felled getup reel skid skidR burst front turn wing guard kneel dance",
                  acts="run=Sprint_Loop jog=Jog_Fwd_Loop idle=Idle_Loop air=Jump_Loop land=Jump_Land glide=NinjaJump_Idle_Loop slide=Slide_Loop kneel=Fixing_Kneeling dance=Dance_Loop cross hook upper body rise round wheel arc crescent heel scythe side sweep felled getup reel skid skidR burst front turn wing guard"),
     "moth": dict(moves="woman", mix={f"universal-female-young-{AVG}": 1, "caucasian-female-young": .7, "asian-female-young": .3, f"proportions/female-young-{AVG}-idealproportions": 1}, face={"head/head-oval": .9, "chin/chin-width-decr": .7, "nose/nose-scale-horiz-decr": .4}, tall=1.92, head=.98, skin="#e6dfe0", hair="#f6f1ea",
@@ -218,6 +219,22 @@ class Body:
         for p in out: s.out.append(p)
         i, j = np.meshgrid(np.arange(17), np.arange(28)); t, f = (i / 16 * math.pi).ravel(), (j / 28 * 2 * math.pi).ravel(); d = np.stack([np.sin(t) * np.cos(f), np.sin(t) * np.sin(f), np.cos(t)], 1); g_ = lambda a, b: (b % 28) * 17 + a  # noqa: E731
         s.out.append(Piece.make(at + d * r, np.array([x for a in range(16) for b in range(28) for x in ((g_(a, b), g_(a + 1, b), g_(a, b + 1)), (g_(a, b + 1), g_(a + 1, b), g_(a + 1, b + 1)))]), "Head", color))
+    def hair_back(s, part, color, side=1):
+        """Long hair swept back from a parting: many locks that run over the head to one place behind it, where the braid is tied (tie: from the head bone), and two loose ones beside the face. part: how far to one side the parting is."""
+        v = s.base.v[(s.share(s.base, "Head") > .6) & (np.abs(HIM[:, 1]) < EAR + .002)]; c = np.array([s.J["head"][0] - .004, 0, s.J["l-eye"][2] + .022 * s.f]); u_ = unit(v - c); l_ = np.linalg.norm(v - c, axis=1); e = s.J["l-eye"]; f = s.f
+        def on(d, off): d = unit(np.array(d, float)); w = np.exp((u_ @ d - 1) * 260); return c + d * ((w * l_).sum() / w.sum() + off)
+        def arc(a, b, t): a, b = unit(np.array(a, float)), unit(np.array(b, float)); g = math.acos(np.clip(a @ b, -1, 1)); return (a * math.sin((1 - t) * g) + b * math.sin(t * g)) / math.sin(g)
+        tie = unit(np.array([-.80, 0, .52])); s.layer(lambda p: s.hairline(p, .012 - .010 * np.clip(np.abs(s.his(p)[:, 1]) / .03, 0, 1) ** 2 - .007 * np.exp(-(s.his(p)[:, 1] / .006) ** 2), .026), .010, color); r = np.random.default_rng(5); n = 34
+        for i in range(n):
+            t = (i + .5) / n * 2 - 1; an = t * 1.86; y0 = side * part * .34; high = .56 + .20 * math.cos(an * .9) if abs(an) < 1.35 else .62 - .52 * (abs(an) - 1.35) / .5      # along the hairline, from one ear over the forehead to the other
+            a = np.array([math.cos(an), math.sin(an), high]); m = np.array([-.05, y0 * .5 + math.sin(an) * .80, .95 if abs(an) < 1.2 else .62]); P = []
+            for q in np.linspace(0, 1, 9): d = unit(arc(a, m, q) * (1 - q) + arc(m, tie, q) * q); P.append(on(d, f * (.006 + .017 * math.sin(math.pi * min(1, q * 1.05)) ** .7 + r.uniform(-.0012, .0012))))
+            w = f * (.0125 + r.uniform(-.001, .0016)); s.out.append(tube(P, [(w * x, w * .62 * x) for x in (.45, .85, 1, 1.05, 1.05, 1, .9, .75, .55)], "Head", color, n=8, sub=2, flat=unit(P[4] - c)))
+        s.tie = on(tie, .010); s.ball(s.tie, (.030 * f, .031 * f, .030 * f), color); print("TIE from the head bone: back %.3f up %.3f" % (s.J["head"][0] - s.tie[0], s.tie[2] - s.J["head"][2]), flush=True)
+        for sg, long, w in ((side, 1.0, 1.0), (-side, .82, .85), (side, .66, .6)):
+            g_ = .010 if long < .7 else 0; P = [on([.62 - g_ * 4, sg * .60, h], off) if h > -.55 else None for h, off in ((.86, .012), (.52, .016), (.16, .011), (-.20, .010))]; lo = P[-1]      # they lie along the temple and the cheek, and only the tips stand off
+            P += [lo + [.004 * f - g_, sg * .002 * f, -.030 * f * long], lo + [.012 * f - g_, sg * -.004 * f, -.062 * f * long], lo + [.024 * f - g_, sg * -.003 * f, -.088 * f * long]]
+            s.out.append(tube(P, [(w * f * a_, w * f * a_ * .5) for a_ in (.0040, .0078, .0080, .0070, .0056, .0036, .0005)], "Head", color, n=8, sub=4, flat=(0, sg, 0)))
     def ball(s, at, r, color, bone="Head"):
         i, j = np.meshgrid(np.arange(9), np.arange(14)); t, f = (i / 8 * math.pi).ravel(), (j / 14 * 2 * math.pi).ravel(); d = np.stack([np.sin(t) * np.cos(f), np.sin(t) * np.sin(f), np.cos(t)], 1); g = lambda a, b: (b % 14) * 9 + a  # noqa: E731
         s.out.append(Piece.make(np.array(at) + d * np.array(r), np.array([x for a in range(8) for b in range(14) for x in ((g(a, b), g(a + 1, b), g(a, b + 1)), (g(a, b + 1), g(a + 1, b), g(a + 1, b + 1)))]), bone, color))
@@ -233,8 +250,8 @@ class Body:
         for x in a: w = np.array([math.cos(x), math.sin(x)]); v = lo[(lo[:, 2] < e[2] + .050 * k) & (lo[:, 0] > hx)]; rim.append(((v[:, :2] - [hx, 0]) @ w).max())
         P = [[hx + (r - .006 + .030 * k * u * math.cos(x) ** .5) * math.cos(x), (r - .006 + .010 * k * u) * math.sin(x), e[2] + (.047 - .010 * u - .010 * math.sin(x) ** 2) * k + dz] for dz in (0, -.006) for u in (0, .5, 1) for x, r in zip(a, rim)]; m = 21
         F = [t if o == 0 else t[::-1] for o in (0, 3 * m) for j in (0, 1) for i in range(m - 1) for b in [o + j * m + i] for t in ((b, b + m, b + 1), (b + 1, b + m, b + m + 1))] + [t for i in range(m - 1) for t in ((2 * m + i, 5 * m + i, 2 * m + i + 1), (2 * m + i + 1, 5 * m + i, 5 * m + i + 1))]; s.out.append(Piece.make(np.array(P), np.array(F), "Head", brim))
-    def trousers(s, color, off, more, top):
-        q = s.fabric(lambda p: off + more * ease((s.leg(p) - .9) / 1.0), 40).cut(lambda p: np.where(s.onarm(p), 1, np.maximum((s.leg(p) - 1.95) * .4, p.v[:, 2] - top)))[0]; q.a[:, 6:9] = rgb(color)[:3]; s.close(q, .010, "#241c3c")
+    def trousers(s, color, off, more, top, to=1.95):
+        q = s.fabric(lambda p: off + more * ease((s.leg(p) - .9) / 1.0), 40).cut(lambda p: np.where(s.onarm(p), 1, np.maximum((s.leg(p) - to) * .4, p.v[:, 2] - top)))[0]; q.a[:, 6:9] = rgb(color)[:3]; s.close(q, .010, "#241c3c")
     def lobes(s): return [v[np.argsort(v[:, 2])[:10]].mean(0) for sg in (1, -1) for h in [HIM] for v in [s.base.v[(np.abs(h[:, 1]) > EAR) & (h[:, 1] * sg > 0) & (h[:, 2] > EYE_Z - .05) & (h[:, 2] < EYE_Z + .03)]]]
     def done(s, hide):
         """The skin under the clothes goes: nothing can push through what is not there."""
@@ -355,15 +372,23 @@ def grandmother(b):   # a long plum dress, a cream shawl, silver hair put up. Th
     b.shoes("#43304a", 1.3); return b.done(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.78) * .1, b.throat(p, .004)))
 
 
-def noor(b):   # the hero of by-heart/: an indigo tunic to the knee, open at the sides, a vermilion sash, narrow cream trousers, and her grandmother's knot of hair
-    J, k = b.J, b.k; waist = J["spine-3"][2] - .01; neck = J["neck"][2]; hx = J["head"][0]; b.face("#1a1220", ((132, 44, 52), (178, 74, 74)), big=1.28, thick=.86, arch=1.8, tilt=-.4, full=1.05); C, D, G, V = "#27306e", "#171c48", "#f0b542", "#d8402f"; z0 = waist - .012
-    q = b.fabric(lambda p: .009 + .010 * ease((b.arm(p) - 1.0) / .8), 40); q.a[:, 6:9] = rgb(C)[:3]; q = b.line(q, lambda p: np.where(b.onarm(p), (b.arm(p) - 1.40) * .24, 1), .006, G)
-    top = q.cut(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.52) * .24, np.maximum(z0 - p.v[:, 2], b.throat(p, .012))))[0]; keep = Piece(top.a.copy(), top.f); b.close(top, .008, G, z0); b.trousers("#efe2cc", .008, .010, waist - .06); b.fall(keep, z0, .56, .13, C, D, folds=5, wave=.012, band=(.020, G))
-    belt = q.cut(lambda p: np.where(b.onarm(p), 1, np.abs(p.v[:, 2] - waist - .004) - .034))[0].push(.006); belt.a[:, 6:9] = rgb(V)[:3]; b.close(belt, .007, "#8c1f28")
-    b.collar([(.005, -.012), (.004, .006), (.006, .020)], 24, C, D, G); [b.button(top, 0, neck - .07 - i * .045, .0075, G, D) for i in range(3)]
-    b.layer(lambda p: b.hairline(p, .003, .016), .013, b.me["hair"]); b.curls([hx - .070 * k, 0, b.top + .010], (.046, .050, .044), 70, .0150, b.me["hair"]); b.ball([hx - .056 * k, 0, b.top - .014], (.040, .044, .010), V)
-    for l, sg in zip(b.lobes(), (1, -1)): b.ball(l + [.002, sg * .004, -.012], (.0055, .0055, .0095), G)
-    b.shoes("#d8402f", 1.86); return b.done(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.40) * .1, b.throat(p, .004)))
+def noor(b):   # the hero of by-heart/. A heroine is read by her outline: a cut jacket, a narrow waist, two long tails of cloth behind her, high boots, hair swept back. The braid is made in the game (library/parts/braid.js), so that it swings
+    J, k = b.J, b.k; waist = J["spine-3"][2] + .012; neck = J["neck"][2]; hx = J["head"][0]; b.face("#1a1220", ((150, 34, 48), (206, 78, 80)), big=1.34, thick=.92, arch=2.4, tilt=-2.6, full=1.16); C, D, G, R, L = "#27306e", "#171c48", "#f0b542", "#d8402f", "#f4e8d2"; z0 = waist - .020
+    for d in (f"M39 {E-10.3}Q43 {E-11.8} 46.5 {E-15}Q43.6 {E-10.4} 40 {E-8.4}Z",): b.draw(d, INK, near=3)                                                          # the outer corner of the eye, drawn out: it reads from afar
+    b.glow(30, E + 25, 10, 5, "#e0705a", .30)
+    q = b.fabric(lambda p: .0055 - .002 * ease((b.arm(p) - .2) / .4), 18); q.a[:, 6:9] = rgb(C)[:3]
+    open_ = lambda p: np.where(~b.onarm(p) & (p.v[:, 0] > 0), np.abs(p.v[:, 1]) - .002 - .24 * np.clip(p.v[:, 2] - (neck - .235 * k), 0, 1), 1)                       # the front falls open in a long narrow V, cream below  # noqa: E731
+    q = finer(q, open_, .008).paint(open_, L); q = b.line(q, open_, .0042, G); q = b.line(q, lambda p: np.where(b.onarm(p), (b.arm(p) - 1.30) * .24, 1), .005, G)
+    q = q.paint(lambda p: np.where(b.onarm(p), (1.30 - b.arm(p)) * .24, 1), L).weld()                                                                                                                          # wrapped from the elbow to the wrist, for somebody who strikes
+    for u in (1.44, 1.58, 1.72): q = b.line(q, lambda p, u=u: np.where(b.onarm(p), (b.arm(p) - u) * .24, 1), .0022, R)
+    top = q.cut(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.88) * .24, np.maximum(z0 - p.v[:, 2], b.throat(p, .020))))[0]; keep = Piece(top.a.copy(), top.f); b.close(top, .006, G, z0)
+    b.trousers(L, .005, .002, waist + .01, to=1.34); an = lambda t: np.abs((t + math.pi) % (2 * math.pi) - math.pi)  # noqa: E731
+    b.fall(keep, z0, .40, .30, C, R, folds=5, wave=.030, band=(.016, G), follow=.42, off=.010, gap=lambda t: an(t) < 1.12 or an(t) > 3.02)
+    belt = q.cut(lambda p: np.where(b.onarm(p), 1, np.abs(p.v[:, 2] - waist - .004 + .10 * (p.v[:, 0] - hx)) - .030))[0].push(.006); belt.a[:, 6:9] = rgb(R)[:3]; belt = b.line(belt, lambda p: np.abs(p.v[:, 2] - waist - .004 + .10 * (p.v[:, 0] - hx)) - .024, .0022, G); b.close(belt, .006, "#8c1f28")
+    b.collar([(.004, -.012), (.003, .010), (.006, .030)], 38, C, D, G); [b.button(top, 0, waist + .055 + i * .038, .0062, G, D) for i in range(2)]
+    b.hair_back(.40, b.me["hair"]);
+    for l, sg in zip(b.lobes(), (1, -1)): b.ball(l + [.002, sg * .004, -.010], (.0045, .0045, .0045), G); b.ball(l + [.002, sg * .005, -.028], (.0042, .0042, .0130), R); b.ball(l + [.002, sg * .005, -.043], (.0036, .0036, .0036), G)
+    b.shoes("#8c1f28", 1.22, sole="#2a1220", band=(.014, G)); return b.done(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.76) * .1, b.throat(p, .010)))
 
 
 def moth(b):   # the one who eats the valley, by-heart/: a long pale dress like a folded wing, a high collar, white hair. Her wings are made in the game

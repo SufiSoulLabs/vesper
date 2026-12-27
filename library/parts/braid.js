@@ -1,0 +1,33 @@
+// Long hair that swings: a braid for any body with a head, pulled by its own weight, thrown about by every turn, and kept out of the back.
+//   const braid = new Braid(scene, bones, { paint: kind => material });      bones: { Head, Neck, Hip }, whatever yours are called. paint: 'body', 'thread', 'ink' (or nothing): materials that know instances. Leave it out for a plain one
+//   every picture, after the body has moved:   braid.tick(dt, velocity)      it lives round the body, so speed bends it and never tears it.   braid.fresh = 1 after she has been put somewhere else
+// from: where it is tied, from the head bone, in metres: { back, up }.  long: metres.  thick: at the top.  keep: how far it stays from the spine (more over a cape).  axes: which way back and up are for your head bone (ours, from hero/folk.py: -z and y)
+import * as THREE from 'three';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), STEP = 1 / 120, a = V(), b = V(), c = V(), d = V(), e = V(), q = new THREE.Quaternion(), m = new THREE.Matrix4(), s = V(), d2 = V(), d3 = V(), d3b = V(), Y = V(0, 1, 0);
+const plain = k => k === 'ink' ? null : new THREE.MeshLambertMaterial({ color: k === 'thread' ? '#d8402f' : '#1a1220' });
+export class Braid {
+  constructor(scene, bones, { paint = plain, from = { back: .088, up: .112 }, long = .66, thick = .034, keep = .17, points = 11, axes = { back: V(0, 0, -1), up: V(0, 1, 0) } } = {}) {
+    Object.assign(this, { bones, from, long, thick, keep, n: points, axes }); this.p = Array.from({ length: points }, () => V()); this.o = this.p.map(() => V()); this.fresh = 1; this.left = 0; this.root = V(); this.lumps = 26;
+    const lump = new THREE.SphereGeometry(1, 12, 9), ring = new THREE.TorusGeometry(1, .26, 7, 16).rotateX(Math.PI / 2), tail = new THREE.ConeGeometry(1, 2, 12, 4).rotateX(Math.PI), add = (g, k, n) => { const mat = paint(k); if (!mat) return null; const x = new THREE.InstancedMesh(g, mat, n); x.frustumCulled = false; x.renderOrder = 0; scene.add(x); return x; };
+    this.hair = add(lump, 'body', this.lumps); this.tie = add(ring, 'thread', 3); this.end = add(tail, 'body', 1); this.ink = [add(lump, 'ink', this.lumps), add(tail, 'ink', 1)]; this.all = [this.hair, this.tie, this.end, ...this.ink].filter(Boolean);
+  }
+  show(v) { for (const x of this.all) x.visible = v; }
+  at(u, out) { const f = Math.min(this.n - 1.001, Math.max(0, u * (this.n - 1))), i = Math.floor(f), t = f - i, P = this.p, A = P[Math.max(0, i - 1)], B = P[i], C = P[i + 1], D = P[Math.min(this.n - 1, i + 2)], w = [-.5 * t ** 3 + t * t - .5 * t, 1.5 * t ** 3 - 2.5 * t * t + 1, -1.5 * t ** 3 + 2 * t * t + .5 * t, .5 * t ** 3 - .5 * t * t]; return out.set(0, 0, 0).addScaledVector(A, w[0]).addScaledVector(B, w[1]).addScaledVector(C, w[2]).addScaledVector(D, w[3]); }
+  tick(dt, vel = V()) {
+    const { bones, p, o, n } = this, len = this.long / (n - 1), H = bones.Head; const hip = a.setFromMatrixPosition(bones.Hip.matrixWorld).clone(), neck = b.setFromMatrixPosition(bones.Neck.matrixWorld).clone().sub(hip); H.getWorldQuaternion(q);
+    const back = c.copy(this.axes.back).applyQuaternion(q).clone(), up = d.copy(this.axes.up).applyQuaternion(q).clone(), k = H.getWorldScale(s).x; this.root.setFromMatrixPosition(H.matrixWorld).addScaledVector(back, this.from.back * k).addScaledVector(up, this.from.up * k).sub(hip);
+    if (this.fresh) { p.forEach((x, i) => { x.copy(this.root).addScaledVector(back, Math.min(1, i / 2) * .08).addScaledVector(Y, -i * len * .96); o[i].copy(x); }); this.fresh = 0; }
+    vel = d3.copy(vel).clampLength(0, 11);   /* faster than this it would stand straight out, or up */
+    this.left = Math.min(this.left + dt, .05); while (this.left >= STEP) { this.left -= STEP;
+      for (let i = 1; i < n; i++) { const x = p[i], y = o[i], vx = (x.x - y.x) * .985, vy = (x.y - y.y) * .985, vz = (x.z - y.z) * .985; y.copy(x); const w = 1.15 * STEP * STEP; x.x += vx - vel.x * w; x.y += vy + (-9.8 - vel.y * .7) * STEP * STEP; x.z += vz - vel.z * w; }
+      for (let i = 1; i < n; i++) { const over = p[i].y - this.root.y - .02; if (over > 0) { p[i].y -= over * .25; o[i].y = Math.max(o[i].y, p[i].y); } }   /* bent forward in a dash it would stand up like a horn */
+      const flat = back.y > .15 ? d3b.copy(back).setY(.15).normalize() : back; p[0].copy(this.root); p[1].lerp(e.copy(this.root).addScaledVector(flat, len * .75).addScaledVector(up, -len * .45), .30);   // where it is tied it stands off the head a little
+      for (let r = 0; r < 5; r++) { for (let i = 1; i < n; i++) { const x = p[i - 1], y = p[i]; e.subVectors(y, x); const l = e.length() || 1e-6, f = (l - len) / l; if (i === 1) y.addScaledVector(e, -f); else { x.addScaledVector(e, f * .5); y.addScaledVector(e, -f * .5); } } p[0].copy(this.root); }
+      const nl = neck.lengthSq(); for (let i = 2; i < n; i++) { const x = p[i], t = x.dot(neck) / nl, on = Math.min(1, Math.max(0, (1.12 - t) / .16)); if (t < 1.12 && t > -1) { e.copy(x).addScaledVector(neck, -t); const l = e.length() || 1e-6, R = this.keep * k * on; if (l < R) x.addScaledVector(e, (R - l) / l); }
+        e.copy(this.root).addScaledVector(back, -(this.from.back + .005) * k).addScaledVector(up, -.02 * k); d2.subVectors(x, e); const h = d2.length() || 1e-6, Q = .112 * k; if (h < Q) x.addScaledVector(d2, (Q - h) / h); }   /* round the back, round the head, and never up over it */ }
+    // two strands laid over each other, left and right by turns, thinner towards the end
+    const side = c.crossVectors(back, up).normalize().clone(); for (let i = 0; i < this.lumps; i++) { const u = (i + .5) / this.lumps * .93, th = this.thick * k * (1 - .52 * u) * (i ? 1 : .9); this.at(u, a); this.at(u + .02, b).sub(a).normalize(); e.copy(side).addScaledVector(b, -side.dot(b)).normalize(); const g = i % 2 ? 1 : -1; d.copy(b).addScaledVector(e, g * .62).normalize(); q.setFromUnitVectors(Y, d); a.addScaledVector(e, g * th * .40).add(hip); m.compose(a, q, s.set(th * .78, th * 1.18, th * .74)); this.hair.setMatrixAt(i, m); this.ink[0]?.setMatrixAt(i, m); }
+    [.012, .905, .935].forEach((u, i) => { this.at(u, a); this.at(u + .02, b).sub(a).normalize(); q.setFromUnitVectors(Y, b); const th = this.thick * k * (i ? .56 : 1.02); m.compose(a.add(hip), q, s.set(th, th, th)); this.tie?.setMatrixAt(i, m); });
+    this.at(.94, a); this.at(.999, b).sub(a).normalize(); q.setFromUnitVectors(Y, b.negate()); const th = this.thick * k * .52, l = .055 * k; m.compose(a.addScaledVector(b, -l * .8).add(hip), q, s.set(th, l, th)); this.end?.setMatrixAt(0, m); this.ink[1]?.setMatrixAt(0, m); for (const x of this.all) x.instanceMatrix.needsUpdate = true;
+  }
+}

@@ -9,6 +9,7 @@ It was made on 27 December 2026 to find out **what the handbook lacks**: only fr
 ```bash
 bash by-heart/build.sh OUT && (cd OUT && python3 -m http.server 8511)
 node by-heart/check/whole.cjs 8511 OUT/pic 0 1        # places 0 to 1. Also 1 3 and 3 4, side by side, about a minute. Add: 390x844 poor
+node by-heart/check/steady.cjs 8511 3                  # is the last fight calm? No jerk of the view, nobody jumps. Also 1 and 2, and 390x844
 node by-heart/score.mjs MUSIC_FOLDER                   # writes the music again
 ```
 

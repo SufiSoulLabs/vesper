@@ -42,6 +42,7 @@ What is ready, by subject. **First** is what to take; **Example** shows it worki
 | Setting off, stopping and turning with weight | `library/parts/footwork.js` | `library/parts/check/body.html` |
 | Own poses that read as a hero | `painting/making/poses.py`, judged with `painting/check/pose-sheet.cjs` and `touch.py` | |
 | A cape | `library/parts/cape.js` | `library/parts/check/cape.html` |
+| Long hair that swings | `library/parts/braid.js` | `by-heart/game.js` |
 | Who he is when nobody watches | `painting/alone.js` | |
 | Muscles that work; the night sky inside a body; a villain made from the hero | `flesh`, `SPACE` and `DARK` in `painting/look.js`, `painting/making/umbra_face.py` | |
 | Many people without models | `painting/making/shadows.py`: outlines behind lit glass. `lamplit` in `painting/look.js` keeps twins apart | |

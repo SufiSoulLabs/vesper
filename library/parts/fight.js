@@ -4,23 +4,30 @@
 //   every picture, after the chase camera has placed cam and its look-at point:   view.tick(dt, cam, look, me, foe, { on, flying, floor, calm });  cam.lookAt(look);  wall.tick(dt, me, foe, on)
 // Test on another body: node library/parts/check/fight.cjs 8125 picture.png
 import * as THREE from 'three';
-const ease = (r, dt) => 1 - Math.exp(-r * dt), mix = (a, b, k) => a + (b - a) * k, V = () => new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), X = V(), Y = V(), Z = V();
+const ease = (r, dt) => 1 - Math.exp(-r * dt), mix = (a, b, k) => a + (b - a) * k, V = () => new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), X = V(), Y = V(), Z = V(), goal2 = V();
 
-// From behind his back he hides his own fist. This stands beside the two of them while blows fall, on the side with more room, and gives the camera back afterwards.
+// From behind his back he hides his own fist. This walks round to the side of the two of them while blows fall, the nearer one unless a wall is there, and gives the camera back afterwards. It turns at most `turn` a second: a view that jumps is worse than a fist that is hidden.
 // on: a chain is running. flying: his opponent is on the way to a place that matters, so the view may go up to 9 m with him instead of 4.2. calm: the player asked for less motion, so nothing happens. Returns the lens to use, or 0 for your own.
 export class FightView {
-  constructor({ ray = () => 99, far = 3.9, lens = 42, tallLens = 58, after = .38 } = {}) { Object.assign(this, { ray, far, lens, tallLens, after }); this.k = 0; this.b = null; }
-  tick(dt, cam, look, me, foe, { on = true, flying = false, floor = -1e9, calm = false } = {}) {
+  constructor({ ray = () => 99, far = 3.9, lens = 42, tallLens = 58, after = .38, turn = 2.3 } = {}) { Object.assign(this, { ray, far, lens, tallLens, after, turn }); this.k = 0; this.b = null; }   // turn: how fast it may walk round them, radians a second
+  room(me, x, s) { return this.ray(me, Z.set(-x.z * s, 0, x.x * s), 6); }
+  tick(dt, cam, look, me, foe, { on = true, flying = false, floor = -1e9, under = null, calm = false } = {}) {   // under(x, z): the height of hilly ground. The view then climbs over a hill behind it
     if (calm) { this.b = null; this.k = 0; return 0; }
-    if (on && foe && (!this.b || this.b.foe !== foe)) { const x = V().subVectors(foe, me).setY(0); if (x.lengthSq() < 1e-6) x.set(1, 0, 0); x.normalize(); const n = V().crossVectors(x, UP), near = n.dot(Z.subVectors(cam.position, me)) >= 0 ? 1 : -1, l = this.ray(me, n, 6), r = this.ray(me, Z.copy(n).negate(), 6), s = Math.min(l, 4.5) + .8 * near >= Math.min(r, 4.5) ? 1 : -1;   // the side he is on already counts for .8 m: no needless jump across
-      this.b = { foe, x, n: n.multiplyScalar(s), room: s > 0 ? l : r, t: 0, r: this.b ? this.b.r : this.far, m: this.b ? this.b.m : V().addVectors(me, foe).multiplyScalar(.5) }; }
-    const b = this.b; if (!b) return 0; b.t = on ? 0 : b.t + dt; const hold = b.room > 2.4 && b.t < this.after; this.k = mix(this.k, hold ? 1 : 0, ease(on ? 13 : 7, dt)); if (b.t > .3 && this.k < .01) { this.b = null; this.k = 0; return 0; }
+    // The same opponent is whoever stands where he stood a moment ago. Never ask whether it is the same object: a game that handed over a fresh vector every picture made this choose a new side 60 times a second
+    let b = this.b; if (b && foe) { if (b.foe.distanceTo(foe) < 2.5) b.foe.copy(foe); else if (on) { b.foe.copy(foe); b.look = 0; } }
+    if (on && foe && !b) b = this.b = { foe: foe.clone(), x: V().subVectors(foe, me).setY(0).normalize(), s: 0, room: 9, look: 0, t: 0, a: Math.atan2(cam.position.z - me.z, cam.position.x - me.x), va: 0, r: Math.hypot(cam.position.x - me.x, cam.position.z - me.z), free: 99, m: V().copy(me) };   // it begins where the camera is, so the first picture is the one before it
+    if (!b) return 0; b.t = on ? 0 : b.t + dt; const hold = b.room > 2.4 && b.t < this.after; this.k = mix(this.k, hold ? 1 : 0, ease(5, dt)); if (b.t > .3 && this.k < .01) { this.b = null; this.k = 0; return 0; }
+    X.subVectors(b.foe, me).setY(0); if (X.lengthSq() > .25) b.x.copy(X.normalize());
+    const at = s => Math.atan2(b.x.x * s - b.x.z * .42, -b.x.z * s - b.x.x * .42), off = s => { const d = at(s) - b.a; return Math.atan2(Math.sin(d), Math.cos(d)); };   // a little behind him, on the side s
+    if ((b.look -= dt) <= 0) { b.look = .5; const l = this.room(me, b.x, 1), r = this.room(me, b.x, -1), cost = (s, room) => Math.abs(off(s)) + (room > 3.4 ? 0 : 9 - room) - (s === b.s ? .5 : 0); b.s = cost(1, l) <= cost(-1, r) ? 1 : -1; b.room = b.s > 0 ? l : r; }   // the nearer side, unless a wall is there
     const goal = Y.copy(b.foe).sub(me).clampLength(0, flying ? 9 : 4.2).add(me), gap = Math.max(0, goal.distanceTo(me) - 2), tall = cam.aspect < 1;   // whoever flies away stays in the picture, and he himself is never the one who is lost
-    if (hold) { b.r = mix(b.r, Math.min(b.room - .5, (this.far + Math.min(3, gap * .7)) * (tall ? 1.3 : 1)), ease(gap > .3 ? 20 : 9, dt)); b.m.lerp(X.copy(me).lerp(goal, tall ? Math.min(.5, .9 / Math.max(1, gap + 1)) : .5), ease(gap > .3 ? 26 : 12, dt)); }   // an upright phone is narrow: when they are far apart it leans towards him
-    X.copy(b.m).addScaledVector(b.n, b.r).addScaledVector(b.x, -b.r * .42); X.y = Math.max(floor + .4, b.m.y + .1); Z.subVectors(X, b.m); const l = Z.length(), free = this.ray(b.m, Z.divideScalar(l), l + .3) - .3; if (free < l) X.copy(b.m).addScaledVector(Z, Math.max(.8, free));   // never behind a wall
+    if (hold) { const want = Math.min(this.turn, Math.max(-this.turn, off(b.s) * 5)); b.va = mix(b.va, want, ease(9, dt)); b.a += b.va * dt;   // it walks round, it never cuts through the two of them
+      b.r = mix(b.r, Math.min(b.room - .5, (this.far + Math.min(3, gap * .7)) * (tall ? 1.3 : 1)), ease(gap > .3 ? 9 : 5, dt)); }
+    b.m.lerp(X.copy(me).lerp(goal, tall ? Math.min(.5, .9 / Math.max(1, gap + 1)) : .5), ease(tall ? 7 : 9, dt)); X.subVectors(b.m, me); const lead = tall ? .9 : 2.2; if (X.length() > lead) b.m.copy(me).add(X.setLength(lead));   // an upright phone is narrow: when they are far apart it leans towards him
+    Z.set(Math.cos(b.a), 0, Math.sin(b.a)); let up = Math.max(floor + .4, b.m.y + .1); if (under) for (const u of [.5, 1]) up = Math.max(up, b.m.y + (under(b.m.x + Z.x * b.r * u, b.m.z + Z.z * b.r * u) + .55 - b.m.y) / u); b.up = b.up === undefined ? up : mix(b.up, up, ease(up > b.up ? 10 : 3, dt)); const y = b.up - b.m.y, l = Math.hypot(b.r, y), sees = a => this.ray(b.m, Z.set(Math.cos(a), 0, Math.sin(a)).multiplyScalar(b.r / l).setY(y / l), l + .3) - .3, soon = Math.min(sees(b.a + b.va * .3), sees(b.a + b.va * .15)), now = sees(b.a), free = Math.min(soon, now); b.free = mix(b.free > 90 ? now : b.free, free, ease(free < b.free ? 14 : 4, dt)); X.copy(b.m).addScaledVector(Z, Math.max(.8, Math.min(l, b.free, under ? l : now + .15)));   // it sees a wall coming, so it is already near when it gets there
     cam.position.lerp(X, this.k); look.lerp(b.m, this.k); if (this.k <= .02) return 0;
-    const wide = Math.hypot(me.x - b.m.x, me.z - b.m.z) + .4, need = Math.atan(wide / Math.max(1, X.distanceTo(b.m)) / cam.aspect) * 114.6;   // close to a wall there is no room to step back: then the lens opens, as far as it must
-    return { fov: Math.min(88, Math.max(tall ? this.tallLens : this.lens, need)), k: this.k };
+    const side = p => { const x = p.x - X.x, z = p.z - X.z, fx = b.m.x - X.x, fz = b.m.z - X.z, n = Math.hypot(fx, fz) || 1; return (Math.abs(x * fz - z * fx) / n + .45) / Math.max(.8, (x * fx + z * fz) / n); }, need = Math.atan(Math.max(side(me), side(goal2.copy(b.foe).sub(me).clampLength(0, 4.2).add(me))) / cam.aspect) * 114.6;   // close to a wall there is no room to step back: then the lens opens, as far as it must
+    return { fov: Math.min(88, Math.max(tall ? this.tallLens : this.lens, need)), k: this.k, yaw: Math.PI / 2 - b.a };   // yaw: turn your chase camera there by the share k, a little every picture (eye.yaw in camera.js), and nothing swings back when the blow is over
   }
 }
 
