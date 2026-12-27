@@ -85,7 +85,7 @@ So two things, kept apart: the **style** starts even with every other style; the
 - **Try the owner's own example first.** Theirs, a drunk and angry boxer, showed in a minute that a drunk beat a calm one 96% of the time. All our tests had passed.
 - **A word must not wipe out another.** "Drunk" had replaced his boxing. Style, past, nature and condition are layers: each colours the one below.
 - **Say what cannot be shown yet.** Nunchucks were ignored in silence. Now it says so.
-- **Take away the odds a character has by chance, then add the odds that were asked for.** A patient card lost only because patience is weak in our rules. `fighters/odds.py` learns that and cancels it.
+- **Take away the odds a character has by chance, then add the odds that were asked for.** A patient card lost only because patience is weak in our rules. `odds.py` in the [fighter model](https://github.com/SufiSoulLabs/fighter-model) learns that and cancels it.
 - **Leave room for a surprise.** Without good and bad days an injured fighter lost every single time.
 - **Measure all styles before guessing why one loses**, and pair by pair, not only on average.
 - **Mend the rules first, then the numbers.** A fake has to open the other one, an answer to a miss has to hurt, and attacking without end has to tire.
