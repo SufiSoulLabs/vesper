@@ -1,7 +1,7 @@
 """Other people, whole and moving: python folk.py MPFB2_DATA_FOLDER FACEUNITS_FOLDER OUT_FOLDER [woman,child,elder,heavy]   -> OUT/woman.glb and so on
 Real human shapes (MakeHuman, CC0) of any age and build, dressed, on the skeleton the recordings have, with every move of library/motion/folk.json in them. No Blender needed.
 Everybody gets the same moving face as Vesper: the expressions are UNITS in human.py, and the eyes turn on bones of their own (library/parts/mood.js and eyes.js).
-To add somebody: one entry in WHO (body, height, skin, hair) and one function that dresses them. Where the data comes from: README.md, "A different hero"."""
+To add somebody: one entry in WHO (body, height, skin, hair; moves = whose walk and wait they borrow), one in STAND if they stand in their own way, and one function of that name that dresses them. person.sh builds them and photographs them beside Vesper. Where the data comes from: README.md, "A different hero"."""
 import json, math, os, re, sys
 from pathlib import Path
 import numpy as np
@@ -16,6 +16,7 @@ WHO = {   # shapes and how much of each; metres tall; how much larger the head i
     "child": dict(mix={f"universal-female-child-{AVG}": 1, "african-female-child": .2, "asian-female-child": .6, "caucasian-female-child": .2}, face={"head/head-round": .4, "cheek/l-cheek-volume-incr": .4, "cheek/r-cheek-volume-incr": .4, **SOFT}, tall=1.16, head=1.08, skin="#dfa67c", hair="#2a1a24"),
     "elder": dict(mix={"universal-male-old-averagemuscle-minweight": .6, f"universal-male-old-{AVG}": .4, "african-male-old": .2, "asian-male-old": .3, "caucasian-male-old": .5}, face={"mouth/mouth-angles-up": .6}, tall=1.68, head=1.04, skin="#cf9672", hair="#e6e0e6"),
     "heavy": dict(mix={"universal-male-young-averagemuscle-maxweight": .85, f"universal-male-young-{AVG}": .15, "african-male-young": .3, "caucasian-male-young": .7}, face={"stomach/stomach-pregnant-incr": .25, "mouth/mouth-angles-up": .6}, tall=1.80, head=1.02, skin="#b06e48", hair="#3b2020"),
+    "grandmother": dict(moves="woman", mix={f"universal-female-old-{AVG}": 1, "african-female-old": .2, "asian-female-old": .4, "caucasian-female-old": .4}, face={"head/head-round": .3, "mouth/mouth-angles-up": .6, **SOFT}, tall=1.56, head=1.06, skin="#c98f6c", hair="#ded6e2"),
 }
 INK, CREAM = "#1a1226", "#efe4d6"
 
@@ -306,6 +307,7 @@ STAND = {"woman": dict(pelvis=(0, 0), spine_01=(0, 0), spine_02=(0, 0), spine_03
          "child": dict(pelvis=(0, 0), spine_01=(0, 0), spine_02=(0, 0), spine_03=(0, 2), neck_01=(0, 0), Head=(-3, -6), upperarm=(19, 2), lowerarm=(12, 12), curl=24, sway=.4),
          "elder": dict(pelvis=(0, 3), spine_01=(0, 8), spine_02=(0, 15), spine_03=(0, 22), neck_01=(0, 16), Head=(0, -4), upperarm=(12, 8), lowerarm=(6, 26), curl=26),
          "heavy": dict(pelvis=(0, 0), spine_01=(0, 0), spine_02=(0, 0), spine_03=(0, 1), neck_01=(0, 2), Head=(0, 2), upperarm=(15, 3), lowerarm=(8, 16), curl=26),
+         "grandmother": dict(pelvis=(0, 2), spine_01=(0, 5), spine_02=(0, 9), spine_03=(0, 14), neck_01=(0, 10), Head=(4, 0), curl=16, sway=.6),
          "glad": dict(pelvis=(0, 0), curl=22), "sad": dict(pelvis=(0, 0), curl=16)}
 
 
@@ -314,9 +316,9 @@ def turn_to(a, b):
     a, b = unit(a), unit(b); x = np.cross(a, b); X = np.array([[0, -x[2], x[1]], [x[2], 0, -x[0]], [-x[1], x[0], 0]]); return np.eye(3) + X + X @ X / (1 + a @ b)
 
 
-def stand(name, D, at, nxt, fit):
+def stand(name, D, at, nxt, fit, own):
     """The recording, on a better stance: what is wrong on average is taken away, what moves stays."""
-    how, who = name.split("_")[0], name.split("_")[-1]; me = STAND.get(who) if how in ("wait", "walk") else None
+    how, who = name.split("_")[0], name.split("_")[-1]; me = STAND.get(own if who == WHO[own].get("moves") and own in STAND else who) if how in ("wait", "walk") else None
     if not me: return D, 0
     D = D.copy(); fw = unit((D[:, B.index("pelvis")] @ [0, 0, 1.]).mean(0) * [1, 0, 1]) if how == "wait" else np.array([0, 0, 1.]); lf = np.cross([0, 1, 0], fw)
     for b, g in me.items():
@@ -335,6 +337,19 @@ def stand(name, D, at, nxt, fit):
 def rot_mix(a, b, t): u, _, v = np.linalg.svd(a * (1 - t) + b * t); return u @ v
 
 
+def grandmother(b):   # a long plum dress, a cream shawl, silver hair put up. The shortest example of a new person: only what is hers is written here
+    J, k = b.J, b.k; waist = J["spine-3"][2] - .01; neck = J["neck"][2]; hx = J["head"][0]; b.face("#cfc6d2", ((150, 62, 78), (178, 90, 92)), big=1.26, thick=.8, arch=1.6, tilt=.3, full=.85); C, D, L = "#8c5f86", "#5a3d68", "#efe2d2"; z0 = waist
+    for d in (f"M13 {N+17}Q21 {N+24} 23.5 {M+2}", f"M41 {E-9}Q45 {E-11} 48 {E-14}", f"M41 {E-6}Q46 {E-6} 49 {E-7}"): b.draw(d, "#935a50", .38, near=3)
+    q = b.fabric(lambda p: .010 + .006 * ease((b.arm(p) - 1.1) / .8), 44); q.a[:, 6:9] = rgb(C)[:3]; q = b.line(q, lambda p: np.where(b.onarm(p), (b.arm(p) - 1.70) * .22, 1), .0028, L)
+    top = q.cut(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.88) * .22, np.maximum(z0 - p.v[:, 2], b.throat(p, .018))))[0]; b.close(top, .008, D, z0); b.fall(top, z0, .20, .40, C, D, wave=.014, folds=6, band=(.014, L))
+    edge = lambda p: np.maximum(np.where(b.onarm(p), (b.arm(p) - .62) * .28, neck - .27 * k + .95 * np.abs(p.v[:, 1]) - p.v[:, 2]), b.throat(p, .016))  # noqa: E731
+    sh = finer(b.fabric(.026, 90), edge, .009).cut(edge)[0]; sh.a[:, 6:9] = rgb(L)[:3]; sh = sh.paint(lambda p: -edge(p) - .012, "#cdb3c4"); b.close(sh, .010, "#cdb3c4"); b.button(sh, 0, neck - .085 * k, .013, C, D)
+    b.collar([(.006, -.014), (.005, .008), (.008, .024)], 26, C, D, L)
+    b.layer(lambda p: b.hairline(p, .002, .022), .012, b.me["hair"]); b.curls([hx - .062 * k, 0, b.top - .004], (.034, .038, .032), 60, .0125, b.me["hair"])
+    for l, sg in zip(b.lobes(), (1, -1)): b.ball(l + [.002, sg * .003, -.008], (.005, .005, .005), L)
+    b.shoes("#43304a", 1.3); return b.done(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.78) * .1, b.throat(p, .004)))
+
+
 def quat(R):
     t = np.trace(R)
     if t > 0: s = math.sqrt(t + 1) * 2; q = [(R[2, 1] - R[1, 2]) / s, (R[0, 2] - R[2, 0]) / s, (R[1, 0] - R[0, 1]) / s, s / 4]
@@ -342,7 +357,7 @@ def quat(R):
     return np.array(q)
 
 
-def pack(p, J, path, upright={}):
+def pack(p, J, path, person):
     """What a touch needs to know goes in too (library/parts/touch.js): where each palm is and where it looks, how the fingers close, and how thick he is, clothes and all."""
     """The file: points, colours, weights and every move, written as numbers. x ahead, y left, z up becomes x left, y up, z ahead, as the recordings are."""
     T = np.array([[0, 1, 0], [0, 0, 1], [1, 0, 0.]]); at = {"pelvis": (J["l-upper-leg"] + J["r-upper-leg"]) / 2 + [0, 0, .03], "neck_01": J["neck"], "Head": J["head"]}; at |= {f"spine_0{i + 1}": at["pelvis"] * (1 - k) + J["neck"] * k for i, k in enumerate((.2, .42, .66))}
@@ -371,11 +386,9 @@ def pack(p, J, path, upright={}):
         acc.append({"componentType": 5126, "count": len(p.v), "type": "VEC3", "min": np.minimum(x1["min"], 0).tolist(), "max": np.maximum(x1["max"], 0).tolist(), "sparse": {"count": len(i), "indices": {"bufferView": x0["bufferView"], "componentType": 5123}, "values": {"bufferView": x1["bufferView"]}}}); prim["targets"].append({"POSITION": len(acc) - 1})
     inv = np.tile(np.eye(4), (len(B), 1, 1)); inv[:, 3, :3] = [-at[b] for b in B]; nodes = [{"name": b, **({"extras": tall[b]} if b in tall else {}), "translation": (at[b] - (at[par[b]] if b in par else 0)).tolist(), "children": [B.index(k) for k, v in par.items() if v == b]} for b in B]; [n.pop("children") for n in nodes if not n["children"]]; anims = []
     for name, mv in FOLK["moves"].items():
-        n = len(mv["turn"]); D, curl = stand(name, np.array(mv["turn"]).reshape(n, len(REC), 3, 3), at, nxt, fit); go = np.array(mv["go"]) * legs; go = go.mean(0) + (go - go.mean(0)) * STAND.get(name[5:], {}).get("sway", .7) if name.startswith("wait_") else go; up = math.radians(upright.get(name, 0)); Q = np.zeros((n, len(REC), 4)); low = []
+        n = len(mv["turn"]); D, curl = stand(name, np.array(mv["turn"]).reshape(n, len(REC), 3, 3), at, nxt, fit, person); go = np.array(mv["go"]) * legs; go = go.mean(0) + (go - go.mean(0)) * STAND.get(name[5:], {}).get("sway", .7) if name.startswith("wait_") else go; Q = np.zeros((n, len(REC), 4)); low = []
         for f in range(n):
-            side = unit(D[f, B.index("pelvis")] @ [1, 0, 0] * [1, 0, 1]); X = np.array([[0, -side[2], side[1]], [side[2], 0, -side[0]], [-side[1], side[0], 0]])
-            rise = lambda b: 0 if b[:-2] in ("thigh", "calf", "foot", "ball") or b == "pelvis" else {"spine_01": .35, "spine_02": .7, "Head": 1.25}.get(b, 1)  # noqa: E731
-            R = {b: (np.eye(3) - math.sin(up * rise(b)) * X + (1 - math.cos(up * rise(b))) * X @ X) @ D[f, i] @ fit[b] for i, b in enumerate(REC)}
+            R = {b: D[f, i] @ fit[b] for i, b in enumerate(REC)}
             for i, b in enumerate(REC): Q[f, i] = quat(R[par[b]].T @ R[b] if b in par else R[b])
             for b in sorted(REC, key=lambda b: (b != "pelvis", b)):
                 def where(b): return go[f] if b == "pelvis" else where(par[b]) + R[par[b]] @ (at[b] - at[par[b]])
@@ -387,7 +400,7 @@ def pack(p, J, path, upright={}):
             for g, k in (("grip", .8), ("bend", 1.2)):
                 for sd in "lr": a = math.radians(curl * k) / 2; q = np.array([*(np.array(tall[f"hand_{sd}"]["hinge"]) * math.sin(a)), math.cos(a)]); S.append({"input": time, "output": add(np.round(np.tile(q, (n, 1)) * 32767).astype("<i2"), "VEC4", 5122, norm=True)}); more.append({"sampler": len(S) - 1, "target": {"node": B.index(f"{g}_{sd}"), "path": "rotation"}})
         anims.append({"name": name, "samplers": S, "channels": [{"sampler": 0, "target": {"node": 0, "path": "translation"}}] + [{"sampler": i + 1, "target": {"node": i, "path": "rotation"}} for i in range(len(REC))] + more})
-    blob += b"\0" * (-len(blob) % 4); g = {"asset": {"version": "2.0", "copyright": "body: MakeHuman CC0; moves: CMU"}, "scene": 0, "scenes": [{"nodes": [0, len(B)]}], "nodes": nodes + [{"mesh": 0, "skin": 0, "name": "body"}], "meshes": [{"primitives": [prim], "weights": [0] * len(K.SHAPES), "extras": {"targetNames": list(K.SHAPES)}}], "materials": [{}], "skins": [{"joints": list(range(len(B))), "inverseBindMatrices": add(inv.reshape(-1, 16).astype("<f4"), "MAT4", 5126)}], "animations": anims}
+    blob += b"\0" * (-len(blob) % 4); g = {"asset": {"version": "2.0", "copyright": "body: MakeHuman CC0; moves: CMU"}, "scene": 0, "scenes": [{"nodes": [0, len(B)], "extras": {"moves": WHO[person].get("moves", person)}}], "nodes": nodes + [{"mesh": 0, "skin": 0, "name": "body"}], "meshes": [{"primitives": [prim], "weights": [0] * len(K.SHAPES), "extras": {"targetNames": list(K.SHAPES)}}], "materials": [{}], "skins": [{"joints": list(range(len(B))), "inverseBindMatrices": add(inv.reshape(-1, 16).astype("<f4"), "MAT4", 5126)}], "animations": anims}
     g["bufferViews"], g["accessors"] = views, acc; blob += b"\0" * (-len(blob) % 4); g["buffers"] = [{"byteLength": len(blob)}]; j = json.dumps(g, separators=(",", ":")).encode(); j += b" " * (-len(j) % 4); import struct
     Path(path).write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(j) + len(blob)) + struct.pack("<I4s", len(j), b"JSON") + j + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
     print(path, len(p.v), "points", len(p.f), "triangles", len(blob) // 1024, "KB")
@@ -395,4 +408,4 @@ def pack(p, J, path, upright={}):
 
 if __name__ == "__main__":
     os.makedirs(sys.argv[3], exist_ok=True)
-    for n in (sys.argv[4] if len(sys.argv) > 4 else ",".join(WHO)).split(","): b = Body(sys.argv[1], sys.argv[2], n); pack({"woman": woman, "child": child, "elder": elder, "heavy": heavy}[n](b), b.J, f"{sys.argv[3]}/{n}.glb", WHO[n].get("upright", {}))
+    for n in (sys.argv[4] if len(sys.argv) > 4 else ",".join(WHO)).split(","): b = Body(sys.argv[1], sys.argv[2], n); pack(globals()[n](b), b.J, f"{sys.argv[3]}/{n}.glb", n)

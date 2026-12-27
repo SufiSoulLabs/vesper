@@ -70,7 +70,15 @@ Three rules that hold for every row:
 
 ## 3. Where the floor is still soft
 
-Do not take these as solved, because they are not:
+Do not take these as solved, because they are not.
+
+**What would make the next game quicker still, the most useful first** (27 December 2026). The owner wants to spend time only on what has never been done. Take the top one that the new game needs, make it a part or one command, and prove it by making one more:
+
+1. **A small second game, made only from this handbook.** It shows every hole at once; guessing shows few.
+2. **The painted look as a part.** It is what the owner loves most, and it still knows Vesper by name.
+3. **Enemies who take turns, and a boss, as a part,** on top of `library/parts/fight.js`.
+4. **A film scene as a part:** the table of times and the search for a good place to film.
+
 
 - **No second game has been made from this page yet.** The owner asked whether Vesper is now the minimum. For what can be reused, that is the aim: controls, camera, a body with weight, blows that land, smooth pictures, the tests. For the idea, the look, the face and the story, no: a page can stop an old mistake, but it cannot promise something new is good. After the first new game, write here what was missing.
 - **Some solved things are examples and not parts.** The painted look, the enemies and the boss, the takeover, the way through the water, the lamp that shows the way and the film scenes live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
