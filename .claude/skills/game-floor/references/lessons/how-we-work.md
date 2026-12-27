@@ -31,7 +31,7 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 
 ## Not solved yet
 
-- The new contact in fights and the new run, 26 December 2026: measured and seen in still pictures. Nobody has yet said how they feel in the hand.
+- The new contact in fights, the new run, the straight jumps and the way through the water, 26 and 27 December 2026: measured and seen in still pictures. Nobody has yet said how they feel in the hand.
 - The painting, 25 December 2026: the owner has played it on a phone and found the stutter, the small buttons and the sudden loss of sharpness, which no test had. Not yet confirmed on that phone: the last cure for the sharpness, and whether the takeover scene is too heavy for it. Its sounds have not been judged by ear.
 
 - Difficulty is tuned with simulated hands only. No person has been timed yet.
@@ -46,11 +46,12 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 - **Label what you store.** After a lot of collecting, nobody could say which guides had helped. Each one now says proven, read or barely used, with the reason.
 - **Never describe a project from its listing.** A search result was written down as a swinging game with its own skill. Opened, it was a quiet walking game with no skill at all.
 - **What nobody opens goes out.** The owner asked for the lowest-value things to be removed (26 December 2026). The labels made it quick: whatever had proved nothing in Vesper left, with one line saying how to fetch it back. A record of a search is worth keeping only as far as it saves the next one: what was good, and what is closed to us.
+- **When the meaning changes, the handbook changes too, not only the game.** The lines had been rewritten, and seven pages here still taught "saying yes to the darkness". After such a change, search every page for the old words.
 - **A solved thing is finished when it works somewhere else.** Weight, contact and footwork became real parts only once a dummy with other bone names could use them.
 - **A handbook must travel.** It was only useful inside its own repository until it was packed as a plugin. Pack it from the same files, with no second copy to keep in step, and test it from a folder that knows nothing.
 
 - **Clear out by proof, not by taste.** On 27 December 2026 the owner asked for the least useful things to go. First we listed what nothing mentions and what the music tool really loads, then deleted, then rendered every tune again: byte for byte the same. What stays in the history needs its commit written in the graveyard, and its lesson moved to a page before it goes.
-- **Make the thing smaller to find.** On 26 December 2026 the owner asked to consolidate the repository. Forty test and workshop files lay among the game's own; they are now in `painting/check/` and `painting/making/`, and the root holds only the game. Move with a script that rewrites every mention, then let another one look for names that lead nowhere.
+- **Make the thing smaller to find.** On 26 December 2026 the owner asked to consolidate the repository. Forty test and workshop files lay among the game's own; they are now in `painting/check/` and `painting/making/`, and the root holds only the game. Move with a script that rewrites every mention, then run `scripts/handbook.py`, which looks for names that lead nowhere.
 - **A search diary is not a reference.** Eight searches for movement had been added one under the other. They said that one set was used, not used and not reachable, all on the same page. Now one table says what is used, what is good and still waiting, and what is closed to us, and the next search changes that table (27 December 2026).
 - **The instructions are part of the part.** The cape was lifted out and its own first lines said "facing" where the code wanted "behind him". On a stranger's body it came round to the front in 21 of 100 pictures. The author never sees such a mistake, because he knows what he meant. Follow your own instructions on a body that is not yours, with a test that counts.
 - **Copying over something that has grown its own lines loses them.** The game's page was copied onto the website by hand, and its description and share picture were gone for some minutes. The rule against it stood in this handbook. What has been done by hand twice, and has a trap in it, becomes a script: `painting/to-site.sh`.

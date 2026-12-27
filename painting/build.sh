@@ -1,7 +1,7 @@
 #!/bin/bash
 # The painting is Vesper with a few files changed. This lays them over a copy of the rest: bash build.sh OUT_FOLDER, then serve OUT_FOLDER
 set -e; here="$(cd "$(dirname "$0")" && pwd)"; sky="$here/../skyline"; mkdir -p "$1/vendor" "$1/score"
-for f in hero.js hero-lite.js face.webp sharp.js warn.js street.js people.js places.js sound.js display.woff2 fonts-LICENSE.txt vendor/three.module.min.js vendor/three.core.min.js vendor/GLTFLoader.js vendor/BufferGeometryUtils.js vendor/three-LICENSE.txt vendor/credits.txt score/calm.mp3 score/fight.mp3 score/boss.mp3 score/give.mp3 score/keep.mp3; do cp "$sky/$f" "$1/$f"; done
+for f in hero.js hero-lite.js face.webp sharp.js warn.js street.js people.js sound.js display.woff2 fonts-LICENSE.txt vendor/three.module.min.js vendor/three.core.min.js vendor/GLTFLoader.js vendor/BufferGeometryUtils.js vendor/three-LICENSE.txt vendor/credits.txt score/calm.mp3 score/fight.mp3 score/boss.mp3 score/give.mp3 score/keep.mp3; do cp "$sky/$f" "$1/$f"; done
 cp "$here"/../library/parts/{sharp,alive,blend,meet,footwork,cape}.js "$1/"   # one copy for every game, kept in the library
 cp "$here/cape.mp3" "$1/score/"
 cp "$here"/*.{js,jpg,png,webp,html,woff2,txt,glb} "$1/"

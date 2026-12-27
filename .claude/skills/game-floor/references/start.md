@@ -71,6 +71,7 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 | A villain nobody remembered, and three rounds after that | A mask, a silhouette, then an ink shape with a face | A hero who went wrong: the same body and care, and the evil as something that happens to him |
 | Several rounds | Corrected a pose number by number, from one angle | Four versions, four angles, one sheet. Pick, then refine |
 | An effect thrown away | Invented a new effect for a word the owner used | Ask which effect the work already has that they could mean |
+| Every line, four times | Wrote the words before asking what the story is about, then mended them one by one | One sentence from the owner first. Then all lines in one go (`lessons/story.md`, last part) |
 | Trust | Said "fixed" after a few lucky runs | Repeat with other luck, and say what was not checked |
 | Trust | Said "everything is in the handbook" when it was not | Compare with the whole list of what was asked before saying it |
 | Four rounds on one scene | Drew the great moment before saying who does what to whom, then added effects | One sentence first. Then one big simple shape with strong contrast, and let him lose before he wins |

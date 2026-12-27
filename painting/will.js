@@ -1,9 +1,9 @@
 // The dark he took in has a will of its own, and it grows with every building. The player feels it in the hands: he does something nobody asked for, and holding the same key that takes the dark holds him back.
 // It is never a broken control. It always calls first (a sound, his arms go black, a line that says what to hold), and holding on always works. How long that takes is `grip`.
-//   in a fight   from the fifth on, it offers to fight for him: twice as hard, and nothing can hurt him. The price comes after the last blow: it wants light, and takes it from people he freed
+//   in a fight   from the fifth on, it wants to fight for him: twice as hard, and nothing can hurt him. The price comes after the last blow: it wants light, and takes it from people he freed
 //   between them from the sixth building on, a lit house is enough to wake it
 //   at a wall    three ways to empty a building. The first three: hold on. The next three: it runs, and he has to catch it. The last three: it holds HIM, and he has to let go in time
-// Every yes makes the next no harder (`w.yes`). Every no wins one step back. It always asks: taking him without asking was tried and thrown out.
+// It is not a test of character: wanting control is what the darkness is. Every time it wins, holding gets harder (`w.yes`). Every time he holds, he wins one step back. It always asks: taking him without asking was tried and thrown out.
 // What it takes stays dark until he comes back and gives it back. Nothing counts that but the windows.
 import * as THREE from 'three';
 import { U, WET } from './look.js';

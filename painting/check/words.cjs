@@ -1,8 +1,9 @@
-// words.cjs PORT : does every line the game can say stay on the screen, in play and in a film, on phones held both ways and on a computer?
+// words.cjs list : prints every line, file by file, to read them all in one go.   words.cjs PORT : does every line the game can say stay on the screen, in play and in a film, on phones held both ways and on a computer?
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), port = process.argv[2] || 8171;
 (async () => {
-  const L = new Set(); for (const f of ['why', 'hours', 'keep', 'game', 'will', 'shades', 'home']) for (const m of fs.readFileSync(path.join(__dirname, '..', f + '.js'), 'utf8').matchAll(/'((?:[^'\\\n]|\\.)*)'|"([^"\n]*)"|`([^`\n]*)`/g)) {
-    const t = (m[1] ?? m[2] ?? m[3]).replace(/\\u201c/g, '“').replace(/\\u201d/g, '”').replace(/\\u2019/g, '’').replace(/\$\{(key|jump_)\}/g, 'Space').replace(/\$\{.*?\}/g, 'three'); if (/^[A-Z“].* .*[.!?”]$/.test(t) && !/[;{}=]/.test(t) && !/^Pull the darkness out/.test(t)) L.add(t); }   // that one is on the first page, not in the caption
+  const L = new Set(); let was = ''; for (const f of ['why', 'hours', 'keep', 'game', 'will', 'shades', 'home']) for (const m of fs.readFileSync(path.join(__dirname, '..', f + '.js'), 'utf8').matchAll(/'((?:[^'\\\n]|\\.)*)'|"([^"\n]*)"|`([^`\n]*)`/g)) {
+    const t = (m[1] ?? m[2] ?? m[3]).replace(/\\u201c/g, '“').replace(/\\u201d/g, '”').replace(/\\u2019/g, '’').replace(/\$\{(key|jump_)\}/g, 'Space').replace(/\$\{.*?\}/g, 'three'); if (/^[A-Z“].* .*[.!?”]$/.test(t) && !/[;{}=]/.test(t) && !/^Pull the darkness out/.test(t)) { if (port === 'list') { if (f !== was) console.log('\n' + (was = f)); console.log('  ' + t); } L.add(t); } }   // that one is on the first page, not in the caption
+  if (port === 'list') return console.log(`\n${L.size} lines. A few made of pieces, such as those with a count of buildings, are only in the files`);
   const b = await chromium.launch(); let bad = 0;
   for (const [w, h, touch] of [[1280, 720], [1024, 600], [844, 390, 1], [667, 375, 1], [768, 1024, 1], [390, 780, 1], [360, 640, 1], [320, 568, 1]]) {
     const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: !!touch, isMobile: !!touch })).newPage(); await p.route('**/*.js', r => r.abort()); await p.goto(`http://127.0.0.1:${port}/index.html`);

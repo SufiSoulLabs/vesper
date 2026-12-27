@@ -1,6 +1,6 @@
 # Working with the owner
 
-How to understand the owner of this repository the first time. Learnt over three days and about 140 messages. Only what helps to make things: nothing private belongs on this page.
+How to understand the owner of this repository the first time. Learnt in December 2026, over about 250 messages. Only what helps to make things: nothing private belongs on this page.
 
 ## How they work
 
@@ -9,6 +9,8 @@ How to understand the owner of this repository the first time. Learnt over three
 - **They decide by seeing.** Two pictures side by side beat any question. Expect an idea to change once it can be seen: the cape moved three times. So show early and build so that it can move.
 - **Their own ideas are the best ones here.** The shadows, the painting that turns to comic, black quick and gold slow, people who help him let go. Bring craft to those before offering ideas of your own. Our boldest own idea was turned down in one look.
 - **"How about ..."** in the middle of your work means: this instead. Stop, build theirs, and keep only what serves it from yours. "How about 5 second electric teleports" replaced a strike from the sky that was half built. **"Spectacle"** and **"fun"** mean a joy in the hands, not one more weapon and not something to look at. Take the idea in its simplest form, one key and one line; every rule you add to it is yours, not theirs.
+- **"Just one last change", "nothing major"** may turn the whole story. "The game is not about him choosing good or evil" changed no rule and about twenty-five lines. Look for everything that rests on the old meaning, not only for the line they saw.
+- **"All the lines", "everything", "from beginning to the end"** is meant word for word. They judge a story as one thing, and one false sentence spoils the rest.
 - **"Keep making it better"** means: name the weakest part, rebuild that, show it. Not a little of everything.
 - **"Search for repos and skills"** means: do not guess. Look in our own files first, then in `toolbox.md`, and only then outside, for one named gap. Say what you found and what you used.
 - **"Is it special?" and "be brutally honest"** want a real answer, with the weak side first in line to be fixed. Say as well that whoever helped to make it is a poor judge.
@@ -58,6 +60,9 @@ How to understand the owner of this repository the first time. Learnt over three
 | "it's technically the opposite" | The picture showed him gaining power while something took him | Say who does what to whom, turn every sign round | *A second of power* |
 | "the cape is on the front" | The code took "behind him" for "towards his feet" once he flew head first | His real back, from spine and shoulders | *The cape goes on his back* |
 | "could be better? As in, what he does in it" (the dash) | One flat pose for every dash, and copies in front of him | A move with a beginning and an end, different on a roof, in the air and at an enemy | *"Superhero poses, anatomy, parkour"* |
+| "not about him choosing good or evil" | A struggle written as a temptation: lines that judged him | It wants control, he knows the price, he goes anyway | *Every line, from the first to the last* |
+| "the same thing", "so close to it" (a power) | Two powers with one verb | Another verb, found in the idea of the game | *"Dash is so close to it"* |
+| "flip left and right unnecessarily" (his legs) | Variety that ignored which leg was in front | Fix the choice, not the smoothness; look from behind | *Film the moves in between* |
 | "way too dark" (the story) | Prices, blame and a lost hero, each fair alone, a horror story together | A price may hurt; the story ends in light | *The best idea must be in the hands* |
 | "already stands for something else" (black) | One colour with two meanings | A table first: one colour, one meaning | *The best idea must be in the hands* |
 | "isn't aesthetic" (evil) | Showing evil with something ugly | Evil shown by something beautiful | *The best idea must be in the hands* |

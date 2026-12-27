@@ -100,7 +100,7 @@ Nine small windows with shapes under them, in a corner, were meant to show the w
 
 ## Make the world move because the player moved
 
-- **Make the world move because the player moved.** Wind alone is a screensaver. Washing that whips after Vesper as he passes tells the player how fast he is, without a number on the screen.
+Wind alone is a screensaver. Washing that whips after Vesper as he passes tells the player how fast he is, without a number on the screen.
 
 ## "Let the city guide the player. A very gentle signal, and nothing that's not aesthetic"
 

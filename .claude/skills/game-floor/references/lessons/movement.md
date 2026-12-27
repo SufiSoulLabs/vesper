@@ -29,25 +29,25 @@ The owner wants a hero who starts as an ordinary person. Take away everything fi
 
 ## What separates big-studio movement is invisible help
 
-- **What separates big-studio movement is invisible help.** From Insomniac's own slides on Spider-Man (link in the toolbox), then measured here with `skyline/courier.mjs`, 120 trips before and after:
-  - People blame the game for a corner they clipped. So he clears roof edges he would just miss, and slips past corners he would just clip. Dead stops fell from 39 to 5.
-  - Help only where he is already heading. The first version steered people around the very roof they wanted, and trips got slower. Stop helping when he steers at the wall, brakes or turns away.
-  - After a lift over an edge, take the extra upward speed away again, or he sails past.
-  - "Do not grab a wall yet" must mean the wall he just left, not every wall. That one rule caused the worst crashes.
-  - Players go full speed and only then try to stop. Pulling back must brake hard, in every kind of flight. Roofs flown past fell from 0.56 to 0.34 a trip.
-  - One camera rule for all moves beats a special camera for each. Speed widens the view, and a burst leaves the camera behind. Vesper already did this.
+From Insomniac's own slides on Spider-Man (link in the toolbox), then measured here with `skyline/courier.mjs`, 120 trips before and after:
+
+- People blame the game for a corner they clipped. So he clears roof edges he would just miss, and slips past corners he would just clip. Dead stops fell from 39 to 5.
+- Help only where he is already heading. The first version steered people around the very roof they wanted, and trips got slower. Stop helping when he steers at the wall, brakes or turns away.
+- After a lift over an edge, take the extra upward speed away again, or he sails past.
+- "Do not grab a wall yet" must mean the wall he just left, not every wall. That one rule caused the worst crashes.
+- Players go full speed and only then try to stop. Pulling back must brake hard, in every kind of flight. Roofs flown past fell from 0.56 to 0.34 a trip.
+- One camera rule for all moves beats a special camera for each. Speed widens the view, and a burst leaves the camera behind. Vesper already did this.
 - **Measure a snag, do not guess it.** Half of the first count was couriers braking on purpose. Look at single cases before changing the game.
 
 ## Growth the player can see
 
-- **Growth the player can see beats numbers.** In Crackdown the city is the ladder: buildings that took a climb become one jump. For Vesper: reach, not percentages. Built on 24 December 2026 (`skyline/star.js`, `flight` and `reach` in `places.js`):
-  - Hang the prize where he can see it before he can have it. The first star hung straight over the tower and nobody would have looked up. Now it leans out past the tower, and lit beads run down its chain so the eye follows it.
-  - Prove the lock and the key with one test (`reach.mjs`): never without a relit street, yes from the tower with one, yes from home with four.
-  - A gift that only just reaches is a gift that fails. Three seconds of flight worked for a perfect launch and failed one time in four otherwise. Four seconds, a wide catch and a gentle pull near the star made it six out of six.
-  - Two choices, two kinds of growth. Giving back lends reach. Keeping makes him drink faster and dash more, and never gets him to a star. Neither can buy the other.
-  - Test with the limits the player has. The first measurement tilted the view further than a mouse can.
-- **Cut a recording half a second before the hand touches.** The game starts a vault as early as the way there is long. With less than a third of a second before the touch the hand came down in thin air.
-- **The best air move is a butterfly** (`wing`, from `87_01`): he lies flat in the air and both legs sweep round. One leg up and one leg low reads from any distance.
+It beats numbers. In Crackdown the city is the ladder: buildings that took a climb become one jump. For Vesper: reach, not percentages. Built on 24 December 2026 (`skyline/star.js`, `flight` and `reach` in `places.js`):
+
+- Hang the prize where he can see it before he can have it. The first star hung straight over the tower and nobody would have looked up. Now it leans out past the tower, and lit beads run down its chain so the eye follows it.
+- Prove the lock and the key with one test (`reach.mjs`): never without a relit street, yes from the tower with one, yes from home with four.
+- A gift that only just reaches is a gift that fails. Three seconds of flight worked for a perfect launch and failed one time in four otherwise. Four seconds, a wide catch and a gentle pull near the star made it six out of six.
+- Two choices, two kinds of growth. Giving back lends reach. Keeping makes him drink faster and dash more, and never gets him to a star. Neither can buy the other.
+- Test with the limits the player has. The first measurement tilted the view further than a mouse can.
 
 ## The foot that is down stays down (26 December 2026)
 
@@ -73,6 +73,8 @@ Asked again for the highest level in fights, bodies, poses and parkour. The vaul
 - **Variety is worth nothing if it looks like a mistake.** The plain jump had five kinds in turn, two of them with both legs thrown 43 cm out, once left and once right. One by one each was a fine recorded move. In a row, from behind, his legs flipped from side to side for no reason (the owner, 27 December 2026: "his legs still flip left and right unnecessarily"). Vaults and flips may be many, because something is in the way or he wants to show off. The plain jump goes where he goes: straight, with the leg in front that already was (`leaps`, `painting/check/straight.cjs`).
 - **"Are we overfitting or fixing the root cause"** (the owner). When a fault comes back, the first repair answered the measurement and not the complaint: I had smoothed how one pose becomes the next, and never asked whether it was the right pose. The cause was a list played in turn that did not look at what his legs were doing. Then prove it on cases the repair was not made for: other places, speeds, moments, and the old version beside it.
 - **Look from where the player looks.** The five leaps were chosen from pictures taken from the side. The player stands behind him, and only from there does a leg swing out. Film every move from behind as well.
+- **Cut a recording half a second before the hand touches.** The game starts a vault as early as the way there is long. With less than a third of a second before the touch the hand came down in thin air.
+- **The best air move is a butterfly** (`wing`, from `87_01`): he lies flat in the air and both legs sweep round. One leg up and one leg low reads from any distance.
 - **A flyer must be able to come down.** With only "hold to climb" he sank a metre a second, and circled over the lantern without ever reaching it. Now he dives where you look (`C.pitch` in the glide of `painting/game.js`). Let a test pilot fly to a point low down, and count the seconds: 5 to 7.
 
 ## "Isn't glide and ride low over the water the same thing?"

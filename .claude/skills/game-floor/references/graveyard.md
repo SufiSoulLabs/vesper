@@ -52,13 +52,19 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 | A way up through lanterns hung at random | They went through him and through the camera: "a bit glitchy" | Two threads of lanterns wound round his path, and the shader pushes every one aside as he passes (`uPart` in `lanterns.js`) |
 | An opening flight for the painting | A misunderstanding: the owner meant the title page | The loud title page and a short film |
 
-| **The prices for saying yes to the darkness**, all built and buried on 26 December 2026: | | |
-| Music bent out of tune, more with every yes | "Isn't aesthetic" | His reflection becomes Umbra, once |
-| The comic world widening round him with every yes, then a small patch on his belly | "It impacts the game"; then it did not follow his shape | A thin line of fire round his whole body |
+### What it costs when the darkness takes over
+
+All built and buried on 26 and 27 December 2026.
+
+| Buried | Why it died | What replaced it |
+|---|---|---|
+| The darkness as a temptation: "offers him double strength", "You always say yes to me", "He said no", "So why does he feel worse?" (`24c71b0:painting/shades.js`, `will.js`) | "The game is not about him choosing good or evil" | It wants control, he knows the price. The same rules, other words (`lessons/story.md`, last part) |
+| Music bent out of tune, more each time | "Isn't aesthetic" | His reflection becomes Umbra, once |
+| The comic world widening round him each time, then a small patch on his belly | "It impacts the game"; then it did not follow his shape | A thin line of fire round his whole body |
 | His body blacker for every home left dark | "Black already stands for something else" | Red cloth, for an hour (`aa6d3b0:painting/look.js`): it cut through the black above his gold boots. See the next line |
 | The red line round him growing thicker with what he owes | "The red doesn't look good as the silhouette as well. Just the amount we already use" | The thin line stays thin. Dark windows and a dead painting already say what he owes |
 | Gold climbing over his whole body with every win | The owner loves gold boots with black above; by the eighth building the trousers were gold | Gold stops at the boots, and the seams burn brighter |
-| Three looks into the water | "Once is enough", and not at the first yes | One look, after he has kept saying yes, where he changes all the way |
+| Three looks into the water | "Once is enough", and not the first time | One look, after the darkness has won again and again, where he changes all the way |
 | People who blame him, a darkness that takes him without asking, an ending where he is lost for good | "The story is becoming way too dark" | The people light their windows and call him home |
 | Umbra all black, without a face | The owner wanted to see him: own face, red eyes, red clothes, black boots | `uUmbra` in `painting/look.js` |
 | The painting drying up although the player fought it | "That shouldn't happen" | One press saves it |
@@ -77,7 +83,7 @@ To look at buried code: `git show COMMIT:PATH`. To see that whole version: `git 
 ## Turned down before being built
 
 - **A city shared by many players.** The owner said no: "A new way of doing something" was the wish.
-- **Silence as a no** when the darkness asks. The owner: "The power should have a side effect", and giving in is fun in a fight.
+- **Nothing happens if the player does nothing** when the darkness reaches for him. The owner: "The power should have a side effect", and being taken over is fun in a fight.
 - **Filling the streets** with stairs, boats and signs, because another game has them. The owner: "Nah. It'll stray from aesthetics." What got a yes for instead: the sky, the water and the last blow answering him.
 - **A sequel, a reskin or a starter game.** The floor is knowledge, not a template.
 - **Paid makers of models, music and voices.** Free only, unless the owner agrees. The list is in `toolbox.md`.

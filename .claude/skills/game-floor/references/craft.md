@@ -64,6 +64,8 @@ From `S` in `painting/shades.js`, where every one is live. Pretend players finis
 
 ## Temptation and choice
 
+For a game that is about choosing, as `skyline/` is. `painting/` is not: there the power fights him for control, and nobody is tested. Decide which of the two the new game is before writing a line (*The struggle is not a test of character*, `lessons/idea.md`).
+
 - Put the cost inside the verb. Vesper's power is light from people's homes.
 - Offer an easy way that spends the thing you are protecting. BURN breaks every drone in 44 m and costs a light for good.
 - Reward both endings: gratitude on one side, a third dash on the other.

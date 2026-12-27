@@ -18,7 +18,7 @@ import { Footwork, face } from './footwork.js';
 import { Meet, Plant } from './meet.js';
 import { makeWorld, EDGE } from './world.js';
 import { DEEP, makeDeep, outlet } from './deep.js';
-import { placeAt } from './places.js';
+import { HOME } from './places.js';
 import { COME, makeShades } from './shades.js';
 import { makeWill } from './will.js';
 import { makeSharp } from './sharp.js';
@@ -91,7 +91,7 @@ let blind = false; gl.domElement.addEventListener('webglcontextlost', () => { bl
 gl.domElement.addEventListener('webglcontextrestored', () => { blind = false; shadow.at.set(1e9, 0, 0); past = performance.now(); acc = 0; $('turn').hidden = true; ready(); });
 const wake = V(), air = dt => { const w = U.uWake.value, k = calm ? 0 : clamp((speed() - 15) / 30, 0, 1); if (wake.distanceToSquared(P.p) > 3600) wake.copy(P.p); wake.lerp(tmp.copy(P.p).setY(P.p.y + 1), ease(14, dt)); if (k > w.w) U.uRush.value.copy(P.v).normalize(); w.set(wake.x, wake.y, wake.z, Math.max(k, w.w - dt * 1.4)); if (calm) U.uAir.value = Math.min(U.uAir.value, .3); };   // the air he drags behind him: it arrives a moment late and settles slowly
 const ready = () => { const all = []; scene.traverse(o => { all.push([o, o.visible, o.frustumCulled]); }); gl.setRenderTarget(finish.main); gl.compile(scene, cam); for (const [o] of all) { o.visible = true; o.frustumCulled = false; } for (const t of [finish.main, finish.mir]) { gl.setRenderTarget(t); gl.render(scene, cam); } for (const [o, v, f] of all) { o.visible = v; o.frustumCulled = f; } gl.setRenderTarget(null); };   /* drawn once, unseen: a driver only finishes its work at the first drawing */                    // prepare every effect before it is needed, so the first dash does not stutter
-const place = { ...placeAt(0, 0), tint: [1, 1, 1], hues: [[.22, .27, .46], [.36, .26, .44], [.20, .33, .44], [.48, .30, .42], [.52, .38, .42]] };
+const place = { ...HOME, tint: [1, 1, 1], hues: [[.22, .27, .46], [.36, .26, .44], [.20, .33, .44], [.48, .30, .42], [.52, .38, .42]] };
 function settle() { paintPlace(place); W = makeWorld(scene, place); job = makeShades({ scene, W, P, C, cam, Sound, touch, fx }); will = job.will = makeWill({ scene, W, P, C, J: job, Sound, touch, fx, held, stats }); shadow.at.set(1e9, 0, 0); }
 function leave(mode) { if (mode !== 'air') P.over = 0; if (P.wall) P.from = P.wall.g; P.mode = mode; P.rail = null; P.wall = null; P.air = 0; P.glide = false; P.roll = 0; }
 // His blows. The wind-up is timed so that the pose of the hit falls on the hit itself, and he never throws the same one twice running: from below he goes up through it, from above he comes down on it

@@ -98,7 +98,7 @@ Not all of it is equally tested. `library/README.md` and `.claude/skills/README.
 | The same hero in other clothes | `hero/evening.py`, then `painting/making/pack-hero.sh`. `painting/making/lite.mjs` makes the cheaper body without tearing the clothes |
 | Many figures from few drawings, with no twins side by side | the lattice rule in `lamplit`, `painting/look.js` |
 | Kinds of enemy in a climbing order, taking turns, and a boss with an entrance | `painting/shades.js`, `painting/beasts.js` |
-| A temptation with a price, a power that wants something, a fall that ends in a rescue | `painting/will.js`, `J.ask`, `GAZE` and `RESCUE` in `painting/shades.js`, and *The best idea must be in the hands* in `references/lessons/idea.md` |
+| A power that fights its owner for control, with a price, and a fall that ends in a rescue | `painting/will.js`, `J.ask`, `GAZE` and `RESCUE` in `painting/shades.js`, and *The best idea must be in the hands* in `references/lessons/idea.md` |
 | Powers that arrive one at a time | `S.has` and `S.able` in `painting/shades.js` |
 | People, with no small 3D people | `painting/making/shadows.py`: posed bodies turned into outlines behind lit glass |
 | Street paintings on walls | `painting/making/graffiti.py` (a pretend spray can: overspray, runs, a line that softens with distance), `mural` in `painting/world.js` |
@@ -132,7 +132,7 @@ Ask for only three things, together, then begin: **what should it feel like, who
 2. **One great verb.** Vesper drains a skyscraper dark floor by floor, then launches across the city with it. Say the new game's verb in one sentence before writing code.
 3. **The character comes first.** Get the owner to approve the hero, at the size they appear in play, before building a world around them.
 4. **One strong style over everything.** Free models and recorded motion look borrowed until one set of written rules covers them all.
-5. **The choice must cost something.** If being good is free, there is no choice. Measure it: a run that refuses temptation should be harder.
+5. **What it is about must cost something.** In a game of choices, a run that refuses temptation should be harder: measure it. In a game about a struggle, the power itself has the price, and no line judges the hero for paying it.
 6. **The world answers.** Windows go dark, neighbours turn their backs, the newspaper reports it. Show consequences; do not state them.
 7. **A person judges the fun.** Tests prove that it works. They never prove that it is good.
 
@@ -216,7 +216,7 @@ node soundlevels.mjs                              # every effect: loud enough, a
 python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
 ```
 
-For `painting/`: `bash painting/check.sh OUT` runs the whole set before a change goes out, in about six minutes. One at a time, all in `painting/check/`: `tower.cjs` for the chase up the tallest tower, `catch.cjs` for one press of dash at what flies (near, far, looking past it), `deep.cjs` for going through the water, `straight.cjs` for whether he jumps straight, `snap.cjs` for limbs that jump from one picture to the next, `border.cjs` for guides that lead over the edge of the city, `contact.cjs` for blows that miss the body, `repeats.cjs` for blows that come back in the same fight, `red.cjs` for whether he is red only while the darkness has him, `blows.cjs` and `leaps.cjs` for pictures of every blow and every leap, `slide.cjs` for a standing foot that slides, `hurt.cjs` for how he takes a blow and whether bodies stand inside each other, `words.cjs` for text that does not fit, `will-check.cjs` for what each choice costs, `shades-check.cjs` for enemies that hang, `cape-air.cjs` and `cape-check.cjs` for the cape, `home.cjs` for coming back on other days, `calls.cjs` for whether a stranger finds the way, `second.cjs` for the second star (the example of testing something that happens once, on one evening), `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the takeover, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
+For `painting/`: `bash painting/check.sh OUT` runs the whole set before a change goes out, in about six minutes. One at a time, all in `painting/check/`: `tower.cjs` for the chase up the tallest tower, `catch.cjs` for one press of dash at what flies (near, far, looking past it), `deep.cjs` for going through the water, `straight.cjs` for whether he jumps straight, `snap.cjs` for limbs that jump from one picture to the next, `border.cjs` for guides that lead over the edge of the city, `contact.cjs` for blows that miss the body, `repeats.cjs` for blows that come back in the same fight, `red.cjs` for whether he is red only while the darkness has him, `blows.cjs` and `leaps.cjs` for pictures of every blow and every leap, `slide.cjs` for a standing foot that slides, `hurt.cjs` for how he takes a blow and whether bodies stand inside each other, `words.cjs` for text that does not fit (`words.cjs list` prints every line of the game), `will-check.cjs` for what it costs when the darkness takes over, `shades-check.cjs` for enemies that hang, `cape-air.cjs` and `cape-check.cjs` for the cape, `home.cjs` for coming back on other days, `calls.cjs` for whether a stranger finds the way, `second.cjs` for the second star (the example of testing something that happens once, on one evening), `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the takeover, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
 
 The first number given to `play.cjs` is a time limit: a whole game needs 700. "NOT FINISHED" near your own limit is the limit, not a fault: from Umbra to the end (`0 9` last) needs 200. When in doubt, run the last version beside it.
 
@@ -240,7 +240,8 @@ The first number given to `play.cjs` is a time limit: a whole game needs 700. "N
 - [ ] Pictures from a real run, not staged ones, show every beautiful thing that was made.
 - [ ] Every story scene has a chosen place, one idea in each shot, and ends inside play.
 - [ ] Peaks have rests between them.
-- [ ] Both sides of the choice tempt, and the world shows which one was taken.
+- [ ] If there is a choice, both sides tempt. If there is a struggle, both ways it can go are a thrill. The world shows which it was.
+- [ ] Every line has been read in one go, first to last, against one sentence that says what the story is about (`references/lessons/story.md`).
 - [ ] Every place the player can reach has been photographed up close, and nothing in it looks borrowed.
 - [ ] A round of `references/critic.md` finds nothing a player would mention.
 - [ ] The weakest view has a near, a middle and a far, and one subject (`library/aesthetic/`).
@@ -254,4 +255,4 @@ The first number given to `play.cjs` is a time limit: a whole game needs 700. "N
 
 Free tools only, unless the owner agrees to a cost. Learn techniques from work you admire; never copy its characters, art or names. If a repo is refused by a permission check, do not fetch it another way: do without it and say so. This repository is public, so nothing private goes in it.
 
-Add what you learn to the references before you finish. If the new game solved something every game needs, clean it and put it in `library/parts/`. Then compare everything you opened or used with what is written down: the first time we did, about twenty pages were missing. The floor should rise with each game.
+Add what you learn to the references before you finish, then run `python3 .claude/skills/game-floor/scripts/handbook.py`: it rewrites the index of the lessons and names every link, file and heading that leads nowhere. If the new game solved something every game needs, clean it and put it in `library/parts/`. Then compare everything you opened or used with what is written down: the first time we did, about twenty pages were missing. The floor should rise with each game.

@@ -47,7 +47,7 @@ Every still picture of the enemies looked right, and they had been hanging for d
 
 - **Measure the whole body.** The first count watched one wrist, which rests in many good poses, and still said 24% after the repair. Hands, feet and head together said 0 to 1%.
 - **Run the same count on the old version.** Only 48% before and 1% after shows that the repair did something.
-- **Before a change goes out:** `bash painting/check.sh OUT` runs the whole set in one go.
+- **Before a change goes out:** `bash painting/check.sh OUT` runs the whole set in one go, 26 checks in about six minutes.
 
 ## Bugs worth remembering
 
@@ -83,6 +83,9 @@ A new rule that waits for the player stops a test that does not know it, and "no
 - **When something is taken out, search for everything that read from it** before the build, not only for its name.
 - **Test the thing the player does, all the way through, and look at the ordinary world afterwards.** The tests had photographed the takeover itself and the fights, and jumped over the street that came after.
 - `painting/check/cleanse.cjs` does one real cleanse, watches every shared number for NaN and compares the same wall before and after. It is in `check.sh`.
+
+## When a green check is wrong
+
 - **A player's second report beats a theory about the first.** Missing graffiti had been explained by a picture that failed to load. "After I cleanse" found the cause of the darkness in one run. Ask what they did just before.
 - **Measure every line on an upright phone too** (390x780, 360x640, 320x568), in the films as well as in play. The opening ran off both sides of an upright phone while the check, which only knew sideways phones, said "all fit".
 - **A line that belongs to a moment is counted in game time, never with a timer of the browser.** On a slow phone or in a paused game the words came before what they were about. The test found it because it runs faster than the clock.

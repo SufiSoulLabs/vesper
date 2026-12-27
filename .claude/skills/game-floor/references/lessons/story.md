@@ -68,29 +68,37 @@ If the whole game is taking, the end is letting go, with the same key. The meani
 
 ## An opening that shows everything
 
-- **An opening that shows everything** (`skyline/flight.js`). He is flying on the first frame, the player steers, and the loss of the power *is* the story: the street goes dark, and so does he. What it took:
-  - Free flight would let a stranger crash or miss the view. A drawn path with room to steer around it feels free and always arrives.
-  - A camera straight behind a climbing hero shows two boot soles and empty sky. Sit a little above, and lean towards the landmark.
-  - Lights going out cannot be seen from overhead, because roofs have no windows. Look from about 35 degrees, and start only when the player is already looking.
-  - Check the whole path against every building by calculation before looking at pictures.
-  - The first lesson after the loss is how to get the power back, not the fifth.
-  - Panels not drawn yet are pencil frames. An empty page looks broken.
+`skyline/flight.js`. He is flying on the first frame, the player steers, and the loss of the power *is* the story: the street goes dark, and so does he. What it took:
 
-## Say it so a stranger understands it once
+- Free flight would let a stranger crash or miss the view. A drawn path with room to steer around it feels free and always arrives.
+- A camera straight behind a climbing hero shows two boot soles and empty sky. Sit a little above, and lean towards the landmark.
+- Lights going out cannot be seen from overhead, because roofs have no windows. Look from about 35 degrees, and start only when the player is already looking.
+- Check the whole path against every building by calculation before looking at pictures.
+- The first lesson after the loss is how to get the power back, not the fifth.
+- Panels not drawn yet are pencil frames. An empty page looks broken.
 
-The owner, on all the words: it should "make sense, and attractive to people who play the game. And not seem like abstract words." What had gone wrong: "it", "the dark", "what he carries" and "he" all in one line, new powers told as riddles ("The water knows him now"), and a last page about the evening star.
-- One enemy, one name (the darkness), and never "it" in the first line about it. The hero has a name: use it.
-- "You" for what the player does, "Vesper" for what happens to him.
-- A power is a name and a key: "New power: hold Space in the air to glide."
-- A warning says what happens and what to press, in that order.
-- Feeling comes from a fact somebody could film ("Somebody waved at him", "His own hands don't always listen to him now"), not from a saying.
-- The first page says in one sentence what you do and what can go wrong.
-- **Check that a line is true** where it appears, and measure every line in the caption bar on a small phone. One longer sentence pushed the Start button off small windows.
-- Print all lines as one list before and after. Reading them in the game, one by one, hides the drift.
+## Every line, from the first to the last
 
-## Words age too
+The owner asked four times, each time for the same thing: the words should "make sense, and [be] attractive to people who play the game. And not seem like abstract words"; "rework the text also because you wrote it initially"; "see they are up-to-date with the game"; "I want every line to be perfect from beginning to the end".
 
-*"Rework the text also because you wrote it initially and not as per the latest version."* When the story, a picture or a power changes, read all the lines again in one go, as one list. What had gone wrong: one enemy with three names (something dark, chaos, what he took in), Umbra as "it" and "he", and no word about what the picture now shows. One name for one thing; the count of nine tells how far the dark came; the last line answers the first.
-- **Check each line against the code or a picture, not against memory.** Asked a second time (*"see they are up-to-date with the game because we changed the games so much"*, 26 December 2026), six of 171 lines were wrong, and every one had read well: "Your hits do more damage now" (no number ever did that; he gets faster and jumps higher), people talking "in the street" that is under water, bats that were "smarter" but only quicker, Umbra "with Vesper's face" long after he got his own. For a power, find the number. For something seen, take a picture at that moment.
-- **The words outside the game age first:** the description for search engines still said he turns to solid gold. Read those, the first page, `painting/README.md` and the numbers in `craft.md` in the same sitting.
-- **Say why he can do it, before he does it.** The owner asked for "a better explanation of how he's able to do what he does". One cause, two sentences: he lit the city's lamps until the light stayed in his hands; the light holds the darkness, and the darkness makes him strong. It has to match what is already on the screen (his golden hand).
+**How to do it** (about 170 lines). Do it whenever the story, a picture or a power changes, and once before anything goes public.
+
+1. `node painting/check/words.cjs list` prints every line, file by file. Read them in the order of the game, in one go. In the game, one by one, the drift hides.
+2. Write in one sentence what the story is about. Hold every line against it.
+3. Look for lines that fight each other, not only for bad ones. Each was fine where it stood; in a row, the opening put the darkness into him, and after the first building it was news again.
+4. Check each line against the code or a picture, never against memory. Six of 171 were wrong once, and all read well: "Your hits do more damage now" (no number ever did that), people "in the street" that is under water, bats that were "smarter" but only quicker. For a power, find the number. For something seen, take a picture at that moment.
+5. Read what stands outside the game as well: the description for search engines, the first page, `painting/README.md`, the numbers in `craft.md`. They age first.
+6. Show the owner before and after, side by side. Then `words.cjs PORT` for the fit on every screen.
+
+**What a good line is**
+
+- **One name for one thing.** The enemy is "the darkness", never "it" in the first line about it. It once had three names. The hero has a name: use it.
+- **"He" is for the story, "you" is for the hands of the player.** "He saved nine buildings", but "Hold E to keep control".
+- **No line judges him.** *The struggle is not a test of character*, in `idea.md`.
+- **A power is a name and a key:** "New power: hold Space in the air to glide." A warning says what happens and what to press, in that order.
+- **Feeling comes from a fact somebody could film** ("Somebody waved at him", "His own hands don't always listen to him now"), not from a saying ("The water knows him now").
+- **The strongest line is short and says what he does:** "He goes anyway."
+- **The first page says in one sentence what you do and what stands against you.** The count of nine tells how far it has come, and the last line answers the first.
+- **Say why he can do it, before he does it.** One cause, two sentences: he lit the city's lamps until the light stayed in his hands; the light holds the darkness, and the darkness makes him strong. It has to match what is on the screen (his golden hand).
+- **Leave alone what is already right.** The neighbours' small sentences are the warmest in the game, and none was touched.
+- One longer sentence once pushed the Start button off small windows. Measure.
