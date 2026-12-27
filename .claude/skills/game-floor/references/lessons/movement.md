@@ -8,18 +8,14 @@
 
 ## About chases
 
-- **Let the thing that flees use the space nobody else uses.** The truck drives down the middle of the road, between the lanes. It needs no overtaking and hits nobody.
-- **The city makes way.** Cars wait at the crossing it is heading for, and people step back or jump clear. That is cheaper than making the truck clever, and it looks better.
-- **Keep it near.** It turns towards the player while the chase is on and slows down when they fall behind. Only when the time is up does it really leave.
-- **A hit must keep you in the chase.** He bounces up with the truck's own speed, so the next dash is always possible.
+- **What flees needs a way of its own, and stays near.** It uses the space nobody else uses, slows down when the player falls behind, and only really leaves when the time is up. The world makes way for it, which is cheaper than making it clever.
+- **A hit must keep you in the chase:** the next dash is always possible.
 - **An attack on a moving target must allow for its movement.** The dash was timed for a target standing still and ended just short. The player would only have felt that the game was unfair. It came back with the flock the darkness turns into: one press reached it 3 times in 24, because the dash only aimed once and the flock flew on. Now he follows it to the end, 24 in 24.
 - **Whatever looks like an enemy is hit like an enemy.** The owner, 27 December 2026: *"The dash isn't attack the bats that darkness becomes."* It could be caught, but he only flew near it and it was gone. Everything he can catch gets what every enemy gets: he goes after it, a real blow, contact, the word, and the view from beside him.
 - **Straight up there is no "beside".** The side view was worked out from the level part of the blow. Straight up that part is nothing, and the view ended up inside him. Then take the side from where the view already stands.
 - **While the picture is beside him, the view does not say where he wants to go.** A second quick dash would have gone along the picture, away from the flock.
 - **A pause added for the eye is a door left open.** The last blow was given .3 s to be seen before the building empties. In that gap he counted as free, and one press of E began the same building again. During such a pause the state is still busy (`will.last`). A check that fails twice is never luck.
-- **When a simulation reports a problem, print who and why before changing the game.** People were being hit because the test had not passed on the truck's warning. The first repair was made to the wrong thing.
-- **Zero is believable once the same counter has caught something.**
-- Slow test computers: wait in game time, not in seconds.
+- **When a simulation reports a problem, print who and why before changing the game.** The first repair was made to the wrong thing. And zero is believable only once the same counter has caught something.
 
 ## Test the power with the real key
 The hero could always glide, but from the ground he never got high enough to do it. Try each ability from where a player first stands, with the key they will press.
@@ -29,7 +25,7 @@ The owner wants a hero who starts as an ordinary person. Take away everything fi
 
 ## What separates big-studio movement is invisible help
 
-From Insomniac's own slides on Spider-Man (link in the toolbox), then measured here with `skyline/courier.mjs`, 120 trips before and after:
+From Insomniac's own slides on Spider-Man (link in `toolbox.md`), then measured here with `skyline/courier.mjs`, 120 trips before and after:
 
 - People blame the game for a corner they clipped. So he clears roof edges he would just miss, and slips past corners he would just clip. Dead stops fell from 39 to 5.
 - Help only where he is already heading. The first version steered people around the very roof they wanted, and trips got slower. Stop helping when he steers at the wall, brakes or turns away.

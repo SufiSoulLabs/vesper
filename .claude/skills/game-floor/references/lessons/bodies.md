@@ -11,7 +11,7 @@ The owner said the superhero landing looked weird. It had the right parts (fist,
 - **Never the same on both sides.** Standing: one foot forward, shoulders turned, arms different, hips level (tilted hips were corrected later, see *slightly feminine poses*). Falling: one knee up, arms wide and uneven.
 - A head bent far back on a leaning body stretches the neck. Turn the chest up first, the head only a little.
 - `charkit.py` could only point knees up. It now takes `knee_l` and `knee_r` (under 0 points to the ground), so kneeling is possible.
-- We found no ready skill or repo for hero poses (December 2026). What was found is listed in `toolbox.md`, under *Bodies, poses and hands*. The checks that helped are in `character-animation/references/principles.md`: outline, line of action, no twinning.
+- We found no ready skill or repo for hero poses (December 2026). The best reading is in `toolbox.md`, under *A pose*. The checks that helped are in `character-animation/references/principles.md`: outline, line of action, no twinning.
 
 ## "A lot of postures still look off", and "he's still glitching"
 

@@ -2,11 +2,9 @@
 
 ## About worlds that never end
 
-- **More of the same is not more.** Each kind of district needs its own landmark, its own way to move and its own rule. Differences that change no decision are not noticed.
-- **Make a place from its coordinates, not from chance.** The same address always gives the same place, so only what the player *did* has to be saved.
-- **Check the generator in bulk.** 1,681 districts were compared by script; at first 387 shared a name or street with a neighbour, which nobody would have found by playing.
-- **Remember choices.** Lit or dark, a district stays as the player left it, and the map shows it.
-- **Go to the edge in tests.** The endless city broke assumptions everywhere: a comic page expected nine cages, and a flight test flew into the next district.
+- **More of the same is not more.** Each kind of place needs its own landmark, its own way to move and its own rule. Differences that change no decision are not noticed.
+- **Make a place from its coordinates, not from chance.** Then only what the player *did* has to be saved.
+- **Check the generator in bulk, by script,** and go to the edge in tests: of 1,681 districts, 387 shared a name with a neighbour.
 
 ## About borrowed things, and the street
 

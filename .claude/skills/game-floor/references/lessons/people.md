@@ -61,11 +61,10 @@ Said on 25 December 2026, while I was still trying to film a man beside a giant.
 - **Look at the character alone before writing what he does.** Two rounds of pictures were enough.
 - **An opponent who cannot see the player must move until he can.** If no roof has a view, he lands on the player's own.
 - **After a hit, slow him down for half a second.** At full speed nobody saw that he had been hit.
-- **A test that tested nothing must say so.** A later change delayed his entrance, and `duel.mjs` went on printing clean zeros for a rival who never came. It now fails when he does not arrive.
-- **Rerun every check after the last change, pictures included.** Three faults in his clothes were only visible in new photographs, and one only from behind.
-- **He learns how you fight, he does not get tougher.** After two hits with the same dash he slips the next one. More health would only make the fight longer. This makes the player try something else.
-- **Every trick he learns needs an answer the player can see.** He lands badly, so a second dash finds him. A dive from above works too, and so does catching him in mid-leap. The sign over his head says "knows your dash", then "off balance". And the dash he slipped is given back, so nobody is left without a move.
-- **Let him learn slower at the first meeting.** Learning after two dashes, simulated beginners beat him in 2 games of 20, against 5 before. With three dashes until he has been beaten once, and a longer stumble, it was 7 of 20. Average players: 10 of 20 before, 2 of 10 after. That is too few games to be sure either way, so watch it with real people.
-- **Decide what counts as the same move.** Only the dash itself counted at first, so the glide right after it passed as something new and made him forget. He never learned at all until a test caught it.
+- **A test that tested nothing must say so.** `duel.mjs` printed clean zeros for a rival who never came.
+- **Rerun every check after the last change, pictures included,** also from behind.
+- **He learns how you fight, he does not get tougher.** After two hits with the same dash he slips the next one, so the player tries something else. More health only makes a fight longer.
+- **Every trick he learns needs an answer the player can see,** and nobody is left without a move. Let him learn slower at the first meeting: with simulated beginners they then won 7 games of 20 instead of 2, too few games to be sure.
+- **Decide what counts as the same move.** The glide after the dash passed as something new, and he never learned at all until a test caught it.
 - **Measure cost by switching the thing on and off in the same view.** Two separate moments compared two different views: it said 2,000 triangles, the truth was 78,000.
 - **Time can run backwards for one frame** after a page has been busy. Never let a time step be less than zero.

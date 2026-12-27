@@ -26,8 +26,6 @@ description: The starting point for the owner's next project of any kind (game, 
 - **A way to make music** by writing it, in layers: `library/cozy-tracker/`.
 - **The standards** to judge it by, and the mistakes not to make: `references/`.
 
-What it does not have, on purpose: an idea, a look, a hero or a world. Those are the new effort.
-
 **The next game is a new game, not another Vesper.** The owner wants to keep the learning, not the hero, the city, the story, the comic look or the genre. What carries over is knowledge: which skills and tools help, what works, and which mistakes to skip. Vesper is only the worked example it came from, twice over: `skyline/` is the original game, `painting/` is the newer one and the higher bar for beauty, story and staging. Both stay as they are.
 
 So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where a page here describes Vesper's choice, take the reason and not the choice. Read this page first, then the reference you need.
@@ -37,7 +35,7 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 - `references/owner.md` how the owner works, and what their words have meant
 - `references/craft.md` the look, feel, fights, choices, story and sound, with numbers
 - `references/comic-look.md` how the printed look works
-- `references/toolbox.md` where everything came from, grouped by what you need: what it was good for, what was skipped, what was refused, and the reading
+- `references/toolbox.md` what to fetch from outside when a game needs it, the reading that was worth it, and the doors that are closed
 - `references/lessons.md` the index to `references/lessons/`: mistakes and bugs, one page for each subject, so nobody pays for them twice
 - `references/graveyard.md` every idea that was built and buried, why, and where it lies. Read it before proposing one
 - `references/bodies-and-fights.md` proportions, poses, blows and fights on one page
@@ -173,48 +171,15 @@ The owner asks this often and wants the true answer. Judge a game by these five,
 
 ## Borrowing code from Vesper
 
-Optional. Start the new game in its own empty folder. For controls, camera, loop and sound take the clean versions in `library/parts/`, not the ones here. If it happens to need something else Vesper already solved, such as traffic or a crowd, lift that one part and restyle it. Do not copy the whole folder, and do not offer a sequel or a reskin.
-
-| File | Reuse | Replace |
-|---|---|---|
-| `game.js` | movement on walls, cables and in the air, effects | the verb, the numbers in `T` |
-| `look.js` | shadows, drawing passes, glow | the style rules |
-| `comic.js` | live panels rendered from the game | shots, words, page design |
-| `sound.js` | a list of about 25 effects with their measured loudness, a tune that plays while files load | score, sounds |
-| `job.js` | stages, warnings before attacks, choice, restart | the mission, the numbers in `F` |
-| `flight.js` | an opening the player steers but cannot fail: a drawn path, a tube to move in, a camera that knows where to look | the path, the power, the reason it is lost |
-| `street.js` | vehicles, lamps, light on the ground, traffic that keeps the rules | the designs and colours |
-| `walkers.js` | a crowd in one drawing call, routes, queues, reactions | the people and their manners |
-| `umbra.js` | a second character on the first one's skeleton and moves, with another head, clothes and outline | everything he looks like |
-| `rival.js` | an opponent who wants the same thing as the player, and remembers | what he wants, his page |
-| `chase.js` | something that runs away through traffic, and stops when beaten | the truck, its route, the reward |
-| `life.js` | homes, neighbours, birds, optional jobs, one speech balloon at a time | the people, their troubles and their words |
-| `paint.js` | paint that follows the feet, the repeat round the middle, clean merged shapes, the short save | the colours and what is painted on |
-| `bolt.js`, `people.js` | lightning, a small crowd | colours, designs |
-| `hero.js` | shows how a skinned, compressed hero is packed | the hero. Vesper stays Vesper |
-| `playtest.js`, `tour.js`, `bot.js`, `soundcheck.js` | how every scene is driven and photographed | scenes and names |
+Start the new game in its own empty folder, and take controls, camera, loop, sound and body from `library/parts/`. If it needs something else Vesper solved, lift that one part and restyle it. Besides the table above, `skyline/` still has: an opening the player steers but cannot fail (`flight.js`), traffic that keeps the rules (`street.js`), a crowd in one drawing call (`walkers.js`), an opponent who wants what the player wants and remembers (`rival.js`), something that flees through traffic (`chase.js`).
 
 Keep the test hook: one global object (`window.vesper`) with a read-only `now` and helpers to place and aim the player. Build it on day one.
 
 ## Testing
 
-```bash
-cd skyline && python3 -m http.server 8124 &       # stop it when finished
-node playtest.js drain OUT                        # one scene: real keys, screenshots, errors
-bash all.sh OUT                                   # every scene, four at a time, about nine minutes
-node tour.js OUT                                  # the same photographs of every kind of place; judge with critic.md
-node crowd.mjs 0,0 1,0                            # five minutes of crowd in seconds: walls, cars, overlaps, stuck, lost
-node chase.mjs 0,0 1,0                            # five minutes of truck in seconds: walls, cars, people, getting stuck
-node duel.mjs 0,0 1,0                             # the rival in seconds: standing on air, idle, how much he takes
-node bot.js 0 give                                # finishes the mission; try 1.3, keep and burn as well
-node fair.mjs 6                                   # how hard it is: whole missions with beginner, average and expert hands
-node reach.mjs                                    # does he grow: out of reach at first, in reach after the first street
-node courier.mjs 40                               # does moving feel smooth: snags, roofs flown past, landings
-node sharp.mjs                                    # ten pretend phones: weak, hot, saving power
-node soundcheck.js                                # measures the music in every state
-node soundlevels.mjs                              # every effect: loud enough, and still there on a phone
-python3 ../.claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png
-```
+For `skyline/`: `bash all.sh OUT` runs every scene, four at a time, in about nine minutes. Its README lists the single tests. The ones worth copying as an idea: `fair.mjs` (whole missions with beginner, average and expert hands), `courier.mjs` (does moving feel smooth), `soundlevels.mjs` (is every effect loud enough, also on a phone).
+
+Put any pictures on one sheet: `python3 .claude/skills/game-floor/scripts/sheet.py OUT/sheet.png OUT/a1.png OUT/a2.png`.
 
 For `painting/`: `bash painting/check.sh OUT` runs the whole set before a change goes out, in about six minutes. One at a time, all in `painting/check/`: `tower.cjs` for the chase up the tallest tower, `catch.cjs` for one press of dash at what flies (near, far, looking past it), `deep.cjs` for going through the water, `straight.cjs` for whether he jumps straight, `snap.cjs` for limbs that jump from one picture to the next, `border.cjs` for guides that lead over the edge of the city, `contact.cjs` for blows that miss the body, `repeats.cjs` for blows that come back in the same fight, `red.cjs` for whether he is red only while the darkness has him, `blows.cjs` and `leaps.cjs` for pictures of every blow and every leap, `slide.cjs` for a standing foot that slides, `hurt.cjs` for how he takes a blow and whether bodies stand inside each other, `words.cjs` for text that does not fit (`words.cjs list` prints every line of the game), `will-check.cjs` for what it costs when the darkness takes over, `shades-check.cjs` for enemies that hang, `cape-air.cjs` and `cape-check.cjs` for the cape, `home.cjs` for coming back on other days, `calls.cjs` for whether a stranger finds the way, `second.cjs` for the second star (the example of testing something that happens once, on one evening), `play.cjs` (its first lines explain it), `pose-sheet.cjs`, `hits.cjs` for blows, `duel.cjs` for whole fights with Umbra, `moments.cjs` for the takeover, the cape and the ending from close by, `phone.cjs` for a phone played with a finger, `smooth.cjs` for uneven movement, and `even.cjs` for stutter: is every so often one picture much heavier? For any page at all: `scripts/look.cjs` for pictures, `scripts/cost.cjs` for speed.
 

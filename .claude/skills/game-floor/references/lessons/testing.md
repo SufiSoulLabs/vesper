@@ -12,12 +12,12 @@
 
 ## About testing with human hands
 
-- **A bot that never errs says nothing about difficulty.** `skyline/fair.mjs` plays with late eyes, crooked aim and wrong choices, without drawing, so a mission takes seconds. The first run showed that an average player was hit 0 or 1 times in a whole mission.
-- **Check the test before believing it.** Its first results were nonsense, because the game had not started and only the test's clock ran. If an expert hand does badly, suspect the hand first.
-- **Then look at where the shots go, not only at the result.** Faster and better aimed shots changed nothing. They missed by 10 metres, because speed itself is the shield of a fast hero. Danger must fit how the hero moves: here shots bend after you, and dashing through one shakes it off.
-- **An enemy must not take away the only way to reach it.** The airship emptied the very buildings you launch from. Now you can pull that light back.
-- **Six lucky games are not proof.** Six beginners all finished, so it was reported as fixed. The next six did not: three were stuck at the airship. Repeat with other luck before saying "always".
-- **The last step of a won fight must be easy.** With every cage broken, players still had to land on a moving ship, and each miss cost 120 metres. Now lightning ties him to it from a distance.
+- **A bot that never errs says nothing about difficulty.** Give it late eyes, crooked aim and wrong choices, and leave out the drawing, so a mission takes seconds (`skyline/fair.mjs`).
+- **Check the test before believing it.** Its first results were nonsense: only the test's clock ran, not the game. If an expert hand does badly, suspect the hand first.
+- **Then look at where the shots go, not only at the result.** Faster shots changed nothing: they missed by 10 metres, because speed is the shield of a fast hero. Danger must fit how the hero moves.
+- **An enemy must not take away the only way to reach it.** And whenever two things feed on the same thing, decide what happens when it runs out: one player in six stood for 15 minutes with a frozen charge, and nothing told him why.
+- **Six lucky games are not proof.** Six beginners finished, so it was called fixed. Of the next six, three were stuck.
+- **The last step of a won fight must be easy.**
 - **Measure sounds inside the game's mix.** `skyline/soundlevels.mjs` found the warning before a shot at -50 while the music sits near -28: practically silent. Blows were nearly as quiet, and landing and explosions vanished on a phone.
 - **Measure what the player hears, not the raw file.** The music for keeping the light is 5 dB quieter as a file, but the game already turned it up. Only about 1 dB is left. That warning was wrong.
 - **Try a suspected fault before fixing it.** The picture did come back after a phone took the graphics away. What was missing was the pause and the shadows.
@@ -27,7 +27,7 @@
 - **Check where things are, not what the variables say,** above all after a restart.
 - **About 100 games for a direction, 200 for a verdict.** Six or twelve show only large faults. Near the middle, 100 games are still about 10 points out either way.
 - **"Too hard here" means measure everything again.** One shared number moves every stage.
-- **Do not blame the test player too fast.** One average player in six stood at the airship for 15 minutes. It looked like a clumsy bot. It was the game: the ship had swallowed the last light of the building he was drinking from, so his charge froze and nothing told him why. Whenever two things feed on the same thing, decide what happens when it runs out.
+- **Do not blame the test player too fast.** What looks like a clumsy bot is often the game.
 - **The same luck does not give the same game.** One stuck game finished when it was replayed. Record the path of every game that gets stuck while it happens.
 - **A pretend player must not know more than a person.** Ours dodged attacks from behind that nobody could have seen, so the numbers said all was well. It now answers only what is on the screen, or what the game tells it.
 - **Ask whether it could be seen in time, not whether it was seen.** Every shot is on the screen in its last instant. By that measure no hit came from behind. Counting only what was in sight for a third of a second, more than half did.
