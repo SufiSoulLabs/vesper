@@ -62,7 +62,7 @@ This folder holds the game: only what differs from `skyline/`, which is untouche
 
     bash build.sh OUT_FOLDER       # lays these files over a copy of the rest
     cd OUT_FOLDER && python3 -m http.server 8171
-    bash check.sh OUT              # before a change goes out: builds it and runs the whole set, three to five minutes
+    bash check.sh OUT              # before a change goes out: builds it and runs the whole set, about six minutes
     bash to-site.sh OUT/game SITE/vesper   # onto a website, keeping what only its page has
     node check/shades-check.cjs 8171     # do the enemies hang, jump, spin or flicker between poses? stuck, jumps and spins should be 0
     node check/will-check.cjs 8171       # what a yes to the darkness costs, and that one tap saves the painting
