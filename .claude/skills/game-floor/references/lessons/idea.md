@@ -52,6 +52,7 @@ The owner asked whether the game stood out, and wanted it brutal. The answer was
 The owner agreed with two faults: the game asked for the same thing nine times, and its best idea, a darkness slowly taking the hero, was only watched. What was done is in `painting/will.js`; what was tried and thrown out is in `graveyard.md`.
 
 **Putting it in the hands**
+- **Not before he is somebody.** The darkness made its offer in the first fight from the day it was built, and nobody minded until his clothes turned red and it could be seen. The owner: it takes him too early. Now four fights are his own; then one new thing at a time: the fourth building runs, the fifth fight offers, after the sixth it wants windows, the seventh building holds him. Making something visible also shows when it happens: look at the timing again.
 - **Make the theme disobey.** The darkness wakes by itself, offers to fight for him, and afterwards goes for the light of people he saved. The key that takes darkness in is the key that holds it back. One key, one meaning.
 - **It must never feel like broken controls.** It always calls first (a sound, black arms, one line that names the key), holding on always works, and it never flies him through a wall or cuts into a film.
 - **When a round repeats, change what the hand does, not only what comes after it.** One to three: hold on. Four to six: it escapes and is chased. Seven to nine: it holds him, and he has to let go in time. Three groups of three can be learned; nine different rules cannot.
