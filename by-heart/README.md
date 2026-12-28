@@ -16,7 +16,7 @@ node by-heart/score.mjs MUSIC_FOLDER                   # writes the music again
 | File | What is in it |
 |---|---|
 | `story.js` | Every line |
-| `cloth.js` | The look: the ground and its embroidery, the hours, the wings, the shawl |
+| `cloth.js` | The look: the ground and its embroidery, the hours, the wings, the braid |
 | `game.js` | Everything that happens. `pack` is the enemies and the Moth, on the rules of `library/parts/foes.js` |
 | `score.mjs` | The music as notes |
 

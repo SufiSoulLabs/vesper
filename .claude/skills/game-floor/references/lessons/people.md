@@ -99,5 +99,6 @@ The first Noor had a large head, short legs, a loose tunic, flat shoes and hair 
 - **The outline.** 1.76 m tall with a head of .95, longer legs, a narrow waist in a cut jacket, two long tails of cloth behind, high boots. She must be a heroine as a black shape first.
 - **Hair with a direction.** Swept back from a hairline that dips in the middle, two thin locks lying along the cheeks, and a long braid that swings (`library/parts/braid.js`). Thick locks standing off the head look like horns.
 - **A face with bones.** Higher cheeks, a narrower chin, fuller lips, eyes lifted at the outer corner with one short drawn stroke. A long stroke looks like a scratch.
-- **Something of her story on her.** Her grandmother's red thread ties the braid, and the shawl is her cape.
+- **Something of her story on her.** Her grandmother's red thread ties the braid.
+- **No cape on her, and a shawl must be a shawl** (the owner, 28 December 2026: "It doesn't suit her", then "If it's a shawl it should look like a shawl"). What she wore was a cape painted as one, and it hid her waist, coat and braid. A real one lies round the shoulders, comes to a point behind, meets at a pin on the chest, is open above and below it, and has a border and a fringe: `b.shawl` in `hero/folk.py`. Closed in front it is a poncho. Cut away what is under it, or it pokes through when an arm goes up. Whatever the story calls a thing, its outline must say so without the words.
 - **Attractive means striking and sure of herself,** fully dressed. Never by showing more skin.

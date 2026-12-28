@@ -139,6 +139,24 @@ class Body:
     def button(s, q, y, z, r, color, rim=INK):
         o, n, w = s.on(q, y, z, .0015)
         for p in (disc(o, n, r * 1.22, rim, "Head", k=18), disc(o, n, r, color, "Head", lift=.0012, dome=r * .45, k=18)): p.a[:, 10:10 + len(B)] = w; s.out.append(p)
+    def shawl(s, color, band, lining, front=.25, back=.34, slope=.92, reach=.60, off=.024, pin=(.0, .135), fringe=.055):
+        """A real shawl, not a cape: round the shoulders, to a point behind, closed on the chest with a pin, a woven border and a fringe that hangs. front, back: how far down from the neck the points reach. It leaves the waist free."""
+        k, neck, nx = s.k, s.J["neck"][2], s.J["neck"][0]; deep = lambda p: front + (back - front) * ease((nx + .02 - p.v[:, 0]) / .10)  # noqa: E731
+        low = lambda p: np.where(s.onarm(p), (s.arm(p) - reach) * .28, neck - deep(p) * k + slope * np.abs(p.v[:, 1]) - p.v[:, 2])  # noqa: E731
+        def open_(p): d = (p.v[:, 2] - neck) / k + pin[1]; return np.where((p.v[:, 0] > nx) & ~s.onarm(p), (.50 * np.maximum(d, 0) + .62 * np.maximum(-d, 0) - .007) * k - np.abs(p.v[:, 1]), -1)      # over the chest it parts above the pin and below it. Closed all the way down it is a poncho
+        hem = lambda p: np.maximum(low(p), open_(p)); edge = lambda p: np.maximum(hem(p), s.throat(p, .016))  # noqa: E731
+        for i, p in enumerate(s.out): s.out[i] = Piece(p.a, p.f[~(edge(p) < -.030)[p.f].all(1)]).tidy() if len(p.f) and (edge(p) < -.030).any() else p      # nothing is kept under it: a jacket that bends otherwise pokes through as soon as an arm goes up
+        whole = s.fabric(off, 90); w = whole.a[:, 10:10 + len(B)]; w = np.concatenate([relax(np.pad(w[:, i:i + 3], ((0, 0), (0, 3 - w[:, i:i + 3].shape[1]))), whole.f, 60, .6)[:, :w[:, i:i + 3].shape[1]] for i in range(0, len(B), 3)], 1); soft = w / w.sum(1, keepdims=True)
+        q = finer(whole, edge, .012).cut(edge)[0]; near = np.concatenate([((whole.v[None] - c[:, None]) ** 2).sum(2).argmin(1) for c in np.array_split(q.v, 60)]); q.a[:, 10:10 + len(B)] = soft[near]      # cloth over a shoulder follows the arm softly. With the arm's own weights it folds sharply at the armpit
+        q = Piece(q.a, q.f); q.a[:, 6:9] = rgb(color)[:3]
+        q = s.line(q, lambda p: hem(p) + .017, .0055, band, near=.004)
+        q = s.close(q, .008, lining); s.button(q, pin[0], neck - pin[1] * k, .015, band, lining)
+        e = np.sort(np.concatenate([q.f[:, [0, 1]], q.f[:, [1, 2]], q.f[:, [2, 0]]]), 1); e, n = np.unique(e, axis=0, return_counts=True); e = e[n == 1]; at = q.a[e].mean(1); at = at[np.abs(low(Piece(at, q.f[:0]))) < .004]; last = []
+        for x in at[np.argsort(at[:, 1])]:                                 # the fringe: one thread every centimetre and a half, along the lower edge only
+            if last and min(np.linalg.norm(x[:3] - y) for y in last[-40:]) < .0125 * k: continue
+            last.append(x[:3].copy()); o = x[:3] + x[3:6] * .002; t = tube([o + [0, 0, .006], o + x[3:6] * .004 - [0, 0, fringe * .5 * k], o + x[3:6] * .002 - [0, 0, fringe * k]], [(.0034, .0034), (.0046, .0040), (.0026, .0026)], "spine_03", color, n=4)
+            t.a[:, 10:10 + len(B)] = x[10:10 + len(B)]; t.a[:, 9] = .97; t.a[t.v[:, 2] > o[2] - .012 * k, 6:9] = rgb(band)[:3]; s.out.append(t)
+        return q
     def collar(s, prof, a0, color, lining, edge=None, dip=.012):
         """A collar all round the neck, open in front: prof = (how far out, how high) from the shoulder up, and over if it is folded."""
         nk = s.J["neck"]; v = s.base.v; r_ = v[(np.abs(v[:, 2] - nk[2] - .035 * s.k) < .008) & ~s.onarm(s.base)]; c = np.array([(r_[:, 0].min() + r_[:, 0].max()) / 2, 0]); rx, ry = np.ptp(r_[:, 0]) / 2, np.ptp(r_[:, 1]) / 2; low = v[(np.abs(v[:, 2] - nk[2] + .0 * s.k) < .008) & (np.abs(v[:, 1]) < ry * 1.1)]; lean = (c[0] - (low[:, 0].min() + low[:, 0].max()) / 2) * .5
@@ -386,6 +404,7 @@ def noor(b):   # the hero of by-heart/. A heroine is read by her outline: a cut 
     b.fall(keep, z0, .40, .30, C, R, folds=5, wave=.030, band=(.016, G), follow=.42, off=.010, gap=lambda t: an(t) < 1.12 or an(t) > 3.02)
     belt = q.cut(lambda p: np.where(b.onarm(p), 1, np.abs(p.v[:, 2] - waist - .004 + .10 * (p.v[:, 0] - hx)) - .030))[0].push(.006); belt.a[:, 6:9] = rgb(R)[:3]; belt = b.line(belt, lambda p: np.abs(p.v[:, 2] - waist - .004 + .10 * (p.v[:, 0] - hx)) - .024, .0022, G); b.close(belt, .006, "#8c1f28")
     b.collar([(.004, -.012), (.003, .010), (.006, .030)], 38, C, D, G); [b.button(top, 0, waist + .055 + i * .038, .0062, G, D) for i in range(2)]
+    b.shawl(R, G, "#8c1f28", front=.265, back=.330, slope=.92)
     b.hair_back(.40, b.me["hair"]);
     for l, sg in zip(b.lobes(), (1, -1)): b.ball(l + [.002, sg * .004, -.010], (.0045, .0045, .0045), G); b.ball(l + [.002, sg * .005, -.028], (.0042, .0042, .0130), R); b.ball(l + [.002, sg * .005, -.043], (.0036, .0036, .0036), G)
     b.shoes("#8c1f28", 1.22, sole="#2a1220", band=(.014, G)); return b.done(lambda p: np.where(b.onarm(p), (b.arm(p) - 1.76) * .1, b.throat(p, .010)))
@@ -428,7 +447,7 @@ def pack(p, J, path, person):
     def add(a, kind, comp, target=None, norm=False, ends=False):
         nonlocal blob; a = np.ascontiguousarray(a); d = a.tobytes(); blob += b"\0" * (-len(blob) % 4); views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": len(d), **({"byteStride": 4} if comp == 5120 else {}), **({"target": target} if target else {})}); blob += d; acc.append({"bufferView": len(views) - 1, "componentType": comp, "count": len(a), "type": kind, **({"normalized": True} if norm else {}), **({"min": a.reshape(len(a), -1).min(0).tolist(), "max": a.reshape(len(a), -1).max(0).tolist()} if ends else {})}); return len(acc) - 1
     w = p.a[:, 10:10 + len(B)]; top = np.argsort(-w, 1)[:, :4]; x = np.take_along_axis(w, top, 1); x = np.round(x / x.sum(1, keepdims=True) * 255); x[:, 0] += 255 - x.sum(1)
-    assert len(p.v) < 65536, "too many points for this small file"
+    assert len(p.v) < 65536, f"{len(p.v)}: too many points for this small file"
     prim = {"attributes": {"POSITION": add((p.v @ T.T).astype("f4"), "VEC3", 5126, 34962, ends=True), "NORMAL": add(np.round(np.c_[unit(p.n @ T.T), np.zeros(len(p.v))] * 127).astype("i1"), "VEC3", 5120, 34962, True), "COLOR_0": add(np.round(np.clip(p.a[:, 6:10], 0, 1) * 65535).astype("<u2"), "VEC4", 5123, 34962, True), "JOINTS_0": add(top.astype("u1"), "VEC4", 5121, 34962), "WEIGHTS_0": add(x.astype("u1"), "VEC4", 5121, 34962, True)}, "indices": add(p.f.astype("<u2").ravel(), "SCALAR", 5123, 34963), "material": 0}
     prim["targets"] = []                                             # only the points that move are kept, so seven faces cost little
     for j in range(len(K.SHAPES)):
