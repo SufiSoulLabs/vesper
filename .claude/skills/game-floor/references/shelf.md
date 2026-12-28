@@ -1,6 +1,6 @@
 # The shelf
 
-What is ready, by subject. **First** is what to take; **Example** shows it working. Paths start at the top of this repository. How far each thing is proven: `library/README.md`. Anything missing: name the gap, look in [toolbox.md](toolbox.md), and only then search, for that one thing.
+What is ready, by subject. **First** is what to take; **Example** shows it working. Paths start at the top of this repository; `scripts/` alone means `.claude/skills/game-floor/scripts/`. How far each thing is proven: `library/README.md`. Anything missing: name the gap, look in [toolbox.md](toolbox.md), and only then search, for that one thing.
 
 ## To begin
 

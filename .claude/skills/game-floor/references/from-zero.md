@@ -99,11 +99,12 @@ Do not take these as solved, because they are not.
 
 1. **A person and a real phone, early.** Every check of By Heart had passed when the owner said, after playing, that the last fight glitched and the game suffered. Let somebody play the first fight on a phone in the first days, not at the end.
 2. **A test that measures calm in any game.** `by-heart/check/steady.cjs` counts jerks and jumps, but knows By Heart by name. A new game copies it and changes the names at the top; it belongs in the first week.
-3. **Meaning in the hands.** Fighting is ready to take. A game whose main act is something else (building, calming, making, listening) has no part here at all, and the owner's best ideas are of that kind.
+3. **Meaning in the hands, and an act that grows.** Fighting is ready to take. A game whose main act is something else (building, calming, making, listening) has no part here at all, and the owner's best ideas are of that kind. Proved from outside on 28 December 2026: another AI made *Rainmaker* from this handbook alone (a woman brings rain to a salt desert, three minutes, no fighting). It worked and looked unlike our two games. But the same act came back fifteen times, and a careless pretend player finished in 156 seconds, a perfect one in 171: the shifting wind changed nothing. Test it so: if the careless one does as well, nothing is being asked of the hands. Then change what the hand does, not a number (`lessons/idea.md`).
 4. **A guide in the world.** A lamp in one game, a thread in the other, each built from nothing.
 5. **Moving over ground that is not flat.** The camera for it is a part (`trail` in `library/parts/camera.js`); the movement is still inside `step` in `by-heart/game.js`.
 6. **A new hero's clothes and hair.** Body, face, moves, cape and braid are ready. The cut of the clothes is drawn by hand each time, in `hero/folk.py`. Begin with the outline: *look like a heroine* in `lessons/people.md`.
-7. **Rooms and animals.** Both games are outdoors and full of humans. Only `painting/beasts.js` is a beginning.
+7. **Three small things the same test found.** One finger anywhere on the screen as the control (`input.js` knows only stick and view). A game as one file that opens with a double-click, without a server. And `library/parts/play.cjs`: its phone is only sideways, and it starts up to four browsers at once, too many for a small laptop.
+8. **Rooms and animals.** Both games are outdoors and full of humans. Only `painting/beasts.js` is a beginning.
 
 What no page can give: whether it is fun. Both games still wait for their first stranger.
 
