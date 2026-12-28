@@ -4,11 +4,12 @@
 //   every picture, after noor.at (her feet) and noor.lead (where she faces, flat) are set:   noor.tick(dt, { look: point or null, mood: { warm: .4 }, hit: { foe: other person, air: false }, lean, run: true })
 //     hit: her blow is bent so that it lands on this foe (meet.js). The name of the move says what it is meant for, see AIMS there. run: the standing foot stays where it is
 //   two who touch:  const t = hold(a, b, list)  from library/motion/folk.json, then t.tick(second, dt) in place of both their ticks
+//   just before drawing, for everybody:   noor.seen(cam, 115)      not drawn while she is behind the camera or further away than that. three.js never does this for people by itself
 // Order matters: every part takes its own turn off before the recording is played, last one first. That is why this file exists.
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { Alive } from './alive.js'; import { Blend } from './blend.js'; import { Meet, Plant } from './meet.js'; import { Mood } from './mood.js'; import { Eyes } from './eyes.js'; import { Touch } from './touch.js';
-const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), basis = new THREE.Matrix4(), side = V(), fwd = V(), top = V(), files = {};
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), basis = new THREE.Matrix4(), side = V(), fwd = V(), top = V(), seen = V(), ahead = V(), files = {};
 export const NAMES = { Hip: 'pelvis', Spine1: 'spine_02', Spine2: 'spine_03', Neck: 'neck_01', Head: 'Head' };
 for (const s of 'LR') for (const [a, b] of Object.entries({ Upperarm: 'upperarm', Forearm: 'lowerarm', Hand: 'hand', Thigh: 'thigh', Calf: 'calf', Foot: 'foot' })) NAMES[`${s}_${a}`] = `${b}_${s.toLowerCase()}`;
 const plain = kind => kind === 'ink' ? null : new THREE.MeshLambertMaterial({ vertexColors: true });
@@ -30,7 +31,7 @@ export async function makePerson(scene, url, { paint = plain, size = 1 } = {}) {
   who.tick = (dt, { look = null, mood: feel = { warm: .4 }, hit = null, run = false, sway = 1, give = .8 } = {}) => {
     who.off(); mixer.update(dt); who.t += dt * acts[who.now].timeScale; who.place(); blend.after(dt); group.updateMatrixWorld(true); alive.after(dt, group.quaternion, { look, from: look && head(), sway, give }); group.updateMatrixWorld(true);
     if (hit) { meet.after(who.now, who.t, hit.foe, hit.to || who.lead, !hit.air); who.at.copy(group.position); } else meet.move = ''; if (run) plant.tick(dt, true); else plant.tick(dt, false); eyes.after(dt, look, bones.Head); mood.tick(dt, feel); };
-  who.show = v => { group.visible = v; }; return who;
+  who.show = v => { group.visible = v; }; who.seen = (cam, far = 115) => { const d = seen.copy(who.at).sub(cam.position), on = d.length() < far && d.dot(cam.getWorldDirection(ahead)) > -5 * size; mesh.visible = on; if (who.ink) who.ink.visible = on; return on; }; return who;
 }
 // Two who were recorded together. mid: the point between them, yaw: which way the pair is turned
 export function hold(a, b, list, mid = V(), yaw = 0) {

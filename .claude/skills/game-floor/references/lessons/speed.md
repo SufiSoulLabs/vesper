@@ -8,7 +8,7 @@
 | Nothing heavy happens "every so often". Cut it in pieces, one in each picture | A rhythm of 48 48 48 83 | `painting/check/even.cjs` |
 | Quality never changes suddenly. Steps of .08, and never under 1.2 on a phone while 60 can be held | "It didn't stutter but the quality suffers sharply suddenly", then "still diminishes more than I'd want" | `painting/check/sharp-check.mjs` |
 | Draw every look once, unseen, on the first page | Umbra's arrival froze the game for 0.9 s | `scripts/cost.cjs` |
-| Nobody is drawn who cannot be seen: not behind the camera, not far away. Skinned people are never left out by themselves | Three people 270 m away were half of every picture in the last fight of `by-heart/` | hide each object in turn and time the picture |
+| Nobody is drawn who cannot be seen: not behind the camera, not far away. Skinned people are never left out by themselves | Three people 270 m away were half of every picture in the last fight of `by-heart/` | `seen` in `library/parts/person.js`, one line before drawing |
 | Pixels cost, triangles rarely. The game's own thinking hardly at all | Under a tenth of the time | `scripts/cost.cjs` |
 | Nothing new is made in the loops that run most. Under about 60 KB a picture in a fight | The cape alone was half of the waste in a fight | `painting/check/waste.cjs` |
 | A big scene may cost more, but know how much | The takeover: 14% over normal play without a graphics card. It was 25 to 40% while the hand was a picture filled by the pixel; petals are shapes | `painting/check/scene-cost.cjs` |

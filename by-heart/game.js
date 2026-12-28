@@ -181,7 +181,7 @@ function draw(dt, part) {
   else if (S.mode === 'title') { const a = Math.sin(S.t * .05) * .12 + 2.62, tall = cam.aspect < 1; cam.position.copy(noor.at).add(V(Math.cos(a) * 5.6, 1.7, Math.sin(a) * 5.6)); look.copy(noor.head()).add(V(0, tall ? .6 : .45, 0)); cam.lookAt(look); if (!tall) cam.rotateY(.36); lens(46, dt, 60); }
   sound.layer('run', playing && (flat > 15 || !me.grounded) && !S.fight && !S.quiet); sound.layer('fight', !!S.fight || S.mode === 'taken'); sound.layer('home', !!S.warm || S.mode === 'give'); sound.layer('calm', !S.quiet && !S.warm);
   // nobody is drawn who cannot be seen. Three people 270 m away were half of every picture
-  cam.getWorldDirection(t1); for (const q of [noor, gran, child, heavy, elder, ...shades]) { const d = t2.copy(q.at).sub(cam.position), on = d.length() < FAR && d.dot(t1) > -5; q.mesh.visible = q.ink.visible = on; }
+  for (const q of [noor, gran, child, heavy, elder, ...shades]) q.seen(cam, FAR);
   if (!S.blind) gl.render(scene, cam);
 }
 const loop = makeLoop({ gl, step, draw, size: (w, h) => { cam.aspect = w / h; cam.updateProjectionMatrix(); } });

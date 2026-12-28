@@ -20,9 +20,9 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `fight.js` | The view stands beside the two of them and loses neither, also on an upright phone. Bodies never inside each other, a blow taken on the feet, and a light wall behind dark figures |
 | `footwork.js` | Setting off, skidding to a stop and turning round, and never running backwards |
 | `cape.js` | A cape that hangs, blows and stays on his back whichever way up he is, on slow phones too. A plain red to begin with |
-| `braid.js` | Long hair that swings with every turn, hangs down the back and never goes through it or stands up over the head. Example: `by-heart/game.js` |
+| `braid.js` | Long hair that swings with every turn, hangs down the back and never goes through it or stands up over the head. Example: `by-heart/game.js`. Check, on sixty strange bodies: `node library/parts/check/braid.mjs` |
 | `painted.js` | A world that looks painted: sky, light, mist, drawn shadows, people, cape, still water, and the comic that runs out from a blow. All colours come from one painting of the sky (`library/painted/`). Dials: outline, softness, brush, mist, grain, colour |
-| `person.js` | Anybody from `library/people/`, ready: moves that flow, weight, eyes, a face, blows that land, a foot that holds. `hold` joins two people recorded together. It brings `blend`, `alive`, `eyes`, `mood`, `meet` and `touch` in the right order. Example: `by-heart/game.js` |
+| `person.js` | Anybody from `library/people/`, ready: moves that flow, weight, eyes, a face, blows that land, a foot that holds. `hold` joins two people recorded together, `seen` leaves out whoever is behind the camera or far away. It brings `blend`, `alive`, `eyes`, `mood`, `meet` and `touch` in the right order. Example: `by-heart/game.js` |
 | `film.js` | A scene as one table of shots with lines, which can be skipped and ends inside play. `between` films two people who touch |
 | `song.mjs` | Music written as notes, made into layers that loop, for `sound.js`. Run once, on the computer. Example: `by-heart/score.mjs` |
 | `keep.js` | Closing the page and coming back, and one new thing each real day (`today`, `ofDay`). Old or broken records are left alone |

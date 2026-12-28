@@ -41,6 +41,7 @@ Only a new human hero needs the first line. A 2D game, or one without people, ca
 | Bodies standing inside each other after a hit | 0 pictures | three in one heap |
 | Fighters outside the picture, chain that ends with his foot | Vesper 0 of 44, the other one 5 | 12 and 17 |
 | Wall against bodies, in grey (0 to 255), two dark dummies before a dark house | 115 | 28 |
+| The view in the last fight of `by-heart/`: jerks over 5 degrees, leaps over a metre | 0 and 0, computer and upright phone | 56 and 20 |
 | Cape on his chest side, a slow phone, flying at random | 0 to 1 of 100 pictures | 12 |
 | Height in heads | 7 | 6.4 |
 | A pretend stranger looking for the next place, whole game | 20 seconds in the middle, 56 at worst, 0 presses at a wrong wall | 21 to 152 for the first place, 2 to 10 wrong presses |
@@ -94,10 +95,15 @@ Do not take these as solved, because they are not.
 | The painted look knew Vesper by name, so light, outline, mist, fading and shadows were written again | `library/parts/painted.js`: give it a painting of the sky and the light follows. Dials for outline, softness, brush, colour. `library/painted/sky.py` paints the sky, free. Proved on a village on a lake, which it turned into three different games |
 | Nothing showed how the parts fit into one whole game | `by-heart/build.sh` and `game.js` are the shortest example. Take the wiring, not the look |
 
-**Still missing, the most useful first.** Take the top one the new game needs, make it a part, and prove it by making one more thing:
+**Still missing, the most useful first** (28 December 2026, asked by the owner: *"what lacks for future use?"*). Take the top one the new game needs, make it a part, and prove it by making one more thing:
 
-1. **A guide in the world.** A lamp in one game, a thread in the other, each built from nothing.
-2. **Moving over ground that is not flat.** The camera for it is a part now (`trail` in `library/parts/camera.js`); the movement is still inside `step` in `by-heart/game.js`.
+1. **A person and a real phone, early.** Every check of By Heart had passed when the owner said, after playing, that the last fight glitched and the game suffered. Let somebody play the first fight on a phone in the first days, not at the end.
+2. **A test that measures calm in any game.** `by-heart/check/steady.cjs` counts jerks and jumps, but knows By Heart by name. A new game copies it and changes the names at the top; it belongs in the first week.
+3. **Meaning in the hands.** Fighting is ready to take. A game whose main act is something else (building, calming, making, listening) has no part here at all, and the owner's best ideas are of that kind.
+4. **A guide in the world.** A lamp in one game, a thread in the other, each built from nothing.
+5. **Moving over ground that is not flat.** The camera for it is a part (`trail` in `library/parts/camera.js`); the movement is still inside `step` in `by-heart/game.js`.
+6. **A new hero's clothes and hair.** Body, face, moves, cape and braid are ready. The cut of the clothes is drawn by hand each time, in `hero/folk.py`. Begin with the outline: *look like a heroine* in `lessons/people.md`.
+7. **Rooms and animals.** Both games are outdoors and full of humans. Only `painting/beasts.js` is a beginning.
 
 What no page can give: whether it is fun. Both games still wait for their first stranger.
 

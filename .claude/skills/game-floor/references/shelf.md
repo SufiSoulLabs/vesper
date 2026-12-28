@@ -42,7 +42,7 @@ What is ready, by subject. **First** is what to take; **Example** shows it worki
 | Setting off, stopping and turning with weight | `library/parts/footwork.js` | `library/parts/check/body.html` |
 | Own poses that read as a hero | `painting/making/poses.py`, judged with `painting/check/pose-sheet.cjs` and `touch.py` | |
 | A cape | `library/parts/cape.js` | `library/parts/check/cape.html` |
-| Long hair that swings | `library/parts/braid.js` | `by-heart/game.js` |
+| Long hair that swings | `library/parts/braid.js` | `by-heart/game.js`, `library/parts/check/braid.mjs` |
 | Who he is when nobody watches | `painting/alone.js` | |
 | Muscles that work; the night sky inside a body; a villain made from the hero | `flesh`, `SPACE` and `DARK` in `painting/look.js`, `painting/making/umbra_face.py` | |
 | Many people without models | `painting/making/shadows.py`: outlines behind lit glass. `lamplit` in `painting/look.js` keeps twins apart | |
@@ -81,6 +81,7 @@ What is ready, by subject. **First** is what to take; **Example** shows it worki
 | Pictures of any page, on one sheet, in grey | `scripts/look.cjs`, `scripts/sheet.py`, `scripts/value.py` | |
 | A player with real keys and touches | `library/parts/play.cjs` | `painting/check/play.cjs`, which knows the story |
 | A whole game played in a minute | `loop.turn` in `library/parts/loop.js` | `by-heart/check/whole.cjs` |
+| Is the view calm, does anybody jump | copy `by-heart/check/steady.cjs` and change the names | |
 | Why it lags or stutters | `scripts/cost.cjs`, then `lessons/speed.md` | `even.cjs`, `smooth.cjs`, `waste.cjs` in `painting/check/` |
 | A real person playing | `library/playtesting/` | `skyline/PLAYTEST.md` |
 | A game on the website | *Putting it on the owner's website* in [from-zero.md](from-zero.md) | `painting/to-site.sh` |

@@ -83,6 +83,7 @@ A new rule that waits for the player stops a test that does not know it, and "no
 
 ## When a green check is wrong
 
+- **A check answers only the question it was asked.** "Can both be seen?" was green while the view leapt twenty times a fight. For everything that moves ask a second one: is it calm? Then break the part on purpose: a check that stays green is worth nothing (28 December 2026).
 - **A player's second report beats a theory about the first.** Missing graffiti had been explained by a picture that failed to load. "After I cleanse" found the cause of the darkness in one run. Ask what they did just before.
 - **Measure every line on an upright phone too** (390x780, 360x640, 320x568), in the films as well as in play. The opening ran off both sides of an upright phone while the check, which only knew sideways phones, said "all fit".
 - **A line that belongs to a moment is counted in game time, never with a timer of the browser.** On a slow phone or in a paused game the words came before what they were about. The test found it because it runs faster than the clock.
