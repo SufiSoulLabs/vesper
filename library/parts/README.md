@@ -67,4 +67,6 @@ It should say: in front in 0% of the pictures at 60, 30 and 15 a second.
 
 Tested in Chromium without a graphics card, on 25 and 26 December 2026. Not yet on a real phone. Vesper has his own `fight.js` ideas inside `painting/game.js`, and still uses older versions of the rest, apart from `warn.js`, and in the painting `sharp.js`, `alive.js`, `meet.js`, `footwork.js` and `cape.js`, which are these files.
 
+**Music that repeats without a stumble:** `python3 library/parts/check/loop.py SECS music/*.mp3`, with the `secs` you gave `sound.js`.
+
 **People, faces and touches:** `check/people.html` is the short example: four people from `library/people` walk, wait, feel, look at each other and touch. `node library/parts/check/people.cjs OUT.png` runs all of it at 30 pictures a second and measures hands, arms, feet, eyes and faces.

@@ -1,8 +1,9 @@
 // Sound made as it plays, and music in layers that change on the bar. Works with no files at all.
 //   const sound = makeSound({ cues: { jump: s => s.tone(210, .14, { to: 430, type: 'triangle', vol: .25 }) },
-//                             songs: { bars: 16, pad: .25, layers: { calm: 'calm.mp3', fight: 'fight.mp3' }, loud: { fight: .8 } } });
+//                             songs: { bars: 16, pad: .25, secs: 36.896, layers: { calm: 'calm.mp3', fight: 'fight.mp3' }, loud: { fight: .8 } } });
 //   sound.start() inside the first click or tap. sound.play('jump'). sound.layer('fight', true): waits for the next bar. sound.duck() under a big moment. sound.toggle()
 // Layers must be the same length, over the same bars. pad: seconds of the tune repeated before and after, so the loop has no gap. Without it, set pad: 0.
+// secs: how long the tune itself is, the number song.mjs prints. Always give it: a sound file is a little longer than its tune, and By Heart stumbled a quarter of a second at every repeat because the length was guessed from the file.
 export function makeSound({ cues = {}, songs = null, music: loud = .6, effects = .8, master: all = .55 } = {}) {
   let ac, master, music, sfx, noise, on = true, t0 = 0, bar = 0; const layers = {}, wanted = {}, id = songs ? Object.keys(songs.layers) : [], full = n => songs.loud?.[n] ?? 1;
   const vary = () => .94 + Math.random() * .12;                         // the same sound twice in a row is what makes a game sound cheap
@@ -13,7 +14,7 @@ export function makeSound({ cues = {}, songs = null, music: loud = .6, effects =
   const next = () => { const now = ac.currentTime; return bar ? t0 + Math.ceil((now - t0 + .03) / bar) * bar : now; };
   const mix = (n, at, k) => { const q = layers[n]; if (q) q.gain.setTargetAtTime(wanted[n] ? full(n) : 0, at, k); };
   async function load() {
-    const got = await Promise.all(id.map(n => fetch(songs.layers[n]).then(r => { if (!r.ok) throw Error(`${r.status} ${songs.layers[n]}`); return r.arrayBuffer(); }).then(b => ac.decodeAudioData(b)))), pad = songs.pad || 0; t0 = ac.currentTime + .1; const len = got[0].duration - pad * 2; bar = len / (songs.bars || 1);
+    const got = await Promise.all(id.map(n => fetch(songs.layers[n]).then(r => { if (!r.ok) throw Error(`${r.status} ${songs.layers[n]}`); return r.arrayBuffer(); }).then(b => ac.decodeAudioData(b)))), pad = songs.pad || 0; t0 = ac.currentTime + .1; const len = songs.secs || got[0].duration - pad * 2; bar = len / (songs.bars || 1);
     got.forEach((b, i) => { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = true; if (pad) { s.loopStart = pad; s.loopEnd = pad + len; } g.gain.value = 0; s.connect(g).connect(music); s.start(t0, pad); layers[id[i]] = g; if (wanted[id[i]] === undefined) wanted[id[i]] = i === 0; mix(id[i], t0, .3); });
   }
   const sound = {

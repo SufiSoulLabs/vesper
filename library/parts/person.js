@@ -35,7 +35,7 @@ export async function makePerson(scene, url, { paint = plain, size = 1 } = {}) {
 }
 // Two who were recorded together. mid: the point between them, yaw: which way the pair is turned
 export function hold(a, b, list, mid = V(), yaw = 0) {
-  for (const w of [a, b]) w.off(); const touch = new Touch(a, b, list); a.play(a.now); for (const w of [a, b]) w.acts[w.now].timeScale = 0;
+  for (const w of [a, b]) w.off(); const own = [a.meet, b.meet], touch = new Touch(a, b, list); a.play(a.now); for (const w of [a, b]) w.acts[w.now].timeScale = 0;
   return { a, b, mid, touch, tick(t, dt, feel = {}) { touch.before(); for (const w of [a, b]) { w.off(); w.acts[w.now].time = Math.min(t, w.long(w.now) - .01); w.mixer.update(1e-5); w.group.position.copy(this.mid); w.group.rotation.set(0, yaw, 0); w.blend.after(dt); w.group.updateMatrixWorld(true); } touch.after(t, dt);
-    for (const w of [a, b]) { w.group.updateMatrixWorld(true); w.eyes.after(dt, (w === a ? b : a).head(), w.bones.Head); w.mood.tick(dt, feel[w === a ? 'a' : 'b'] || { warm: .6 }); w.at.setFromMatrixPosition(w.bones.Hip.matrixWorld).setY(this.mid.y); } }, end() { touch.before(); } };
+    for (const w of [a, b]) { w.group.updateMatrixWorld(true); w.eyes.after(dt, (w === a ? b : a).head(), w.bones.Head); w.mood.tick(dt, feel[w === a ? 'a' : 'b'] || { warm: .6 }); w.at.setFromMatrixPosition(w.bones.Hip.matrixWorld).setY(this.mid.y); } }, end() { touch.before(); [a.meet, b.meet] = own; } };   /* the touch has its own arm solver: afterwards each gets theirs back, or what bends an arm later is never undone */
 }

@@ -8,7 +8,7 @@ const canvas = $('c'), gl = new THREE.WebGLRenderer({ canvas, antialias: true, p
 C.makeLand(scene); C.makeThings(scene); const moths = C.makeMoths(scene); C.hour(0);
 // ---------------------------------------------------------------- sound
 const S = { mode: 'title', n: 0, hour: 0, hourTo: 0, grow: [420, 420, 420, 420], growTo: [420, 420, 420, 420], loose: 0, given: 0, t: 0 };
-const sound = makeSound({ songs: { bars: 16, pad: .25, layers: { calm: 'music/calm.mp3', run: 'music/run.mp3', fight: 'music/fight.mp3', home: 'music/home.mp3' }, loud: { calm: .9, run: .8, fight: .9, home: 1 } }, cues: {
+const sound = makeSound({ songs: { bars: 16, pad: .25, secs: 36.896, layers: { calm: 'music/calm.mp3', run: 'music/run.mp3', fight: 'music/fight.mp3', home: 'music/home.mp3' }, loud: { calm: .9, run: .8, fight: .9, home: 1 } }, cues: {
   leap: s => { s.hiss(500, .32, { to: 1900, vol: .16, rise: .05 }); s.tone(300 * s.vary(), .22, { to: 620, type: 'triangle', vol: .10 }); }, land: s => { s.hiss(240 * s.vary(), .16, { type: 'lowpass', vol: .5 }); s.tone(120, .10, { to: 60, vol: .22 }); },
   swing: s => s.hiss(900 * s.vary(), .13, { to: 2600, vol: .22, rise: .03 }), hit: s => { s.hiss(1400 * s.vary(), .07, { to: 300, type: 'lowpass', vol: .8 }); s.tone(170 * s.vary(), .13, { to: 55, vol: .55 }); s.tone(880 * s.vary(), .09, { type: 'triangle', vol: .08 }); },
   hurt: s => { s.tone(220, .3, { to: 90, type: 'sawtooth', vol: .16 }); s.hiss(700, .3, { to: 200, vol: .3 }); }, warn: s => { s.tone(1240 * s.vary(), .34, { to: 1500, type: 'sine', vol: .09, rise: .12 }); s.hiss(3600, .34, { vol: .06, rise: .2 }); },
