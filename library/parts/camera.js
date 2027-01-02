@@ -25,3 +25,15 @@ export function makeCamera(cam, { ray = (a, d, far) => far, far = 4.5, up = 1.6,
     } };
   return eye;
 }
+
+// Keeps several things in one picture, whatever the shape of the screen: a girl and her kite, a boat and the lighthouse.
+//   const k = fit(cam, [feet, head, kite], { from: V(0, .25, 1), safe: { left: .06, right: .06, top: .14, bottom: .2 }, near: 4 });  cam.position.lerp(k, ...)
+// from: the side the camera looks from, flat and a little up. safe: how much of each edge belongs to buttons and words. near: never closer. It turns the camera and gives the place for it (a new point each time: ease towards it, or it is stiff)
+// It knows nothing of walls. Test, two thousand scenes on five shapes of screen: node library/parts/check/fit.mjs
+export function fit(cam, points, { from = new THREE.Vector3(0, .2, 1), safe = {}, near = 2 } = {}) {
+  const f = new THREE.Vector3().copy(from).normalize().negate(), r = new THREE.Vector3(0, 1, 0).cross(f).negate().normalize(), u = new THREE.Vector3().crossVectors(r, f), t = Math.tan(cam.fov * Math.PI / 360), w = t * cam.aspect, e = { left: .06, right: .06, top: .08, bottom: .08, ...safe };
+  const L = w * (1 - 2 * e.left), R = w * (1 - 2 * e.right), T = t * (1 - 2 * e.top), B = t * (1 - 2 * e.bottom); let a = -1e9, b = 1e9, c = -1e9, d = 1e9, z = 1e9;
+  for (const p of points) { const x = p.dot(r), y = p.dot(u), q = p.dot(f); a = Math.max(a, x - R * q); b = Math.min(b, x + L * q); c = Math.max(c, y - T * q); d = Math.min(d, y + B * q); z = Math.min(z, q); }
+  z = Math.min(z - near, (b - a) / (L + R), (d - c) / (T + B)); const x = (a + R * z + b - L * z) / 2, y = (c + T * z + d - B * z) / 2;
+  cam.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(r, u, f.clone().negate())); return new THREE.Vector3().addScaledVector(r, x).addScaledVector(u, y).addScaledVector(f, z);
+}

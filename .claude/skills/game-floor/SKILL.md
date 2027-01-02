@@ -122,6 +122,7 @@ The older games test themselves: `bash painting/check.sh OUT` (six minutes; ever
 - [ ] Titles and endings belong to the game's world. Nothing looks like a landing page.
 - [ ] Every scene and every ending runs with no errors; the bots finish.
 - [ ] Only free tools, every licence recorded in a credits file.
+- [ ] `scripts/ready.py GAME` says *ready to show*. Its book was begun on the first day.
 - [ ] The owner has played it on their own phone. **Vesper has not passed this line yet.**
 
 ## House rules

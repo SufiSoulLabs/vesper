@@ -29,7 +29,8 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 5. **The smallest whole thing.** Beginning, middle and end, a minute or two, all at final quality. Then more.
 6. **Look at it as a stranger would,** at their size and their speed. Fix the weakest part, not a little of everything.
 7. **When the work has changed shape, go through the shelf again.** What was read for the last version was read with other questions. Three ideas at most: *Go back to the shelf* in `lessons/how-we-work.md`.
-8. **Show, ask one precise question, and write down the answer as a rule** in `lessons/` the same day.
+8. **For a game, open its book:** `python3 .claude/skills/game-floor/scripts/ready.py GAME --new`. It wants a proof of every standard and says *not ready* until it has them.
+9. **Show, ask one precise question, and write down the answer as a rule** in `lessons/` the same day.
 
 ## The mistakes that cost the most
 

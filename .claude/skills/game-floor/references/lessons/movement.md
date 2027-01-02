@@ -72,6 +72,8 @@ Asked again for the highest level in fights, bodies, poses and parkour. The vaul
 - **Cut a recording half a second before the hand touches.** The game starts a vault as early as the way there is long. With less than a third of a second before the touch the hand came down in thin air.
 - **The best air move is a butterfly** (`wing`, from `87_01`): he lies flat in the air and both legs sweep round. One leg up and one leg low reads from any distance.
 - **A flyer must be able to come down.** With only "hold to climb" he sank a metre a second, and circled over the lantern without ever reaching it. Now he dives where you look (`C.pitch` in the glide of `painting/game.js`). Let a test pilot fly to a point low down, and count the seconds: 5 to 7.
+- **A recorded walk has a speed of its own, and sometimes walks by itself.** The woman's walk went 1.3 m in its second and then jumped back, so a game that moved her too sent her twice as far, and no test of the feet came out right. `person.js` now keeps walks on the spot and says their speed: `pace`.
+- **On a hill, measure the shoe and not the ankle.** With the ankle alone toes sank 15 cm into a stair. Seven points under each shoe brought it to 1 to 5 cm, on hills, slopes and stairs. Only the foot that carries pulls the hips down, or the whole body bobs with every step (`library/parts/check/slope.cjs`).
 
 ## "Isn't glide and ride low over the water the same thing?"
 

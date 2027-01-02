@@ -91,6 +91,7 @@ The owner's rule for anything ported or added: it must make the picture more bea
 - Making things must be a free present, never the way forward.
 - Give the player's marks one style nobody else in the city uses, so they know their own from far away.
 - **Let the player make something with the move they already have.** Painting needed no new screen and no brush tool: running paints, jumping changes the colour. Repeating every stroke round the middle makes a careless run look designed.
+- **An act that grows asks for something else each time, not for more of the same.** Rain came fifteen times and letters flew eight times in the two games made from outside, and careless hands did as well as perfect ones. In `library/parts/deed.js` the hand comes slowly, keeps under, breathes along, and lets go: thirty-four seconds, nothing twice. Test every act with hands that do nothing, hold and hammer. If they get as far as a person, it asks for nothing.
 - **Shapes that cross must merge.** Outlining every stroke gave scribbles. Keep the ink of one colour on a sheet under its paint, and crossing lines become one bold shape with one clean edge.
 - **Never wipe the old one until the new one exists.** Starting to repaint and walking off first erased the painting. The old one now stays until the new one has more than thirty steps in it.
 

@@ -26,9 +26,9 @@ Only a hero made like Vesper needs the first line. **A new person, dressed and m
 | 7. World | `library/parts/painted.js` for light, mist, water and the spreading comic; `skyline/places.js` for a world made by rules | One place at full quality, near, middle and far | Pictures from a real run hold up in grey | Plain roofs, borrowed cars, doors at the wrong height |
 | 8. Story | `painting/why.js`, `painting/cape-scene.js` as examples; the last part of `lessons/story.md` for the words | First one sentence from the owner: what is it about? Then a table of times, one idea in each shot, music cut to it (`painting/making/cape-music.mjs`) | It can be skipped, and ends inside play. All lines read in one go say the same thing | The same scene moved three times and rebuilt twice; the darkness written as a temptation when it was a struggle |
 | 9. Sound | `library/cozy-tracker/`, `library/parts/sound.js` | A theme of four notes used everywhere, calm and fight as layers | A sound for every action, silence before the biggest | |
-| 10. Whole | `library/parts/keep.js`, `painting/check/play.cjs` as the example of a test player | Start, middle, end, again. Closing and coming back. A stranger who knows only what the screen shows finds every next place by himself (`painting/check/calls.cjs`; how to guide without arrows is in `lessons/world.md`) | It finishes from the start, several times, with different luck | "Fixed" after lucky runs |
+| 10. Whole | `library/parts/keep.js`, `library/parts/trial.cjs`, `library/parts/guide.js`; `painting/check/play.cjs` as the example of a test player who knows the story | Start, middle, end, again. Closing and coming back. A stranger who knows only what the screen shows finds every next place by himself (`painting/check/calls.cjs`; how to guide without arrows is in `lessons/world.md`) | It finishes from the start, several times, with different luck | "Fixed" after lucky runs |
 | 11. Smooth | `scripts/cost.cjs`, `library/parts/sharp.js`; for uneven movement `painting/check/smooth.cjs`; for wasted memory `painting/check/waste.cjs` | Draw every look once, unseen, on the first page. Count pixels before triangles | No freeze, on a phone as well | It lagged in the owner's hands and not in our tests |
-| 12. Judge | `critic.md`, `library/anti-slop/` | Fix the worst three, take the same pictures again | Nothing a player would mention | |
+| 12. Judge | `critic.md`, `library/anti-slop/`, `scripts/ready.py` | Fix the worst three, take the same pictures again | Nothing a player would mention | |
 
 **The body, in numbers.** Vesper reaches these, and the ready parts bring them to any skeleton. Start with them, do not end with them. `body.html`, `fight.html` and `cape.html` in `library/parts/check/` are the short examples of putting them on somebody else.
 
@@ -95,17 +95,31 @@ Do not take these as solved, because they are not.
 | The painted look knew Vesper by name, so light, outline, mist, fading and shadows were written again | `library/parts/painted.js`: give it a painting of the sky and the light follows. Dials for outline, softness, brush, colour. `library/painted/sky.py` paints the sky, free. Proved on a village on a lake, which it turned into three different games |
 | Nothing showed how the parts fit into one whole game | `by-heart/build.sh` and `game.js` are the shortest example. Take the wiring, not the look |
 
-**Still missing, the most useful first** (28 December 2026, asked by the owner: *"what lacks for future use?"*). Take the top one the new game needs, make it a part, and prove it by making one more thing:
+**Two games were made from outside, by another AI with nothing but this repository** (28 December 2026 and after): *Rainmaker*, a woman who brings rain to a salt desert, and *The Flying Post*, a daughter who sends her father's letters by kite. Both worked and looked unlike ours. Both found the same holes, closed on 2 January 2027:
 
-1. **A person and a real phone, early.** Every check of By Heart had passed when the owner said, after playing, that the last fight glitched and the game suffered. Let somebody play the first fight on a phone in the first days, not at the end.
-2. **A test that measures calm in any game.** `by-heart/check/steady.cjs` counts jerks and jumps, but knows By Heart by name. A new game copies it and changes the names at the top; it belongs in the first week.
-3. **Meaning in the hands, and an act that grows.** Fighting is ready to take. A game whose main act is something else (building, calming, making, listening) has no part here at all, and the owner's best ideas are of that kind. Proved from outside on 28 December 2026: another AI made *Rainmaker* from this handbook alone (a woman brings rain to a salt desert, three minutes, no fighting). It worked and looked unlike our two games. But the same act came back fifteen times, and a careless pretend player finished in 156 seconds, a perfect one in 171: the shifting wind changed nothing. Test it so: if the careless one does as well, nothing is being asked of the hands. Then change what the hand does, not a number (`lessons/idea.md`). A second test the next day, *The Flying Post* (a daughter sends her father's letters by kite), did ask four different things: steer, hold a height, shelter in time, let go in time. Doing nothing sent 1 letter of 32, a person's hands 32. It scored us 1 of 10 here, because every rule of it was written from nothing. Its other lesson: eight times the same at each stop is still too many, and a fixed clock leaves empty seconds.
-4. **A guide in the world.** A lamp in one game, a thread in the other, each built from nothing.
-5. **Moving over ground that is not flat.** The camera for it is a part (`trail` in `library/parts/camera.js`); the movement is still inside `step` in `by-heart/game.js`. And shoes: `Plant` keeps a foot from sliding sideways and knows nothing of a slope, so soles sank up to 4.5 cm into a ramp in *The Flying Post*. Until there is a part: after the body is posed, measure its lowest shoe point against the ground and lift all of it by what is missing.
-6. **A new hero's clothes and hair.** Body, face, moves, cape and braid are ready. The cut of the clothes is drawn by hand each time, in `hero/folk.py`. Begin with the outline: *look like a heroine* in `lessons/people.md`.
-7. **Three small things the same test found.** One finger anywhere on the screen as the control (`input.js` knows only stick and view). A game as one file that opens with a double-click, without a server. And `library/parts/play.cjs`: its phone is only sideways, and it starts up to four browsers at once, too many for a small laptop.
-8. **The standards do not stop anybody.** Both outside games read that the look comes first, that every pose is seen from four angles, that a stranger must find the way, and both went past it, because nothing asks. *The Flying Post* also passed its phone test twice while a real finger could not reach the picture: a pretend player must press the screen at a place, not send the event to the game.
-9. **Rooms and animals.** Both games are outdoors and full of humans. Only `painting/beasts.js` is a beginning.
+| What they ran into | Now |
+|---|---|
+| A main act that is not fighting had to be invented from nothing, and came back fifteen times the same | `library/parts/deed.js`: a gentle act in four stages that each ask for something else. Take the way it is built, not the four stages. Example to play: `library/parts/check/deed.html` |
+| A careless player did as well as a perfect one, and nobody noticed | `library/parts/trial.cjs` plays any game with careful, human, careless and blind hands. Blind hands that do as well fail it |
+| The phone test passed twice while no real finger could reach the picture | The same trial presses the screen at a place, upright and sideways |
+| "The view is calm" was only ever measured in By Heart | The same trial counts leaps and jerks, and how long the hero is out of the picture |
+| Somebody who shows the way was built from nothing each time | `library/parts/guide.js`: goes ahead, waits, comes back for you. Any shape |
+| Shoes sank into every slope | `ground` in `library/parts/person.js`: each shoe on its own piece of hill or stair |
+| Feet slid, because nobody knew how fast a recorded walk is | `noor.pace('jog')` says it, in metres a second |
+| One finger as the whole control; two things in one picture on any screen | `point` in `library/parts/input.js`; `fit` in `library/parts/camera.js` |
+| A game that opens with a double click | `library/parts/onefile.py` |
+| A face was first seen under painted light, too late | `library/parts/check/face.cjs`, plain light, before it goes in |
+| The standards were read, and walked past | `scripts/ready.py`: every standard needs a picture, a number or a trial, or it says *not ready* |
+
+**On the first day:** `python3 .claude/skills/game-floor/scripts/ready.py GAME --new`, and put `window.game` in the page (three lines, at the top of `trial.cjs`). Both are quick on the first day and painful on the last.
+
+**Still missing, the most useful first.** Take the top one the new game needs, make it a part, and prove it by making one more thing:
+
+1. **A person and a real phone, early.** Every check of By Heart had passed when the owner said, after playing, that the last fight glitched and the game suffered. Let somebody play the first minute on a phone in the first days, not at the end.
+2. **World and look.** The outside games scored us lowest here, 2 and 3 of 10, and that is half on purpose: no two games may look alike. What is ready is how light, mist and water work (`painted.js`), not what stands in them. Give it the most time.
+3. **Moving over open ground.** The feet are solved, and so is the camera (`trail`). How a body runs, leaps and glides over hills still lies inside `step` in `by-heart/game.js`, and climbing, balancing and swinging in `painting/game.js`. Lift out what you need.
+4. **A new hero's clothes and hair.** Body, face, moves, cape and braid are ready. The cut of the clothes is drawn by hand each time, in `hero/folk.py`. Begin with the outline: *look like a heroine* in `lessons/people.md`.
+5. **Rooms and animals.** All games so far are outdoors and full of humans. Only `painting/beasts.js` is a beginning.
 
 What no page can give: whether it is fun. Both games still wait for their first stranger.
 

@@ -37,14 +37,23 @@ export class Meet {
 }
 // The foot that is down stays where it came down. A recorded run goes at the speed of whoever ran it, and ours goes faster, so the foot slid along under him.
 export class Plant {
-  constructor(meet, group, bones) { this.m = meet; this.g = group; this.b = bones; this.legs = [RF, LF].map(l => ({ l: [...l.slice(0, 3), 0], down: false, low: 9, at: V(), d: V() })); }
-  tick(dt, on) {
+  constructor(meet, group, bones) { this.m = meet; this.g = group; this.b = bones; this.legs = [RF, LF].map(l => ({ l: [...l.slice(0, 3), 0], down: false, low: 9, at: V(), d: V(), up: 0, lean: new THREE.Quaternion(), soles: [] })); this.drop = 0; }
+  // ground: (x, z) => how high it is there. Then each shoe stands on its own piece of a slope or a stair, turned with it, and the hips sink until the lower foot arrives. The body itself stays upright: leave tilt alone
+  // legs[n].soles: a few points under that shoe, [[bone, place on the bone], ...]. person.js finds them by itself. Without them only the ankle is measured, and toes dip into a hill
+  tick(dt, on, ground = null) {
+    const y0 = this.g.position.y; let least = 0;
     for (const q of this.legs) {
-      const foot = this.b[q.l[2]], w = tip.setFromMatrixPosition(foot.matrixWorld), y = this.g.worldToLocal(e.copy(w)).y; q.low = Math.min(q.low + dt * .03, y);                  // how low this foot comes in this move
+      const foot = this.b[q.l[2]], w = tip.setFromMatrixPosition(foot.matrixWorld), y = q.y = this.g.worldToLocal(e.copy(w)).y; q.low = Math.min(q.low + dt * .03, y);                  // how low this foot comes in this move
       if (on && dt > 0) { const down = y < q.low + .055; if (down && !q.down && q.d.length() < .12) { q.down = true; q.at.copy(w).add(q.d); } if (q.down) { q.d.subVectors(q.at, w); f.set(0, 1, 0).applyQuaternion(this.g.quaternion); q.d.addScaledVector(f, -q.d.dot(f)); if (y > q.low + .09 || q.d.length() > .62) q.down = false; } } else q.down = false;
-      if (!q.down) q.d.multiplyScalar(Math.exp(-(on ? 16 : 30) * dt)); if (q.d.lengthSq() < 1e-5) continue;
-      foot.getWorldQuaternion(c5); this.m.held.push([foot, foot.quaternion.clone()]); this.m.bend(q.l, f2.copy(w).add(q.d)); foot.parent.getWorldQuaternion(h); foot.quaternion.copy(h.invert().multiply(c5)); foot.updateWorldMatrix(false, true);
+      if (!q.down) q.d.multiplyScalar(Math.exp(-(on ? 16 : 30) * dt)); if (!ground) { q.up *= Math.exp(-20 * dt); if (Math.abs(q.up) < 1e-4) q.up = 0; least = Math.min(least, q.up); continue; }
+      const x = w.x + q.d.x, z = w.z + q.d.z, s = .09, here = ground(x, z), a = ground(x - s, z) - ground(x + s, z), b = ground(x, z - s) - ground(x, z + s); e.set(0, 1, 0); if (Math.abs(a) < .15 && Math.abs(b) < .15) e.set(a, 2 * s, b).normalize();   // the edge of a stair is not a slope
+      h.identity().slerp(c4.setFromUnitVectors(UP, e), clamp(1 - (y - q.low) * 4, 0, 1)); q.lean.slerp(h, 1 - Math.exp(-25 * dt)); let own = 1e9, free = 1e9;
+      for (const [bone, p] of q.soles.length ? q.soles : [[foot, ZERO]]) { c2.copy(p).applyMatrix4(bone.matrixWorld); own = Math.min(own, c2.y - y0); c2.sub(w).applyQuaternion(q.lean); free = Math.min(free, w.y + c2.y - ground(x + c2.x, z + c2.z)); }
+      const want = clamp(own - free, -.6, .6); q.up += (want - q.up) * (1 - Math.exp(-(want > q.up ? 70 : 22) * dt)); least = Math.min(least, q.up * clamp(1.2 - (y - q.low) * 6, 0, 1));   // only a foot that carries him pulls the hips down. Up at once, down softly
     }
+    if (ground || this.drop) { this.drop += (least - this.drop) * (1 - Math.exp(-7 * dt)); if (!ground && this.drop > -1e-4) this.drop = 0; if (this.drop) { this.g.position.y += this.drop; this.g.updateMatrixWorld(true); } }
+    for (const q of this.legs) { const rise = q.up - this.drop; if (!ground && Math.abs(rise) < 1e-4 && q.d.lengthSq() < 1e-5) continue; const foot = this.b[q.l[2]]; f2.setFromMatrixPosition(foot.matrixWorld).add(q.d); f2.y += rise;
+      foot.getWorldQuaternion(c5); this.m.held.push([foot, foot.quaternion.clone()]); this.m.bend(q.l, f2); if (ground) c5.premultiply(q.lean); foot.parent.getWorldQuaternion(h); foot.quaternion.copy(h.invert().multiply(c5)); foot.updateWorldMatrix(false, true); }
   }
 }
-const c5 = new THREE.Quaternion(), c4 = new THREE.Quaternion(), f2 = V(), c2 = V();
+const UP = new THREE.Vector3(0, 1, 0), ZERO = V(), c5 = new THREE.Quaternion(), c4 = new THREE.Quaternion(), f2 = V(), c2 = V();

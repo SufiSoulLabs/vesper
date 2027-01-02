@@ -5,7 +5,7 @@ import json, os, struct, sys
 import numpy as np
 here = os.path.dirname(os.path.abspath(__file__)); R = lambda x: (lambda u: u[0] @ u[2])(np.linalg.svd(x))  # noqa: E731
 AIR = set("front turn back off moon wing tuck tuckR reach bound boundR kong hand legs dash over spun swirl arc".split()); FIST = set("cross hook upper straight body lash rise rib left swat dig flick chin guard elbow crash spear gate block duck".split())
-def book(n): return json.load(open(f"{here}/{n}.json"))
+def book(n, keep={}): return keep.setdefault(n, None) or keep.__setitem__(n, json.load(open(f"{here}/{n}.json"))) or keep[n]   # opened once, and only when a move out of it is asked for
 def lib(k, keep={}):
     if k not in keep:
         b = open(f"{here}/universal-{k}.glb", "rb").read(); n = struct.unpack("<I", b[12:16])[0]; keep[k] = json.loads(b[20:20 + n]), b[28 + n:]
@@ -36,10 +36,11 @@ def universal(clip, B, rest):
     for f in range(n + 1): m = world(end * f / n); out["turn"].append([(m[b][0] @ r[b][0].T @ X[b]).ravel().tolist() for b in B]); out["go"].append((m["pelvis"][1] * legs).tolist())
     return out
 def moves(names):
-    F, P = book("fights"), book("parkour"); have = F["moves"] | P["moves"]; B, rest, out = F["bones"], F["rest"], {}
+    F = book("fights"); B, rest, out = F["bones"], F["rest"], {}
     for w in names.split():
         n, _, src = w.partition("="); src = src or n
-        if src in have: m = have[src]; out[n] = {"turn": m["turn"], "go": [[0, rest[0][1] + u, 0] for u in m["up"]], "curl": 62 if src in FIST else 30, "fly": src in AIR}
+        own = "fights" if src in F["moves"] else "parkour" if "_" not in src and src in book("parkour")["moves"] else None
+        if own: m = book(own)["moves"][src]; out[n] = {"turn": m["turn"], "go": [[0, rest[0][1] + u, 0] for u in m["up"]], "curl": 62 if src in FIST else 30, "fly": src in AIR}
         else: out[n] = universal(src, B, rest) | {"curl": 34, "fly": "Jump" in src}
         for i in range(1, len(out[n]["go"])): out[n]["go"][i][0] = out[n]["go"][i][2] = 0                                 # the game carries them
     return out

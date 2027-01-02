@@ -53,6 +53,14 @@ What is ready, by subject. **First** is what to take; **Example** shows it worki
 
 | You need | First | Example |
 |---|---|---|
+| A main act that is not fighting, and grows | `library/parts/deed.js`. Take how it is built, not its four stages | `library/parts/check/deed.html` |
+| Somebody who shows the way, without an arrow | `library/parts/guide.js` | `library/parts/check/guide.mjs` |
+| Shoes that stand on hills and stairs, and how fast a recorded walk really goes | `ground` and `pace` in `library/parts/person.js` | `library/parts/check/slope.html` |
+| Two or more things in one picture, on any screen | `fit` in `library/parts/camera.js` | `library/parts/check/deed.html` |
+| Is anything asked of the player? Does a finger reach the picture? Is the view calm? | `library/parts/trial.cjs`, for any game, from the first week | `library/parts/check/trial-deed.cjs` |
+| Is it ready to show? | `.claude/skills/game-floor/scripts/ready.py` | |
+| A face in plain light, before it goes in | `library/parts/check/face.cjs` | |
+| The whole game as one file to send | `library/parts/onefile.py` | |
 | Enemies who take turns, and a boss in rounds | `library/parts/foes.js` | `by-heart/game.js`, `painting/shades.js` |
 | Blows that arrive, a view that loses nobody | `library/parts/meet.js`, `library/parts/fight.js` | `library/parts/check/fight.html` |
 | A throw, or two who hold each other | `hold` in `library/parts/person.js` | `swing` in `painting/game.js` |
