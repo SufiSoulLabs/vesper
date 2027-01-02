@@ -46,6 +46,7 @@ What is ready, by subject. **First** is what to take; **Example** shows it worki
 | Long hair that swings | `library/parts/braid.js` | `by-heart/game.js`, `library/parts/check/braid.mjs` |
 | Who he is when nobody watches | `painting/alone.js` | |
 | Muscles that work; the night sky inside a body; a villain made from the hero | `flesh`, `SPACE` and `DARK` in `painting/look.js`, `painting/making/umbra_face.py` | |
+| A body that grows with the story, clothes and all; one part that never changes colour | `GROWN` and the last lines of `heroMaterial` in `painting/look.js`, `bulk` in `painting/game.js`. `SIZE=1.21` before `touch.py` tests the largest body | `painting/check/grow.cjs` |
 | Many people without models | `painting/making/shadows.py`: outlines behind lit glass. `lamplit` in `painting/look.js` keeps twins apart | |
 | A creature, a flock | | `painting/beasts.js`, `painting/swallows.js` |
 

@@ -18,6 +18,7 @@ A pose cannot rescue a body. Check these before posing anything.
 - Shoulders 12% wider and hips 11% narrower improved every pose at once.
 - Hands: 17% too big was enough to look weird. Palms face the thighs, thumbs forward. Take fingers from recorded hands (`hero/hands.json`), never invent them.
 - **Muscles work:** the arm swells when it bends or strikes, the thigh when he crouches. Done while the game runs, so the hero's file does not grow (`strain`, `flesh`).
+- **A body that grows:** lean at the start, 5% more with every lotus (`GROWN` in `painting/look.js`, `bulk` in `painting/game.js`). Why and how: `lessons/bodies.md`.
 - After changing a body, check its clothes for bumps, and limbs for passing through each other (`painting/check/touch.py`).
 
 Sources: [body proportions](https://en.wikipedia.org/wiki/Body_proportions), [ImagineFX on heroic figures](https://www.pressreader.com/australia/imagine-fx/20160422/282368333813293).

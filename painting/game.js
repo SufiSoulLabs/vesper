@@ -340,7 +340,13 @@ function step(dt) { if (job.star) held.E = hit.E = 0;
 // ---------------------------------------------------------------- Vesper
 // how far each elbow and knee is bent, and whether there is a load on them, for the muscles in look.js
 const LIMBS = [['R_Upperarm', 'R_Forearm', 'R_Hand'], ['L_Upperarm', 'L_Forearm', 'L_Hand'], ['R_Thigh', 'R_Calf', 'R_Foot'], ['L_Thigh', 'L_Calf', 'L_Foot']], flex = [0, 0, 0, 0], ja_ = new THREE.Matrix4(), ja = V(), jb = V(), jc = V();
-function strain(dt, a) { LIMBS.forEach((l, i) => { ja.setFromMatrixPosition(bones[l[0]].matrixWorld); jb.setFromMatrixPosition(bones[l[1]].matrixWorld); jc.setFromMatrixPosition(bones[l[2]].matrixWorld); ja.sub(jb).normalize(); jc.sub(jb).normalize(); flex[i] = clamp((ja.dot(jc) + .92) / 1.35, 0, 1); }); U.uFlex.value.fromArray(flex);
+// He begins lean. Every lotus leaves him a twentieth bigger: it swells in him while it is shut, most of all as he tears it, and it stays
+const BULK = { lean: .78, more: 1.05, wide: .70 }, heft = n => BULK.lean * BULK.more ** n;
+function bulk(dt) {
+  const q = P.sink, wet = q ? q.t - q.T : 0, k = q && wet < T.palm && job.taken < 9 && !job.freed.includes(q.g) ? clamp((wet - T.coil - SHUT) / (T.hold - .5 - T.coil - SHUT), 0, 1) : 0, want = heft(Math.min(9, job.taken) + k * k * (3 - 2 * k)) * (1 + .07 * Math.exp(-(((wet - T.hold + .4) / .35) ** 2)) * +!!q), b = U.uBulk; b.value = Math.abs(want - b.value) > .16 ? want : mix(b.value, want, ease(9, dt));
+  for (const n of ['R_Upperarm', 'L_Upperarm']) { const o = bones[n]; (o.userData.at ||= o.position.clone()); o.position.copy(o.userData.at).multiplyScalar(1 + (b.value - 1) * BULK.wide); }   // and his shoulders are as wide as his arms are thick
+}
+function strain(dt, a) { bulk(dt);  LIMBS.forEach((l, i) => { ja.setFromMatrixPosition(bones[l[0]].matrixWorld); jb.setFromMatrixPosition(bones[l[1]].matrixWorld); jc.setFromMatrixPosition(bones[l[2]].matrixWorld); ja.sub(jb).normalize(); jc.sub(jb).normalize(); flex[i] = clamp((ja.dot(jc) + .92) / 1.35, 0, 1); }); U.uFlex.value.fromArray(flex);
   U.uPush.value = mix(U.uPush.value, P.move || P.trick || P.dashT > 0 || P.drain || P.mode === 'wall' || P.land > 0 || P.kick > .3 || a === 'surge' || a === 'won' ? 1 : flat() > 11 ? .7 : .25, ease(14, dt)); }
 const basis = new THREE.Matrix4(), want = new THREE.Quaternion(), X = V(), Y = V(), Z = V(), qv = V(), last = V(0, 0, -1), hand = V();
 // his open hand, held out to the shadow and then up to the sky. The arm is turned after the recorded move, so the rest of him keeps breathing

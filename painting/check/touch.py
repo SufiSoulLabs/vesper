@@ -1,6 +1,7 @@
 # Do his limbs pass through each other? python3 touch.py hero.js [clip,clip] : each limb is a capsule as thick as his own mesh, and every overlap deeper than 10 mm is named.
 # The idea (measure first, repair the pose, then look) is from pose-contact-skill, MIT; the code is ours. Neighbouring limbs always overlap at the joint, so those pairs are left out.
-import sys, re, json, gzip, base64, struct, itertools, numpy as np
+# SIZE=1.21 before it: the same body grown by the story, at its largest (GROWN in look.js, bulk in game.js).
+import os, sys, re, json, gzip, base64, struct, itertools, numpy as np
 raw = gzip.decompress(base64.b64decode(re.search(r'"([A-Za-z0-9+/=]{1000,})"', open(sys.argv[1]).read()).group(1)))
 n = struct.unpack('<I', raw[12:16])[0]; J = json.loads(raw[20:20 + n]); B = raw[28 + n:]
 def acc(i):
@@ -10,11 +11,12 @@ def acc(i):
 N = J['nodes']; par = {c: i for i, m in enumerate(N) for c in m.get('children', [])}; sk = J['skins'][0]; jn = sk['joints']; name = {N[j]['name']: j for j in jn}
 def mat(t, r, s):
     x, y, z, w = r; R = np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]]); M = np.eye(4); M[:3, :3] = R * np.array(s); M[:3, 3] = t; return M
+size = 0.
 def world(pose):
     W = {}
     def g(i):
         if i not in W:
-            m = N[i]; p = pose.get(i, {}); L = mat(p.get('translation', m.get('translation', [0, 0, 0])), p.get('rotation', m.get('rotation', [0, 0, 0, 1])), p.get('scale', m.get('scale', [1, 1, 1]))); W[i] = g(par[i]) @ L if i in par else L
+            m = N[i]; p = pose.get(i, {}); L = mat(p.get('translation', np.array(m.get('translation', [0, 0, 0])) * (1 + size * .7 * (m.get('name', '').endswith('_Upperarm')))), p.get('rotation', m.get('rotation', [0, 0, 0, 1])), p.get('scale', m.get('scale', [1, 1, 1]))); W[i] = g(par[i]) @ L if i in par else L
         return W[i]
     for j in range(len(N)): g(j)
     return W
@@ -34,6 +36,9 @@ for k, (a, b) in LIMBS.items():
     if b: Z = bind[name[b]][:3, 3]
     else: Z = own.mean(0) + (own.mean(0) - A) * .5   # a hand or a head: along its own mesh
     E[k] = (name[a], np.linalg.inv(bind[name[a]]) @ np.append(Z, 1), float(np.percentile(far(own, A, Z), 60)))
+size = float(os.environ.get('SIZE', 1)) - 1; more = {'upper arm': 1.0, 'forearm': .5, 'thigh': .65, 'calf': .4, 'chest': 1.0, 'belly': .4}
+if size:
+    E = {k: (j, z, r * (1 + size * next((v for m, v in more.items() if k.startswith(m)), 0))) for k, (j, z, r) in E.items()}
 def near(a, b, c, d):
     t = np.linspace(0, 1, 25)[:, None]; x = a + (b - a) * t; return far(x, c, d).min()
 print('thickness (mm):', {k: round(v[2] * 1000) for k, v in E.items()})
@@ -46,7 +51,7 @@ for an in J['animations']:
         for node, path, ti, out in ch:
             i = int(np.clip(np.searchsorted(ti, t) - 1, 0, max(0, len(ti) - 2))); f = 0 if len(ti) < 2 else float(np.clip((t - ti[i]) / (ti[i + 1] - ti[i]), 0, 1)); a, b = out[i], out[min(i + 1, len(out) - 1)]
             if path == 'rotation' and a @ b < 0: b = -b
-            v = a + (b - a) * f; pose.setdefault(node, {})[path] = v / np.linalg.norm(v) if path == 'rotation' else v
+            v = a + (b - a) * f; v = v * (1 + size * .7) if path == 'translation' and J['nodes'][node]['name'].endswith('_Upperarm') else v; pose.setdefault(node, {})[path] = v / np.linalg.norm(v) if path == 'rotation' else v
         W = world(pose); seg = {k: (W[j][:3, 3], (W[j] @ z)[:3], r) for k, (j, z, r) in E.items()}
         for x, y in itertools.combinations(seg, 2):
             if E[x][0] == par.get(E[y][0]) or E[y][0] == par.get(E[x][0]) or {x, y} <= {'chest', 'belly', 'upper arm R', 'upper arm L', 'head', 'thigh R', 'thigh L'}: continue
