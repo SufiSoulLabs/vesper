@@ -176,7 +176,7 @@ PARK={   # getting over things and through the air, from people who do it for a 
     "boundR":("49_05-run-leap",24,60,26,1),
     "tuck":("parc:138",703,744,707,0),                                   # both knees up under him, one leg shot forward, an arm thrown high
     "tuckR":("parc:138",703,744,707,1),
-    "pole":("49_21-acrobatics-spin-twirl-hang-on-ropes",700,860,720,3),   # hangs from one hand and turns: his own turning is taken out, the game swings him round the post. The other way round too
+    "pole":("49_21-acrobatics-spin-twirl-hang-on-ropes",700,860,720,3),   # no longer used by Vesper, see library/parts/swing.js. Hangs from one hand and turns: his own turning is taken out, the game swings him round the post. The other way round too
     "poleR":("49_21-acrobatics-spin-twirl-hang-on-ropes",700,860,720,4),
     "stand":("89_05-spin-upside-down-handstand-flips",1120,1530,1440,2),  # up over his hands, and then only the right one stays down (from 5.4 s)
     "edge":("89_05-spin-upside-down-handstand-flips",735,812,772,2),      # one foot on the edge, and over and off it

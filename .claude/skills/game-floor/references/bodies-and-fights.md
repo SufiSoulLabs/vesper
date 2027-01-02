@@ -127,7 +127,7 @@ Do not sculpt expressions. They are mixed from ready muscle movements that fit e
 - **The game carries him, the recording only turns him.** Take the travel and the rise out of the clip. Keep its going down only for a roll.
 - **Line up one moment with the world:** the hand on the edge, the foot on the wall, the hands on the floor. Work out how long until he gets there and start the clip that much before it (`TRICKS` and `vault` in `painting/game.js`).
 - **Then lay the palm on the edge** by raising or lowering all of him by what is missing, in over the last fifth of a second and out over the next third (`grab`). Under a metre at this speed nobody sees it. A hand beside the edge everybody sees.
-- **Holding on with one hand:** the body flies outwards in one long line, and the fist stays on the post (`library/parts/swing.js`).
+- **Round a post:** both hands on it, one above the other, the body out level like a flag, in three beats and never one still pose (`library/parts/swing.js`).
 - **The moves in between are half of parkour:** setting off, stopping, turning round, getting up. Each needs a body, not only a speed (`footwork` in `painting/game.js`).
 - **Never the same way over twice in a row,** for blows, vaults and flips: seven ways over a thing. Not for the plain jump: there it only looked as if his legs did not know where to go (`lessons/movement.md`).
 - **Judge every move with the hero as he is on the first street.** He is slower there, and a move that needs more speed never shows.

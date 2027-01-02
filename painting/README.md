@@ -50,7 +50,7 @@ Playable from beginning to end, and after it. The world is a painting while he m
 
 **Leaps.** From a run he jumps straight on, and the leg that is in front stays in front; every third time with both feet together (`leaps` in `game.js`). `check/straight.cjs` measures it, `check/leaps.cjs` draws them from the side.
 
-**Round a post.** Every rope hangs between posts. At the end of a ride, or with jump beside one, he takes it in one hand and swings round it. Point somewhere and he lets go that way. Point nowhere and he goes up and stands on the golden hand until you do. Running off a high roof at full strength he goes over in a flip (`seize`, `round`, `hang` in `game.js`). `check/poles.cjs` tests and draws all three.
+**Round a post.** Every rope hangs between posts. At the end of a ride, or with jump beside one, he takes it in both hands, pulls his knees in, kicks out level like a flag and flies round it. Point somewhere and he lets go that way. Point nowhere and he goes up and stands on the golden hand until you do. Running off a high roof at full strength he goes over in a flip (`seize`, `round`, `hang` in `game.js`). `check/poles.cjs` tests and draws all three.
 
 **Footwork.** `footwork` in `game.js`: he falls into a run, skids out of it side on, and pushes off the other way when you pull back. `check/moves.cjs` films it.
 

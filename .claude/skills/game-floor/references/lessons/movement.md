@@ -100,15 +100,19 @@ The owner, 26 December 2026, on the list of Vesper's powers. Yes: same button, s
 Three moves from a gymnast, with no new button: jump beside a post and he swings round it, point somewhere and he lets go that way, point nowhere and he goes up and stands on one hand.
 
 - **Look for the place before the move.** Every rope in the city already hung between two posts, and a rope ride just ended in the air. Now the post at its end throws him on. Nothing new was built in the world, and every rope became a better ride.
-- **A recorded swing hangs straight down, and that looks like waiting.** The recording gives the arms and legs. The game throws the whole body outwards, so that fist to feet is one long slanting line (`library/parts/swing.js`). That line is what makes the still picture beautiful.
-- **Turn him first, then put the fist on the post,** and always last. 0 cm off, on any body.
+- **"When he rotates around the pole, that looks weird"** (the owner, the same day). The first swing was one recorded pose on one hand, thrown outwards and carried round. Each still picture looked fine, and that is why it passed. Played one after another they showed a figure on a turntable: nothing in him changed. Judge a move on a strip of pictures from three sides, never on its best one.
+- **A deed has beats.** Now: he grabs it and pulls his knees in, kicks out into a long level line, and his legs whip ahead before he lets go. He turns faster with his knees in, slower stretched out, and fastest at the end (`beats` in `library/parts/swing.js`).
+- **Show what it costs.** On one arm with his head at the post nothing seemed to carry him. Two hands, one above the other, and a body held out level like a flag: everybody knows how hard that is, so it reads as strength. It also took the last of the dancer out of it.
+- **Turn him first, then put the fists on the post,** and always last: 3 cm off at most, on any body.
+- **Measure a hand before you move the body it hangs on.** `position.add(a).sub(hand.getWorldPosition())` moves him first and then measures the moved hand. The error doubles in every picture, and he was 400 m away.
+- **Letting go starts gently too.** Turning upright at full speed from the first picture jerked his limbs by 59 cm. Easing into it: 31.
 - **He lets go where the player points, not when a clock says so:** at the moment his way round meets their direction, after a little over half a turn at least. So it cannot be missed.
 - **Upside down, front is behind.** Turned "to face the camera" he showed his back. Look at the picture and not at the number.
 - **A ring of light that faces the way he flies fills the screen,** because the camera flies there too. Lay it flat and make it small.
 - **Coming out of a turn, a body rights itself round its middle,** not round its feet. Otherwise letting go throws the hips a metre.
 - **A flip over an edge needs a slowest speed** (`least` in `trick`). The rule that stretches a leap until he lands left him on his head for a whole second over a deep street.
 - **The flip off a high roof belongs to his full strength.** He starts the game too slow for it, and it comes back with the rest of him.
-- **Test a move from many sides, not where you built it:** `painting/check/poles.cjs` takes twenty posts, both ways round, and counts the fist, the direction, the walls and the jumps of a limb.
+- **Test a move from many sides, not where you built it:** `painting/check/poles.cjs` takes twenty posts, both ways round, and counts the fists, the direction, the walls and the jumps of a limb.
 - **A new move sends the test down new streets, and old faults stand there.** The limb check went from 53 to 106 cm. Three guesses failed before I printed what turned in that one picture: he came out of the water upside down and turned over in front of the player. Run the published version on other routes as well before blaming the new work, and after one wrong guess print the numbers of that picture.
 - **After a cut, set the body at once** (`C.cut`). Easing is for movement, and nobody moved.
 - **Whatever starts must gather speed.** Flips off a wall and barrel rolls began at full speed in their first picture. Easing that first fifth of a second took a foot off a wall from 63 to 51 cm.

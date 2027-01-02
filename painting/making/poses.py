@@ -127,7 +127,7 @@ RECORDED["swung"] = dict(grip=.4, rise=1)
 # over things and through the air. The game carries him, so nothing here rises. A hand that meets an edge is open
 for n_, g_ in dict(kong=.12, over=.12, hand=.12, legs=.12, front=.7, turn=.6, back=.6, moon=.6, wing=.6, off=.55, dash=.12, cart=.12, **{"pass": .12}, bound=.7, boundR=.7, tuck=.7, tuckR=.7, reach=.7).items():
     RECORDED[n_] = dict(grip=g_, rise=0)
-RECORDED["pole"] = RECORDED["poleR"] = dict(grip=.95, rise=0)            # a fist round the post
+RECORDED["pole"] = RECORDED["poleR"] = dict(grip=.95, rise=0)            # a fist round the post. The game no longer plays these two: leave them out the next time he is packed
 RECORDED["stand"] = dict(grip=.06, rise=0)                                # the flat of his hand on the top of it
 RECORDED["edge"] = dict(grip=.5, rise=0)
 RECORDED["dive"] = dict(grip=.2, rise=1, sink=1)

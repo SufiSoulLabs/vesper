@@ -23,7 +23,7 @@ The pieces nearly every 3D browser game needs, taken out of Vesper and cleaned o
 | `foes.js` | Enemies who come together and strike in turns, always announced, never from outside the picture, and a boss in rounds who cannot be held still by hammering. Only the rules, you draw them. Example: `by-heart/game.js` |
 | `fight.js` | The view stands beside the two of them and loses neither, also on an upright phone. Bodies never inside each other, a blow taken on the feet, and a light wall behind dark figures |
 | `footwork.js` | Setting off, skidding to a stop and turning round, and never running backwards |
-| `swing.js` | Holds on with one hand and flies round a post, a rope or a partner: the body thrown outwards in one long line, the fist exactly on the spot. Needs a move with one arm up: `pole` from `library/motion/clips.py`. Check, on three people: `node library/parts/check/swing.cjs` |
+| `swing.js` | Flies round a post on both hands, held out level like a flag: knees in, kick out, legs ahead, gone. Works over any pose and needs `meet.js`. Check, on three people: `node library/parts/check/swing.cjs` |
 | `cape.js` | A cape that hangs, blows and stays on his back whichever way up he is, on slow phones too. A plain red to begin with |
 | `braid.js` | Long hair that swings with every turn, hangs down the back and never goes through it or stands up over the head. Example: `by-heart/game.js`. Check, on sixty strange bodies: `node library/parts/check/braid.mjs` |
 | `painted.js` | A world that looks painted: sky, light, mist, drawn shadows, people, cape, still water, and the comic that runs out from a blow. All colours come from one painting of the sky (`library/painted/`). Dials: outline, softness, brush, mist, grain, colour |
