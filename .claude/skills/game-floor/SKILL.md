@@ -38,10 +38,6 @@ So let the new idea choose the genre, the look, 2D or 3D, and the engine. Where 
 
 **Do not search again.** The owner has already paid for the search. Look on the shelf, take what is proven first, and search only for a named gap. Store what you then use in `library/` with its licence.
 
-## The first conversation
-
-Ask for only three things, together, then begin: **what should it feel like, who is the player, and which few games or films do you love?** Suggest answers if the owner is unsure. Everything else has a default in this playbook.
-
 ## Seven beliefs
 
 1. **Ambition beats polish.** When a game is dull, change what it *is*. The jump from the flat 2D level to a 3D city did more than every round of polishing before it.
@@ -54,18 +50,7 @@ Ask for only three things, together, then begin: **what should it feel like, who
 
 ## The order of work
 
-Each step ends with something the owner can play or see. Do not start the next while this one is weak.
-
-1. **Aim.** Verb, feeling, hero, and the one moment people will describe to a friend. Ask for three to five games, films or clips they love.
-2. **Gather.** Take what the game needs from `references/shelf.md`. Most of it is one read away.
-3. **Grey boxes.** Only movement and camera, built on `library/parts/`, so this starts with how it feels and not with plumbing. If it is not a thrill in 30 seconds, change the idea.
-4. **Hero.** Silhouette, face, costume, then motion. Judge the face in close-up *and* tiny.
-5. **Look.** Write four or five rules (see craft), then apply them to everything.
-6. **One mission, whole.** Start, rise, rest, peak, choice, ending, play again. Three good minutes beat thirty thin ones.
-7. **Sound.** Music that follows play, and a sound for every action.
-8. **Test, look, fix.** See below. Repeat until the pictures and the numbers are both right.
-9. **Watch one stranger play**, in silence, before more polish. Ask what hooked, bored and confused them.
-10. **Hand over.** Say what was not checked, and ask one precise question about how it felt.
+Step by step, with what to take and when to go on: `references/from-zero.md`, part 1. Each step ends with something the owner can play or see; do not start the next while this one is weak. Movement comes before the world: if grey boxes are not a thrill in 30 seconds, change the idea. Then one mission, whole: three good minutes beat thirty thin ones. At the end, say what was not checked and ask one precise question about how it felt.
 
 **Before anything is added, one question: does it make the picture more beautiful?** The owner's own rule. If it does not, it stays out, however useful it is. A game can be an aesthetic, poetic micro experience as well, so give its best sights a few still seconds of their own.
 
@@ -91,7 +76,7 @@ The owner asks this often and wants the true answer. Judge a game by these five,
 
 Start in an empty folder of its own, with the parts from `library/parts/`. If the game needs something else Vesper solved, lift that one part out and restyle it. Build the test hook on day one: one global object with a read-only `now` and helpers to place and aim the player.
 
-The older games test themselves: `bash painting/check.sh OUT` (six minutes; every single test is named in `painting/README.md`) and `bash all.sh OUT` in `skyline/` (nine minutes).
+The older games test themselves: `bash painting/check.sh OUT` (six minutes, 30 checks; every single test is named in `painting/README.md`) and `bash all.sh OUT` in `skyline/` (nine minutes).
 
 - **Look at the pictures.** Most faults found in Vesper were in screenshots of tests that had passed.
 - **Look at them without colour as well:** `scripts/value.py OUT.png a.png b.png`. If you lose the hero in the grey or the tiny copy, the player will lose him in motion.

@@ -57,6 +57,7 @@ What is ready, by subject. **First** is what to take; **Example** shows it worki
 | A main act that is not fighting, and grows | `library/parts/deed.js`. Take how it is built, not its four stages | `library/parts/check/deed.html` |
 | Somebody who shows the way, without an arrow | `library/parts/guide.js` | `library/parts/check/guide.mjs` |
 | Shoes that stand on hills and stairs, and how fast a recorded walk really goes | `ground` and `pace` in `library/parts/person.js` | `library/parts/check/slope.html` |
+| One finger as the whole control | `point` in `library/parts/input.js` | `library/parts/check/deed.html` |
 | Two or more things in one picture, on any screen | `fit` in `library/parts/camera.js` | `library/parts/check/deed.html` |
 | Somebody who holds on with one hand and flies round it: a post, a rope, a partner | `library/parts/swing.js`, over `pole` and `poleR` in `library/motion/parkour.json` | `painting/game.js` (`seize`, `round`, `hang`), `library/parts/check/swing.cjs` |
 | Is anything asked of the player? Does a finger reach the picture? Is the view calm? | `library/parts/trial.cjs`, for any game, from the first week | `library/parts/check/trial-deed.cjs` |

@@ -23,7 +23,7 @@ This is a beginning, not a style to repeat. A new project gets its own look.
 
 0. **Walk through `graveyard.md`.** Five minutes. The idea may already lie there, with the reason.
 1. **One sentence:** what will somebody feel, and what will they tell a friend? If any other hero, brand or title could stand in it, the idea is not there yet.
-2. **Ask three things, once:** the feeling, who it is about, a few works the owner loves.
+2. **Ask three things, once, then begin:** what should it feel like, who is it about, and which few works do you love? Suggest answers if the owner is unsure. Everything else has a default in this handbook.
 3. **Take from [the shelf](shelf.md).**
 4. **Two or three real pictures of the look, side by side,** made in the medium itself. The owner points. Nothing is built around a look or a face before that.
 5. **The smallest whole thing.** Beginning, middle and end, a minute or two, all at final quality. Then more.

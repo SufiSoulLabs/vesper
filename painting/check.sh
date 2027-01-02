@@ -1,5 +1,5 @@
 #!/bin/bash
-# Everything to run before a change goes out, in about three minutes: bash check.sh OUT_FOLDER. Builds the game there, plays it with three browsers at a time, and says OK or NOT OK.
+# Everything to run before a change goes out, in about six minutes: bash check.sh OUT_FOLDER. Builds the game there, plays it with three browsers at a time, and says OK or NOT OK.
 # It finds errors, enemies that hang, a cape on the wrong side, words that do not fit, a yes that costs too much or nothing, uneven pictures and fights nobody can win. It cannot see whether the picture is beautiful: look at OUT_FOLDER/check*.png yourself.
 [ -n "$1" ] || { echo 'bash check.sh OUT_FOLDER'; exit 2; }; here="$(cd "$(dirname "$0")" && pwd)"; mkdir -p "$1"; out="$(cd "$1" && pwd)"; bash "$here/build.sh" "$out/game" || exit 1
 export NODE_PATH="${NODE_PATH:-$(npm root -g)}"; port=${PORT:-8171}; if curl -s -o /dev/null "http://127.0.0.1:$port/"; then echo "Port $port is taken: PORT=8172 bash check.sh $1"; exit 2; fi

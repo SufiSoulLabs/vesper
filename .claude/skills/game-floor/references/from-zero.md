@@ -81,35 +81,12 @@ The owner asked it on 27 December 2026: *"Whatever you're making will be adaptab
 
 Do not take these as solved, because they are not.
 
-**A second game was made only from this page** (27 December 2026): [`by-heart/`](../../../../by-heart/README.md), about five minutes, everything Vesper does once. The idea, the look and the story took the time, as they should. These were the holes:
+**Three games have tested this page.** [`by-heart/`](../../../../by-heart/README.md) was made here from nothing else (27 December 2026). *Rainmaker* and *The Flying Post* were made outside, by another AI with only this repository. All three worked and looked unlike each other, and every hole they found is closed: the parts are on the [shelf](shelf.md). What they taught beyond the parts:
 
-| What was missing | Now |
-|---|---|
-| New people could walk, wait and touch, but not run, jump or fight | `library/motion/clips.py`: any recorded move for anybody, one word each in `acts` in `hero/folk.py` |
-| Putting weight, eyes, face, blows and feet on a person was an afternoon of wiring, and the order matters | `library/parts/person.js`: one call. `hold` joins two people recorded together |
-| Every film scene knew Vesper by name | `library/parts/film.js`, and `between`, which films two people so that no back hides a face |
-| The helper that turns notes into music was locked inside one piece | `library/parts/song.mjs`, example `by-heart/score.mjs`: four layers in eight seconds |
-| `loop.js` showed one empty picture whenever the sharpness changed | Mended at the source |
-| A test had to play in real time, so a whole game took many minutes | `loop.turn`: `by-heart/check/whole.cjs` plays all of it in about a minute, in three parts side by side |
-| Enemies who take turns and a boss in rounds had been written twice from nothing | `library/parts/foes.js`: only the rules, any look. `by-heart/game.js` runs on it, `library/parts/check/foes.mjs` fights a thousand fights in a second |
-| The painted look knew Vesper by name, so light, outline, mist, fading and shadows were written again | `library/parts/painted.js`: give it a painting of the sky and the light follows. Dials for outline, softness, brush, colour. `library/painted/sky.py` paints the sky, free. Proved on a village on a lake, which it turned into three different games |
-| Nothing showed how the parts fit into one whole game | `by-heart/build.sh` and `game.js` are the shortest example. Take the wiring, not the look |
-
-**Two games were made from outside, by another AI with nothing but this repository** (28 December 2026 and after): *Rainmaker*, a woman who brings rain to a salt desert, and *The Flying Post*, a daughter who sends her father's letters by kite. Both worked and looked unlike ours. Both found the same holes, closed on 2 January 2027:
-
-| What they ran into | Now |
-|---|---|
-| A main act that is not fighting had to be invented from nothing, and came back fifteen times the same | `library/parts/deed.js`: a gentle act in four stages that each ask for something else. Take the way it is built, not the four stages. Example to play: `library/parts/check/deed.html` |
-| A careless player did as well as a perfect one, and nobody noticed | `library/parts/trial.cjs` plays any game with careful, human, careless and blind hands. Blind hands that do as well fail it |
-| The phone test passed twice while no real finger could reach the picture | The same trial presses the screen at a place, upright and sideways |
-| "The view is calm" was only ever measured in By Heart | The same trial counts leaps and jerks, and how long the hero is out of the picture |
-| Somebody who shows the way was built from nothing each time | `library/parts/guide.js`: goes ahead, waits, comes back for you. Any shape |
-| Shoes sank into every slope | `ground` in `library/parts/person.js`: each shoe on its own piece of hill or stair |
-| Feet slid, because nobody knew how fast a recorded walk is | `noor.pace('jog')` says it, in metres a second |
-| One finger as the whole control; two things in one picture on any screen | `point` in `library/parts/input.js`; `fit` in `library/parts/camera.js` |
-| A game that opens with a double click | `library/parts/onefile.py` |
-| A face was first seen under painted light, too late | `library/parts/check/face.cjs`, plain light, before it goes in |
-| The standards were read, and walked past | `scripts/ready.py`: every standard needs a picture, a number or a trial, or it says *not ready* |
+- **The standards were read, and walked past.** So `scripts/ready.py` wants a picture, a number or a trial for each, or it says *not ready*.
+- **A careless player did as well as a perfect one,** and the phone test passed twice while no real finger could reach the picture. `library/parts/trial.cjs` plays with careful, human, careless and blind hands, and presses the screen at a place.
+- **A main act that is not fighting came back fifteen times the same.** Build it in stages that each ask for something else (`library/parts/deed.js`).
+- **A face was first seen under painted light, too late.** Plain light first (`library/parts/check/face.cjs`).
 
 **On the first day:** `python3 .claude/skills/game-floor/scripts/ready.py GAME --new`, and put `window.game` in the page (three lines, at the top of `trial.cjs`). Both are quick on the first day and painful on the last.
 
@@ -121,11 +98,7 @@ Do not take these as solved, because they are not.
 4. **A new hero's clothes and hair.** Body, face, moves, cape and braid are ready. The cut of the clothes is drawn by hand each time, in `hero/folk.py`. Begin with the outline: *look like a heroine* in `lessons/people.md`.
 5. **Rooms and animals.** All games so far are outdoors and full of humans. Only `painting/beasts.js` is a beginning.
 
-What no page can give: whether it is fun. Both games still wait for their first stranger.
+What no page can give: whether it is fun. No stranger, no real phone and no ears have judged any of these games yet, and nobody has put them beside the best others. Where each one stands: *Not solved yet* in `lessons/how-we-work.md`.
 
-- **Some solved things are examples and not parts.** The takeover, the way through the water and the lamp that shows the way live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, as was done with `meet.js`, `fight.js` and `cape.js`, and test it on another body or place.
-- **"Better than any other browser game" is the owner's aim, not a finding.** Nobody has put it beside the others yet.
-- **No stranger has played it.** Fun, difficulty and the length of the fights rest on pretend players and on the owner.
-- **No real phone and no graphics card** was ever measured here, and nobody has judged the sound by ear.
+- **Some solved things are examples and not parts.** The takeover, the way through the water and the lamp that shows the way live inside `painting/` and know Vesper by name. Reading them saves the thinking, not all of the work. Take one out into `library/parts/` when the new game needs it, and test it on another body or place.
 - **The hands do little.** The owner asked if it was special, and the honest answer was: the world, the body and the ending are; holding a button nine times is not. In the next game the meaning should be in what the player *does*. One worked-out idea for that waits in `graveyard.md`, *Not dead, waiting*.
-- **Up close many buildings are still plain blocks.**
