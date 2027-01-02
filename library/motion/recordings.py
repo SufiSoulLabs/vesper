@@ -176,6 +176,10 @@ PARK={   # getting over things and through the air, from people who do it for a 
     "boundR":("49_05-run-leap",24,60,26,1),
     "tuck":("parc:138",703,744,707,0),                                   # both knees up under him, one leg shot forward, an arm thrown high
     "tuckR":("parc:138",703,744,707,1),
+    "pole":("49_21-acrobatics-spin-twirl-hang-on-ropes",700,860,720,3),   # hangs from one hand and turns: his own turning is taken out, the game swings him round the post. The other way round too
+    "poleR":("49_21-acrobatics-spin-twirl-hang-on-ropes",700,860,720,4),
+    "stand":("89_05-spin-upside-down-handstand-flips",1120,1530,1440,2),  # up over his hands, and then only the right one stays down (from 5.4 s)
+    "edge":("89_05-spin-upside-down-handstand-flips",735,812,772,2),      # one foot on the edge, and over and off it
     "reach":("75_15-long-jumps",829,863,832,0),                          # off both feet: arms thrown up, his back a bow, then the legs swing through
 }
 HIT,LONG=3,20                                                     # frames at 24: the hit is on 3, the cut ends on 20
@@ -213,12 +217,14 @@ def pair(m,rest,other,a,z,secs):
 def park(m,rest,a,z,at,flip):
     I={b:i for i,b in enumerate(B)}; R=lambda x:(lambda u:u[0]@u[2])(np.linalg.svd(x[...,:3,:3])); n=round((z-a)/60*24); out={"turn":[],"up":[],"at":round((at-a)/60,3)}
     z=min(z,len(m)-1); d=m[a,0,:3,3]-m[max(0,a-24),0,:3,3]                                                       # the way he runs up is the way he faces
-    if flip==2 or np.hypot(d[0],d[2])<.25: d=np.cross(m[a,I["thigh_l"],:3,3]-m[a,I["thigh_r"],:3,3],[0,1,0])                  # somebody who starts on the spot: his hips
+    if flip>1 or np.hypot(d[0],d[2])<.25: d=np.cross(m[a,I["thigh_l"],:3,3]-m[a,I["thigh_r"],:3,3],[0,1,0])                  # somebody who starts on the spot: his hips
     yaw=np.arctan2(d[0],d[2]); c,s=np.cos(-yaw),np.sin(-yaw); Y=np.array([[c,0,s],[0,1,0],[-s,0,c]]); side=[I[b[:-2]+("_r" if b.endswith("_l") else "_l")] if b[-2:] in ("_l","_r") else i for i,b in enumerate(B)]; F=np.diag([-1.,1,1])
     h=Y@np.cross(m[z,I["thigh_l"],:3,3]-m[z,I["thigh_r"],:3,3],[0,1,0]); over=np.arctan2(h[0],h[2])               # a flip may end facing somewhere else. He goes on the way he was going
     for f in range(n+1):
-        q=a+(z-a)*f/n; i=int(q); w=q-i; j=min(i+1,len(m)-1); M=m[i]*(1-w)+m[j]*w; k=f/n; k=-over*k*k*(3-2*k); c,s=np.cos(k),np.sin(k); D=np.array([[c,0,s],[0,1,0],[-s,0,c]])@Y@R(M)@np.swapaxes(R(rest),1,2)
-        if flip==1: D=F@D[side]@F
+        q=a+(z-a)*f/n; i=int(q); w=q-i; j=min(i+1,len(m)-1); M=m[i]*(1-w)+m[j]*w; k=f/n; k=-over*k*k*(3-2*k);
+        if flip>2: h=Y@np.cross(M[I["thigh_l"],:3,3]-M[I["thigh_r"],:3,3],[0,1,0]); k=-np.arctan2(h[0],h[2])   # he always faces the same way
+        c,s=np.cos(k),np.sin(k); D=np.array([[c,0,s],[0,1,0],[-s,0,c]])@Y@R(M)@np.swapaxes(R(rest),1,2)
+        if flip in (1,4): D=F@D[side]@F
         out["turn"].append(np.round(D.reshape(len(B),9),4).tolist()); out["up"].append(round(float(M[0,1,3]-rest[0,1,3]),4))
     return out
 if __name__=='__main__':

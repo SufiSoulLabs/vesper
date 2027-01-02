@@ -94,3 +94,21 @@ The owner, 26 December 2026, on the list of Vesper's powers. Yes: same button, s
 - **Give the end back gently.** After it he glides by himself for two seconds while the lights go out. Falling at once, he went straight in again.
 - **A test that forgives a fault you can see is a wrong test.** The one for the lightning let 15 pictures without him pass. Now none may.
 - **Search for a name before giving it.** Two new functions had names the ending already used. One crashed, the other quietly began the ending in the middle of a fight.
+
+## Round a post, and onto one hand (2 January 2027)
+
+Three moves from a gymnast, with no new button: jump beside a post and he swings round it, point somewhere and he lets go that way, point nowhere and he goes up and stands on one hand.
+
+- **Look for the place before the move.** Every rope in the city already hung between two posts, and a rope ride just ended in the air. Now the post at its end throws him on. Nothing new was built in the world, and every rope became a better ride.
+- **A recorded swing hangs straight down, and that looks like waiting.** The recording gives the arms and legs. The game throws the whole body outwards, so that fist to feet is one long slanting line (`library/parts/swing.js`). That line is what makes the still picture beautiful.
+- **Turn him first, then put the fist on the post,** and always last. 0 cm off, on any body.
+- **He lets go where the player points, not when a clock says so:** at the moment his way round meets their direction, after a little over half a turn at least. So it cannot be missed.
+- **Upside down, front is behind.** Turned "to face the camera" he showed his back. Look at the picture and not at the number.
+- **A ring of light that faces the way he flies fills the screen,** because the camera flies there too. Lay it flat and make it small.
+- **Coming out of a turn, a body rights itself round its middle,** not round its feet. Otherwise letting go throws the hips a metre.
+- **A flip over an edge needs a slowest speed** (`least` in `trick`). The rule that stretches a leap until he lands left him on his head for a whole second over a deep street.
+- **The flip off a high roof belongs to his full strength.** He starts the game too slow for it, and it comes back with the rest of him.
+- **Test a move from many sides, not where you built it:** `painting/check/poles.cjs` takes twenty posts, both ways round, and counts the fist, the direction, the walls and the jumps of a limb.
+- **A new move sends the test down new streets, and old faults stand there.** The limb check went from 53 to 106 cm. Three guesses failed before I printed what turned in that one picture: he came out of the water upside down and turned over in front of the player. Run the published version on other routes as well before blaming the new work, and after one wrong guess print the numbers of that picture.
+- **After a cut, set the body at once** (`C.cut`). Easing is for movement, and nobody moved.
+- **Whatever starts must gather speed.** Flips off a wall and barrel rolls began at full speed in their first picture. Easing that first fifth of a second took a foot off a wall from 63 to 51 cm.
