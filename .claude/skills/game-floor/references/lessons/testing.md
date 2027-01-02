@@ -26,7 +26,7 @@
 - **Check where things are, not what the variables say,** above all after a restart.
 - **About 100 games for a direction, 200 for a verdict.** Six or twelve show only large faults. Near the middle, 100 games are still about 10 points out either way.
 - **"Too hard here" means measure everything again.** One shared number moves every stage.
-- **Do not blame the test player too fast.** What looks like a clumsy bot is often the game.
+- **Do not blame the test player too fast.** What looks like a clumsy bot is often the game. The quick proof, when it stops somewhere: run the last version beside it, and print every four seconds where the player is, what he holds and what the page tells him. Ours stood at the eighth building holding a key for six minutes; the old version did the same, so it was the player and not the change.
 - **The same luck does not give the same game.** One stuck game finished when it was replayed. Record the path of every game that gets stuck while it happens.
 - **A pretend player must not know more than a person.** Ours dodged attacks from behind that nobody could have seen, so the numbers said all was well. It now answers only what is on the screen, or what the game tells it.
 - **Ask whether it could be seen in time, not whether it was seen.** Every shot is on the screen in its last instant. By that measure no hit came from behind. Counting only what was in sight for a third of a second, more than half did.
