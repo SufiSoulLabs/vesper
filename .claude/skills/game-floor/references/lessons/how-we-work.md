@@ -56,7 +56,8 @@ Said on 25 December 2026, about this handbook, for at least the fifth time.
 - **A handbook must travel.** Pack it from the same files, with no second copy, and test it from a folder that knows nothing.
 - **A standard that nobody asks for is a wish.** Two other AIs read that every pose is seen from four angles and that a stranger must find the way, and walked past both. Now `scripts/ready.py` asks for a picture, a number or a trial for each, and for the worst thing a stranger would say. Give the next rule a place where it is asked.
 - **Test the test with a game you broke yourself.** `trial.cjs` was trusted only after a game that wins by itself and hides its picture from the finger had failed it in six places.
-- **What has been done by hand twice, and has a trap in it, becomes a script.** The game's page was copied onto the website by hand and lost its description: `painting/to-site.sh`.
+- **What has been done by hand twice, and has a trap in it, becomes a script.** The game's page was copied onto the website by hand and lost its description.
+- **Before making a copying script, ask whether there has to be a copy.** We did make one, and the website carried a second Vesper for a week. The owner, 2 January 2027: *"when the repo can run the game, we don't need to have twice the code"*. Look first at how the owner's other projects do it: each is served from its own repository, and the website is only links.
 
 ## Go back over everything that was asked
 

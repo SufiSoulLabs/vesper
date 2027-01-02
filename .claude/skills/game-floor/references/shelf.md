@@ -94,5 +94,5 @@ What is ready, by subject. **First** is what to take; **Example** shows it worki
 | Is the view calm, does anybody jump | copy `by-heart/check/steady.cjs` and change the names | |
 | Why it lags or stutters | `scripts/cost.cjs`, then `lessons/speed.md` | `even.cjs`, `smooth.cjs`, `waste.cjs` in `painting/check/` |
 | A real person playing | `library/playtesting/` | `skyline/PLAYTEST.md` |
-| A game on the website | *Putting it on the owner's website* in [from-zero.md](from-zero.md) | `painting/to-site.sh` |
+| A game on the website | *Putting it on the owner's website* in [from-zero.md](from-zero.md) | `.github/workflows/play.yml` |
 | A website or an app screen | `library/aesthetic/` before, `library/anti-slop/` after. Nothing of this kind has been built here yet | |

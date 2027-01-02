@@ -60,12 +60,13 @@ Playable from beginning to end, and after it. The world is a painting while he m
 
 **The people** are shadows on lamplit glass, never models. There are 48: 30 at home, 14 cheering, 4 rooms where somebody has just gone out. A rule in `look.js` sets them out so that the same one is never within eighteen metres of itself on a wall. `making/shadows.py` poses real bodies, dresses them and keeps the outline; `making/shadows_who.py` says who they are.
 
+The public page, https://sufisoullabs.github.io/vesper/, is made from this folder by `.github/workflows/play.yml` whenever the main branch changes. `card.webp` is its picture on the website's home page, `share.jpg` the one shown when the link is shared.
+
 This folder holds the game: only what differs from `skyline/`, which is untouched. `check/` tests it, `making/` is the workshop that draws, poses and composes what the game loads.
 
     bash build.sh OUT_FOLDER       # lays these files over a copy of the rest
     cd OUT_FOLDER && python3 -m http.server 8171
     bash check.sh OUT              # before a change goes out: builds it and runs the whole set, about six minutes
-    bash to-site.sh OUT/game SITE/vesper   # onto a website, keeping what only its page has
     node check/shades-check.cjs 8171     # do the enemies hang, jump, spin or flicker between poses? stuck, jumps and spins should be 0
     node check/will-check.cjs 8171       # what it costs when the darkness takes over, and that one tap saves the painting
     node check/alone.cjs 8171 OUT        # does he come alive when left alone, and stop when he is needed? faces.cjs: do face and eyes change?
